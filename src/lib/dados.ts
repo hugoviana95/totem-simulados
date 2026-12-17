@@ -312,47 +312,9 @@ export type Edital = {
   cargo: string;
   banca: string;
   uf: string;
-  situacao: "aberto" | "previsto";
+  situacao: "aberto" | "previsto" | "encerrado";
   dataProva: string;
   formato: string;
   simulados: string[]; // ids de SIMULADOS
+  inscricoesAte?: string; // dd/mm/aaaa
 };
-
-export const EDITAIS: Edital[] = [
-  {
-    id: "pcpe-2026-agente",
-    orgao: "Polícia Civil de Pernambuco",
-    orgaoCurto: "PC PE",
-    cargo: "Agente de Polícia",
-    banca: "Cebraspe",
-    uf: "PE",
-    situacao: "aberto",
-    dataProva: "[DATA]",
-    formato: "60 questões de A a E · sem desconto por erro",
-    simulados: ["pcpe-2026-agente-1"],
-  },
-  {
-    id: "gm-campinas-2027",
-    orgao: "Guarda Municipal de Campinas",
-    orgaoCurto: "GM Campinas",
-    cargo: "Guarda Municipal",
-    banca: "Vunesp",
-    uf: "SP",
-    situacao: "aberto",
-    dataProva: "21/03/2027",
-    formato: "60 questões de A a E",
-    simulados: ["gm-campinas-1", "gm-campinas-2"],
-  },
-  {
-    id: "pm-sp-2027",
-    orgao: "Polícia Militar de SP",
-    orgaoCurto: "PM SP",
-    cargo: "Soldado",
-    banca: "Vunesp",
-    uf: "SP",
-    situacao: "previsto",
-    dataProva: "28/02/2027",
-    formato: "[FORMATO]",
-    simulados: [],
-  },
-];
