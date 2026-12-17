@@ -18,7 +18,9 @@ export default async function ResultadoPage({ params }: PageProps<"/simulados/[i
   // Prévia: a correção roda no navegador. No produto real, vem pronta do servidor.
   return (
     <>
-      <AppHeader />
+      <AppHeader
+        caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: `${simulado.concursoCurto} · ${simulado.titulo}` }, { rotulo: "Resultado" }]}
+      />
       <Resultado simulado={simulado} questoes={getQuestoes(simulado)} />
     </>
   );

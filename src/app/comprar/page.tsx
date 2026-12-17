@@ -16,7 +16,7 @@ async function CheckoutComPacote({ searchParams }: Pick<PageProps<"/comprar">, "
 export default function ComprarPage({ searchParams }: PageProps<"/comprar">) {
   return (
     <>
-      <AppHeader />
+      <AppHeader caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: "Comprar créditos" }]} />
       <main>
         <Container className="flex flex-col gap-6 pt-10 pb-16">
           <div className="flex flex-col gap-1.5">

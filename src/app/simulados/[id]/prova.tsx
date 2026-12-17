@@ -101,10 +101,22 @@ export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: Qu
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-10 border-b border-line bg-bg">
         <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-4 px-6 py-3.5">
-          <Link href="/painel" className="flex items-center gap-2.5 text-[15px] font-semibold">
-            <LogoMark size={26} />
-            {simulado.concursoCurto} · {simulado.titulo}
-          </Link>
+          <div className="flex items-center gap-2.5">
+            <Link href="/painel" aria-label="Meu painel">
+              <LogoMark size={26} />
+            </Link>
+            <nav aria-label="Você está em">
+              <ol className="flex flex-wrap items-center gap-2 text-[14px] text-muted">
+                <li className="flex items-center gap-2">
+                  <Link href="/painel" className="hover:text-fg hover:underline">Meu painel</Link>
+                  <span aria-hidden="true" className="text-line">/</span>
+                </li>
+                <li aria-current="page" className="font-semibold text-fg">
+                  {simulado.concursoCurto} · {simulado.titulo}
+                </li>
+              </ol>
+            </nav>
+          </div>
           <div className="flex items-center gap-2.5">
             <span
               className={`rounded-lg border px-3.5 py-2.5 font-mono text-[15px] text-warn ${pouco ? "border-warn-fill bg-warn-soft" : "border-warn-fill"}`}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { Caminho } from "@/components/caminho";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { supabaseConfigurado } from "@/lib/supabase/config";
@@ -32,6 +33,7 @@ export default function EntrarPage({ searchParams }: PageProps<"/entrar">) {
         <Logo />
         <ThemeToggle />
       </header>
+      <Caminho passos={[{ rotulo: "Início", href: "/" }, { rotulo: "Entrar ou criar conta" }]} />
       <main className="flex flex-1 items-center justify-center px-6 py-10">
         <Suspense fallback={<FormularioEntrar modoInicial="entrar" configurado={supabaseConfigurado} />}>
           <Formulario searchParams={searchParams} />

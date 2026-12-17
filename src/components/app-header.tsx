@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { Caminho, type Passo } from "./caminho";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { Container } from "./ui";
@@ -14,40 +15,53 @@ async function MenuUsuario() {
   return (
     <>
       {usuario.papel === "admin" && (
-        <Link href="/admin" className="rounded-lg border border-line px-3 py-2.5 text-[13px] font-medium text-accent-text hover:bg-surface">
+        <Link
+          href="/admin"
+          className="rounded-lg border border-line px-3 py-2.5 text-[13px] font-medium text-accent-text hover:bg-surface"
+        >
           Admin
         </Link>
       )}
-      <span className="hidden px-1 text-sm text-muted sm:inline">{usuario.nome || usuario.email}</span>
+      <span className="hidden px-1 text-sm text-muted sm:inline">
+        {usuario.nome || usuario.email}
+      </span>
     </>
   );
 }
 
-/** Cabeçalho da área logada. */
-export function AppHeader() {
+/** Cabeçalho da área logada, com o caminho da página atual logo abaixo. */
+export function AppHeader({ caminho }: { caminho?: Passo[] }) {
   return (
-    <header className="border-b border-line">
-      <Container className="flex flex-wrap items-center justify-between gap-4 py-4">
-        <Logo href="/painel" />
-        <div className="flex flex-wrap items-center gap-2.5">
-          <Suspense fallback={null}>
-            <MenuUsuario />
-          </Suspense>
-          <span className="rounded-lg border border-line px-3 py-2.5 font-mono text-[13px]">
-            {ALUNO_EXEMPLO.creditos} créditos
-          </span>
-          <Link
-            href="/comprar"
-            className="rounded-lg bg-accent px-4 py-[11px] text-sm font-semibold text-ink hover:brightness-110"
-          >
-            Comprar com Pix
-          </Link>
-          <ThemeToggle />
-          <form action={sair}>
-            <button type="submit" className="cursor-pointer px-2 py-2.5 text-sm text-muted hover:text-fg">Sair</button>
-          </form>
-        </div>
-      </Container>
-    </header>
+    <>
+      <header className="border-b border-line">
+        <Container className="flex flex-wrap items-center justify-between gap-4 py-4">
+          <Logo href="/painel" />
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Suspense fallback={null}>
+              <MenuUsuario />
+            </Suspense>
+            <span className="rounded-lg border border-line px-3 py-2.5 font-mono text-[13px]">
+              {ALUNO_EXEMPLO.creditos} créditos
+            </span>
+            <Link
+              href="/comprar"
+              className="rounded-lg bg-accent px-4 py-[11px] text-sm font-semibold text-ink hover:brightness-110"
+            >
+              Comprar com Pix
+            </Link>
+            <ThemeToggle />
+            <form action={sair}>
+              <button
+                type="submit"
+                className="cursor-pointer px-2 py-2.5 text-sm text-muted hover:text-fg"
+              >
+                Sair
+              </button>
+            </form>
+          </div>
+        </Container>
+      </header>
+      {caminho && <Caminho passos={caminho} />}
+    </>
   );
 }

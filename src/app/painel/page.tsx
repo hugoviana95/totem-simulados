@@ -22,7 +22,7 @@ export default function PainelPage() {
 
   return (
     <>
-      <AppHeader />
+      <AppHeader caminho={[{ rotulo: "Meu painel" }]} />
       <main>
         <Container className="flex flex-col gap-6 pt-10 pb-16">
           <div className="flex flex-wrap items-end justify-between gap-3">
