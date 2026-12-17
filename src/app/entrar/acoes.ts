@@ -67,7 +67,6 @@ export async function cadastrar(_: EstadoForm, form: FormData): Promise<EstadoFo
   const senha = String(form.get("senha") ?? "");
   const whatsapp = String(form.get("whatsapp") ?? "").trim();
   const avisos = form.get("avisos") === "on";
-  const edital = String(form.get("edital") ?? "").trim();
   if (!nome || !email) return { erro: "Preencha nome e e-mail.", campos: camposDigitados(form) };
   if (senha.length < 8) return { erro: "A senha precisa ter pelo menos 8 caracteres.", campos: camposDigitados(form) };
 
@@ -76,7 +75,7 @@ export async function cadastrar(_: EstadoForm, form: FormData): Promise<EstadoFo
     email,
     password: senha,
     options: {
-      data: { nome, whatsapp, avisos, edital },
+      data: { nome, whatsapp, avisos },
       emailRedirectTo: `${await origem()}/auth/confirmar?proximo=/painel`,
     },
   });

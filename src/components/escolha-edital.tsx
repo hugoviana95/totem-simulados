@@ -12,7 +12,7 @@ function simuladosDo(edital: Edital) {
 
 /**
  * Primeiro passo do site: o aluno diz para qual edital está estudando.
- * A escolha fica salva no navegador e segue para o cadastro (?edital=).
+ * A escolha fica só no navegador; a conta do aluno não fica presa a um edital.
  */
 export function EscolhaEdital() {
   const [busca, setBusca] = useState("");
@@ -162,7 +162,7 @@ export function EscolhaEdital() {
 
         {simulados.length > 0 ? (
           <div className="flex flex-col gap-3">
-            <BotaoLink href={`/entrar?cadastro=1&edital=${edital.id}`} tamanho="lg">
+            <BotaoLink href={`/entrar?cadastro=1&proximo=/simulados/${simulados[0].id}`} tamanho="lg">
               {gratis ? `Fazer o simulado grátis de ${edital.orgaoCurto}` : `Ver simulados de ${edital.orgaoCurto}`}
             </BotaoLink>
             <p className="font-mono text-xs text-muted">
@@ -172,7 +172,7 @@ export function EscolhaEdital() {
           </div>
         ) : (
           <div className="flex flex-col gap-3">
-            <BotaoLink href={`/entrar?cadastro=1&edital=${edital.id}`} variante="secundario" tamanho="lg">
+            <BotaoLink href="/entrar?cadastro=1" variante="secundario" tamanho="lg">
               Avise-me quando sair
             </BotaoLink>
             <p className="font-mono text-xs text-muted">Crie a conta agora e receba o aviso do 1º simulado.</p>

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { AppHeader } from "@/components/app-header";
 import { GraficoEvolucao } from "@/components/grafico-evolucao";
-import { CartaoRanking, ComparacaoCortes } from "@/components/desempenho";
 import { BotaoLink, Cartao, Container } from "@/components/ui";
 import { ALUNO_EXEMPLO as aluno, SIMULADOS, getSimulado } from "@/lib/dados";
 
@@ -14,9 +13,9 @@ function corMateria(pct: number) {
 }
 
 export default function PainelPage() {
-  const alvo = getSimulado(aluno.concursoAlvo)!;
+  const ultimo = getSimulado(aluno.ultimoSimulado)!;
   const meus = [
-    { nome: `${alvo.titulo} · ${alvo.concursoCurto}`, meta: `${aluno.ultimaNota}% de acertos`, acao: "Ver resultado", href: `/simulados/${alvo.id}/resultado`, primario: false },
+    { nome: `${ultimo.titulo} · ${ultimo.concursoCurto}`, meta: `${aluno.ultimaNota}% de acertos`, acao: "Ver resultado", href: `/simulados/${ultimo.id}/resultado`, primario: false },
     { nome: "Simulado 2 · GM Campinas", meta: "disponível · 1 crédito", acao: "Começar", href: `/simulados/${SIMULADOS[2].id}`, primario: true },
     { nome: "Simulado 1 · PM SP", meta: "em breve", acao: "Avise-me", href: "#", primario: false },
   ];
@@ -27,22 +26,18 @@ export default function PainelPage() {
       <main>
         <Container className="flex flex-col gap-6 pt-10 pb-16">
           <div className="flex flex-wrap items-end justify-between gap-3">
-            <div className="flex flex-col gap-1.5">
-              <span className="font-mono text-xs tracking-[0.08em] text-muted uppercase">
-                {alvo.concursoCurto} · {alvo.banca}
-              </span>
-              <h1 className="text-[32px] font-bold tracking-tight">Olá, {aluno.nome}</h1>
-            </div>
-            <span className="font-mono text-[13px] text-muted">Prova em {alvo.dataProva} · dados de exemplo</span>
+            <h1 className="text-[32px] font-bold tracking-tight">Olá, {aluno.nome}</h1>
+            <span className="font-mono text-[13px] text-muted">dados de exemplo</span>
           </div>
 
           <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
             <Cartao className="flex flex-col gap-1.5 p-5">
               <span className="text-[13px] text-muted">Última nota</span>
               <span className="text-4xl font-bold tracking-[-0.03em]">{aluno.ultimaNota}%</span>
-              <span className="font-mono text-[13px] text-ok">▲ {aluno.variacao} pts</span>
+              <span className="font-mono text-[13px] text-muted">
+                <span className="text-ok">▲ {aluno.variacao} pts</span> · {ultimo.concursoCurto} · {ultimo.titulo}
+              </span>
             </Cartao>
-            <CartaoRanking simulado={alvo} posicao={aluno.posicao} />
             <Cartao className="flex flex-col gap-1.5 p-5">
               <span className="text-[13px] text-muted">Simulados feitos</span>
               <span className="text-4xl font-bold tracking-[-0.03em]">{aluno.feitos.total}</span>
@@ -52,12 +47,6 @@ export default function PainelPage() {
             </Cartao>
           </div>
 
-          <ComparacaoCortes
-            simulado={alvo}
-            acertos={aluno.ultimosAcertos}
-            erros={aluno.ultimosErros}
-            titulo="Seu último simulado comparado com as provas anteriores"
-          />
 
           <div className="flex flex-wrap gap-4">
             <Cartao className="flex min-w-0 flex-[2_1_460px] flex-col gap-4 p-6">
