@@ -18,6 +18,13 @@ export async function salvarRespostas(tentativaId: string, respostas: RespostaPa
   return error ? { erro: error.message } : { ok: true as const };
 }
 
+/** Sair no meio da prova: apaga a tentativa em andamento (respostas e tempo). */
+export async function descartarTentativa(tentativaId: string) {
+  const supabase = await criarClienteServidor();
+  const { error } = await supabase.rpc("descartar_tentativa", { p_tentativa: tentativaId });
+  return error ? { erro: error.message } : { ok: true as const };
+}
+
 /** Salva o que falta, corrige no servidor e fecha a tentativa. */
 export async function entregarTentativa(tentativaId: string, respostas: RespostaParaSalvar[]) {
   const supabase = await criarClienteServidor();

@@ -7,8 +7,8 @@ import { LogoMark } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Botao } from "@/components/ui";
 import type { Letra, Questao, Simulado } from "@/lib/dados";
-import { lerTentativa, salvarTentativa, type Tentativa } from "@/lib/tentativa";
-import { entregarTentativa, salvarRespostas, type RespostaParaSalvar } from "./acoes";
+import { apagarTentativa, lerTentativa, salvarTentativa, type Tentativa } from "@/lib/tentativa";
+import { descartarTentativa, entregarTentativa, salvarRespostas, type RespostaParaSalvar } from "./acoes";
 
 type QuestaoProva = Pick<Questao, "id" | "numero" | "materia" | "enunciado" | "alternativas" | "textoBase">;
 
@@ -48,6 +48,12 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
   const [atual, setAtual] = useState(0);
   const [agora, setAgora] = useState<number | null>(null);
   const dialogo = useRef<HTMLDialogElement>(null);
+  // Confirmação de saída: voltar do navegador ou links para fora no meio da prova.
+  const dialogoSair = useRef<HTMLDialogElement>(null);
+  const destinoSaida = useRef<"voltar" | string>("voltar");
+  const saidaLiberada = useRef(false);
+  // Tentativa descartada ao sair: nada mais é salvo (nem no navegador, nem no banco).
+  const descartada = useRef(false);
   const enunciadoRef = useRef<HTMLHeadingElement>(null);
   // Cronometragem por questão: soma o tempo da questão na tela enquanto a aba está visível.
   const questaoNaTela = useRef(questoes[0].numero);
@@ -59,7 +65,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
       setTentativa((anterior) => {
         if (!anterior) return anterior;
         const nova = fn(anterior);
-        if (!banco) salvarTentativa(simulado.id, nova);
+        if (!banco && !descartada.current) salvarTentativa(simulado.id, nova);
         tentativaRef.current = nova;
         return nova;
       });
@@ -112,7 +118,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
     }, 1000);
     // Com banco: salva de tempos em tempos e quando a aba fica oculta.
     const salvarNoBanco = () => {
-      if (banco) void salvarRespostas(banco.tentativaId, paraSalvar());
+      if (banco && !descartada.current) void salvarRespostas(banco.tentativaId, paraSalvar());
     };
     const autosave = banco ? setInterval(salvarNoBanco, SALVAR_A_CADA_MS) : undefined;
     const aoMudarVisibilidade = () => {
@@ -129,6 +135,48 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
     };
   }, [simulado.id, registrarTempo, banco, paraSalvar]);
 
+  // Bloqueio contra sair sem querer: o botão Voltar abre a confirmação e fechar/recarregar a aba pede confirmação do navegador.
+  useEffect(() => {
+    // Entrada extra no histórico: o Voltar consome ela e fica na prova.
+    window.history.pushState(null, "", window.location.href);
+    const aoVoltar = () => {
+      if (saidaLiberada.current) return;
+      window.history.pushState(null, "", window.location.href);
+      destinoSaida.current = "voltar";
+      if (!dialogoSair.current?.open) dialogoSair.current?.showModal();
+    };
+    const aoFecharAba = (e: BeforeUnloadEvent) => {
+      if (saidaLiberada.current) return;
+      e.preventDefault();
+    };
+    window.addEventListener("popstate", aoVoltar);
+    window.addEventListener("beforeunload", aoFecharAba);
+    return () => {
+      window.removeEventListener("popstate", aoVoltar);
+      window.removeEventListener("beforeunload", aoFecharAba);
+    };
+  }, []);
+
+  /** Link para fora da prova: pede confirmação antes de navegar. */
+  function pedirSaida(e: React.MouseEvent, href: string) {
+    e.preventDefault();
+    destinoSaida.current = href;
+    dialogoSair.current?.showModal();
+  }
+
+  /** Sair no meio da prova descarta a tentativa: na volta, o simulado recomeça do zero. */
+  async function confirmarSaida() {
+    saidaLiberada.current = true;
+    descartada.current = true;
+    ultimoRegistro.current = null;
+    if (banco) await descartarTentativa(banco.tentativaId);
+    else apagarTentativa(simulado.id);
+    dialogoSair.current?.close();
+    // Duas entradas: a extra do bloqueio e a própria prova.
+    if (destinoSaida.current === "voltar") window.history.go(-2);
+    else router.push(destinoSaida.current);
+  }
+
   const entregar = useCallback(async () => {
     registrarTempo();
     ultimoRegistro.current = null;
@@ -144,6 +192,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
       }
     }
     // Fecha o modal antes de sair: a página anterior fica guardada oculta e o diálogo aberto bloquearia cliques no resultado.
+    saidaLiberada.current = true;
     dialogo.current?.close();
     atualizar((t) => ({ ...t, entregueEm: Date.now() }));
     router.push(`/simulados/${simulado.id}/resultado`);
@@ -190,13 +239,15 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
       <header className="sticky top-0 z-10 border-b border-line bg-bg">
         <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-4 px-6 py-3.5">
           <div className="flex items-center gap-2.5">
-            <Link href="/painel" aria-label="Meu painel">
+            <Link href="/painel" aria-label="Meu painel" onClick={(e) => pedirSaida(e, "/painel")}>
               <LogoMark size={26} />
             </Link>
             <nav aria-label="Você está em">
               <ol className="flex flex-wrap items-center gap-2 text-[14px] text-muted">
                 <li className="flex items-center gap-2">
-                  <Link href="/painel" className="hover:text-fg hover:underline">Meu painel</Link>
+                  <Link href="/painel" onClick={(e) => pedirSaida(e, "/painel")} className="hover:text-fg hover:underline">
+                    Meu painel
+                  </Link>
                   <span aria-hidden="true" className="text-line">/</span>
                 </li>
                 <li aria-current="page" className="font-semibold text-fg">
@@ -360,6 +411,24 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
           <div className="flex flex-wrap justify-end gap-2.5">
             <Botao variante="secundario" onClick={() => dialogo.current?.close()}>Continuar a prova</Botao>
             <Botao onClick={entregar} disabled={entregando}>{entregando ? "Entregando…" : "Entregar agora"}</Botao>
+          </div>
+        </div>
+      </dialog>
+
+      <dialog
+        ref={dialogoSair}
+        aria-labelledby="titulo-sair"
+        className="m-auto w-[min(440px,calc(100vw-48px))] rounded-[14px] border border-line bg-surface p-0 text-fg backdrop:bg-black/60"
+      >
+        <div className="flex flex-col gap-4 p-6">
+          <h2 id="titulo-sair" className="text-xl font-bold">Sair da prova?</h2>
+          <p className="text-[15px] leading-relaxed text-muted">
+            Se você sair agora, <strong className="text-fg">tudo será perdido</strong>: as respostas e o tempo desta
+            tentativa são apagados e o simulado recomeça do zero na próxima vez.
+          </p>
+          <div className="flex flex-wrap justify-end gap-2.5">
+            <Botao variante="secundario" onClick={() => void confirmarSaida()}>Sair e perder tudo</Botao>
+            <Botao onClick={() => dialogoSair.current?.close()} autoFocus>Continuar a prova</Botao>
           </div>
         </div>
       </dialog>
