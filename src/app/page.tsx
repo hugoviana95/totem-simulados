@@ -5,7 +5,7 @@ import { PACOTES, PRECO_AVULSO, SIMULADOS, formatarPreco } from "@/lib/dados";
 const PASSOS = [
   { n: "01", cor: "text-accent-text", titulo: "Crie sua conta", texto: "Cadastro rápido e o primeiro simulado sai de graça." },
   { n: "02", cor: "text-ok", titulo: "Faça no tempo da prova", texto: "Mesmo número de questões, mesmas matérias e cronômetro." },
-  { n: "03", cor: "text-warn", titulo: "Veja sua posição", texto: "Gabarito comentado, ranking e desempenho por matéria." },
+  { n: "03", cor: "text-warn", titulo: "Veja onde você está", texto: "Gabarito comentado, desempenho por matéria e sua nota contra o corte das últimas provas." },
 ];
 
 export default function Home() {
@@ -26,8 +26,8 @@ export default function Home() {
               Saiba onde você está.
             </h1>
             <p className="max-w-[520px] text-lg leading-relaxed text-muted">
-              Simulados no estilo da banca, com correção na hora, ranking entre candidatos e a evolução da sua nota a
-              cada simulado.
+              Simulados no estilo da banca, com correção na hora, comparação com a nota de corte das últimas provas e a
+              evolução da sua nota a cada simulado.
             </p>
             <div className="flex flex-wrap items-center gap-3">
               <BotaoLink href="/entrar?cadastro=1" tamanho="lg">Fazer simulado grátis</BotaoLink>

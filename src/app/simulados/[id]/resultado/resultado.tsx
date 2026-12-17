@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { BotaoLink, Cartao, Container } from "@/components/ui";
+import { CartaoRanking, ComparacaoCortes } from "@/components/desempenho";
 import { ALUNO_EXEMPLO, type Questao, type Simulado } from "@/lib/dados";
 import { lerTentativa, type Tentativa } from "@/lib/tentativa";
 
@@ -53,7 +54,7 @@ export function Resultado({ simulado, questoes }: { simulado: Simulado; questoes
     return (
       <Container className="flex flex-col items-start gap-4 py-16">
         <h1 className="text-2xl font-bold">Você ainda não entregou este simulado</h1>
-        <p className="text-muted">Faça a prova e entregue para ver nota, ranking e gabarito comentado.</p>
+        <p className="text-muted">Faça a prova e entregue para ver nota, desempenho e gabarito comentado.</p>
         <BotaoLink href={`/simulados/${simulado.id}`}>Ir para a prova</BotaoLink>
       </Container>
     );
@@ -82,11 +83,7 @@ export function Resultado({ simulado, questoes }: { simulado: Simulado; questoes
             <span className="text-4xl font-bold tracking-[-0.03em]">{calc.nota}%</span>
             <span className="font-mono text-[13px] text-muted">{calc.acertos} de {questoes.length} questões</span>
           </Cartao>
-          <Cartao className="flex flex-col gap-1.5 p-5">
-            <span className="text-[13px] text-muted">Posição no ranking</span>
-            <span className="text-4xl font-bold tracking-[-0.03em]">#{ALUNO_EXEMPLO.posicao}</span>
-            <span className="font-mono text-[13px] text-muted">de {ALUNO_EXEMPLO.candidatos} · exemplo</span>
-          </Cartao>
+          <CartaoRanking simulado={simulado} posicao={ALUNO_EXEMPLO.posicao} />
           <Cartao className="flex flex-col gap-1.5 p-5">
             <span className="text-[13px] text-muted">Respostas</span>
             <span className="font-mono text-[15px] leading-7">
@@ -103,6 +100,8 @@ export function Resultado({ simulado, questoes }: { simulado: Simulado; questoes
             <span className="font-mono text-[13px] text-muted">de {duracaoTexto(simulado.duracaoMin * 60000)}</span>
           </Cartao>
         </div>
+
+        <ComparacaoCortes simulado={simulado} acertos={calc.acertos} erros={calc.erros} />
 
         <Cartao className="flex flex-col gap-4 p-6">
           <h2 className="text-base font-semibold">Por matéria</h2>

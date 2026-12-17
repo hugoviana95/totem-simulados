@@ -8,7 +8,7 @@ const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["lati
 export const metadata: Metadata = {
   title: { default: "Totem · Simulados para concursos policiais", template: "%s · Totem" },
   description:
-    "Simulados no estilo da banca, com correção na hora, ranking entre candidatos e a evolução da sua nota.",
+    "Simulados no estilo da banca, com correção na hora, comparação com a nota de corte das últimas provas e a evolução da sua nota.",
 };
 
 // Lê o tema salvo antes da primeira pintura (padrão: escuro).
