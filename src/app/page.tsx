@@ -1,3 +1,4 @@
+import { EscolhaEdital } from "@/components/escolha-edital";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
 import { BotaoLink, Container, Etiqueta } from "@/components/ui";
 import { PACOTES, PRECO_AVULSO, SIMULADOS, formatarPreco } from "@/lib/dados";
@@ -9,57 +10,27 @@ const PASSOS = [
 ];
 
 export default function Home() {
-  const destaque = SIMULADOS[0];
   return (
     <>
       <SiteHeader />
       <main>
-        {/* Hero */}
-        <Container className="flex flex-wrap items-center gap-14 pt-16 pb-16 sm:pt-22 sm:pb-18">
-          <div className="flex min-w-0 flex-[1_1_460px] flex-col gap-6">
-            <span className="self-start rounded-full border border-line px-2.5 py-1.5 font-mono text-xs tracking-[0.08em] text-accent-text uppercase">
-              {destaque.concurso} · {destaque.banca}
-            </span>
+        {/* Hero: o aluno escolhe o edital que está estudando */}
+        <Container className="flex flex-col gap-10 pt-14 pb-16 sm:pt-20 sm:pb-18">
+          <div className="flex max-w-[720px] flex-col gap-5">
             <h1 className="text-4xl leading-[1.06] font-bold tracking-[-0.035em] sm:text-5xl">
-              Treine no formato da prova.
+              Treine no formato da sua prova.
               <br />
               Saiba onde você está.
             </h1>
-            <p className="max-w-[520px] text-lg leading-relaxed text-muted">
-              Simulados no estilo da banca, com correção na hora, comparação com a nota de corte das últimas provas e a
-              evolução da sua nota a cada simulado.
+            <p className="text-lg leading-relaxed text-muted">
+              Simulados no estilo da banca do seu edital, com correção na hora, comparação com a nota de corte das
+              últimas provas e a evolução da sua nota a cada simulado.
             </p>
-            <div className="flex flex-wrap items-center gap-3">
-              <BotaoLink href="/entrar?cadastro=1" tamanho="lg">Fazer simulado grátis</BotaoLink>
-              <BotaoLink href="#precos" variante="secundario" tamanho="lg">Ver preços</BotaoLink>
-            </div>
             <p className="font-mono text-[13px] text-muted">
               Sem assinatura · {formatarPreco(PRECO_AVULSO)} por simulado · Pix
             </p>
           </div>
-
-          {/* Prévia da tela de prova */}
-          <div aria-hidden="true" className="flex min-w-0 flex-[1_1_400px] flex-col gap-4 rounded-[14px] border border-line bg-surface p-6">
-            <div className="flex justify-between font-mono text-xs text-muted">
-              <span>Questão 07 / 60</span>
-              <span className="text-warn">02:14:38</span>
-            </div>
-            <div className="h-1 rounded bg-line">
-              <div className="h-1 w-[12%] rounded bg-accent" />
-            </div>
-            <p className="text-[15px] leading-relaxed">[Enunciado da questão de exemplo, no estilo da banca.]</p>
-            <div className="flex flex-col gap-2 text-sm">
-              {["A", "B", "C", "D", "E"].map((l) => (
-                <div
-                  key={l}
-                  className={`flex gap-3 rounded-lg border p-3 ${l === "B" ? "border-accent bg-accent-soft" : "border-line"}`}
-                >
-                  <span className={`font-mono ${l === "B" ? "font-semibold text-accent-text" : "text-muted"}`}>{l}</span>
-                  Alternativa {l}
-                </div>
-              ))}
-            </div>
-          </div>
+          <EscolhaEdital />
         </Container>
 
         {/* Como funciona */}

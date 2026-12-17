@@ -9,7 +9,7 @@ type Modo = "entrar" | "cadastro";
 const campo =
   "w-full rounded-lg border border-line bg-bg px-3.5 py-3 text-[15px] text-fg placeholder:text-muted/70 focus:border-accent focus:outline-none";
 
-export function FormularioEntrar({ modoInicial }: { modoInicial: Modo }) {
+export function FormularioEntrar({ modoInicial, edital }: { modoInicial: Modo; edital?: string }) {
   const [modo, setModo] = useState<Modo>(modoInicial);
   const [enviando, setEnviando] = useState(false);
   const router = useRouter();
@@ -24,6 +24,11 @@ export function FormularioEntrar({ modoInicial }: { modoInicial: Modo }) {
   return (
     <div className="flex w-full max-w-[420px] flex-col gap-6 rounded-[14px] border border-line bg-surface p-7">
       <div className="flex flex-col gap-1.5">
+        {edital && (
+          <span className="self-start rounded-full border border-line px-2.5 py-1 font-mono text-xs text-accent-text">
+            {edital}
+          </span>
+        )}
         <h1 className="text-2xl font-bold tracking-tight">
           {modo === "cadastro" ? "Crie sua conta" : "Entrar"}
         </h1>
