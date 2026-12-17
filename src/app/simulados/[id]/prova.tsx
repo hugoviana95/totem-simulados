@@ -7,8 +7,8 @@ import { LogoMark } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Botao } from "@/components/ui";
 import type { Letra, Questao, Simulado } from "@/lib/dados";
-import { lerTentativa, salvarTentativa, type Tentativa } from "@/lib/tentativa";
-import { entregarTentativa, salvarRespostas, type RespostaParaSalvar } from "./acoes";
+import { apagarTentativa, lerTentativa, salvarTentativa, type Tentativa } from "@/lib/tentativa";
+import { descartarTentativa, entregarTentativa, salvarRespostas, type RespostaParaSalvar } from "./acoes";
 
 type QuestaoProva = Pick<Questao, "id" | "numero" | "materia" | "enunciado" | "alternativas" | "textoBase">;
 
@@ -52,6 +52,8 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
   const dialogoSair = useRef<HTMLDialogElement>(null);
   const destinoSaida = useRef<"voltar" | string>("voltar");
   const saidaLiberada = useRef(false);
+  // Tentativa descartada ao sair: nada mais é salvo (nem no navegador, nem no banco).
+  const descartada = useRef(false);
   const enunciadoRef = useRef<HTMLHeadingElement>(null);
   // Cronometragem por questão: soma o tempo da questão na tela enquanto a aba está visível.
   const questaoNaTela = useRef(questoes[0].numero);
@@ -63,7 +65,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
       setTentativa((anterior) => {
         if (!anterior) return anterior;
         const nova = fn(anterior);
-        if (!banco) salvarTentativa(simulado.id, nova);
+        if (!banco && !descartada.current) salvarTentativa(simulado.id, nova);
         tentativaRef.current = nova;
         return nova;
       });
@@ -116,7 +118,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
     }, 1000);
     // Com banco: salva de tempos em tempos e quando a aba fica oculta.
     const salvarNoBanco = () => {
-      if (banco) void salvarRespostas(banco.tentativaId, paraSalvar());
+      if (banco && !descartada.current) void salvarRespostas(banco.tentativaId, paraSalvar());
     };
     const autosave = banco ? setInterval(salvarNoBanco, SALVAR_A_CADA_MS) : undefined;
     const aoMudarVisibilidade = () => {
@@ -162,10 +164,13 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
     dialogoSair.current?.showModal();
   }
 
+  /** Sair no meio da prova descarta a tentativa: na volta, o simulado recomeça do zero. */
   async function confirmarSaida() {
-    registrarTempo();
-    if (banco) await salvarRespostas(banco.tentativaId, paraSalvar());
     saidaLiberada.current = true;
+    descartada.current = true;
+    ultimoRegistro.current = null;
+    if (banco) await descartarTentativa(banco.tentativaId);
+    else apagarTentativa(simulado.id);
     dialogoSair.current?.close();
     // Duas entradas: a extra do bloqueio e a própria prova.
     if (destinoSaida.current === "voltar") window.history.go(-2);
@@ -418,10 +423,11 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
         <div className="flex flex-col gap-4 p-6">
           <h2 id="titulo-sair" className="text-xl font-bold">Sair da prova?</h2>
           <p className="text-[15px] leading-relaxed text-muted">
-            Suas respostas ficam salvas e você pode continuar depois, mas o cronômetro do simulado continua contando.
+            Se você sair agora, <strong className="text-fg">tudo será perdido</strong>: as respostas e o tempo desta
+            tentativa são apagados e o simulado recomeça do zero na próxima vez.
           </p>
           <div className="flex flex-wrap justify-end gap-2.5">
-            <Botao variante="secundario" onClick={() => void confirmarSaida()}>Sair mesmo assim</Botao>
+            <Botao variante="secundario" onClick={() => void confirmarSaida()}>Sair e perder tudo</Botao>
             <Botao onClick={() => dialogoSair.current?.close()} autoFocus>Continuar a prova</Botao>
           </div>
         </div>
