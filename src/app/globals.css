@@ -58,7 +58,7 @@
   --color-danger: var(--danger);
   --color-ink: #09090b; /* texto sobre botões coloridos */
   --font-sans: var(--font-inter);
-  --font-mono: var(--font-jetbrains);
+  --font-mono: var(--font-geist-mono);
 }
 
 html {
