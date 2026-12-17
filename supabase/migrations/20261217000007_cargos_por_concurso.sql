@@ -155,3 +155,6 @@ $$;
 
 revoke execute on function public.importar_simulado(jsonb, boolean) from public, anon, authenticated;
 grant execute on function public.importar_simulado(jsonb, boolean) to service_role;
+
+-- PC PE visível: assim o Escrivão (ainda sem simulado) aparece na página inicial.
+update public.concursos set visivel = true where id = 'pcpe-2026';
