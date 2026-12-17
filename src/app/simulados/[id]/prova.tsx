@@ -54,6 +54,8 @@ export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: Qu
   );
 
   const entregar = useCallback(() => {
+    // Fecha o modal antes de sair: a página anterior fica guardada oculta e o diálogo aberto bloquearia cliques no resultado.
+    dialogo.current?.close();
     atualizar((t) => ({ ...t, entregueEm: Date.now() }));
     router.push(`/simulados/${simulado.id}/resultado`);
   }, [atualizar, router, simulado.id]);

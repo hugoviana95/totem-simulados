@@ -1,7 +1,9 @@
+import Link from "next/link";
 import { EscolhaEdital } from "@/components/escolha-edital";
+import { ListaConcursos } from "@/components/lista-concursos";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
 import { BotaoLink, Container, Etiqueta } from "@/components/ui";
-import { PACOTES, PRECO_AVULSO, SIMULADOS, formatarPreco } from "@/lib/dados";
+import { PACOTES, PRECO_AVULSO, formatarPreco } from "@/lib/dados";
 
 const PASSOS = [
   { n: "01", cor: "text-accent-text", titulo: "Crie sua conta", texto: "Cadastro rápido e o primeiro simulado sai de graça." },
@@ -49,45 +51,19 @@ export default function Home() {
           </Container>
         </section>
 
-        {/* Simulados */}
-        <section id="simulados" className="scroll-mt-4 border-t border-line">
+        {/* Descubra seu concurso */}
+        <section id="concursos" className="scroll-mt-4 border-t border-line">
           <Container className="flex flex-col gap-6 py-18">
-            <h2 className="text-[32px] font-bold tracking-tight">Simulados</h2>
-            <ul className="overflow-hidden rounded-xl border border-line">
-              {SIMULADOS.map((s, i) => (
-                <li
-                  key={s.id}
-                  className={`flex flex-wrap items-center gap-4 px-6 py-5 ${i === 0 ? "bg-surface" : "border-t border-line"}`}
-                >
-                  <div className="flex flex-[1_1_280px] flex-col gap-1">
-                    <strong className={`text-base ${s.status === "em-breve" ? "text-muted" : ""}`}>
-                      {s.status === "em-breve" ? s.concurso : `${s.concurso} — ${s.titulo}`}
-                    </strong>
-                    <span className="font-mono text-[13px] text-muted">
-                      {s.banca} ·{" "}
-                      {s.status === "gratis" && `prova em ${s.dataProva}`}
-                      {s.status === "pago" && <span className="text-warn">lançamento {s.lancamento}</span>}
-                      {s.status === "em-breve" && <span className="text-warn">em breve</span>}
-                    </span>
-                  </div>
-                  {s.status === "gratis" && (
-                    <>
-                      <Etiqueta tom="ok">GRÁTIS</Etiqueta>
-                      <BotaoLink href="/entrar?cadastro=1">Começar</BotaoLink>
-                    </>
-                  )}
-                  {s.status === "pago" && (
-                    <>
-                      <span className="font-mono text-sm font-semibold">{formatarPreco(PRECO_AVULSO)}</span>
-                      <BotaoLink href="/comprar" variante="secundario">Comprar</BotaoLink>
-                    </>
-                  )}
-                  {s.status === "em-breve" && (
-                    <BotaoLink href="/entrar?cadastro=1" variante="secundario" className="text-muted">Avise-me</BotaoLink>
-                  )}
-                </li>
-              ))}
-            </ul>
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div className="flex flex-col gap-2">
+                <h2 className="text-[32px] font-bold tracking-tight">Descubra seu concurso</h2>
+                <p className="text-muted">Veja o que cai, a banca, os cortes anteriores e os simulados de cada um.</p>
+              </div>
+              <Link href="/concursos" className="text-sm font-medium text-accent-text hover:underline">
+                Ver todos os concursos →
+              </Link>
+            </div>
+            <ListaConcursos />
           </Container>
         </section>
 

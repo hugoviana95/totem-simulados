@@ -316,10 +316,14 @@ export type Edital = {
   banca: string;
   uf: string;
   situacao: "aberto" | "previsto";
+  carreira: Carreira;
   dataProva: string;
   formato: string;
   simulados: string[]; // ids de SIMULADOS
 };
+
+export const CARREIRAS = ["Polícia Civil", "Polícia Militar", "Guarda Municipal"] as const;
+export type Carreira = (typeof CARREIRAS)[number];
 
 export const EDITAIS: Edital[] = [
   {
@@ -330,6 +334,7 @@ export const EDITAIS: Edital[] = [
     banca: "Cebraspe",
     uf: "PE",
     situacao: "aberto",
+    carreira: "Polícia Civil",
     dataProva: "[DATA]",
     formato: "60 questões de A a E · sem desconto por erro",
     simulados: ["pcpe-2026-agente-1"],
@@ -342,6 +347,7 @@ export const EDITAIS: Edital[] = [
     banca: "Vunesp",
     uf: "SP",
     situacao: "aberto",
+    carreira: "Guarda Municipal",
     dataProva: "21/03/2027",
     formato: "60 questões de A a E",
     simulados: ["gm-campinas-1", "gm-campinas-2"],
@@ -354,8 +360,46 @@ export const EDITAIS: Edital[] = [
     banca: "Vunesp",
     uf: "SP",
     situacao: "previsto",
+    carreira: "Polícia Militar",
     dataProva: "28/02/2027",
     formato: "[FORMATO]",
     simulados: [],
   },
 ];
+
+export function getEdital(id: string) {
+  return EDITAIS.find((e) => e.id === id);
+}
+
+/** Edital a que um simulado pertence. */
+export function editalDoSimulado(simuladoId: string) {
+  return EDITAIS.find((e) => e.simulados.includes(simuladoId));
+}
+
+export function simuladosDoEdital(edital: Edital) {
+  return edital.simulados.map((id) => getSimulado(id)).filter((s): s is Simulado => Boolean(s));
+}
+
+/** Matérias cobradas no edital (vêm do primeiro simulado que tem matérias). */
+export function materiasDoEdital(edital: Edital): Materia[] {
+  return simuladosDoEdital(edital).find((s) => s.materias.length > 0)?.materias ?? [];
+}
+
+/** Tira acentos e caixa, para busca. */
+export function normalizar(t: string) {
+  return t.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").trim();
+}
+
+/**
+ * Busca de editais por órgão, cargo, banca, estado, carreira ou matéria
+ * (como a busca do topo dos sites de questões).
+ */
+export function buscarEditais(termo: string, lista: Edital[] = EDITAIS) {
+  const t = normalizar(termo);
+  if (!t) return lista;
+  return lista.filter((e) =>
+    normalizar(
+      [e.orgao, e.orgaoCurto, e.cargo, e.banca, e.uf, e.carreira, ...materiasDoEdital(e).map((m) => m.nome)].join(" "),
+    ).includes(t),
+  );
+}

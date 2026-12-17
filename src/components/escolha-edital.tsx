@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { BotaoLink, Etiqueta } from "./ui";
 import { EDITAIS, PRECO_AVULSO, RANKING_MINIMO, SIMULADOS, formatarPreco, type Edital } from "@/lib/dados";
@@ -134,6 +135,10 @@ export function EscolhaEdital() {
             <span className="text-muted">{edital.cargo}</span>
           </h2>
         </div>
+
+        <Link href={`/concursos/${edital.id}`} className="self-start text-sm font-medium text-accent-text hover:underline">
+          Ver o que cai na prova →
+        </Link>
 
         <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
           <div className="flex flex-col gap-0.5">

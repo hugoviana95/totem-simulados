@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { Logo } from "./logo";
+import { BuscaGlobal } from "./busca-global";
+import { NavSecundaria } from "./nav-secundaria";
 import { ThemeToggle } from "./theme-toggle";
 import { Container } from "./ui";
 import { ALUNO_EXEMPLO } from "@/lib/dados";
@@ -23,13 +25,20 @@ async function MenuUsuario() {
   );
 }
 
+const NAV_ALUNO = [
+  { href: "/painel", rotulo: "Meu painel" },
+  { href: "/concursos", rotulo: "Concursos" },
+  { href: "/comprar", rotulo: "Créditos" },
+];
+
 /** Cabeçalho da área logada. */
 export function AppHeader() {
   return (
     <header className="border-b border-line">
-      <Container className="flex flex-wrap items-center justify-between gap-4 py-4">
+      <Container className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-4 pb-1">
         <Logo href="/painel" />
-        <div className="flex flex-wrap items-center gap-2.5">
+        <BuscaGlobal className="order-last w-full lg:order-none lg:w-auto lg:max-w-[360px] lg:flex-1" />
+        <div className="ml-auto flex flex-wrap items-center gap-2.5">
           <Suspense fallback={null}>
             <MenuUsuario />
           </Suspense>
@@ -47,6 +56,9 @@ export function AppHeader() {
             <button type="submit" className="cursor-pointer px-2 py-2.5 text-sm text-muted hover:text-fg">Sair</button>
           </form>
         </div>
+      </Container>
+      <Container>
+        <NavSecundaria itens={NAV_ALUNO} />
       </Container>
     </header>
   );

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { BotaoLink, Cartao, Container } from "@/components/ui";
 import { CartaoRanking, ComparacaoCortes } from "@/components/desempenho";
+import { AbasQuestao, PainelDesempenho } from "@/components/estatisticas";
 import { ALUNO_EXEMPLO, type Questao, type Simulado } from "@/lib/dados";
 import { lerTentativa, type Tentativa } from "@/lib/tentativa";
 
@@ -17,6 +18,7 @@ function duracaoTexto(ms: number) {
 export function Resultado({ simulado, questoes }: { simulado: Simulado; questoes: Questao[] }) {
   const [tentativa, setTentativa] = useState<Tentativa | null | undefined>(undefined);
   const [filtro, setFiltro] = useState<Filtro>("todas");
+  const [materia, setMateria] = useState("");
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- estado só existe no navegador
@@ -60,7 +62,9 @@ export function Resultado({ simulado, questoes }: { simulado: Simulado; questoes
     );
   }
 
+  const materias = [...new Set(questoes.map((q) => q.materia))];
   const visiveis = questoes.filter((q) => {
+    if (materia && q.materia !== materia) return false;
     const r = respostas[q.numero];
     if (filtro === "erradas") return r != null && r !== q.gabarito;
     if (filtro === "branco") return r == null;
@@ -103,31 +107,25 @@ export function Resultado({ simulado, questoes }: { simulado: Simulado; questoes
 
         <ComparacaoCortes simulado={simulado} acertos={calc.acertos} erros={calc.erros} />
 
-        <Cartao className="flex flex-col gap-4 p-6">
-          <h2 className="text-base font-semibold">Por matéria</h2>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-x-8 gap-y-4">
-            {calc.porMateria.map((m) => (
-              <div key={m.nome} className="flex flex-col gap-1.5">
-                <div className="flex justify-between text-sm">
-                  <span>{m.nome}</span>
-                  <span className={`font-mono ${m.pct >= 65 ? "text-ok" : m.pct < 50 ? "text-warn" : "text-fg"}`}>
-                    {m.certo}/{m.total} · {m.pct}%
-                  </span>
-                </div>
-                <div className="h-1.5 rounded-md bg-line">
-                  <div
-                    className={`h-1.5 rounded-md ${m.pct >= 65 ? "bg-ok-fill" : m.pct < 50 ? "bg-warn-fill" : "bg-accent"}`}
-                    style={{ width: `${m.pct}%` }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </Cartao>
+        <PainelDesempenho questoes={questoes} respostas={respostas} />
 
         <section className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-xl font-semibold">Gabarito comentado</h2>
+            <div className="flex flex-wrap items-center gap-2">
+            <label className="text-sm">
+              <span className="sr-only">Matéria</span>
+              <select
+                value={materia}
+                onChange={(e) => setMateria(e.target.value)}
+                className="h-10 rounded-lg border border-line bg-surface px-3 text-sm text-fg"
+              >
+                <option value="">Todas as matérias</option>
+                {materias.map((m) => (
+                  <option key={m} value={m}>{m}</option>
+                ))}
+              </select>
+            </label>
             <div role="group" aria-label="Filtrar questões" className="flex gap-1 rounded-lg border border-line p-1 text-sm">
               {(
                 [
@@ -147,6 +145,7 @@ export function Resultado({ simulado, questoes }: { simulado: Simulado; questoes
                 </button>
               ))}
             </div>
+            </div>
           </div>
 
           <ul className="flex flex-col gap-3">
@@ -158,7 +157,10 @@ export function Resultado({ simulado, questoes }: { simulado: Simulado; questoes
                   <details className="group rounded-xl border border-line bg-surface">
                     <summary className="flex cursor-pointer list-none flex-wrap items-center gap-3 px-5 py-4">
                       <span className="font-mono text-[13px] text-muted">Q{String(q.numero).padStart(2, "0")}</span>
-                      <span className="flex-1 text-[15px]">{q.materia}</span>
+                      <span className="flex min-w-0 flex-1 flex-col">
+                        <span className="text-[15px]">{q.materia}</span>
+                        {q.assunto && <span className="truncate text-xs text-muted">{q.assunto.nome}</span>}
+                      </span>
                       <span className="font-mono text-[13px]">
                         {r == null ? (
                           <span className="text-warn">em branco</span>
@@ -173,18 +175,7 @@ export function Resultado({ simulado, questoes }: { simulado: Simulado; questoes
                     </summary>
                     <div className="flex flex-col gap-3 border-t border-line px-5 py-4 text-[15px] leading-relaxed">
                       <p className="whitespace-pre-line">{q.enunciado}</p>
-                      <p className="text-muted">{q.comentario}</p>
-                      {q.justificativas && (
-                        <ul className="flex flex-col gap-1.5 text-[14px] text-muted">
-                          {q.alternativas.map((a) => (
-                            <li key={a.letra} className={a.letra === q.gabarito ? "text-ok" : undefined}>
-                              <span className="font-mono">{a.letra}</span> {a.texto}
-                              <br />
-                              <span className="text-[13px]">{q.justificativas?.[a.letra]}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
+                      <AbasQuestao questao={q} simulado={simulado} />
                     </div>
                   </details>
                 </li>
