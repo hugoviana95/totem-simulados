@@ -228,6 +228,7 @@ export function Resultado({
 
         <div className="flex flex-wrap gap-3">
           <BotaoLink href="/painel" variante="secundario">Voltar ao painel</BotaoLink>
+          <BotaoLink href={`/simulados/${simulado.id}`} variante="secundario">Refazer este simulado</BotaoLink>
           <BotaoLink href="/comprar">Próximo simulado</BotaoLink>
         </div>
       </Container>

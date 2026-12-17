@@ -15,7 +15,16 @@ function corMateria(pct: number) {
   return { barra: "bg-accent", texto: "text-fg" };
 }
 
-type ItemMeu = { chave: string; nome: string; meta: string; acao: string; href: string; primario: boolean };
+type ItemMeu = {
+  chave: string;
+  nome: string;
+  meta: string;
+  acao: string;
+  href: string;
+  primario: boolean;
+  /** Segundo botão (ex.: refazer um simulado já entregue). */
+  extra?: { acao: string; href: string };
+};
 
 type DadosPainel = {
   nome: string;
@@ -83,7 +92,15 @@ async function dadosDoBanco(): Promise<DadosPainel | null> {
     if (emAndamento.has(s.id))
       return { chave: s.id, nome, meta: "em andamento", acao: "Continuar", href: `/simulados/${s.id}`, primario: true };
     if (ultimaDoSimulado)
-      return { chave: s.id, nome, meta: `${Math.round(Number(ultimaDoSimulado.nota))}% de acertos`, acao: "Ver resultado", href: `/simulados/${s.id}/resultado`, primario: false };
+      return {
+        chave: s.id,
+        nome,
+        meta: `${Math.round(Number(ultimaDoSimulado.nota))}% de acertos`,
+        acao: "Ver resultado",
+        href: `/simulados/${s.id}/resultado`,
+        primario: false,
+        extra: { acao: "Refazer", href: `/simulados/${s.id}` },
+      };
     if (origem.has(s.id) || s.status === "gratis")
       return { chave: s.id, nome, meta: s.status === "gratis" ? "grátis" : "liberado", acao: "Começar", href: `/simulados/${s.id}`, primario: true };
     return { chave: s.id, nome, meta: "1 crédito", acao: "Liberar", href: `/simulados/${s.id}`, primario: false };
@@ -200,6 +217,7 @@ async function Conteudo() {
             <li key={e.chave} className="flex flex-wrap items-center gap-4 border-t border-line px-6 py-4">
               <span className="flex-[1_1_260px] text-[15px]">{e.nome}</span>
               <span className="font-mono text-[13px] text-muted">{e.meta}</span>
+              {e.extra && <BotaoLink href={e.extra.href} variante="fantasma">{e.extra.acao}</BotaoLink>}
               <BotaoLink href={e.href} variante={e.primario ? "primario" : "secundario"}>{e.acao}</BotaoLink>
             </li>
           ))}
