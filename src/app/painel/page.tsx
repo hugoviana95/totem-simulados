@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { AppHeader } from "@/components/app-header";
 import { GraficoEvolucao } from "@/components/grafico-evolucao";
@@ -276,9 +277,14 @@ async function Conteudo() {
 
       {d.disponiveis.length > 0 && (
         <section className="flex flex-col gap-4" aria-labelledby="disponiveis">
-          <div className="flex flex-col gap-1">
-            <h2 id="disponiveis" className="text-xl font-semibold">Simulados disponíveis</h2>
-            <p className="text-sm text-muted">Outros concursos e simulados que você pode fazer.</p>
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="flex flex-col gap-1">
+              <h2 id="disponiveis" className="text-xl font-semibold">Simulados disponíveis</h2>
+              <p className="text-sm text-muted">Outros concursos e simulados que você pode fazer.</p>
+            </div>
+            <Link href="/simulados" className="text-sm font-medium text-accent-text hover:underline">
+              Buscar todos os simulados →
+            </Link>
           </div>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-4">
             {d.disponiveis.map((g) => (
