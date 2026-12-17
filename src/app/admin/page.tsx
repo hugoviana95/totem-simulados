@@ -1,0 +1,82 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { AppHeader } from "@/components/app-header";
+import { Cartao, Container } from "@/components/ui";
+import { exigirAdmin } from "@/lib/auth";
+import { criarClienteServidor } from "@/lib/supabase/servidor";
+
+export const metadata: Metadata = { title: "Administração" };
+
+type Perfil = { id: string; nome: string | null; email: string | null; papel: string; criado_em: string };
+
+const data = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo" });
+
+async function Conteudo() {
+  const admin = await exigirAdmin();
+  const supabase = await criarClienteServidor();
+  const { data: perfis, count } = await supabase
+    .from("perfis")
+    .select("id, nome, email, papel, criado_em", { count: "exact" })
+    .order("criado_em", { ascending: false })
+    .limit(50);
+  const lista = (perfis ?? []) as Perfil[];
+
+  return (
+    <>
+      <div className="flex flex-col gap-1.5">
+        <span className="text-xs font-medium tracking-[0.08em] text-muted uppercase">Administração</span>
+        <h1 className="text-[32px] font-bold tracking-tight">Olá, {admin.nome || admin.email}</h1>
+      </div>
+
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
+        <Cartao className="flex flex-col gap-1.5 p-5">
+          <span className="text-sm text-muted">Contas criadas</span>
+          <span className="text-3xl font-bold tabular-nums">{count ?? lista.length}</span>
+        </Cartao>
+        <Cartao className="flex flex-col gap-1.5 p-5">
+          <span className="text-sm text-muted">Administradores</span>
+          <span className="text-3xl font-bold tabular-nums">{lista.filter((p) => p.papel === "admin").length}</span>
+        </Cartao>
+      </div>
+
+      <Cartao className="overflow-x-auto">
+        <table className="w-full text-left text-sm">
+          <thead className="border-b border-line text-muted">
+            <tr>
+              <th className="px-5 py-3 font-medium">Nome</th>
+              <th className="px-5 py-3 font-medium">E-mail</th>
+              <th className="px-5 py-3 font-medium">Papel</th>
+              <th className="px-5 py-3 font-medium">Criada em</th>
+            </tr>
+          </thead>
+          <tbody>
+            {lista.map((p) => (
+              <tr key={p.id} className="border-b border-line last:border-0">
+                <td className="px-5 py-3">{p.nome || "—"}</td>
+                <td className="px-5 py-3 text-muted">{p.email}</td>
+                <td className="px-5 py-3">{p.papel === "admin" ? "Admin" : "Aluno"}</td>
+                <td className="px-5 py-3 text-muted tabular-nums">{data.format(new Date(p.criado_em))}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Cartao>
+      <p className="text-sm text-muted">Mostrando as 50 contas mais recentes.</p>
+    </>
+  );
+}
+
+export default function AdminPage() {
+  return (
+    <>
+      <AppHeader />
+      <main>
+        <Container className="flex flex-col gap-6 pt-10 pb-16">
+          <Suspense fallback={<p className="text-sm text-muted">Carregando...</p>}>
+            <Conteudo />
+          </Suspense>
+        </Container>
+      </main>
+    </>
+  );
+}
