@@ -1,7 +1,8 @@
 import { EscolhaEdital } from "@/components/escolha-edital";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
 import { BotaoLink, Container, Etiqueta } from "@/components/ui";
-import { PACOTES, PRECO_AVULSO, SIMULADOS, formatarPreco } from "@/lib/dados";
+import { catalogo } from "@/lib/catalogo";
+import { PACOTES, PRECO_AVULSO, formatarPreco, type Simulado } from "@/lib/dados";
 
 const PASSOS = [
   { n: "01", cor: "text-accent-text", titulo: "Crie sua conta", texto: "Cadastro rápido e o primeiro simulado sai de graça." },
@@ -9,7 +10,30 @@ const PASSOS = [
   { n: "03", cor: "text-warn", titulo: "Veja onde você está", texto: "Gabarito comentado, desempenho por matéria e sua nota contra o corte das últimas provas." },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const { editais, simulados, exemplo } = await catalogo();
+  // Lista de simulados: os publicados e, no fim, os concursos anunciados que ainda não têm simulado.
+  const lista: Simulado[] = exemplo
+    ? simulados
+    : [
+        ...simulados,
+        ...editais
+          .filter((e) => e.simulados.length === 0)
+          .map(
+            (e): Simulado => ({
+              id: e.id,
+              concurso: `${e.orgao} · ${e.cargo}`,
+              concursoCurto: e.orgaoCurto,
+              banca: e.banca,
+              titulo: "",
+              dataProva: e.dataProva,
+              duracaoMin: 0,
+              materias: [],
+              status: "em-breve",
+              participantes: 0,
+            }),
+          ),
+      ];
   return (
     <>
       <SiteHeader />
@@ -30,7 +54,7 @@ export default function Home() {
               Sem assinatura · {formatarPreco(PRECO_AVULSO)} por simulado · Pix
             </p>
           </div>
-          <EscolhaEdital />
+          <EscolhaEdital editais={editais} simulados={simulados} />
         </Container>
 
         {/* Como funciona */}
@@ -54,7 +78,7 @@ export default function Home() {
           <Container className="flex flex-col gap-6 py-18">
             <h2 className="text-[32px] font-bold tracking-tight">Simulados</h2>
             <ul className="overflow-hidden rounded-xl border border-line">
-              {SIMULADOS.map((s, i) => (
+              {lista.map((s, i) => (
                 <li
                   key={s.id}
                   className={`flex flex-wrap items-center gap-4 px-6 py-5 ${i === 0 ? "bg-surface" : "border-t border-line"}`}
@@ -73,7 +97,7 @@ export default function Home() {
                   {s.status === "gratis" && (
                     <>
                       <Etiqueta tom="ok">GRÁTIS</Etiqueta>
-                      <BotaoLink href="/entrar?cadastro=1">Começar</BotaoLink>
+                      <BotaoLink href={`/entrar?cadastro=1&proximo=/simulados/${s.id}`}>Começar</BotaoLink>
                     </>
                   )}
                   {s.status === "pago" && (

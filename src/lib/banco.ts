@@ -11,7 +11,7 @@ import type { Tentativa } from "./tentativa";
 
 type Db = Awaited<ReturnType<typeof criarClienteServidor>>;
 
-type LinhaSimulado = {
+export type LinhaSimulado = {
   id: string;
   titulo: string;
   duracao_min: number;
@@ -38,17 +38,17 @@ type LinhaSimulado = {
   } | null;
 };
 
-const COLUNAS_SIMULADO = `id, titulo, duracao_min, gratis, preco_creditos, lancamento, detalhes,
+export const COLUNAS_SIMULADO = `id, titulo, duracao_min, gratis, preco_creditos, lancamento, detalhes,
   concursos ( orgao, orgao_curto, cargo, data_prova, bancas ( nome ),
     notas_corte ( ano, cargo, nota, maximo, desconto_por_erro, criterio, fonte_nome, fonte_url ) )`;
 
-function dataBr(iso: string | null) {
+export function dataBr(iso: string | null) {
   if (!iso) return "[DATA]";
   const [a, m, d] = iso.split("-");
   return `${d}/${m}/${a}`;
 }
 
-function paraSimulado(l: LinhaSimulado, participantes: number): Simulado {
+export function paraSimulado(l: LinhaSimulado, participantes: number): Simulado {
   const c = l.concursos;
   const materias: Materia[] = (l.detalhes?.materias ?? []).map((m) => ({ nome: m.nome, questoes: m.questoes }));
   const cortes: CorteHistorico[] = (c?.notas_corte ?? [])

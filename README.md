@@ -111,6 +111,9 @@ Segurança:
 
 - Com o Supabase configurado, prova, entrega, resultado, painel e saldo de créditos já usam o banco (`src/lib/banco.ts`).
   Simulados que só existem em `src/lib/dados.ts` (GM Campinas, PM SP) continuam como prévia, com questões de exemplo e respostas no navegador.
-- A página inicial, a escolha de edital e os pacotes ainda leem `src/lib/dados.ts`.
+- A lista de concursos e de simulados da página inicial vem do banco (`src/lib/catalogo.ts`, cache de 1 minuto).
+  Entra na lista o concurso que tem simulado publicado ou que está com `concursos.visivel = true` (aparece como "em breve").
+  Para anunciar um concurso novo: cadastre a linha em `concursos` com `visivel = true`; para tirar, `visivel = false`.
+- Os pacotes e preços da página inicial ainda leem `src/lib/dados.ts`.
 - A posição no ranking ainda é de exemplo (o ranking só abre com 30 participantes; a contagem já vem do banco).
 - O Pix mostra um QR de exemplo e um botão "Simular pagamento confirmado"; no produto real, a confirmação vem pelo webhook do Mercado Pago.

@@ -312,7 +312,7 @@ export type Edital = {
   cargo: string;
   banca: string;
   uf: string;
-  situacao: "aberto" | "previsto";
+  situacao: "aberto" | "previsto" | "encerrado";
   dataProva: string;
   formato: string;
   simulados: string[]; // ids de SIMULADOS

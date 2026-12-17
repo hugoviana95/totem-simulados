@@ -2,29 +2,32 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { BotaoLink, Etiqueta } from "./ui";
-import { EDITAIS, PRECO_AVULSO, RANKING_MINIMO, SIMULADOS, formatarPreco, type Edital } from "@/lib/dados";
+import { PRECO_AVULSO, RANKING_MINIMO, formatarPreco, type Edital, type Simulado } from "@/lib/dados";
 
 const CHAVE = "totem:edital";
 
-function simuladosDo(edital: Edital) {
-  return edital.simulados.map((id) => SIMULADOS.find((s) => s.id === id)!).filter(Boolean);
-}
+const SITUACAO: Record<Edital["situacao"], string> = {
+  aberto: "edital aberto",
+  previsto: "edital previsto",
+  encerrado: "edital encerrado",
+};
 
 /**
  * Primeiro passo do site: o aluno diz para qual edital está estudando.
  * A escolha fica só no navegador; a conta do aluno não fica presa a um edital.
+ * A lista vem do banco (lib/catalogo): concursos com simulado publicado ou marcados como visíveis.
  */
-export function EscolhaEdital() {
+export function EscolhaEdital({ editais, simulados: todos }: { editais: Edital[]; simulados: Simulado[] }) {
   const [busca, setBusca] = useState("");
-  const [escolhido, setEscolhido] = useState<string>(EDITAIS[0].id);
+  const [escolhido, setEscolhido] = useState<string>(editais[0]?.id ?? "");
 
   useEffect(() => {
     try {
       const salvo = localStorage.getItem(CHAVE);
       // eslint-disable-next-line react-hooks/set-state-in-effect -- preferência só existe no navegador
-      if (salvo && EDITAIS.some((e) => e.id === salvo)) setEscolhido(salvo);
+      if (salvo && editais.some((e) => e.id === salvo)) setEscolhido(salvo);
     } catch {}
-  }, []);
+  }, [editais]);
 
   function escolher(id: string) {
     setEscolhido(id);
@@ -39,8 +42,8 @@ export function EscolhaEdital() {
       .toLowerCase()
       .normalize("NFD")
       .replace(/\p{Diacritic}/gu, "");
-    if (!t) return EDITAIS;
-    return EDITAIS.filter((e) =>
+    if (!t) return editais;
+    return editais.filter((e) =>
       [e.orgao, e.orgaoCurto, e.cargo, e.banca, e.uf]
         .join(" ")
         .toLowerCase()
@@ -48,10 +51,11 @@ export function EscolhaEdital() {
         .replace(/\p{Diacritic}/gu, "")
         .includes(t),
     );
-  }, [busca]);
+  }, [busca, editais]);
 
-  const edital = EDITAIS.find((e) => e.id === escolhido)!;
-  const simulados = simuladosDo(edital);
+  const edital = editais.find((e) => e.id === escolhido) ?? editais[0];
+  if (!edital) return null;
+  const simulados = edital.simulados.map((id) => todos.find((s) => s.id === id)).filter((s) => s !== undefined);
   const gratis = simulados.find((s) => s.status === "gratis");
   const cortes = gratis?.cortes ?? simulados.find((s) => s.cortes)?.cortes ?? [];
 
@@ -93,7 +97,7 @@ export function EscolhaEdital() {
                     {e.orgaoCurto} · {e.cargo}
                   </span>
                   <span className="font-mono text-[13px] text-muted">
-                    {e.banca} · {e.uf} · {e.situacao === "aberto" ? "edital aberto" : "edital previsto"}
+                    {e.banca} · {e.uf} · {SITUACAO[e.situacao]}
                   </span>
                 </span>
                 {qtd > 0 ? (
