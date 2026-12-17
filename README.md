@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Totem · simulados para concursos
 
-## Getting Started
+Interface do site de simulados (nome provisório **Totem**), feita a partir do protótipo aprovado:
+monocromático escuro (#09090B → #FAFAFA), roxo #8B5CF6 como cor principal, lima #A3E635 para positivo,
+âmbar #F59E0B para atenção, com modo claro e escuro.
 
-First, run the development server:
+## Rodar no seu computador
+
+Precisa do [Node.js](https://nodejs.org) 20 ou mais novo.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Telas
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Rota | O que é |
+| --- | --- |
+| `/` | Página inicial: chamada, como funciona, lista de simulados, preços |
+| `/entrar` | Entrar / criar conta (`?cadastro=1` abre direto no cadastro) |
+| `/painel` | Área do aluno: nota, ranking, evolução, desempenho por matéria, meus simulados |
+| `/comprar` | Compra de créditos com Pix (`?pacote=pacote-5`) |
+| `/simulados/[id]` | Tela de prova: cronômetro, cartão-resposta, marcar para revisar, entrega |
+| `/simulados/[id]/resultado` | Nota, acertos por matéria e gabarito comentado |
 
-## Learn More
+## Onde mexer
 
-To learn more about Next.js, take a look at the following resources:
+- **Cores e tema:** `src/app/globals.css` (variáveis para claro e escuro).
+- **Logo (pião):** `src/components/logo.tsx`.
+- **Simulados, preços e pacotes:** `src/lib/dados.ts`. Os valores `[PREÇO]` dos pacotes de 5 e 10 créditos ainda não estão definidos.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## O que ainda é de mentira (prévia)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Login, créditos, ranking e questões são dados de exemplo em `src/lib/dados.ts`; o próximo passo é ligar ao Supabase.
+- A tentativa de prova fica salva no navegador (`src/lib/tentativa.ts`); no produto real, cada resposta vai para o banco e a correção roda no servidor.
+- O Pix mostra um QR de exemplo e um botão "Simular pagamento confirmado"; no produto real, a confirmação vem pelo webhook do Mercado Pago.
