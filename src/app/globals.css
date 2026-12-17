@@ -58,11 +58,17 @@
   --color-danger: var(--danger);
   --color-ink: #09090b; /* texto sobre botões coloridos */
   --font-sans: var(--font-inter);
-  --font-mono: var(--font-jetbrains);
+  /* Sem fonte monoespaçada: os textos "mono" usam a Inter com números de largura fixa. */
+  --font-mono: var(--font-inter);
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Números alinhados (cronômetro, notas, cartão-resposta) mesmo sem fonte mono. */
+.font-mono {
+  font-variant-numeric: tabular-nums;
 }
 
 body {
