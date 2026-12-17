@@ -27,15 +27,15 @@
   --line: #e4e4e7;
   --fg: #09090b;
   --muted: #52525b;
-  --accent: #8b5cf6;
-  --accent-text: #6d28d9;
-  --accent-soft: #8b5cf626;
+  --accent: #f59e0b; /* âmbar: marca e ações no modo claro */
+  --accent-text: #b45309; /* âmbar escuro para texto sobre fundo claro */
+  --accent-soft: #f59e0b26;
   --ok: #3f6212;
   --ok-fill: #a3e635;
   --ok-soft: #a3e63533;
-  --warn: #92400e;
-  --warn-fill: #f59e0b;
-  --warn-soft: #f59e0b26;
+  --warn: #be123c; /* rosa: atenção no modo claro (o âmbar virou a cor principal) */
+  --warn-fill: #f43f5e;
+  --warn-soft: #f43f5e1f;
   --danger: #b91c1c;
   color-scheme: light;
 }
