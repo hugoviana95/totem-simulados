@@ -1,5 +1,6 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { SUPABASE_CHAVE_PUBLICA, SUPABASE_URL } from "./config";
 
@@ -9,6 +10,8 @@ import { SUPABASE_CHAVE_PUBLICA, SUPABASE_URL } from "./config";
  */
 export async function criarClienteServidor() {
   const cookieStore = await cookies();
+  // O cliente do Supabase lê o relógio (validade da sessão). io() deixa isso para a hora da requisição.
+  await io();
   return createServerClient(SUPABASE_URL, SUPABASE_CHAVE_PUBLICA, {
     cookies: {
       getAll() {
