@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Caminho } from "@/components/caminho";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { FormularioRedefinir } from "./formulario";
@@ -12,6 +13,7 @@ export default function RedefinirSenhaPage() {
         <Logo />
         <ThemeToggle />
       </header>
+      <Caminho passos={[{ rotulo: "Início", href: "/" }, { rotulo: "Criar senha nova" }]} />
       <main className="flex flex-1 items-center justify-center px-6 py-10">
         <FormularioRedefinir />
       </main>

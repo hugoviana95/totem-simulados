@@ -69,7 +69,7 @@ async function Conteudo() {
 export default function AdminPage() {
   return (
     <>
-      <AppHeader />
+      <AppHeader caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: "Administração" }]} />
       <main>
         <Container className="flex flex-col gap-6 pt-10 pb-16">
           <Suspense fallback={<p className="text-sm text-muted">Carregando...</p>}>
