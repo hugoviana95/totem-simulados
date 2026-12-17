@@ -2,18 +2,18 @@
 
 import { useEffect, useState } from "react";
 import { Botao, BotaoLink, Cartao, Etiqueta } from "@/components/ui";
-import { PACOTES, formatarPreco } from "@/lib/dados";
+import { formatarPreco, type Pacote } from "@/lib/dados";
 
 type Etapa = "escolher" | "pix" | "pago";
 
 const PIX_EXEMPLO = "00020126580014br.gov.bcb.pix0136[CHAVE-DE-EXEMPLO]5204000053039865802BR5913TOTEM6009SAO PAULO";
 
-export function Checkout({ pacoteInicial }: { pacoteInicial: string }) {
+export function Checkout({ pacotes, pacoteInicial }: { pacotes: Pacote[]; pacoteInicial: string }) {
   const [pacoteId, setPacoteId] = useState(pacoteInicial);
   const [etapa, setEtapa] = useState<Etapa>("escolher");
   const [copiado, setCopiado] = useState(false);
   const [restante, setRestante] = useState(30 * 60);
-  const pacote = PACOTES.find((p) => p.id === pacoteId)!;
+  const pacote = pacotes.find((p) => p.id === pacoteId)!;
 
   useEffect(() => {
     if (etapa !== "pix") return;
@@ -37,7 +37,7 @@ export function Checkout({ pacoteInicial }: { pacoteInicial: string }) {
       {/* Pacotes */}
       <fieldset disabled={etapa !== "escolher"} className="flex min-w-0 flex-[1_1_360px] flex-col gap-3">
         <legend className="mb-3 text-base font-semibold">Escolha o pacote</legend>
-        {PACOTES.map((p) => {
+        {pacotes.map((p) => {
           const on = p.id === pacoteId;
           return (
             <label
@@ -49,6 +49,7 @@ export function Checkout({ pacoteInicial }: { pacoteInicial: string }) {
                 name="pacote"
                 value={p.id}
                 checked={on}
+                disabled={p.preco == null}
                 onChange={() => setPacoteId(p.id)}
                 className="h-4 w-4 accent-[var(--accent)]"
               />
@@ -60,7 +61,9 @@ export function Checkout({ pacoteInicial }: { pacoteInicial: string }) {
                   {p.creditos} {p.creditos === 1 ? "simulado" : "simulados"}
                 </span>
               </span>
-              <span className="font-mono text-lg font-semibold">{formatarPreco(p.preco)}</span>
+              <span className="font-mono text-lg font-semibold">
+                {p.preco != null ? formatarPreco(p.preco) : <span className="text-sm text-muted">em breve</span>}
+              </span>
             </label>
           );
         })}
