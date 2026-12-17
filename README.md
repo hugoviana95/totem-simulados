@@ -15,12 +15,30 @@ npm run dev
 
 Abra http://localhost:3000.
 
+## Login (Supabase Auth)
+
+O login usa o Supabase. Sem as chaves no `.env.local`, o site abre em modo prévia (o formulário avisa que não está ligado ao banco).
+
+1. Copie `.env.example` para `.env.local` e preencha com os dados do projeto (Project Settings > API Keys).
+2. Aplique as tabelas de `supabase/migrations/` no projeto (SQL Editor ou `npx supabase db push`).
+3. Em Authentication > URL Configuration, coloque o endereço do site em **Site URL** e adicione
+   `http://localhost:3000/**` (e depois o domínio de produção, ex. `https://seusite.com.br/**`) em **Redirect URLs**.
+   Sem isso, os links de “Esqueci minha senha” e de confirmação de e-mail não voltam para o site.
+4. Crie o administrador: `npm run criar-admin -- voce@email.com "Seu Nome"`. Se a conta não existir,
+   ela é criada com uma senha provisória mostrada uma única vez no terminal; troque-a em “Esqueci minha senha”.
+
+- Quem é admin fica na coluna `papel` da tabela `perfis`. O aluno não consegue mudar o próprio papel (RLS + permissão por coluna).
+- Áreas que exigem login: `/painel`, `/comprar`, `/simulados/*` e `/admin` (só admin). A regra fica em `src/proxy.ts`.
+- Para rodar um Supabase local (precisa de Docker): `npx supabase start`, e use a URL e as chaves que ele mostrar.
+
 ## Telas
 
 | Rota | O que é |
 | --- | --- |
 | `/` | Página inicial: chamada, como funciona, lista de simulados, preços |
-| `/entrar` | Entrar / criar conta (`?cadastro=1` abre direto no cadastro) |
+| `/entrar` | Entrar / criar conta / esqueci a senha (`?cadastro=1` abre direto no cadastro) |
+| `/redefinir-senha` | Criar senha nova (chega aqui pelo link do e-mail) |
+| `/admin` | Administração: contas criadas (só para admin) |
 | `/painel` | Área do aluno: nota, ranking, evolução, desempenho por matéria, meus simulados |
 | `/comprar` | Compra de créditos com Pix (`?pacote=pacote-5`) |
 | `/simulados/[id]` | Tela de prova: cronômetro, cartão-resposta, marcar para revisar, entrega |
@@ -61,6 +79,6 @@ Hoje há o `pcpe-2026-agente-1` (PC PE 2026, Agente, Cebraspe, 60 questões).
 
 ## O que ainda é de mentira (prévia)
 
-- Login, créditos, ranking e questões são dados de exemplo em `src/lib/dados.ts`; o próximo passo é ligar ao Supabase.
+- Créditos, ranking e questões ainda são dados de exemplo em `src/lib/dados.ts` (o login já é de verdade).
 - A tentativa de prova fica salva no navegador (`src/lib/tentativa.ts`); no produto real, cada resposta vai para o banco e a correção roda no servidor.
 - O Pix mostra um QR de exemplo e um botão "Simular pagamento confirmado"; no produto real, a confirmação vem pelo webhook do Mercado Pago.

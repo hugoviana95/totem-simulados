@@ -1,8 +1,27 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { Container } from "./ui";
 import { ALUNO_EXEMPLO } from "@/lib/dados";
+import { getUsuario } from "@/lib/auth";
+import { sair } from "@/app/entrar/acoes";
+
+/** Nome do usuário logado e atalho para a administração (lê a sessão). */
+async function MenuUsuario() {
+  const usuario = await getUsuario();
+  if (!usuario) return null;
+  return (
+    <>
+      {usuario.papel === "admin" && (
+        <Link href="/admin" className="rounded-lg border border-line px-3 py-2.5 text-[13px] font-medium text-accent-text hover:bg-surface">
+          Admin
+        </Link>
+      )}
+      <span className="hidden px-1 text-sm text-muted sm:inline">{usuario.nome || usuario.email}</span>
+    </>
+  );
+}
 
 /** Cabeçalho da área logada. */
 export function AppHeader() {
@@ -11,6 +30,9 @@ export function AppHeader() {
       <Container className="flex flex-wrap items-center justify-between gap-4 py-4">
         <Logo href="/painel" />
         <div className="flex flex-wrap items-center gap-2.5">
+          <Suspense fallback={null}>
+            <MenuUsuario />
+          </Suspense>
           <span className="rounded-lg border border-line px-3 py-2.5 font-mono text-[13px]">
             {ALUNO_EXEMPLO.creditos} créditos
           </span>
@@ -21,7 +43,9 @@ export function AppHeader() {
             Comprar com Pix
           </Link>
           <ThemeToggle />
-          <Link href="/" className="px-2 py-2.5 text-sm text-muted hover:text-fg">Sair</Link>
+          <form action={sair}>
+            <button type="submit" className="cursor-pointer px-2 py-2.5 text-sm text-muted hover:text-fg">Sair</button>
+          </form>
         </div>
       </Container>
     </header>
