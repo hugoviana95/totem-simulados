@@ -49,6 +49,9 @@ export function AppHeader({ caminho }: { caminho?: Passo[] }) {
             <Suspense fallback={null}>
               <MenuUsuario />
             </Suspense>
+            <Link href="/simulados" className="rounded-lg border border-line px-3 py-2.5 text-sm font-medium hover:bg-surface">
+              Simulados
+            </Link>
             <Link
               href="/comprar"
               className="rounded-lg bg-accent px-4 py-[11px] text-sm font-semibold text-ink hover:brightness-110"
