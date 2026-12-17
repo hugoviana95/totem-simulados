@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { BotaoLink, Etiqueta } from "./ui";
-import { PRECO_AVULSO, RANKING_MINIMO, formatarPreco, type Edital, type Simulado } from "@/lib/dados";
+import { RANKING_MINIMO, formatarPreco, type Edital, type Simulado } from "@/lib/dados";
 
 const CHAVE = "totem:edital";
 
@@ -17,7 +17,15 @@ const SITUACAO: Record<Edital["situacao"], string> = {
  * A escolha fica só no navegador; a conta do aluno não fica presa a um edital.
  * A lista vem do banco (lib/catalogo): concursos com simulado publicado ou marcados como visíveis.
  */
-export function EscolhaEdital({ editais, simulados: todos }: { editais: Edital[]; simulados: Simulado[] }) {
+export function EscolhaEdital({
+  editais,
+  simulados: todos,
+  precoAvulso,
+}: {
+  editais: Edital[];
+  simulados: Simulado[];
+  precoAvulso: number | null;
+}) {
   const [busca, setBusca] = useState("");
   const [escolhido, setEscolhido] = useState<string>(editais[0]?.id ?? "");
 
@@ -54,7 +62,12 @@ export function EscolhaEdital({ editais, simulados: todos }: { editais: Edital[]
   }, [busca, editais]);
 
   const edital = editais.find((e) => e.id === escolhido) ?? editais[0];
-  if (!edital) return null;
+  if (!edital)
+    return (
+      <p className="rounded-xl border border-dashed border-line p-5 text-sm text-muted">
+        Estamos cadastrando os concursos. Volte em breve.
+      </p>
+    );
   const simulados = edital.simulados.map((id) => todos.find((s) => s.id === id)).filter((s) => s !== undefined);
   const gratis = simulados.find((s) => s.status === "gratis");
   const cortes = gratis?.cortes ?? simulados.find((s) => s.cortes)?.cortes ?? [];
@@ -74,7 +87,7 @@ export function EscolhaEdital({ editais, simulados: todos }: { editais: Edital[]
           />
         </label>
 
-        <fieldset className="flex flex-col gap-2">
+        <fieldset className="flex max-h-[460px] flex-col gap-2 overflow-y-auto pr-1">
           <legend className="sr-only">Editais disponíveis</legend>
           {lista.map((e) => {
             const on = e.id === escolhido;
@@ -97,7 +110,7 @@ export function EscolhaEdital({ editais, simulados: todos }: { editais: Edital[]
                     {e.orgaoCurto} · {e.cargo}
                   </span>
                   <span className="font-mono text-[13px] text-muted">
-                    {e.banca} · {e.uf} · {SITUACAO[e.situacao]}
+                    {e.banca} · {e.uf} · {e.inscricoesAte ? `inscrições até ${e.inscricoesAte}` : SITUACAO[e.situacao]}
                   </span>
                 </span>
                 {qtd > 0 ? (
@@ -105,7 +118,7 @@ export function EscolhaEdital({ editais, simulados: todos }: { editais: Edital[]
                     {qtd} {qtd === 1 ? "simulado" : "simulados"}
                   </span>
                 ) : (
-                  <Etiqueta tom="warn">EM BREVE</Etiqueta>
+                  <Etiqueta tom="warn">SIMULADO EM BREVE</Etiqueta>
                 )}
               </label>
             );
@@ -144,6 +157,12 @@ export function EscolhaEdital({ editais, simulados: todos }: { editais: Edital[]
             <dt className="text-muted">Prova</dt>
             <dd className="font-mono">{edital.dataProva}</dd>
           </div>
+          {edital.inscricoesAte && (
+            <div className="flex flex-col gap-0.5">
+              <dt className="text-muted">Inscrições até</dt>
+              <dd className="font-mono">{edital.inscricoesAte}</dd>
+            </div>
+          )}
           <div className="flex flex-col gap-0.5">
             <dt className="text-muted">Simulados</dt>
             <dd className="font-mono">{simulados.length > 0 ? simulados.length : "em breve"}</dd>
@@ -170,7 +189,8 @@ export function EscolhaEdital({ editais, simulados: todos }: { editais: Edital[]
               {gratis ? `Fazer o simulado grátis de ${edital.orgaoCurto}` : `Ver simulados de ${edital.orgaoCurto}`}
             </BotaoLink>
             <p className="font-mono text-xs text-muted">
-              {gratis ? "1º simulado grátis · " : ""}depois {formatarPreco(PRECO_AVULSO)} cada · ranking a partir de{" "}
+              {gratis ? "1º simulado grátis · " : ""}
+              {precoAvulso != null && `depois ${formatarPreco(precoAvulso)} cada · `}ranking a partir de{" "}
               {RANKING_MINIMO} participantes
             </p>
           </div>
