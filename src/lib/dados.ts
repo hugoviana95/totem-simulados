@@ -1,3 +1,5 @@
+import pcpe2026Agente1 from "@/data/simulados/pcpe-2026-agente-1.json";
+
 /**
  * Dados de exemplo da interface.
  * Tudo aqui será trocado por consultas ao Supabase (simulados, questões,
@@ -47,6 +49,17 @@ const MATERIAS_GM_CAMPINAS: Materia[] = [
 
 export const SIMULADOS: Simulado[] = [
   {
+    id: "pcpe-2026-agente-1",
+    concurso: "Polícia Civil de Pernambuco · Agente",
+    concursoCurto: "PC PE Agente",
+    banca: "Cebraspe",
+    titulo: "Simulado 1",
+    dataProva: "[DATA]",
+    duracaoMin: 240,
+    materias: pcpe2026Agente1.simulado.materias,
+    status: "gratis",
+  },
+  {
     id: "gm-campinas-1",
     concurso: "Guarda Municipal de Campinas",
     concursoCurto: "GM Campinas",
@@ -86,6 +99,14 @@ export function getSimulado(id: string) {
   return SIMULADOS.find((s) => s.id === id);
 }
 
+/** Texto ou situação hipotética compartilhado por várias questões (ex.: "Texto 1A1-I"). */
+export type TextoBase = {
+  id: string;
+  titulo: string;
+  conteudo: string; // parágrafos separados por linha em branco
+  fonte: string;
+};
+
 export type Questao = {
   numero: number;
   materia: string;
@@ -93,6 +114,74 @@ export type Questao = {
   alternativas: { letra: Letra; texto: string }[];
   gabarito: Letra; // no produto real fica só no servidor
   comentario: string;
+  /** Campos dos simulados reais (formato totem-simulado@2), usados nas estatísticas. */
+  id?: string; // id estável da questão no banco
+  prova?: string; // P1, P2...
+  disciplinaId?: string; // ex.: direito-penal
+  assunto?: { id: string; itemEdital: string; nome: string }; // item do conteúdo programático do edital
+  topico?: string; // recorte mais fino dentro do assunto
+  dificuldade?: "facil" | "media" | "dificil";
+  habilidade?: "conhecimento" | "compreensao" | "aplicacao" | "analise";
+  formato?: "assertiva_unica" | "julgamento_itens";
+  contexto?: "texto_base" | "situacao_hipotetica" | "sem_contexto";
+  referencias?: string[]; // fundamentos legais e jurisprudência
+  textoBase?: TextoBase;
+  justificativas?: Record<Letra, string>; // por que cada alternativa está certa ou errada
+  origem?: { concurso: string; cargo: string; banca: string; autoria: string; versao: number };
+};
+
+/**
+ * Formato de importação de um simulado (totem-simulado@2): um JSON com
+ * `simulado`, `dicionario` (valores aceitos), `textosBase` e `questoes`.
+ * É o mesmo formato que vai para o banco.
+ */
+type QuestaoArquivo = {
+  id: string;
+  numero: number;
+  prova: string;
+  disciplina: { id: string; nome: string };
+  assunto: { id: string; itemEdital: string; nome: string };
+  topico: string;
+  dificuldade: string;
+  habilidade: string;
+  formato: string;
+  contexto: string;
+  referencias: string[];
+  textoBase: string | null;
+  enunciado: string;
+  alternativas: { letra: string; texto: string }[];
+  gabarito: string;
+  comentario: string;
+  justificativas: Record<string, string>;
+  origem: { concurso: string; cargo: string; banca: string; autoria: string; versao: number };
+};
+
+type ArquivoSimulado = {
+  formato: string;
+  textosBase: TextoBase[];
+  questoes: QuestaoArquivo[];
+};
+
+function carregarArquivo(arquivo: ArquivoSimulado): Questao[] {
+  const textos = new Map(arquivo.textosBase.map((t) => [t.id, t]));
+  return arquivo.questoes.map(({ disciplina, textoBase, ...q }) => ({
+    ...q,
+    materia: disciplina.nome,
+    disciplinaId: disciplina.id,
+    alternativas: q.alternativas as Questao["alternativas"],
+    gabarito: q.gabarito as Letra,
+    justificativas: q.justificativas as Record<Letra, string>,
+    dificuldade: q.dificuldade as Questao["dificuldade"],
+    habilidade: q.habilidade as Questao["habilidade"],
+    formato: q.formato as Questao["formato"],
+    contexto: q.contexto as Questao["contexto"],
+    textoBase: textoBase ? textos.get(textoBase) : undefined,
+  }));
+}
+
+/** Simulados que já têm questões prontas (os demais usam questões de exemplo). */
+const QUESTOES_PRONTAS: Record<string, Questao[]> = {
+  "pcpe-2026-agente-1": carregarArquivo(pcpe2026Agente1 as ArquivoSimulado),
 };
 
 export const LETRAS = ["A", "B", "C", "D", "E"] as const;
@@ -100,6 +189,8 @@ export type Letra = (typeof LETRAS)[number];
 
 /** Gera questões de exemplo na distribuição de matérias do simulado. */
 export function getQuestoes(simulado: Simulado): Questao[] {
+  const prontas = QUESTOES_PRONTAS[simulado.id];
+  if (prontas) return prontas;
   const questoes: Questao[] = [];
   let n = 1;
   for (const m of simulado.materias) {

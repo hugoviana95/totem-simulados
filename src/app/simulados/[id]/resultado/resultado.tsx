@@ -173,8 +173,19 @@ export function Resultado({ simulado, questoes }: { simulado: Simulado; questoes
                       <span aria-hidden="true" className="text-muted transition-transform group-open:rotate-180">⌄</span>
                     </summary>
                     <div className="flex flex-col gap-3 border-t border-line px-5 py-4 text-[15px] leading-relaxed">
-                      <p>{q.enunciado}</p>
+                      <p className="whitespace-pre-line">{q.enunciado}</p>
                       <p className="text-muted">{q.comentario}</p>
+                      {q.justificativas && (
+                        <ul className="flex flex-col gap-1.5 text-[14px] text-muted">
+                          {q.alternativas.map((a) => (
+                            <li key={a.letra} className={a.letra === q.gabarito ? "text-ok" : undefined}>
+                              <span className="font-mono">{a.letra}</span> {a.texto}
+                              <br />
+                              <span className="text-[13px]">{q.justificativas?.[a.letra]}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
                   </details>
                 </li>
