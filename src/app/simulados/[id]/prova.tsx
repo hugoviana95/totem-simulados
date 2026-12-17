@@ -8,8 +8,15 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { Botao } from "@/components/ui";
 import type { Letra, Questao, Simulado } from "@/lib/dados";
 import { lerTentativa, salvarTentativa, type Tentativa } from "@/lib/tentativa";
+import { entregarTentativa, salvarRespostas, type RespostaParaSalvar } from "./acoes";
 
-type QuestaoProva = Pick<Questao, "numero" | "materia" | "enunciado" | "alternativas" | "textoBase">;
+type QuestaoProva = Pick<Questao, "id" | "numero" | "materia" | "enunciado" | "alternativas" | "textoBase">;
+
+/** Com banco: a tentativa vem do servidor e as respostas são salvas no Supabase. */
+type ProvaBanco = { tentativaId: string; tentativa: Tentativa };
+
+/** Intervalo entre os salvamentos automáticos no banco. */
+const SALVAR_A_CADA_MS = 15000;
 
 function formatarTempo(seg: number) {
   const h = Math.floor(seg / 3600);
@@ -18,7 +25,7 @@ function formatarTempo(seg: number) {
   return [h, m, s].map((v) => String(v).padStart(2, "0")).join(":");
 }
 
-export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: QuestaoProva[] }) {
+export function Prova({ simulado, questoes, banco }: { simulado: Simulado; questoes: QuestaoProva[]; banco?: ProvaBanco }) {
   const router = useRouter();
   const total = questoes.length;
 
@@ -34,6 +41,10 @@ export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: Qu
   }, [questoes]);
 
   const [tentativa, setTentativa] = useState<Tentativa | null>(null);
+  const [entregando, setEntregando] = useState(false);
+  const [erroEntrega, setErroEntrega] = useState<string | null>(null);
+  // Cópia da tentativa para os salvamentos no banco (fora do ciclo de render).
+  const tentativaRef = useRef<Tentativa | null>(null);
   const [atual, setAtual] = useState(0);
   const [agora, setAgora] = useState<number | null>(null);
   const dialogo = useRef<HTMLDialogElement>(null);
@@ -48,12 +59,27 @@ export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: Qu
       setTentativa((anterior) => {
         if (!anterior) return anterior;
         const nova = fn(anterior);
-        salvarTentativa(simulado.id, nova);
+        if (!banco) salvarTentativa(simulado.id, nova);
+        tentativaRef.current = nova;
         return nova;
       });
     },
-    [simulado.id],
+    [simulado.id, banco],
   );
+
+  /** Monta a lista de respostas para o banco (todas as questões com resposta, revisão ou tempo). */
+  const paraSalvar = useCallback((): RespostaParaSalvar[] => {
+    const t = tentativaRef.current;
+    if (!t) return [];
+    return questoes
+      .filter((q) => q.id && (t.respostas[q.numero] != null || t.revisar.includes(q.numero) || t.tempos?.[q.numero]))
+      .map((q) => ({
+        questao_id: q.id!,
+        letra: t.respostas[q.numero] ?? null,
+        revisar: t.revisar.includes(q.numero),
+        tempo_seg: Math.round((t.tempos?.[q.numero] ?? 0) / 1000),
+      }));
+  }, [questoes]);
 
   /** Soma à questão na tela o tempo desde o último registro (nada enquanto a aba está oculta). */
   const registrarTempo = useCallback(() => {
@@ -67,9 +93,15 @@ export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: Qu
 
   // Carrega (ou começa) a tentativa salva no navegador.
   useEffect(() => {
-    const salva = lerTentativa(simulado.id);
-    const t = salva && !salva.entregueEm ? salva : { inicio: Date.now(), respostas: {}, revisar: [] };
-    salvarTentativa(simulado.id, t);
+    let t: Tentativa;
+    if (banco) {
+      t = banco.tentativa;
+    } else {
+      const salva = lerTentativa(simulado.id);
+      t = salva && !salva.entregueEm ? salva : { inicio: Date.now(), respostas: {}, revisar: [] };
+      salvarTentativa(simulado.id, t);
+    }
+    tentativaRef.current = t;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- estado só existe no navegador
     setTentativa(t);
     setAgora(Date.now());
@@ -78,25 +110,44 @@ export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: Qu
       registrarTempo();
       setAgora(Date.now());
     }, 1000);
+    // Com banco: salva de tempos em tempos e quando a aba fica oculta.
+    const salvarNoBanco = () => {
+      if (banco) void salvarRespostas(banco.tentativaId, paraSalvar());
+    };
+    const autosave = banco ? setInterval(salvarNoBanco, SALVAR_A_CADA_MS) : undefined;
     const aoMudarVisibilidade = () => {
-      if (document.hidden) registrarTempo();
-      else ultimoRegistro.current = Date.now();
+      if (document.hidden) {
+        registrarTempo();
+        salvarNoBanco();
+      } else ultimoRegistro.current = Date.now();
     };
     document.addEventListener("visibilitychange", aoMudarVisibilidade);
     return () => {
       clearInterval(relogio);
+      clearInterval(autosave);
       document.removeEventListener("visibilitychange", aoMudarVisibilidade);
     };
-  }, [simulado.id, registrarTempo]);
+  }, [simulado.id, registrarTempo, banco, paraSalvar]);
 
-  const entregar = useCallback(() => {
+  const entregar = useCallback(async () => {
     registrarTempo();
     ultimoRegistro.current = null;
+    if (banco) {
+      // A correção é feita no servidor; só sai da prova se a entrega foi gravada.
+      setEntregando(true);
+      setErroEntrega(null);
+      const r = await entregarTentativa(banco.tentativaId, paraSalvar());
+      if ("erro" in r) {
+        setEntregando(false);
+        setErroEntrega("Não deu para entregar agora. Verifique sua conexão e tente de novo.");
+        return;
+      }
+    }
     // Fecha o modal antes de sair: a página anterior fica guardada oculta e o diálogo aberto bloquearia cliques no resultado.
     dialogo.current?.close();
     atualizar((t) => ({ ...t, entregueEm: Date.now() }));
     router.push(`/simulados/${simulado.id}/resultado`);
-  }, [atualizar, registrarTempo, router, simulado.id]);
+  }, [atualizar, registrarTempo, router, simulado.id, banco, paraSalvar]);
 
   // Cronômetro crescente: mede quanto o aluno levou no simulado inteiro.
   const decorrido = tentativa && agora ? Math.max(0, Math.round(((tentativa.entregueEm ?? agora) - tentativa.inicio) / 1000)) : 0;
@@ -301,9 +352,14 @@ export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: Qu
             {revisar.length > 0 && <>, com {revisar.length} marcada(s) para revisar</>}. Depois de entregar, não dá para
             mudar as respostas.
           </p>
+          {erroEntrega && (
+            <p role="alert" className="text-sm text-danger">
+              {erroEntrega}
+            </p>
+          )}
           <div className="flex flex-wrap justify-end gap-2.5">
             <Botao variante="secundario" onClick={() => dialogo.current?.close()}>Continuar a prova</Botao>
-            <Botao onClick={entregar}>Entregar agora</Botao>
+            <Botao onClick={entregar} disabled={entregando}>{entregando ? "Entregando…" : "Entregar agora"}</Botao>
           </div>
         </div>
       </dialog>

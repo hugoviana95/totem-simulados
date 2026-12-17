@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { AppHeader } from "@/components/app-header";
 import { GraficoEvolucao } from "@/components/grafico-evolucao";
 import { BotaoLink, Cartao, Container } from "@/components/ui";
-import { ALUNO_EXEMPLO as aluno, SIMULADOS, getSimulado } from "@/lib/dados";
+import { exigirUsuario } from "@/lib/auth";
+import { cliente, simuladosDoBanco } from "@/lib/banco";
+import { ALUNO_EXEMPLO, SIMULADOS, getSimulado } from "@/lib/dados";
 
 export const metadata: Metadata = { title: "Área do aluno" };
 
@@ -12,83 +15,209 @@ function corMateria(pct: number) {
   return { barra: "bg-accent", texto: "text-fg" };
 }
 
-export default function PainelPage() {
-  const ultimo = getSimulado(aluno.ultimoSimulado)!;
-  const meus = [
-    { nome: `${ultimo.titulo} · ${ultimo.concursoCurto}`, meta: `${aluno.ultimaNota}% de acertos`, acao: "Ver resultado", href: `/simulados/${ultimo.id}/resultado`, primario: false },
-    { nome: "Simulado 2 · GM Campinas", meta: "disponível · 1 crédito", acao: "Começar", href: `/simulados/${SIMULADOS[2].id}`, primario: true },
-    { nome: "Simulado 1 · PM SP", meta: "em breve", acao: "Avise-me", href: "#", primario: false },
-  ];
+type ItemMeu = { chave: string; nome: string; meta: string; acao: string; href: string; primario: boolean };
 
+type DadosPainel = {
+  nome: string;
+  exemplo: boolean;
+  ultima: { nota: number; variacao: number | null; rotulo: string } | null;
+  feitos: { total: number; gratis: number; comprados: number };
+  evolucao: { rotulo: string; nota: number }[];
+  porMateria: { nome: string; pct: number; tempoMedioSeg: number | null }[];
+  meus: ItemMeu[];
+};
+
+function dadosDeExemplo(): DadosPainel {
+  const aluno = ALUNO_EXEMPLO;
+  const ultimo = getSimulado(aluno.ultimoSimulado)!;
+  return {
+    nome: aluno.nome,
+    exemplo: true,
+    ultima: { nota: aluno.ultimaNota, variacao: aluno.variacao, rotulo: `${ultimo.concursoCurto} · ${ultimo.titulo}` },
+    feitos: aluno.feitos,
+    evolucao: aluno.evolucao,
+    porMateria: aluno.porMateria.map((m) => ({ ...m, tempoMedioSeg: null })),
+    meus: [
+      { chave: "1", nome: `${ultimo.titulo} · ${ultimo.concursoCurto}`, meta: `${aluno.ultimaNota}% de acertos`, acao: "Ver resultado", href: `/simulados/${ultimo.id}/resultado`, primario: false },
+      { chave: "2", nome: "Simulado 2 · GM Campinas", meta: "disponível · 1 crédito", acao: "Começar", href: `/simulados/${SIMULADOS[2].id}`, primario: true },
+      { chave: "3", nome: "Simulado 1 · PM SP", meta: "em breve", acao: "Avise-me", href: "#", primario: false },
+    ],
+  };
+}
+
+async function dadosDoBanco(): Promise<DadosPainel | null> {
+  const db = await cliente();
+  if (!db) return null;
+  const usuario = await exigirUsuario("/painel");
+
+  const [{ data: tentativas }, { data: acessos }, { data: materias }, simulados] = await Promise.all([
+    db
+      .from("tentativas")
+      .select("id, simulado_id, entregue_em, nota")
+      .eq("usuario_id", usuario.id)
+      .order("iniciada_em"),
+    db.from("acessos").select("simulado_id, origem").eq("usuario_id", usuario.id),
+    db
+      .from("desempenho_disciplinas")
+      .select("disciplina, questoes, acertos, pct_acertos, tempo_medio_seg")
+      .eq("usuario_id", usuario.id)
+      .order("pct_acertos", { ascending: false }),
+    simuladosDoBanco(db),
+  ]);
+
+  const porId = new Map(simulados.map((s) => [s.id, s]));
+  const rotulo = (id: string) => {
+    const s = porId.get(id);
+    return s ? `${s.concursoCurto} · ${s.titulo}` : id;
+  };
+  const entregues = (tentativas ?? []).filter((t) => t.entregue_em) as { simulado_id: string; nota: number; entregue_em: string }[];
+  const emAndamento = new Set((tentativas ?? []).filter((t) => !t.entregue_em).map((t) => t.simulado_id as string));
+  const ultima = entregues.at(-1);
+  const penultima = entregues.at(-2);
+  const origem = new Map((acessos ?? []).map((a) => [a.simulado_id as string, a.origem as string]));
+  const feitosIds = new Set(entregues.map((t) => t.simulado_id));
+
+  const meus: ItemMeu[] = simulados.map((s) => {
+    const nome = `${s.titulo} · ${s.concursoCurto}`;
+    const ultimaDoSimulado = [...entregues].reverse().find((t) => t.simulado_id === s.id);
+    if (emAndamento.has(s.id))
+      return { chave: s.id, nome, meta: "em andamento", acao: "Continuar", href: `/simulados/${s.id}`, primario: true };
+    if (ultimaDoSimulado)
+      return { chave: s.id, nome, meta: `${Math.round(Number(ultimaDoSimulado.nota))}% de acertos`, acao: "Ver resultado", href: `/simulados/${s.id}/resultado`, primario: false };
+    if (origem.has(s.id) || s.status === "gratis")
+      return { chave: s.id, nome, meta: s.status === "gratis" ? "grátis" : "liberado", acao: "Começar", href: `/simulados/${s.id}`, primario: true };
+    return { chave: s.id, nome, meta: "1 crédito", acao: "Liberar", href: `/simulados/${s.id}`, primario: false };
+  });
+
+  return {
+    nome: usuario.nome || usuario.email,
+    exemplo: false,
+    ultima: ultima
+      ? {
+          nota: Math.round(Number(ultima.nota)),
+          variacao: penultima ? Math.round(Number(ultima.nota) - Number(penultima.nota)) : null,
+          rotulo: rotulo(ultima.simulado_id),
+        }
+      : null,
+    feitos: {
+      total: feitosIds.size,
+      gratis: [...feitosIds].filter((id) => origem.get(id) === "gratis").length,
+      comprados: [...feitosIds].filter((id) => origem.get(id) === "credito").length,
+    },
+    evolucao: entregues.slice(-8).map((t, i) => ({ rotulo: `${i + 1}º`, nota: Math.round(Number(t.nota)) })),
+    porMateria: ((materias ?? []) as { disciplina: string; pct_acertos: number; tempo_medio_seg: number | null }[]).map((m) => ({
+      nome: m.disciplina,
+      pct: Math.round(Number(m.pct_acertos)),
+      tempoMedioSeg: m.tempo_medio_seg == null ? null : Number(m.tempo_medio_seg),
+    })),
+    meus,
+  };
+}
+
+function tempoCurto(seg: number) {
+  const s = Math.round(seg);
+  return s >= 60 ? `${Math.floor(s / 60)}min ${String(s % 60).padStart(2, "0")}s` : `${s}s`;
+}
+
+async function Conteudo() {
+  const d = (await dadosDoBanco()) ?? dadosDeExemplo();
+
+  return (
+    <>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <h1 className="text-[32px] font-bold tracking-tight">Olá, {d.nome}</h1>
+        {d.exemplo && <span className="font-mono text-[13px] text-muted">dados de exemplo</span>}
+      </div>
+
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
+        <Cartao className="flex flex-col gap-1.5 p-5">
+          <span className="text-[13px] text-muted">Última nota</span>
+          <span className="text-4xl font-bold tracking-[-0.03em] tabular-nums">{d.ultima ? `${d.ultima.nota}%` : "—"}</span>
+          <span className="font-mono text-[13px] text-muted">
+            {d.ultima ? (
+              <>
+                {d.ultima.variacao != null && (
+                  <span className={d.ultima.variacao >= 0 ? "text-ok" : "text-warn"}>
+                    {d.ultima.variacao >= 0 ? "▲" : "▼"} {Math.abs(d.ultima.variacao)} pts ·{" "}
+                  </span>
+                )}
+                {d.ultima.rotulo}
+              </>
+            ) : (
+              "faça seu primeiro simulado"
+            )}
+          </span>
+        </Cartao>
+        <Cartao className="flex flex-col gap-1.5 p-5">
+          <span className="text-[13px] text-muted">Simulados feitos</span>
+          <span className="text-4xl font-bold tracking-[-0.03em] tabular-nums">{d.feitos.total}</span>
+          <span className="font-mono text-[13px] text-muted">
+            {d.feitos.gratis} grátis · {d.feitos.comprados} comprados
+          </span>
+        </Cartao>
+      </div>
+
+      <div className="flex flex-wrap gap-4">
+        <Cartao className="flex min-w-0 flex-[2_1_460px] flex-col gap-4 p-6">
+          <h2 className="text-base font-semibold">Evolução da nota</h2>
+          {d.evolucao.length > 0 ? (
+            <GraficoEvolucao pontos={d.evolucao} />
+          ) : (
+            <p className="text-sm text-muted">O gráfico aparece quando você entregar o primeiro simulado.</p>
+          )}
+        </Cartao>
+        <Cartao className="flex min-w-0 flex-[1_1_300px] flex-col gap-4 p-6">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-base font-semibold">Por matéria</h2>
+            <span className="font-mono text-[11px] text-muted">
+              <span className="text-ok">● forte</span> · <span className="text-warn">● reforçar</span>
+            </span>
+          </div>
+          {d.porMateria.length === 0 && <p className="text-sm text-muted">Sem simulados entregues ainda.</p>}
+          {d.porMateria.map((m) => {
+            const c = corMateria(m.pct);
+            return (
+              <div key={m.nome} className="flex flex-col gap-1.5">
+                <div className="flex justify-between text-sm">
+                  <span>{m.nome}</span>
+                  <span className={`font-mono ${c.texto}`}>
+                    {m.pct}%{m.tempoMedioSeg != null && <span className="text-muted"> · {tempoCurto(m.tempoMedioSeg)}/questão</span>}
+                  </span>
+                </div>
+                <div className="h-1.5 rounded-md bg-line">
+                  <div className={`h-1.5 rounded-md ${c.barra}`} style={{ width: `${m.pct}%` }} />
+                </div>
+              </div>
+            );
+          })}
+        </Cartao>
+      </div>
+
+      <section className="overflow-hidden rounded-xl border border-line">
+        <h2 className="bg-surface px-6 py-4 text-base font-semibold">Meus simulados</h2>
+        <ul>
+          {d.meus.map((e) => (
+            <li key={e.chave} className="flex flex-wrap items-center gap-4 border-t border-line px-6 py-4">
+              <span className="flex-[1_1_260px] text-[15px]">{e.nome}</span>
+              <span className="font-mono text-[13px] text-muted">{e.meta}</span>
+              <BotaoLink href={e.href} variante={e.primario ? "primario" : "secundario"}>{e.acao}</BotaoLink>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  );
+}
+
+export default function PainelPage() {
   return (
     <>
       <AppHeader caminho={[{ rotulo: "Meu painel" }]} />
       <main>
         <Container className="flex flex-col gap-6 pt-10 pb-16">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <h1 className="text-[32px] font-bold tracking-tight">Olá, {aluno.nome}</h1>
-            <span className="font-mono text-[13px] text-muted">dados de exemplo</span>
-          </div>
-
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
-            <Cartao className="flex flex-col gap-1.5 p-5">
-              <span className="text-[13px] text-muted">Última nota</span>
-              <span className="text-4xl font-bold tracking-[-0.03em]">{aluno.ultimaNota}%</span>
-              <span className="font-mono text-[13px] text-muted">
-                <span className="text-ok">▲ {aluno.variacao} pts</span> · {ultimo.concursoCurto} · {ultimo.titulo}
-              </span>
-            </Cartao>
-            <Cartao className="flex flex-col gap-1.5 p-5">
-              <span className="text-[13px] text-muted">Simulados feitos</span>
-              <span className="text-4xl font-bold tracking-[-0.03em]">{aluno.feitos.total}</span>
-              <span className="font-mono text-[13px] text-muted">
-                {aluno.feitos.gratis} grátis · {aluno.feitos.comprados} comprados
-              </span>
-            </Cartao>
-          </div>
-
-
-          <div className="flex flex-wrap gap-4">
-            <Cartao className="flex min-w-0 flex-[2_1_460px] flex-col gap-4 p-6">
-              <h2 className="text-base font-semibold">Evolução da nota</h2>
-              <GraficoEvolucao pontos={aluno.evolucao} />
-            </Cartao>
-            <Cartao className="flex min-w-0 flex-[1_1_300px] flex-col gap-4 p-6">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="text-base font-semibold">Por matéria</h2>
-                <span className="font-mono text-[11px] text-muted">
-                  <span className="text-ok">● forte</span> · <span className="text-warn">● reforçar</span>
-                </span>
-              </div>
-              {aluno.porMateria.map((m) => {
-                const c = corMateria(m.pct);
-                return (
-                  <div key={m.nome} className="flex flex-col gap-1.5">
-                    <div className="flex justify-between text-sm">
-                      <span>{m.nome}</span>
-                      <span className={`font-mono ${c.texto}`}>{m.pct}%</span>
-                    </div>
-                    <div className="h-1.5 rounded-md bg-line">
-                      <div className={`h-1.5 rounded-md ${c.barra}`} style={{ width: `${m.pct}%` }} />
-                    </div>
-                  </div>
-                );
-              })}
-            </Cartao>
-          </div>
-
-          <section className="overflow-hidden rounded-xl border border-line">
-            <h2 className="bg-surface px-6 py-4 text-base font-semibold">Meus simulados</h2>
-            <ul>
-              {meus.map((e) => (
-                <li key={e.nome} className="flex flex-wrap items-center gap-4 border-t border-line px-6 py-4">
-                  <span className="flex-[1_1_260px] text-[15px]">{e.nome}</span>
-                  <span className="font-mono text-[13px] text-muted">{e.meta}</span>
-                  <BotaoLink href={e.href} variante={e.primario ? "primario" : "secundario"}>{e.acao}</BotaoLink>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <Suspense fallback={<p className="text-sm text-muted">Carregando...</p>}>
+            <Conteudo />
+          </Suspense>
         </Container>
       </main>
     </>
