@@ -19,12 +19,10 @@ export type LinhaSimulado = {
   preco_creditos: number;
   lancamento: string | null;
   detalhes: { materias?: { id: string; nome: string; questoes: number }[] } | null;
-  concursos: {
-    orgao: string;
-    orgao_curto: string;
-    cargo: string;
+  cargos: {
+    nome: string;
     data_prova: string | null;
-    bancas: { nome: string } | null;
+    concursos: { orgao: string; orgao_curto: string; bancas: { nome: string } | null } | null;
     notas_corte: {
       ano: number;
       cargo: string;
@@ -39,7 +37,7 @@ export type LinhaSimulado = {
 };
 
 export const COLUNAS_SIMULADO = `id, titulo, duracao_min, gratis, preco_creditos, lancamento, detalhes,
-  concursos ( orgao, orgao_curto, cargo, data_prova, bancas ( nome ),
+  cargos ( nome, data_prova, concursos ( orgao, orgao_curto, bancas ( nome ) ),
     notas_corte ( ano, cargo, nota, maximo, desconto_por_erro, criterio, fonte_nome, fonte_url ) )`;
 
 export function dataBr(iso: string | null) {
@@ -49,9 +47,10 @@ export function dataBr(iso: string | null) {
 }
 
 export function paraSimulado(l: LinhaSimulado, participantes: number): Simulado {
-  const c = l.concursos;
+  const cargo = l.cargos;
+  const c = cargo?.concursos;
   const materias: Materia[] = (l.detalhes?.materias ?? []).map((m) => ({ nome: m.nome, questoes: m.questoes }));
-  const cortes: CorteHistorico[] = (c?.notas_corte ?? [])
+  const cortes: CorteHistorico[] = (cargo?.notas_corte ?? [])
     .map((n) => ({
       ano: n.ano,
       cargo: n.cargo,
@@ -64,11 +63,11 @@ export function paraSimulado(l: LinhaSimulado, participantes: number): Simulado 
     .sort((a, b) => b.ano - a.ano);
   return {
     id: l.id,
-    concurso: c ? `${c.orgao} · ${c.cargo.split(" ")[0]}` : l.titulo,
-    concursoCurto: c ? `${c.orgao_curto} ${c.cargo.split(" ")[0]}` : "",
+    concurso: c && cargo ? `${c.orgao} · ${cargo.nome.split(" ")[0]}` : l.titulo,
+    concursoCurto: c && cargo ? `${c.orgao_curto} ${cargo.nome.split(" ")[0]}` : "",
     banca: c?.bancas?.nome ?? "",
     titulo: l.titulo,
-    dataProva: dataBr(c?.data_prova ?? null),
+    dataProva: dataBr(cargo?.data_prova ?? null),
     duracaoMin: l.duracao_min,
     materias,
     status: l.gratis ? "gratis" : "pago",
