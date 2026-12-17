@@ -114,39 +114,68 @@ export type Questao = {
   alternativas: { letra: Letra; texto: string }[];
   gabarito: Letra; // no produto real fica só no servidor
   comentario: string;
-  /** Campos dos simulados reais (formato totem-simulado@1). */
+  /** Campos dos simulados reais (formato totem-simulado@2), usados nas estatísticas. */
+  id?: string; // id estável da questão no banco
   prova?: string; // P1, P2...
-  assunto?: string; // item do conteúdo programático do edital
+  disciplinaId?: string; // ex.: direito-penal
+  assunto?: { id: string; itemEdital: string; nome: string }; // item do conteúdo programático do edital
+  topico?: string; // recorte mais fino dentro do assunto
   dificuldade?: "facil" | "media" | "dificil";
+  habilidade?: "conhecimento" | "compreensao" | "aplicacao" | "analise";
+  formato?: "assertiva_unica" | "julgamento_itens";
+  contexto?: "texto_base" | "situacao_hipotetica" | "sem_contexto";
+  referencias?: string[]; // fundamentos legais e jurisprudência
   textoBase?: TextoBase;
   justificativas?: Record<Letra, string>; // por que cada alternativa está certa ou errada
+  origem?: { concurso: string; cargo: string; banca: string; autoria: string; versao: number };
 };
 
 /**
- * Formato de importação de um simulado (totem-simulado@1): um JSON com
- * `simulado`, `textosBase` e `questoes`. É o mesmo formato que vai para o banco.
+ * Formato de importação de um simulado (totem-simulado@2): um JSON com
+ * `simulado`, `dicionario` (valores aceitos), `textosBase` e `questoes`.
+ * É o mesmo formato que vai para o banco.
  */
+type QuestaoArquivo = {
+  id: string;
+  numero: number;
+  prova: string;
+  disciplina: { id: string; nome: string };
+  assunto: { id: string; itemEdital: string; nome: string };
+  topico: string;
+  dificuldade: string;
+  habilidade: string;
+  formato: string;
+  contexto: string;
+  referencias: string[];
+  textoBase: string | null;
+  enunciado: string;
+  alternativas: { letra: string; texto: string }[];
+  gabarito: string;
+  comentario: string;
+  justificativas: Record<string, string>;
+  origem: { concurso: string; cargo: string; banca: string; autoria: string; versao: number };
+};
+
 type ArquivoSimulado = {
   formato: string;
   textosBase: TextoBase[];
-  questoes: (Omit<Questao, "textoBase" | "gabarito" | "alternativas" | "justificativas" | "dificuldade"> & {
-    textoBase: string | null;
-    gabarito: string;
-    alternativas: { letra: string; texto: string }[];
-    justificativas: Record<string, string>;
-    dificuldade: string;
-  })[];
+  questoes: QuestaoArquivo[];
 };
 
 function carregarArquivo(arquivo: ArquivoSimulado): Questao[] {
   const textos = new Map(arquivo.textosBase.map((t) => [t.id, t]));
-  return arquivo.questoes.map((q) => ({
+  return arquivo.questoes.map(({ disciplina, textoBase, ...q }) => ({
     ...q,
+    materia: disciplina.nome,
+    disciplinaId: disciplina.id,
     alternativas: q.alternativas as Questao["alternativas"],
     gabarito: q.gabarito as Letra,
     justificativas: q.justificativas as Record<Letra, string>,
     dificuldade: q.dificuldade as Questao["dificuldade"],
-    textoBase: q.textoBase ? textos.get(q.textoBase) : undefined,
+    habilidade: q.habilidade as Questao["habilidade"],
+    formato: q.formato as Questao["formato"],
+    contexto: q.contexto as Questao["contexto"],
+    textoBase: textoBase ? textos.get(textoBase) : undefined,
   }));
 }
 
