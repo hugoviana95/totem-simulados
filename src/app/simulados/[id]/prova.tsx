@@ -22,7 +22,7 @@ export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: Qu
   const router = useRouter();
   const total = questoes.length;
 
-  // Blocos de matérias na ordem da prova, para o menu de navegação.
+  // Blocos de matérias na ordem da prova, para dividir o cartão-resposta.
   const materias = useMemo(() => {
     const lista: { nome: string; inicio: number; fim: number }[] = [];
     questoes.forEach((qq, i) => {
@@ -38,7 +38,6 @@ export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: Qu
   const [agora, setAgora] = useState<number | null>(null);
   const dialogo = useRef<HTMLDialogElement>(null);
   const enunciadoRef = useRef<HTMLHeadingElement>(null);
-  const navMaterias = useRef<HTMLUListElement>(null);
   // Cronometragem por questão: soma o tempo da questão na tela enquanto a aba está visível.
   const questaoNaTela = useRef(questoes[0].numero);
   const ultimoRegistro = useRef<number | null>(null);
@@ -103,11 +102,6 @@ export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: Qu
   const decorrido = tentativa && agora ? Math.max(0, Math.round(((tentativa.entregueEm ?? agora) - tentativa.inicio) / 1000)) : 0;
   const passouDoTempo = decorrido > simulado.duracaoMin * 60;
 
-  // Mantém a matéria atual visível no menu (ele rola na horizontal quando não cabe).
-  useEffect(() => {
-    navMaterias.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }, [atual]);
-
   function irPara(i: number) {
     const destino = Math.min(total - 1, Math.max(0, i));
     registrarTempo();
@@ -123,7 +117,6 @@ export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: Qu
   const marcada = respostas[q.numero];
   const emRevisao = revisar.includes(q.numero);
   const respondidas = Object.keys(respostas).length;
-  const materiaAtual = materias.find((m) => atual >= m.inicio && atual <= m.fim);
 
   function responder(letra: Letra) {
     atualizar((t) => {
@@ -175,29 +168,6 @@ export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: Qu
             <Botao onClick={() => dialogo.current?.showModal()}>Entregar</Botao>
           </div>
         </div>
-        <nav aria-label="Matérias da prova" className="border-t border-line">
-          <ul ref={navMaterias} className="mx-auto flex w-full max-w-[1120px] gap-1.5 overflow-x-auto px-6 py-2.5">
-            {materias.map((m) => {
-              const cur = m === materiaAtual;
-              const feitas = questoes.slice(m.inicio, m.fim + 1).filter((qq) => respostas[qq.numero] != null).length;
-              return (
-                <li key={m.inicio} className="flex-none">
-                  <button
-                    type="button"
-                    onClick={() => irPara(m.inicio)}
-                    aria-current={cur ? "true" : undefined}
-                    className={`flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-[13px] whitespace-nowrap ${cur ? "border-accent bg-accent-soft text-fg" : "border-line text-muted hover:text-fg"}`}
-                  >
-                    {m.nome}
-                    <span className="font-mono text-xs text-muted">
-                      {feitas}/{m.fim - m.inicio + 1}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
         <div className="h-[3px] bg-line" aria-hidden="true">
           <div className="h-[3px] bg-accent transition-[width]" style={{ width: `${(respondidas / total) * 100}%` }} />
         </div>
