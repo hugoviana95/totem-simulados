@@ -75,10 +75,42 @@ Cada simulado pronto é um JSON em `src/data/simulados/` no formato `totem-simul
 
 Além disso: `textoBase` (id), `enunciado`, `alternativas` A–E, `gabarito`, `comentario` e `justificativas` de cada alternativa.
 
-Hoje há o `pcpe-2026-agente-1` (PC PE 2026, Agente, Cebraspe, 60 questões).
+Hoje há o `pcpe-2026-agente-1` (PC PE 2026, Agente, Cebraspe, 60 questões), já importado e publicado no Supabase.
+
+Para levar um simulado novo (ou uma correção) para o banco:
+
+```bash
+npm run importar-simulado -- src/data/simulados/arquivo.json --publicar
+```
+
+Precisa de `SUPABASE_SECRET_KEY` no `.env.local`. O script chama a função `importar_simulado` do banco,
+que atualiza pelo id estável de cada questão e não apaga nada. Sem `--publicar`, o simulado entra como rascunho.
+
+## Banco de dados (Supabase)
+
+Migração principal: `supabase/migrations/20261217000003_conteudo_vendas_desempenho.sql`.
+
+| Grupo | Tabelas |
+| --- | --- |
+| Conteúdo | `bancas`, `concursos`, `notas_corte`, `disciplinas`, `assuntos` (itens do edital), `simulados`, `textos_base`, `questoes`, `alternativas` |
+| Vendas e acesso | `pacotes`, `pedidos` (Pix/Mercado Pago), `creditos_extrato` (saldo = soma), `acessos` (quem liberou qual simulado) |
+| Desempenho | `tentativas` (início, entrega, `duracao_seg`, nota), `respostas` (letra, revisar, `tempo_seg` por questão, se acertou) |
+
+Visões: `saldos_creditos` e `desempenho_disciplinas` (acertos e tempo médio por matéria). Ambas respeitam a RLS de quem consulta.
+
+Segurança:
+
+- Tudo com RLS. O navegador não escreve direto em nenhuma tabela: as escritas passam pelas funções
+  `liberar_simulado`, `iniciar_tentativa`, `salvar_respostas` e `entregar_tentativa`, que conferem o usuário logado.
+- Questões só aparecem para quem liberou o simulado. `gabarito`, `comentario` e `justificativa` não podem ser lidos pela API;
+  saem só por `correcao_tentativa`, depois da entrega.
+- A correção e a duração da prova são calculadas no servidor (relógio do banco). O tempo por questão vem do navegador
+  e é limitado ao tempo decorrido desde o início da tentativa.
 
 ## O que ainda é de mentira (prévia)
 
-- Créditos, ranking e questões ainda são dados de exemplo em `src/lib/dados.ts` (o login já é de verdade).
-- A tentativa de prova fica salva no navegador (`src/lib/tentativa.ts`); no produto real, cada resposta vai para o banco e a correção roda no servidor.
+- Com o Supabase configurado, prova, entrega, resultado, painel e saldo de créditos já usam o banco (`src/lib/banco.ts`).
+  Simulados que só existem em `src/lib/dados.ts` (GM Campinas, PM SP) continuam como prévia, com questões de exemplo e respostas no navegador.
+- A página inicial, a escolha de edital e os pacotes ainda leem `src/lib/dados.ts`.
+- A posição no ranking ainda é de exemplo (o ranking só abre com 30 participantes; a contagem já vem do banco).
 - O Pix mostra um QR de exemplo e um botão "Simular pagamento confirmado"; no produto real, a confirmação vem pelo webhook do Mercado Pago.

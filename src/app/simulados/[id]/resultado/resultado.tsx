@@ -15,14 +15,24 @@ function duracaoTexto(ms: number) {
   return h ? `${h}h ${String(min % 60).padStart(2, "0")}min` : `${min} min`;
 }
 
-export function Resultado({ simulado, questoes }: { simulado: Simulado; questoes: Questao[] }) {
-  const [tentativa, setTentativa] = useState<Tentativa | null | undefined>(undefined);
+export function Resultado({
+  simulado,
+  questoes,
+  inicial,
+}: {
+  simulado: Simulado;
+  questoes: Questao[];
+  /** Tentativa corrigida vinda do banco (null = ainda não entregou). Sem ela, lê a prévia do navegador. */
+  inicial?: Tentativa | null;
+}) {
+  const [tentativa, setTentativa] = useState<Tentativa | null | undefined>(inicial);
   const [filtro, setFiltro] = useState<Filtro>("todas");
 
   useEffect(() => {
+    if (inicial !== undefined) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- estado só existe no navegador
     setTentativa(lerTentativa(simulado.id));
-  }, [simulado.id]);
+  }, [simulado.id, inicial]);
 
   const respostas = useMemo(() => tentativa?.respostas ?? {}, [tentativa]);
   const tempos = useMemo(() => tentativa?.tempos ?? {}, [tentativa]);
