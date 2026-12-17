@@ -2,13 +2,20 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { EDITAIS } from "@/lib/dados";
 import { FormularioEntrar } from "./formulario";
 
 export const metadata: Metadata = { title: "Entrar" };
 
 async function Formulario({ searchParams }: Pick<PageProps<"/entrar">, "searchParams">) {
-  const { cadastro } = await searchParams;
-  return <FormularioEntrar modoInicial={cadastro ? "cadastro" : "entrar"} />;
+  const { cadastro, edital } = await searchParams;
+  const e = EDITAIS.find((x) => x.id === edital);
+  return (
+    <FormularioEntrar
+      modoInicial={cadastro ? "cadastro" : "entrar"}
+      edital={e ? `${e.orgaoCurto} · ${e.cargo}` : undefined}
+    />
+  );
 }
 
 export default function EntrarPage({ searchParams }: PageProps<"/entrar">) {
