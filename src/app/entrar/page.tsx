@@ -2,15 +2,13 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { EDITAIS } from "@/lib/dados";
 import { supabaseConfigurado } from "@/lib/supabase/config";
 import { FormularioEntrar } from "./formulario";
 
 export const metadata: Metadata = { title: "Entrar" };
 
 async function Formulario({ searchParams }: Pick<PageProps<"/entrar">, "searchParams">) {
-  const { cadastro, edital, proximo, erro } = await searchParams;
-  const e = EDITAIS.find((x) => x.id === edital);
+  const { cadastro, proximo, erro } = await searchParams;
   return (
     <div className="flex w-full max-w-[420px] flex-col gap-4">
       {erro === "link" && (
@@ -20,8 +18,6 @@ async function Formulario({ searchParams }: Pick<PageProps<"/entrar">, "searchPa
       )}
       <FormularioEntrar
         modoInicial={cadastro ? "cadastro" : "entrar"}
-        edital={e ? `${e.orgaoCurto} · ${e.cargo}` : undefined}
-        editalId={e?.id}
         proximo={typeof proximo === "string" ? proximo : "/painel"}
         configurado={supabaseConfigurado}
       />

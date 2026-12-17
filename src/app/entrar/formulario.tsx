@@ -13,14 +13,10 @@ const ACOES = { entrar, cadastro: cadastrar, esqueci: esqueciSenha };
 
 export function FormularioEntrar({
   modoInicial,
-  edital,
-  editalId,
   proximo = "/painel",
   configurado = true,
 }: {
   modoInicial: Modo;
-  edital?: string;
-  editalId?: string;
   proximo?: string;
   configurado?: boolean;
 }) {
@@ -33,11 +29,6 @@ export function FormularioEntrar({
   return (
     <div className="flex w-full max-w-[420px] flex-col gap-6 rounded-[14px] border border-line bg-surface p-7">
       <div className="flex flex-col gap-1.5">
-        {edital && (
-          <span className="self-start rounded-full border border-line px-2.5 py-1 font-mono text-xs text-accent-text">
-            {edital}
-          </span>
-        )}
         <h1 className="text-2xl font-bold tracking-tight">
           {modo === "cadastro" ? "Crie sua conta" : modo === "esqueci" ? "Esqueci minha senha" : "Entrar"}
         </h1>
@@ -69,7 +60,6 @@ export function FormularioEntrar({
 
       <form key={modo} action={acao} className="flex flex-col gap-4">
         <input type="hidden" name="proximo" value={proximo} />
-        {editalId && <input type="hidden" name="edital" value={editalId} />}
         {modo === "cadastro" && (
           <label className="flex flex-col gap-1.5 text-sm font-medium">
             Nome

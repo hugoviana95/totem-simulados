@@ -278,13 +278,10 @@ export function totalQuestoes(simulado: Simulado) {
 export const ALUNO_EXEMPLO = {
   nome: "[Nome]",
   creditos: 2,
-  concursoAlvo: "pcpe-2026-agente-1",
+  ultimoSimulado: "pcpe-2026-agente-1",
   ultimaNota: 68, // % de acertos no último simulado
-  ultimosAcertos: 41,
-  ultimosErros: 17,
   variacao: 9,
-  posicao: 42,
-  candidatos: 310,
+  posicao: 42, // posição no ranking da tela de resultado
   feitos: { total: 3, gratis: 1, comprados: 2 },
   evolucao: [
     { rotulo: "Sim. 1", nota: 52 },
