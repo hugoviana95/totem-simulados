@@ -51,7 +51,7 @@ function dadosDeExemplo(): DadosPainel {
     ultima: { nota: aluno.ultimaNota, variacao: aluno.variacao, rotulo: `${ultimo.concursoCurto} · ${ultimo.titulo}` },
     feitos: aluno.feitos,
     evolucao: aluno.evolucao,
-    porMateria: aluno.porMateria.map((m, i) => ({ ...m, tempoMedioSeg: [95, 140, 110, 72][i] ?? null })),
+    porMateria: aluno.porMateria.map((m, i) => ({ ...m, tempoMedioSeg: [95, 140, 110, 72, 88, 101, 79, 165, 150, 132][i] ?? null })),
     meus: [
       { chave: "1", nome: `${ultimo.titulo} · ${ultimo.concursoCurto}`, meta: `${aluno.ultimaNota}% de acertos`, acao: "Ver resultado", href: `/simulados/${ultimo.id}/resultado`, primario: false },
     ],
@@ -232,32 +232,36 @@ async function Conteudo() {
         <Cartao className="flex min-w-0 flex-col gap-4 p-6">
           <h2 className="text-base font-semibold">Acertos por matéria</h2>
           {d.porMateria.length === 0 && <p className="text-sm text-muted">Sem simulados entregues ainda.</p>}
-          {d.porMateria.map((m) => (
-            <div key={m.nome} className="flex flex-col gap-1.5">
-              <div className="flex justify-between text-sm">
-                <span>{m.nome}</span>
-                <span className="font-mono">{m.pct}%</span>
+          <div className="rolagem -mr-3 flex max-h-[232px] flex-col gap-4 overflow-y-auto pr-3">
+            {d.porMateria.map((m) => (
+              <div key={m.nome} className="flex flex-col gap-1.5">
+                <div className="flex justify-between text-sm">
+                  <span>{m.nome}</span>
+                  <span className="font-mono">{m.pct}%</span>
+                </div>
+                <div className="h-1.5 rounded-md bg-line">
+                  <div className="h-1.5 rounded-md bg-accent" style={{ width: `${m.pct}%` }} />
+                </div>
               </div>
-              <div className="h-1.5 rounded-md bg-line">
-                <div className="h-1.5 rounded-md bg-accent" style={{ width: `${m.pct}%` }} />
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </Cartao>
         <Cartao className="flex min-w-0 flex-col gap-4 p-6">
           <h2 className="text-base font-semibold">Tempo médio por questão</h2>
           {tempos.length === 0 && <p className="text-sm text-muted">Sem tempo registrado ainda.</p>}
-          {tempos.map((m) => (
-            <div key={m.nome} className="flex flex-col gap-1.5">
-              <div className="flex justify-between text-sm">
-                <span>{m.nome}</span>
-                <span className="font-mono">{tempoCurto(m.seg)}</span>
+          <div className="rolagem -mr-3 flex max-h-[232px] flex-col gap-4 overflow-y-auto pr-3">
+            {tempos.map((m) => (
+              <div key={m.nome} className="flex flex-col gap-1.5">
+                <div className="flex justify-between text-sm">
+                  <span>{m.nome}</span>
+                  <span className="font-mono">{tempoCurto(m.seg)}</span>
+                </div>
+                <div className="h-1.5 rounded-md bg-line">
+                  <div className="h-1.5 rounded-md bg-accent" style={{ width: `${(m.seg / maiorTempo) * 100}%` }} />
+                </div>
               </div>
-              <div className="h-1.5 rounded-md bg-line">
-                <div className="h-1.5 rounded-md bg-accent" style={{ width: `${(m.seg / maiorTempo) * 100}%` }} />
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </Cartao>
       </div>
 
