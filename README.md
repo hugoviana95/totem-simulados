@@ -92,7 +92,7 @@ Migração principal: `supabase/migrations/20261217000003_conteudo_vendas_desemp
 
 | Grupo | Tabelas |
 | --- | --- |
-| Conteúdo | `bancas`, `concursos`, `notas_corte`, `disciplinas`, `assuntos` (itens do edital), `simulados`, `textos_base`, `questoes`, `alternativas` |
+| Conteúdo | `bancas`, `concursos` (o edital), `cargos` (cada cargo do edital; simulados e notas de corte apontam para o cargo), `notas_corte`, `disciplinas`, `assuntos` (itens do edital), `simulados`, `textos_base`, `questoes`, `alternativas` |
 | Vendas e acesso | `pacotes`, `pedidos` (Pix/Mercado Pago), `creditos_extrato` (saldo = soma), `acessos` (quem liberou qual simulado) |
 | Desempenho | `tentativas` (início, entrega, `duracao_seg`, nota), `respostas` (letra, revisar, `tempo_seg` por questão, se acertou) |
 
@@ -112,8 +112,8 @@ Segurança:
 - Com o Supabase configurado, prova, entrega, resultado, painel e saldo de créditos já usam o banco (`src/lib/banco.ts`).
   Simulados que só existem em `src/lib/dados.ts` (GM Campinas, PM SP) continuam como prévia, com questões de exemplo e respostas no navegador.
 - A página inicial mostra só o que está no banco (`src/lib/catalogo.ts`, cache de 1 minuto): concursos, simulados publicados e pacotes.
-  Entra na lista o concurso que tem simulado publicado ou que está com `concursos.visivel = true` (aparece com a etiqueta "Simulado em breve").
-  Para anunciar um concurso novo, cadastre a linha em `concursos` com `visivel = true`; para tirar, `visivel = false`.
+  A lista é por cargo (ex.: PC PE Agente e PC PE Escrivão). Entra o cargo que tem simulado publicado, ou cujo concurso e cargo estão com `visivel = true` (aparece com a etiqueta "Simulado em breve").
+  Para anunciar um concurso novo, cadastre o edital em `concursos` e cada cargo em `cargos`; para tirar, `visivel = false` no concurso (todos os cargos) ou só no cargo.
   Sem Supabase configurado, a página inicial fica sem concursos (não há mais dados de exemplo nela).
 - A tela de compra (`/comprar`) ainda lê os pacotes de `src/lib/dados.ts`.
 - A posição no ranking ainda é de exemplo (o ranking só abre com 30 participantes; a contagem já vem do banco).

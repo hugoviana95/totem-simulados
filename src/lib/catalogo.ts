@@ -10,25 +10,29 @@ import { SUPABASE_CHAVE_PUBLICA, SUPABASE_URL, supabaseConfigurado } from "./sup
  * Tudo vem do banco (nada de dados de exemplo). Não depende de quem está logado,
  * então fica em cache e é renovado a cada minuto.
  *
- * Um concurso aparece quando tem simulado publicado ou quando está marcado como
- * visível no banco (concursos.visivel); sem simulado, aparece como "Simulado em breve".
+ * A lista é por cargo (um edital pode ter vários, ex.: PC PE Agente e Escrivão).
+ * Um cargo aparece quando tem simulado publicado, ou quando o concurso e o cargo estão
+ * marcados como visíveis (concursos.visivel e cargos.visivel); sem simulado, aparece como "Simulado em breve".
  */
 export type Catalogo = { editais: Edital[]; simulados: Simulado[]; pacotes: Pacote[] };
 
 const VAZIO: Catalogo = { editais: [], simulados: [], pacotes: [] };
 
-type LinhaConcurso = {
+type LinhaCargo = {
   id: string;
-  orgao: string;
-  orgao_curto: string;
-  cargo: string;
-  uf: string | null;
-  situacao: Edital["situacao"];
-  inscricoes_ate: string | null;
+  nome: string;
   data_prova: string | null;
   formato: string | null;
   visivel: boolean;
-  bancas: { nome: string } | null;
+  concursos: {
+    orgao: string;
+    orgao_curto: string;
+    uf: string | null;
+    situacao: Edital["situacao"];
+    inscricoes_ate: string | null;
+    visivel: boolean;
+    bancas: { nome: string } | null;
+  };
 };
 
 type LinhaPacote = {
@@ -60,17 +64,17 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const [concursos, simulados, participantes, pacotes] = await Promise.all([
+  const [cargos, simulados, participantes, pacotes] = await Promise.all([
     db
-      .from("concursos")
+      .from("cargos")
       .select(
-        "id, orgao, orgao_curto, cargo, uf, situacao, inscricoes_ate, data_prova, formato, visivel, bancas ( nome )",
+        "id, nome, data_prova, formato, visivel, concursos!inner ( orgao, orgao_curto, uf, situacao, inscricoes_ate, visivel, bancas ( nome ) )",
       ),
-    db.from("simulados").select(`concurso_id, ${COLUNAS_SIMULADO}`).order("criado_em"),
+    db.from("simulados").select(`cargo_id, ${COLUNAS_SIMULADO}`).order("criado_em"),
     db.rpc("participantes_simulados"),
     db.from("pacotes").select("id, nome, creditos, preco_centavos, destaque").eq("ativo", true).order("ordem"),
   ]);
-  const erro = concursos.error ?? simulados.error ?? pacotes.error;
+  const erro = cargos.error ?? simulados.error ?? pacotes.error;
   if (erro) {
     console.error("Catálogo: falha ao ler o Supabase", erro);
     return null;
@@ -82,33 +86,34 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
       p.participantes,
     ]),
   );
-  const linhas = simulados.data as unknown as (LinhaSimulado & { concurso_id: string })[];
+  const linhas = simulados.data as unknown as (LinhaSimulado & { cargo_id: string })[];
 
-  const porConcurso = new Map<string, string[]>();
-  linhas.forEach((l) => porConcurso.set(l.concurso_id, [...(porConcurso.get(l.concurso_id) ?? []), l.id]));
+  const porCargo = new Map<string, string[]>();
+  linhas.forEach((l) => porCargo.set(l.cargo_id, [...(porCargo.get(l.cargo_id) ?? []), l.id]));
 
-  // Primeiro os concursos com simulado; depois os "em breve", pelo prazo de inscrição mais próximo.
-  const editais = (concursos.data as unknown as LinhaConcurso[])
-    .filter((c) => porConcurso.has(c.id) || c.visivel)
+  // Primeiro os cargos com simulado; depois os "em breve", pelo prazo de inscrição mais próximo.
+  const editais = (cargos.data as unknown as LinhaCargo[])
+    .filter((g) => porCargo.has(g.id) || (g.visivel && g.concursos.visivel))
     .sort(
       (a, b) =>
-        Number(porConcurso.has(b.id)) - Number(porConcurso.has(a.id)) ||
-        (a.inscricoes_ate ?? "9999").localeCompare(b.inscricoes_ate ?? "9999") ||
-        a.orgao_curto.localeCompare(b.orgao_curto, "pt-BR"),
+        Number(porCargo.has(b.id)) - Number(porCargo.has(a.id)) ||
+        (a.concursos.inscricoes_ate ?? "9999").localeCompare(b.concursos.inscricoes_ate ?? "9999") ||
+        a.concursos.orgao_curto.localeCompare(b.concursos.orgao_curto, "pt-BR") ||
+        a.nome.localeCompare(b.nome, "pt-BR"),
     )
     .map(
-      (c): Edital => ({
-        id: c.id,
-        orgao: c.orgao,
-        orgaoCurto: c.orgao_curto,
-        cargo: c.cargo,
-        banca: c.bancas?.nome ?? "",
-        uf: c.uf ?? "",
-        situacao: c.situacao,
-        dataProva: data(c.data_prova),
-        inscricoesAte: c.inscricoes_ate ? data(c.inscricoes_ate) : undefined,
-        formato: c.formato ?? "a definir",
-        simulados: porConcurso.get(c.id) ?? [],
+      (g): Edital => ({
+        id: g.id,
+        orgao: g.concursos.orgao,
+        orgaoCurto: g.concursos.orgao_curto,
+        cargo: g.nome,
+        banca: g.concursos.bancas?.nome ?? "",
+        uf: g.concursos.uf ?? "",
+        situacao: g.concursos.situacao,
+        dataProva: data(g.data_prova),
+        inscricoesAte: g.concursos.inscricoes_ate ? data(g.concursos.inscricoes_ate) : undefined,
+        formato: g.formato ?? "a definir",
+        simulados: porCargo.get(g.id) ?? [],
       }),
     );
 
