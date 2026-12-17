@@ -2,15 +2,20 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AppHeader } from "@/components/app-header";
 import { Container } from "@/components/ui";
-import { PACOTES } from "@/lib/dados";
+import { catalogo } from "@/lib/catalogo";
 import { Checkout } from "./checkout";
 
 export const metadata: Metadata = { title: "Comprar créditos" };
 
 async function CheckoutComPacote({ searchParams }: Pick<PageProps<"/comprar">, "searchParams">) {
-  const { pacote } = await searchParams;
-  const inicial = PACOTES.find((p) => p.id === pacote)?.id ?? PACOTES[0].id;
-  return <Checkout pacoteInicial={inicial} />;
+  const [{ pacote }, { pacotes }] = await Promise.all([searchParams, catalogo()]);
+  // Pacotes e preços vêm da tabela `pacotes` do banco; sem preço, o pacote aparece mas não pode ser escolhido.
+  const venda = pacotes.filter((p) => p.preco != null);
+  if (venda.length === 0) {
+    return <p className="text-muted">Nenhum pacote à venda no momento.</p>;
+  }
+  const inicial = venda.find((p) => p.id === pacote)?.id ?? venda[0].id;
+  return <Checkout pacotes={pacotes} pacoteInicial={inicial} />;
 }
 
 export default function ComprarPage({ searchParams }: PageProps<"/comprar">) {
@@ -23,7 +28,7 @@ export default function ComprarPage({ searchParams }: PageProps<"/comprar">) {
             <h1 className="text-[32px] font-bold tracking-tight">Comprar créditos</h1>
             <p className="text-muted">1 crédito libera 1 simulado. Créditos não vencem.</p>
           </div>
-          <Suspense fallback={<Checkout pacoteInicial={PACOTES[0].id} />}>
+          <Suspense fallback={<p className="text-muted">Carregando pacotes…</p>}>
             <CheckoutComPacote searchParams={searchParams} />
           </Suspense>
         </Container>

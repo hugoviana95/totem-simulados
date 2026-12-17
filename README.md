@@ -115,6 +115,6 @@ Segurança:
   A lista é por cargo (ex.: PC PE Agente e PC PE Escrivão). Entra o cargo que tem simulado publicado, ou cujo concurso e cargo estão com `visivel = true` (aparece com a etiqueta "Simulado em breve").
   Para anunciar um concurso novo, cadastre o edital em `concursos` e cada cargo em `cargos`; para tirar, `visivel = false` no concurso (todos os cargos) ou só no cargo.
   Sem Supabase configurado, a página inicial fica sem concursos (não há mais dados de exemplo nela).
-- A tela de compra (`/comprar`) ainda lê os pacotes de `src/lib/dados.ts`.
+- A tela de compra (`/comprar`) lê os pacotes e preços da tabela `pacotes` (pacote sem preço aparece como "em breve" e não pode ser escolhido).
 - A posição no ranking ainda é de exemplo (o ranking só abre com 30 participantes; a contagem já vem do banco).
 - O Pix mostra um QR de exemplo e um botão "Simular pagamento confirmado"; no produto real, a confirmação vem pelo webhook do Mercado Pago.

@@ -80,8 +80,6 @@ const CORTES_PCPE_AGENTE: CorteHistorico[] = [
   },
 ];
 
-export const PRECO_AVULSO = 9.99;
-
 export type Pacote = {
   id: string;
   nome: string;
@@ -89,12 +87,6 @@ export type Pacote = {
   preco: number | null; // null = ainda não definido
   destaque?: boolean;
 };
-
-export const PACOTES: Pacote[] = [
-  { id: "avulso", nome: "Avulso", creditos: 1, preco: PRECO_AVULSO },
-  { id: "pacote-5", nome: "Pacote 5 créditos", creditos: 5, preco: null, destaque: true },
-  { id: "pacote-10", nome: "Pacote 10 créditos", creditos: 10, preco: null },
-];
 
 const MATERIAS_GM_CAMPINAS: Materia[] = [
   { nome: "Língua Portuguesa", questoes: 20 },
