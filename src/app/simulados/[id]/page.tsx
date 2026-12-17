@@ -18,11 +18,12 @@ export default async function SimuladoPage({ params }: PageProps<"/simulados/[id
   if (!simulado || simulado.status === "em-breve") notFound();
 
   // O gabarito não vai para o navegador durante a prova.
-  const questoes = getQuestoes(simulado).map(({ numero, materia, enunciado, alternativas }) => ({
+  const questoes = getQuestoes(simulado).map(({ numero, materia, enunciado, alternativas, textoBase }) => ({
     numero,
     materia,
     enunciado,
     alternativas,
+    textoBase,
   }));
 
   return <Prova simulado={simulado} questoes={questoes} />;

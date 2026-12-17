@@ -32,6 +32,17 @@ Abra http://localhost:3000.
 - **Logo (pião):** `src/components/logo.tsx`.
 - **Simulados, preços e pacotes:** `src/lib/dados.ts`. Os valores `[PREÇO]` dos pacotes de 5 e 10 créditos ainda não estão definidos.
 
+## Simulados prontos
+
+Cada simulado pronto é um JSON em `src/data/simulados/` no formato `totem-simulado@1`:
+
+- `simulado`: concurso, cargo, banca, edital, duração, provas (P1, P2...) e matérias;
+- `textosBase`: textos e situações hipotéticas compartilhados por várias questões;
+- `questoes`: número, prova, matéria, assunto do edital, dificuldade, `textoBase` (id), enunciado,
+  alternativas A–E, gabarito, comentário e justificativa de cada alternativa.
+
+É o mesmo formato que será importado para o banco. Hoje há o `pcpe-2026-agente-1` (PC PE 2026, Agente, Cebraspe, 60 questões).
+
 ## O que ainda é de mentira (prévia)
 
 - Login, créditos, ranking e questões são dados de exemplo em `src/lib/dados.ts`; o próximo passo é ligar ao Supabase.

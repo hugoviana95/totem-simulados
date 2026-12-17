@@ -9,7 +9,7 @@ import { Botao } from "@/components/ui";
 import type { Letra, Questao, Simulado } from "@/lib/dados";
 import { lerTentativa, salvarTentativa, type Tentativa } from "@/lib/tentativa";
 
-type QuestaoProva = Omit<Questao, "gabarito" | "comentario">;
+type QuestaoProva = Pick<Questao, "numero" | "materia" | "enunciado" | "alternativas" | "textoBase">;
 
 function formatarTempo(seg: number) {
   const h = Math.floor(seg / 3600);
@@ -130,7 +130,18 @@ export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: Qu
             </span>
             <span>{q.materia}</span>
           </div>
-          <h1 id="enunciado" ref={enunciadoRef} tabIndex={-1} className="text-lg leading-[1.7] font-normal outline-none">
+          {q.textoBase && (
+            <details open className="rounded-xl border border-line bg-surface">
+              <summary className="cursor-pointer px-5 py-3 text-[15px] font-semibold">{q.textoBase.titulo}</summary>
+              <div className="flex flex-col gap-3 border-t border-line px-5 py-4 text-[15px] leading-[1.7] whitespace-pre-line">
+                {q.textoBase.conteudo.split("\n\n").map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+                <p className="text-[13px] text-muted">{q.textoBase.fonte}</p>
+              </div>
+            </details>
+          )}
+          <h1 id="enunciado" ref={enunciadoRef} tabIndex={-1} className="text-lg leading-[1.7] font-normal whitespace-pre-line outline-none">
             {q.enunciado}
           </h1>
 
