@@ -4,11 +4,12 @@ import { useEffect, useMemo, useState } from "react";
 import { BotaoLink, Cartao, Container } from "@/components/ui";
 import { CartaoRanking, ComparacaoCortes } from "@/components/desempenho";
 import { ALUNO_EXEMPLO, type Questao, type Simulado } from "@/lib/dados";
-import { lerTentativa, type Tentativa } from "@/lib/tentativa";
+import { formatarSegundos, lerTentativa, type Tentativa } from "@/lib/tentativa";
 
 type Filtro = "todas" | "erradas" | "branco";
 
 function duracaoTexto(ms: number) {
+  if (ms < 60000) return `${Math.round(ms / 1000)}s`;
   const min = Math.round(ms / 60000);
   const h = Math.floor(min / 60);
   return h ? `${h}h ${String(min % 60).padStart(2, "0")}min` : `${min} min`;
@@ -24,14 +25,20 @@ export function Resultado({ simulado, questoes }: { simulado: Simulado; questoes
   }, [simulado.id]);
 
   const respostas = useMemo(() => tentativa?.respostas ?? {}, [tentativa]);
+  const tempos = useMemo(() => tentativa?.tempos ?? {}, [tentativa]);
 
   const calc = useMemo(() => {
     let acertos = 0, branco = 0;
-    const porMateria = new Map<string, { certo: number; total: number }>();
+    // Tempo médio conta só as questões em que o aluno passou algum tempo.
+    const porMateria = new Map<string, { certo: number; total: number; ms: number; vistas: number }>();
     for (const q of questoes) {
       const r = respostas[q.numero];
-      const m = porMateria.get(q.materia) ?? { certo: 0, total: 0 };
+      const m = porMateria.get(q.materia) ?? { certo: 0, total: 0, ms: 0, vistas: 0 };
       m.total++;
+      if (tempos[q.numero]) {
+        m.ms += tempos[q.numero];
+        m.vistas++;
+      }
       if (r == null) branco++;
       else if (r === q.gabarito) {
         acertos++;
@@ -44,9 +51,17 @@ export function Resultado({ simulado, questoes }: { simulado: Simulado; questoes
       branco,
       erros: questoes.length - acertos - branco,
       nota: Math.round((acertos / questoes.length) * 100),
-      porMateria: [...porMateria.entries()].map(([nome, v]) => ({ nome, pct: Math.round((v.certo / v.total) * 100), ...v })),
+      porMateria: [...porMateria.entries()].map(([nome, v]) => ({
+        nome,
+        pct: Math.round((v.certo / v.total) * 100),
+        mediaMs: v.vistas ? v.ms / v.vistas : null, // média de tempo por questão da matéria
+        ...v,
+      })),
+      mediaGeralMs: Object.keys(tempos).length
+        ? Object.values(tempos).reduce((a, b) => a + b, 0) / Object.keys(tempos).length
+        : null,
     };
-  }, [questoes, respostas]);
+  }, [questoes, respostas, tempos]);
 
   if (tentativa === undefined) return <Container className="py-16 text-muted">Carregando resultado…</Container>;
 
@@ -97,14 +112,19 @@ export function Resultado({ simulado, questoes }: { simulado: Simulado; questoes
           <Cartao className="flex flex-col gap-1.5 p-5">
             <span className="text-[13px] text-muted">Tempo usado</span>
             <span className="text-4xl font-bold tracking-[-0.03em]">{duracaoTexto(tentativa.entregueEm - tentativa.inicio)}</span>
-            <span className="font-mono text-[13px] text-muted">de {duracaoTexto(simulado.duracaoMin * 60000)}</span>
+            <span className="font-mono text-[13px] text-muted">
+              prova oficial: {duracaoTexto(simulado.duracaoMin * 60000)} {calc.mediaGeralMs != null && <> · {formatarSegundos(calc.mediaGeralMs)} por questão</>}
+            </span>
           </Cartao>
         </div>
 
         <ComparacaoCortes simulado={simulado} acertos={calc.acertos} erros={calc.erros} />
 
         <Cartao className="flex flex-col gap-4 p-6">
-          <h2 className="text-base font-semibold">Por matéria</h2>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-base font-semibold">Por matéria</h2>
+            <span className="font-mono text-xs text-muted">acertos · tempo médio por questão</span>
+          </div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-x-8 gap-y-4">
             {calc.porMateria.map((m) => (
               <div key={m.nome} className="flex flex-col gap-1.5">
@@ -114,6 +134,7 @@ export function Resultado({ simulado, questoes }: { simulado: Simulado; questoes
                     {m.certo}/{m.total} · {m.pct}%
                   </span>
                 </div>
+                <span className="font-mono text-xs text-muted">⏱ {m.mediaMs != null ? `${formatarSegundos(m.mediaMs)} por questão` : "nenhuma questão aberta"}</span>
                 <div className="h-1.5 rounded-md bg-line">
                   <div
                     className={`h-1.5 rounded-md ${m.pct >= 65 ? "bg-ok-fill" : m.pct < 50 ? "bg-warn-fill" : "bg-accent"}`}
@@ -168,6 +189,7 @@ export function Resultado({ simulado, questoes }: { simulado: Simulado; questoes
                           <span className="text-danger">{r} · errada</span>
                         )}
                         <span className="text-muted"> · gabarito {q.gabarito}</span>
+                        {tempos[q.numero] != null && <span className="text-muted"> · {formatarSegundos(tempos[q.numero])}</span>}
                       </span>
                       <span aria-hidden="true" className="text-muted transition-transform group-open:rotate-180">⌄</span>
                     </summary>

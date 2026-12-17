@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LogoMark } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Botao } from "@/components/ui";
@@ -21,25 +21,28 @@ function formatarTempo(seg: number) {
 export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: QuestaoProva[] }) {
   const router = useRouter();
   const total = questoes.length;
-  const duracao = simulado.duracaoMin * 60;
+
+  // Blocos de matérias na ordem da prova, para o menu de navegação.
+  const materias = useMemo(() => {
+    const lista: { nome: string; inicio: number; fim: number }[] = [];
+    questoes.forEach((qq, i) => {
+      const ultima = lista[lista.length - 1];
+      if (ultima && ultima.nome === qq.materia) ultima.fim = i;
+      else lista.push({ nome: qq.materia, inicio: i, fim: i });
+    });
+    return lista;
+  }, [questoes]);
 
   const [tentativa, setTentativa] = useState<Tentativa | null>(null);
   const [atual, setAtual] = useState(0);
   const [agora, setAgora] = useState<number | null>(null);
   const dialogo = useRef<HTMLDialogElement>(null);
   const enunciadoRef = useRef<HTMLHeadingElement>(null);
+  const navMaterias = useRef<HTMLUListElement>(null);
+  // Cronometragem por questão: soma o tempo da questão na tela enquanto a aba está visível.
+  const questaoNaTela = useRef(questoes[0].numero);
+  const ultimoRegistro = useRef<number | null>(null);
 
-  // Carrega (ou começa) a tentativa salva no navegador.
-  useEffect(() => {
-    const salva = lerTentativa(simulado.id);
-    const t = salva && !salva.entregueEm ? salva : { inicio: Date.now(), respostas: {}, revisar: [] };
-    salvarTentativa(simulado.id, t);
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- estado só existe no navegador
-    setTentativa(t);
-    setAgora(Date.now());
-    const relogio = setInterval(() => setAgora(Date.now()), 1000);
-    return () => clearInterval(relogio);
-  }, [simulado.id]);
 
   const atualizar = useCallback(
     (fn: (t: Tentativa) => Tentativa) => {
@@ -53,22 +56,63 @@ export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: Qu
     [simulado.id],
   );
 
+  /** Soma à questão na tela o tempo desde o último registro (nada enquanto a aba está oculta). */
+  const registrarTempo = useCallback(() => {
+    const agoraMs = Date.now();
+    const desde = ultimoRegistro.current;
+    ultimoRegistro.current = document.hidden ? null : agoraMs;
+    if (desde == null || agoraMs <= desde) return;
+    const numero = questaoNaTela.current;
+    atualizar((t) => ({ ...t, tempos: { ...t.tempos, [numero]: (t.tempos?.[numero] ?? 0) + (agoraMs - desde) } }));
+  }, [atualizar]);
+
+  // Carrega (ou começa) a tentativa salva no navegador.
+  useEffect(() => {
+    const salva = lerTentativa(simulado.id);
+    const t = salva && !salva.entregueEm ? salva : { inicio: Date.now(), respostas: {}, revisar: [] };
+    salvarTentativa(simulado.id, t);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- estado só existe no navegador
+    setTentativa(t);
+    setAgora(Date.now());
+    ultimoRegistro.current = document.hidden ? null : Date.now();
+    const relogio = setInterval(() => {
+      registrarTempo();
+      setAgora(Date.now());
+    }, 1000);
+    const aoMudarVisibilidade = () => {
+      if (document.hidden) registrarTempo();
+      else ultimoRegistro.current = Date.now();
+    };
+    document.addEventListener("visibilitychange", aoMudarVisibilidade);
+    return () => {
+      clearInterval(relogio);
+      document.removeEventListener("visibilitychange", aoMudarVisibilidade);
+    };
+  }, [simulado.id, registrarTempo]);
+
   const entregar = useCallback(() => {
+    registrarTempo();
+    ultimoRegistro.current = null;
+    // Fecha o modal antes de sair: a página anterior fica guardada oculta e o diálogo aberto bloquearia cliques no resultado.
+    dialogo.current?.close();
     atualizar((t) => ({ ...t, entregueEm: Date.now() }));
     router.push(`/simulados/${simulado.id}/resultado`);
-  }, [atualizar, router, simulado.id]);
+  }, [atualizar, registrarTempo, router, simulado.id]);
 
-  const restante = tentativa && agora ? Math.max(0, Math.round(duracao - (agora - tentativa.inicio) / 1000)) : duracao;
+  // Cronômetro crescente: mede quanto o aluno levou no simulado inteiro.
+  const decorrido = tentativa && agora ? Math.max(0, Math.round(((tentativa.entregueEm ?? agora) - tentativa.inicio) / 1000)) : 0;
+  const passouDoTempo = decorrido > simulado.duracaoMin * 60;
 
-  // Tempo esgotado: entrega automática.
+  // Mantém a matéria atual visível no menu (ele rola na horizontal quando não cabe).
   useEffect(() => {
-    if (!tentativa || !agora || restante > 0 || tentativa.entregueEm) return;
-    const t = setTimeout(entregar, 0);
-    return () => clearTimeout(t);
-  }, [restante, tentativa, agora, entregar]);
+    navMaterias.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [atual]);
 
   function irPara(i: number) {
-    setAtual(Math.min(total - 1, Math.max(0, i)));
+    const destino = Math.min(total - 1, Math.max(0, i));
+    registrarTempo();
+    questaoNaTela.current = questoes[destino].numero;
+    setAtual(destino);
     enunciadoRef.current?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -79,7 +123,7 @@ export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: Qu
   const marcada = respostas[q.numero];
   const emRevisao = revisar.includes(q.numero);
   const respondidas = Object.keys(respostas).length;
-  const pouco = restante < 15 * 60;
+  const materiaAtual = materias.find((m) => atual >= m.inicio && atual <= m.fim);
 
   function responder(letra: Letra) {
     atualizar((t) => {
@@ -107,16 +151,41 @@ export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: Qu
           </Link>
           <div className="flex items-center gap-2.5">
             <span
-              className={`rounded-lg border px-3.5 py-2.5 font-mono text-[15px] text-warn ${pouco ? "border-warn-fill bg-warn-soft" : "border-warn-fill"}`}
-              aria-label={`Tempo restante: ${formatarTempo(restante)}`}
+              className={`flex items-center gap-2 rounded-lg border px-3.5 py-2.5 font-mono text-[15px] ${passouDoTempo ? "border-warn-fill text-warn" : "border-line text-fg"}`}
+              aria-label={`Tempo de prova: ${formatarTempo(decorrido)}`}
+              title={`Tempo da prova oficial: ${simulado.duracaoMin / 60}h`}
               role="timer"
             >
-              {formatarTempo(restante)}
+              <span aria-hidden="true" className="text-[13px] text-muted">⏱</span>
+              {formatarTempo(decorrido)}
             </span>
             <ThemeToggle />
             <Botao onClick={() => dialogo.current?.showModal()}>Entregar</Botao>
           </div>
         </div>
+        <nav aria-label="Matérias da prova" className="border-t border-line">
+          <ul ref={navMaterias} className="mx-auto flex w-full max-w-[1120px] gap-1.5 overflow-x-auto px-6 py-2.5">
+            {materias.map((m) => {
+              const cur = m === materiaAtual;
+              const feitas = questoes.slice(m.inicio, m.fim + 1).filter((qq) => respostas[qq.numero] != null).length;
+              return (
+                <li key={m.inicio} className="flex-none">
+                  <button
+                    type="button"
+                    onClick={() => irPara(m.inicio)}
+                    aria-current={cur ? "true" : undefined}
+                    className={`flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-[13px] whitespace-nowrap ${cur ? "border-accent bg-accent-soft text-fg" : "border-line text-muted hover:text-fg"}`}
+                  >
+                    {m.nome}
+                    <span className="font-mono text-xs text-muted">
+                      {feitas}/{m.fim - m.inicio + 1}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
         <div className="h-[3px] bg-line" aria-hidden="true">
           <div className="h-[3px] bg-accent transition-[width]" style={{ width: `${(respondidas / total) * 100}%` }} />
         </div>
@@ -199,8 +268,12 @@ export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: Qu
               {respondidas}/{total}
             </span>
           </div>
+          {materias.map((m) => (
+          <div key={m.inicio} className="flex flex-col gap-1.5">
+          <span className="text-xs text-muted">{m.nome}</span>
           <div className="grid grid-cols-6 gap-1.5">
-            {questoes.map((qq, i) => {
+            {questoes.slice(m.inicio, m.fim + 1).map((qq, j) => {
+              const i = m.inicio + j;
               const feita = respostas[qq.numero] != null;
               const rev = revisar.includes(qq.numero);
               const cur = i === atual;
@@ -219,6 +292,8 @@ export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: Qu
               );
             })}
           </div>
+          </div>
+          ))}
           <div className="flex flex-wrap gap-3.5 font-mono text-xs text-muted">
             <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[3px] bg-accent" />respondida</span>
             <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[3px] border border-fg" />atual</span>
