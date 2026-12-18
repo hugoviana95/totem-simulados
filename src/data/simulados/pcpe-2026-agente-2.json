@@ -1,0 +1,3777 @@
+{
+  "formato": "totem-simulado@2",
+  "dicionario": {
+    "dificuldade": {
+      "facil": "fácil",
+      "media": "média",
+      "dificil": "difícil",
+      "_obs": "estimativa do autor; recalibrar pelo % de acerto real dos alunos"
+    },
+    "habilidade": {
+      "conhecimento": "lembrar texto legal ou conceito",
+      "compreensao": "entender sentido, texto ou conceito",
+      "aplicacao": "aplicar regra a caso ou cálculo",
+      "analise": "comparar, deduzir, reescrever"
+    },
+    "formato": {
+      "assertiva_unica": "uma opção correta entre afirmações diretas",
+      "julgamento_itens": "julgar itens I, II, III... e escolher a combinação"
+    },
+    "contexto": {
+      "texto_base": "depende de texto de leitura",
+      "situacao_hipotetica": "caso prático ou situação hipotética",
+      "sem_contexto": "pergunta direta"
+    },
+    "assunto.id": "sigla da disciplina + número do item no conteúdo programático do edital (ex.: DPE-5 = Direito Penal, item 5)"
+  },
+  "simulado": {
+    "id": "pcpe-2026-agente-2",
+    "concurso": "Polícia Civil de Pernambuco",
+    "concursoCurto": "PC PE",
+    "cargo": "Agente de Polícia",
+    "banca": "Cebraspe",
+    "titulo": "Simulado 2",
+    "edital": "Edital nº 1 – PCPE, de 2 de outubro de 2026 (atualizado até o Edital nº 3, de 9/11/2026)",
+    "duracaoMin": 240,
+    "observacaoDuracao": "Na prova real, as 4 horas incluem a redação (P3). Para treinar só a objetiva, use cerca de 3 horas.",
+    "formato": "Múltipla escolha, 5 opções (A a E), uma correta; 1 ponto por acerto, sem desconto por erro.",
+    "notaMinima": "Eliminado quem fizer menos de 30 dos 60 pontos nas objetivas (subitem 8.11.4 do edital).",
+    "provas": [
+      {
+        "codigo": "P1",
+        "nome": "Noções de Direito",
+        "questoes": 20
+      },
+      {
+        "codigo": "P2",
+        "nome": "Conhecimentos Específicos",
+        "questoes": 40
+      }
+    ],
+    "materias": [
+      {
+        "id": "legislacao-estadual",
+        "nome": "Legislação Estadual",
+        "questoes": 4
+      },
+      {
+        "id": "direito-constitucional",
+        "nome": "Direito Constitucional",
+        "questoes": 3
+      },
+      {
+        "id": "direito-administrativo",
+        "nome": "Direito Administrativo",
+        "questoes": 3
+      },
+      {
+        "id": "direito-penal",
+        "nome": "Direito Penal",
+        "questoes": 5
+      },
+      {
+        "id": "direito-processual-penal",
+        "nome": "Direito Processual Penal",
+        "questoes": 5
+      },
+      {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa",
+        "questoes": 12
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "questoes": 6
+      },
+      {
+        "id": "raciocinio-logico",
+        "nome": "Raciocínio Lógico",
+        "questoes": 7
+      },
+      {
+        "id": "contabilidade-geral",
+        "nome": "Contabilidade Geral",
+        "questoes": 8
+      },
+      {
+        "id": "estatistica",
+        "nome": "Estatística",
+        "questoes": 7
+      }
+    ],
+    "status": "pago",
+    "versao": "2026-12-18",
+    "concursoId": "pcpe-2026",
+    "orgao": "Polícia Civil de Pernambuco",
+    "cargoId": "agente-de-policia",
+    "bancaId": "cebraspe",
+    "ano": 2026
+  },
+  "textosBase": [
+    {
+      "id": "pcpe-2026-agente-2-1A1-I",
+      "codigo": "1A1-I",
+      "titulo": "Texto 1A1-I",
+      "conteudo": "No Brasil, a maior parte dos homicídios não chega a ter seu autor identificado. Estimativas de organizações da sociedade civil indicam que, em muitos estados, menos da metade dos casos é esclarecida, isto é, alcança a fase em que há denúncia oferecida contra um suspeito. O número, por si só, já seria preocupante; torna-se alarmante quando se considera que cada crime sem resposta transmite à comunidade a mensagem de que matar pode não ter consequência.\n\nA baixa taxa de esclarecimento não decorre de uma única causa. Faltam peritos e investigadores em quantidade compatível com a demanda, os locais de crime frequentemente são alterados antes da chegada da equipe técnica e as testemunhas, temendo represálias, preferem silenciar. Soma-se a isso a dificuldade de integrar bancos de dados que, embora existam, raramente conversam entre si.\n\nExperiências bem-sucedidas mostram, contudo, que o quadro pode ser revertido. Onde se criaram delegacias especializadas, com equipes dedicadas exclusivamente aos crimes contra a vida, os índices de elucidação cresceram de forma consistente. O segredo não está em fórmulas mágicas, mas em rotinas: preservar o local, ouvir as testemunhas logo nas primeiras horas, priorizar a coleta de vestígios e acompanhar cada inquérito até sua conclusão.\n\nInvestir na investigação, portanto, não é luxo nem gasto supérfluo. É condição para que a punição deixe de ser exceção e para que a prevenção, que depende da certeza da resposta estatal, possa de fato funcionar. Afinal, mais do que a severidade das penas, é a probabilidade de ser descoberto que inibe quem pensa em delinquir.",
+      "fonte": "Texto elaborado para este simulado."
+    }
+  ],
+  "questoes": [
+    {
+      "id": "pcpe-2026-agente-2-q01",
+      "numero": 1,
+      "prova": "P1",
+      "disciplina": {
+        "id": "legislacao-estadual",
+        "nome": "Legislação Estadual"
+      },
+      "assunto": {
+        "id": "LE-1",
+        "itemEdital": "1",
+        "nome": "Constituição do Estado de Pernambuco (artigos 101 a 105-B)"
+      },
+      "topico": "Órgão de identificação civil e criminal: escolha do dirigente",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CE-PE, art. 103, caput e § 3º"
+      ],
+      "textoBase": null,
+      "enunciado": "De acordo com a Constituição do Estado de Pernambuco, o dirigente do órgão responsável pela identificação civil e criminal será",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "perito criminal ou médico-legista do último nível da carreira, escolhido em lista tríplice."
+        },
+        {
+          "letra": "B",
+          "texto": "obrigatoriamente delegado de polícia ocupante do último nível da carreira."
+        },
+        {
+          "letra": "C",
+          "texto": "eleito pelos servidores do próprio órgão, para mandato de dois anos."
+        },
+        {
+          "letra": "D",
+          "texto": "escolhido livremente pelo chefe do Poder Executivo entre policiais civis de nível superior."
+        },
+        {
+          "letra": "E",
+          "texto": "nomeado pelo secretário de defesa social após aprovação da Assembleia Legislativa."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "A CE-PE (art. 103, § 3º) prevê que o dirigente da identificação civil e criminal é de livre escolha do chefe do Poder Executivo, entre policiais civis de nível superior.",
+      "justificativas": {
+        "A": "INCORRETA. Médico-legista ou perito criminal dirige o órgão de perícias, não o de identificação; e não há lista tríplice.",
+        "B": "INCORRETA. A exigência de delegado do último nível vale para a direção da Polícia Civil (art. 103, caput), e não para o órgão de identificação.",
+        "C": "INCORRETA. Não há eleição nem mandato para esse cargo na CE-PE.",
+        "D": "CORRETA. Reproduz o art. 103, § 3º, da CE-PE.",
+        "E": "INCORRETA. A escolha é do chefe do Poder Executivo, sem aprovação legislativa."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q02",
+      "numero": 2,
+      "prova": "P1",
+      "disciplina": {
+        "id": "legislacao-estadual",
+        "nome": "Legislação Estadual"
+      },
+      "assunto": {
+        "id": "LE-2",
+        "itemEdital": "2",
+        "nome": "Lei nº 6.425/1972 (Estatuto do Policial Civil)"
+      },
+      "topico": "Suspensão preventiva, sindicância e Comissão Permanente de Disciplina",
+      "dificuldade": "dificil",
+      "habilidade": "conhecimento",
+      "formato": "julgamento_itens",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "Lei 6.425/1972, arts. 53, 55, 60 e 61"
+      ],
+      "textoBase": null,
+      "enunciado": "Com base na Lei estadual nº 6.425/1972 (Estatuto do Policial Civil de Pernambuco), julgue os itens a seguir.\n\nI A suspensão preventiva do policial civil pode ser ordenada por até trinta dias.\nII A suspensão preventiva admite prorrogação, desde que não ultrapasse noventa dias.\nIII A sindicância é conduzida por comissão de cinco delegados de polícia, designados pelo chefe de Polícia Civil.\nIV A Comissão Permanente de Disciplina é composta por três membros, designados pelo secretário responsável pela pasta.\n\nAssinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Apenas os itens I e III estão certos."
+        },
+        {
+          "letra": "B",
+          "texto": "Apenas os itens I, II e IV estão certos."
+        },
+        {
+          "letra": "C",
+          "texto": "Apenas os itens II e III estão certos."
+        },
+        {
+          "letra": "D",
+          "texto": "Apenas os itens III e IV estão certos."
+        },
+        {
+          "letra": "E",
+          "texto": "Todos os itens estão certos."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "Itens I, II e IV certos (arts. 53, 55 e 61). O item III está errado: a sindicância é feita por dois funcionários policiais (art. 60).",
+      "justificativas": {
+        "A": "INCORRETA. O item III está errado (art. 60) e os itens II e IV também estão certos.",
+        "B": "CORRETA. I: art. 53 (até 30 dias). II: art. 55 (prorrogação até 90 dias). IV: art. 61 (três membros designados pelo secretário). O item III contraria o art. 60.",
+        "C": "INCORRETA. O item III está errado: a sindicância é realizada por dois funcionários policiais (art. 60).",
+        "D": "INCORRETA. O item III está errado e o item I está certo.",
+        "E": "INCORRETA. O item III está errado: a lei não prevê comissão de cinco delegados para a sindicância."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q03",
+      "numero": 3,
+      "prova": "P1",
+      "disciplina": {
+        "id": "legislacao-estadual",
+        "nome": "Legislação Estadual"
+      },
+      "assunto": {
+        "id": "LE-3",
+        "itemEdital": "3",
+        "nome": "Lei nº 6.123/1968 (Estatuto do Servidor do Estado de Pernambuco)"
+      },
+      "topico": "Formas de provimento",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "Lei 6.123/1968, art. 10"
+      ],
+      "textoBase": null,
+      "enunciado": "Segundo a Lei estadual nº 6.123/1968, NÃO constitui forma de provimento de cargo público",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "a nomeação."
+        },
+        {
+          "letra": "B",
+          "texto": "a reintegração."
+        },
+        {
+          "letra": "C",
+          "texto": "a reversão."
+        },
+        {
+          "letra": "D",
+          "texto": "a recondução."
+        },
+        {
+          "letra": "E",
+          "texto": "o aproveitamento."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "O art. 10 da Lei 6.123/1968 lista nomeação, promoção, reintegração, aproveitamento, reversão e transferência. A recondução não está na lista (ela aparece na Lei federal 8.112/1990).",
+      "justificativas": {
+        "A": "INCORRETA. A nomeação é forma de provimento (art. 10).",
+        "B": "INCORRETA. A reintegração é forma de provimento (arts. 10 e 66).",
+        "C": "INCORRETA. A reversão é forma de provimento (arts. 10 e 73).",
+        "D": "CORRETA. A recondução não consta do rol do art. 10 da Lei 6.123/1968; é instituto da Lei 8.112/1990, de servidores federais.",
+        "E": "INCORRETA. O aproveitamento é forma de provimento (arts. 10 e 69)."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q04",
+      "numero": 4,
+      "prova": "P1",
+      "disciplina": {
+        "id": "legislacao-estadual",
+        "nome": "Legislação Estadual"
+      },
+      "assunto": {
+        "id": "LE-4",
+        "itemEdital": "4",
+        "nome": "Lei Complementar nº 137/2008"
+      },
+      "topico": "Quadros, classes e faixas da carreira",
+      "dificuldade": "dificil",
+      "habilidade": "conhecimento",
+      "formato": "julgamento_itens",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "LC 137/2008, arts. 7º e 9º"
+      ],
+      "textoBase": null,
+      "enunciado": "Acerca da organização dos cargos policiais civis na Lei Complementar estadual nº 137/2008, julgue os itens seguintes.\n\nI Os cargos de perito criminal e de médico-legista integram o mesmo quadro funcional.\nII O cargo de perito papiloscopista integra o mesmo quadro dos cargos de perito criminal e de médico-legista.\nIII A classe IV das carreiras é denominada Especial.\nIV Cada matriz de vencimentos se organiza em quatro classes e sete faixas.\n\nEstão certos apenas os itens",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I, III e IV."
+        },
+        {
+          "letra": "B",
+          "texto": "II e III."
+        },
+        {
+          "letra": "C",
+          "texto": "I e II."
+        },
+        {
+          "letra": "D",
+          "texto": "II, III e IV."
+        },
+        {
+          "letra": "E",
+          "texto": "I e IV."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "Perito criminal e médico-legista estão no mesmo quadro técnico-pericial; o perito papiloscopista está no quadro dos demais policiais civis, com agente e escrivão (art. 7º). A classe IV é Especial e cada matriz tem 4 classes (I a IV) e 7 faixas (a a g) (arts. 7º e 9º).",
+      "justificativas": {
+        "A": "CORRETA. I: art. 7º (perito criminal e médico-legista no mesmo quadro). III: art. 7º, § 1º. IV: art. 9º, parágrafo único.",
+        "B": "INCORRETA. O item II está errado e os itens I e IV estão certos.",
+        "C": "INCORRETA. O item II está errado: o perito papiloscopista integra o quadro de agentes, escrivães e demais cargos policiais civis (art. 7º).",
+        "D": "INCORRETA. O item II está errado e o item I está certo.",
+        "E": "INCORRETA. O item III também está certo: a classe IV é denominada Especial."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q05",
+      "numero": 5,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-constitucional",
+        "nome": "Direito Constitucional"
+      },
+      "assunto": {
+        "id": "DC-4.1",
+        "itemEdital": "4.1",
+        "nome": "Estado federal brasileiro, União, estados, Distrito Federal, municípios e territórios"
+      },
+      "topico": "Repartição de competências: polícias civis",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CF, arts. 21, XIV, 22, I, e 24, I e XVI"
+      ],
+      "textoBase": null,
+      "enunciado": "Quanto à repartição de competências na Constituição Federal de 1988, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Compete aos estados legislar sobre direito processual penal, observadas as normas gerais da União."
+        },
+        {
+          "letra": "B",
+          "texto": "Os municípios podem legislar concorrentemente com a União sobre direito penitenciário."
+        },
+        {
+          "letra": "C",
+          "texto": "Direito penitenciário é matéria de competência legislativa privativa da União."
+        },
+        {
+          "letra": "D",
+          "texto": "Compete aos estados organizar e manter a polícia civil do Distrito Federal."
+        },
+        {
+          "letra": "E",
+          "texto": "Compete à União, aos estados e ao Distrito Federal legislar concorrentemente sobre organização, garantias, direitos e deveres das polícias civis."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "Art. 24, XVI, da CF: competência concorrente sobre organização, garantias, direitos e deveres das polícias civis.",
+      "justificativas": {
+        "A": "INCORRETA. Direito processual é competência privativa da União (art. 22, I).",
+        "B": "INCORRETA. Municípios não figuram no art. 24; direito penitenciário é competência concorrente de União, estados e DF (art. 24, I).",
+        "C": "INCORRETA. Direito penitenciário é de competência concorrente (art. 24, I), e não privativa da União.",
+        "D": "INCORRETA. Cabe à União organizar e manter a polícia civil do DF (art. 21, XIV).",
+        "E": "CORRETA. Reproduz o art. 24, XVI, da CF."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q06",
+      "numero": 6,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-constitucional",
+        "nome": "Direito Constitucional"
+      },
+      "assunto": {
+        "id": "DC-9.1",
+        "itemEdital": "9.1",
+        "nome": "Ministério Público"
+      },
+      "topico": "Funções institucionais do Ministério Público",
+      "dificuldade": "facil",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CF, arts. 128 e 129"
+      ],
+      "textoBase": null,
+      "enunciado": "Constitui função institucional do Ministério Público, segundo a Constituição Federal de 1988,",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "exercer o controle externo da atividade policial, na forma da lei complementar."
+        },
+        {
+          "letra": "B",
+          "texto": "promover, privativamente, a ação penal privada."
+        },
+        {
+          "letra": "C",
+          "texto": "prestar consultoria jurídica às entidades públicas."
+        },
+        {
+          "letra": "D",
+          "texto": "exercer atividade político-partidária, nas hipóteses previstas em lei."
+        },
+        {
+          "letra": "E",
+          "texto": "nomear o procurador-geral de justiça a partir de lista sêxtupla formada pela carreira."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "Art. 129, VII, da CF.",
+      "justificativas": {
+        "A": "CORRETA. Reproduz o art. 129, VII, da CF.",
+        "B": "INCORRETA. O MP promove privativamente a ação penal pública (art. 129, I), não a privada.",
+        "C": "INCORRETA. É vedada ao MP a consultoria jurídica de entidades públicas (art. 129, IX).",
+        "D": "INCORRETA. A atividade político-partidária é vedada aos membros do MP (art. 128, § 5º, II, e).",
+        "E": "INCORRETA. O procurador-geral de justiça é nomeado pelo governador a partir de lista tríplice (art. 128, § 3º)."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q07",
+      "numero": 7,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-constitucional",
+        "nome": "Direito Constitucional"
+      },
+      "assunto": {
+        "id": "DC-1.1",
+        "itemEdital": "1.1",
+        "nome": "Princípios fundamentais"
+      },
+      "topico": "Objetivos fundamentais da República",
+      "dificuldade": "facil",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CF, arts. 1º, 3º e 4º"
+      ],
+      "textoBase": null,
+      "enunciado": "Entre os objetivos fundamentais da República Federativa do Brasil, previstos expressamente na Constituição Federal de 1988, inclui-se",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "a soberania."
+        },
+        {
+          "letra": "B",
+          "texto": "o pluralismo político."
+        },
+        {
+          "letra": "C",
+          "texto": "garantir o desenvolvimento nacional."
+        },
+        {
+          "letra": "D",
+          "texto": "a dignidade da pessoa humana."
+        },
+        {
+          "letra": "E",
+          "texto": "a independência nacional."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "Objetivos fundamentais estão no art. 3º (construir sociedade livre, justa e solidária; garantir o desenvolvimento nacional; erradicar a pobreza; promover o bem de todos).",
+      "justificativas": {
+        "A": "INCORRETA. Soberania é fundamento (art. 1º, I).",
+        "B": "INCORRETA. Pluralismo político é fundamento (art. 1º, V).",
+        "C": "CORRETA. Objetivo fundamental previsto no art. 3º, II.",
+        "D": "INCORRETA. Dignidade da pessoa humana é fundamento (art. 1º, III).",
+        "E": "INCORRETA. Independência nacional é princípio das relações internacionais (art. 4º, I)."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q08",
+      "numero": 8,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-administrativo",
+        "nome": "Direito Administrativo"
+      },
+      "assunto": {
+        "id": "DA-5.2",
+        "itemEdital": "5.2",
+        "nome": "Princípios expressos e implícitos da administração pública"
+      },
+      "topico": "Nepotismo (Súmula Vinculante 13)",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [
+        "Súmula Vinculante 13",
+        "CF, art. 37, caput"
+      ],
+      "textoBase": null,
+      "enunciado": "Determinado secretário de Estado nomeou seu sobrinho, que não é servidor efetivo, para exercer cargo em comissão de assessor técnico na própria secretaria. Considerando a jurisprudência do Supremo Tribunal Federal, essa nomeação",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "viola a Constituição Federal, pois o parentesco colateral de terceiro grau está abrangido pela Súmula Vinculante 13."
+        },
+        {
+          "letra": "B",
+          "texto": "é válida, pois a vedação ao nepotismo alcança apenas parentes em linha reta."
+        },
+        {
+          "letra": "C",
+          "texto": "é válida, pois cargos em comissão são de livre nomeação e exoneração."
+        },
+        {
+          "letra": "D",
+          "texto": "só seria inválida se houvesse designação recíproca entre autoridades (nepotismo cruzado)."
+        },
+        {
+          "letra": "E",
+          "texto": "é válida, pois se trata de cargo de natureza política, excluído da Súmula Vinculante 13."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "Sobrinho é parente colateral de 3º grau, abrangido pela SV 13. A exceção dos cargos políticos (ex.: secretário de Estado) não alcança cargo de assessor técnico.",
+      "justificativas": {
+        "A": "CORRETA. Sobrinho é colateral de 3º grau, hipótese expressa da SV 13.",
+        "B": "INCORRETA. A SV 13 alcança parentes em linha reta, colateral ou por afinidade até o 3º grau.",
+        "C": "INCORRETA. A livre nomeação não afasta os princípios da moralidade e da impessoalidade; a SV 13 se aplica justamente a cargos em comissão.",
+        "D": "INCORRETA. O nepotismo cruzado é apenas uma das formas vedadas; a nomeação direta também é.",
+        "E": "INCORRETA. Assessor técnico não é cargo político; a exceção vale para cargos como o de secretário de Estado."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q09",
+      "numero": 9,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-administrativo",
+        "nome": "Direito Administrativo"
+      },
+      "assunto": {
+        "id": "DA-6",
+        "itemEdital": "6",
+        "nome": "Responsabilidade civil do Estado"
+      },
+      "topico": "Morte de detento e tese da dupla garantia",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [
+        "CF, arts. 5º, XLIX, e 37, § 6º",
+        "STF, Temas 592 e 940"
+      ],
+      "textoBase": null,
+      "enunciado": "Um preso foi morto por outro detento dentro de estabelecimento prisional estadual, sem que a administração tivesse adotado as medidas de vigilância exigíveis. A família pretende ser indenizada. Com base na jurisprudência do STF, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A família deve ajuizar a ação diretamente contra o agente penitenciário de plantão."
+        },
+        {
+          "letra": "B",
+          "texto": "O Estado responde objetivamente, e a ação deve ser proposta contra ele, que poderá agir regressivamente contra o agente que tiver atuado com dolo ou culpa."
+        },
+        {
+          "letra": "C",
+          "texto": "A responsabilidade do Estado é subjetiva e depende de prova de culpa individualizada do servidor."
+        },
+        {
+          "letra": "D",
+          "texto": "O Estado só responde se a morte for causada por agente público, nunca por outro preso."
+        },
+        {
+          "letra": "E",
+          "texto": "O direito de regresso do Estado contra o agente independe de dolo ou culpa."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "Tema 592 do STF (responsabilidade pela morte de detento quando descumprido o dever de proteção do art. 5º, XLIX) e Tema 940 (dupla garantia: ação contra o Estado, regresso contra o agente com dolo ou culpa).",
+      "justificativas": {
+        "A": "INCORRETA. Pelo Tema 940, a ação deve ser ajuizada contra o Estado, não contra o agente.",
+        "B": "CORRETA. Conjuga os Temas 592 e 940 e o art. 37, § 6º, da CF.",
+        "C": "INCORRETA. A responsabilidade é objetiva (art. 37, § 6º); a culpa só importa no regresso.",
+        "D": "INCORRETA. O dever específico de proteção abrange agressões de outros presos (Tema 592).",
+        "E": "INCORRETA. O regresso exige dolo ou culpa do agente (art. 37, § 6º)."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q10",
+      "numero": 10,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-administrativo",
+        "nome": "Direito Administrativo"
+      },
+      "assunto": {
+        "id": "DA-9.4",
+        "itemEdital": "9.4",
+        "nome": "Improbidade administrativa"
+      },
+      "topico": "Improbidade após a Lei 14.230/2021",
+      "dificuldade": "dificil",
+      "habilidade": "conhecimento",
+      "formato": "julgamento_itens",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "Lei 8.429/1992, arts. 1º, 20 e 23",
+        "STF, ADIs 7042 e 7043"
+      ],
+      "textoBase": null,
+      "enunciado": "Considerando a Lei nº 8.429/1992, com as alterações da Lei nº 14.230/2021, e a jurisprudência do STF, julgue os itens a seguir.\n\nI Todas as modalidades de improbidade administrativa exigem conduta dolosa.\nII O Ministério Público tem legitimidade exclusiva para propor a ação de improbidade.\nIII A ação para aplicação das sanções prescreve em oito anos, contados da ocorrência do fato ou, nas infrações permanentes, do dia em que cessou a permanência.\nIV O afastamento cautelar do agente público, sem prejuízo da remuneração, pode ser determinado quando necessário à instrução processual.\n\nAssinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Apenas os itens I e II estão certos."
+        },
+        {
+          "letra": "B",
+          "texto": "Apenas os itens II e III estão certos."
+        },
+        {
+          "letra": "C",
+          "texto": "Apenas os itens I, III e IV estão certos."
+        },
+        {
+          "letra": "D",
+          "texto": "Apenas os itens II e IV estão certos."
+        },
+        {
+          "letra": "E",
+          "texto": "Todos os itens estão certos."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "I: art. 1º, §§ 1º a 3º. III: art. 23. IV: art. 20, § 1º. O item II está errado: no julgamento das ADIs 7042 e 7043, o STF manteve a legitimidade concorrente da pessoa jurídica interessada.",
+      "justificativas": {
+        "A": "INCORRETA. O item II está errado (ADIs 7042 e 7043) e os itens III e IV estão certos.",
+        "B": "INCORRETA. O item II está errado.",
+        "C": "CORRETA. Itens I (art. 1º), III (art. 23) e IV (art. 20, § 1º) certos; o II contraria as ADIs 7042 e 7043.",
+        "D": "INCORRETA. O item II está errado e o item I está certo.",
+        "E": "INCORRETA. O item II está errado: a pessoa jurídica lesada também pode propor a ação."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q11",
+      "numero": 11,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-penal",
+        "nome": "Direito Penal"
+      },
+      "assunto": {
+        "id": "DPE-1",
+        "itemEdital": "1",
+        "nome": "Princípios básicos"
+      },
+      "topico": "Princípio da insignificância",
+      "dificuldade": "media",
+      "habilidade": "compreensao",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "STJ, Súmulas 589 e 599",
+        "STF, HC 84.412"
+      ],
+      "textoBase": null,
+      "enunciado": "Acerca do princípio da insignificância, assinale a opção correta à luz da jurisprudência dos tribunais superiores.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Segundo o STJ, aplica-se aos crimes contra a administração pública, desde que o prejuízo seja inferior a um salário mínimo."
+        },
+        {
+          "letra": "B",
+          "texto": "Seu reconhecimento afasta a tipicidade material da conduta."
+        },
+        {
+          "letra": "C",
+          "texto": "É aplicável às infrações praticadas contra a mulher no âmbito das relações domésticas, se a lesão for leve."
+        },
+        {
+          "letra": "D",
+          "texto": "Aplica-se ao roubo quando o bem subtraído for de pequeno valor."
+        },
+        {
+          "letra": "E",
+          "texto": "Seu reconhecimento afasta a culpabilidade, mas mantém a tipicidade."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "O princípio exclui a tipicidade material (STF: mínima ofensividade, nenhuma periculosidade social, reduzidíssimo grau de reprovabilidade e inexpressividade da lesão).",
+      "justificativas": {
+        "A": "INCORRETA. Súmula 599 do STJ: o princípio é inaplicável aos crimes contra a administração pública.",
+        "B": "CORRETA. É a consequência reconhecida pela jurisprudência: a conduta é atípica materialmente.",
+        "C": "INCORRETA. Súmula 589 do STJ: inaplicável aos crimes ou contravenções contra a mulher no âmbito doméstico.",
+        "D": "INCORRETA. Violência ou grave ameaça afastam a insignificância.",
+        "E": "INCORRETA. Atua sobre a tipicidade (material), não sobre a culpabilidade."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q12",
+      "numero": 12,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-penal",
+        "nome": "Direito Penal"
+      },
+      "assunto": {
+        "id": "DPE-4",
+        "itemEdital": "4",
+        "nome": "Crimes contra a pessoa"
+      },
+      "topico": "Feminicídio como crime autônomo",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CP, art. 121-A",
+        "Lei 8.072/1990, art. 1º"
+      ],
+      "textoBase": null,
+      "enunciado": "Após a Lei nº 14.994/2024, o feminicídio",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "continua sendo qualificadora do homicídio, com pena de reclusão de 12 a 30 anos."
+        },
+        {
+          "letra": "B",
+          "texto": "passou a ser crime autônomo, mas deixou de constar do rol de crimes hediondos."
+        },
+        {
+          "letra": "C",
+          "texto": "passou a ser crime autônomo, com pena de reclusão de 20 a 40 anos, e é considerado hediondo."
+        },
+        {
+          "letra": "D",
+          "texto": "só se configura quando o crime envolve violência doméstica e familiar."
+        },
+        {
+          "letra": "E",
+          "texto": "é punido com detenção quando praticado sem violência física prévia."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "A Lei 14.994/2024 criou o art. 121-A do CP (feminicídio), com pena de 20 a 40 anos, e o incluiu na Lei 8.072/1990.",
+      "justificativas": {
+        "A": "INCORRETA. A qualificadora (antigo art. 121, § 2º, VI) foi substituída pelo tipo autônomo do art. 121-A.",
+        "B": "INCORRETA. O feminicídio é hediondo (art. 1º, I-B, da Lei 8.072/1990).",
+        "C": "CORRETA. Art. 121-A do CP e art. 1º da Lei 8.072/1990, com redação da Lei 14.994/2024.",
+        "D": "INCORRETA. Também há razões da condição de sexo feminino no menosprezo ou na discriminação à condição de mulher (art. 121-A, § 1º, II).",
+        "E": "INCORRETA. A pena é de reclusão, sem a distinção indicada."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q13",
+      "numero": 13,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-penal",
+        "nome": "Direito Penal"
+      },
+      "assunto": {
+        "id": "DPE-10",
+        "itemEdital": "10",
+        "nome": "Crimes de abuso de autoridade (Lei nº 13.869/2019)"
+      },
+      "topico": "Abuso de autoridade: antecipar atribuição de culpa",
+      "dificuldade": "dificil",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [
+        "Lei 13.869/2019, arts. 1º, 3º, 4º e 38"
+      ],
+      "textoBase": null,
+      "enunciado": "O responsável por uma investigação publicou em rede social, antes de concluídas as apurações e de formalizada a acusação, mensagem atribuindo a determinado investigado a culpa pelo crime. Considerando a Lei nº 13.869/2019, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A conduta é atípica, pois a liberdade de expressão do agente público prevalece durante a investigação."
+        },
+        {
+          "letra": "B",
+          "texto": "A condenação acarreta automaticamente a perda do cargo, ainda que o réu seja primário."
+        },
+        {
+          "letra": "C",
+          "texto": "A ação penal pelo crime de abuso de autoridade é pública condicionada à representação do ofendido."
+        },
+        {
+          "letra": "D",
+          "texto": "A conduta pode configurar crime de abuso de autoridade, desde que praticada com a finalidade específica prevista na lei, e a ação penal é pública incondicionada."
+        },
+        {
+          "letra": "E",
+          "texto": "A mera divergência na avaliação de fatos e provas, por si só, configura abuso de autoridade."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "Art. 38 tipifica a conduta; art. 1º, § 1º, exige finalidade específica (prejudicar outrem, beneficiar a si ou a terceiro, ou mero capricho ou satisfação pessoal); art. 3º: ação pública incondicionada.",
+      "justificativas": {
+        "A": "INCORRETA. A conduta está tipificada no art. 38 da Lei 13.869/2019.",
+        "B": "INCORRETA. A perda do cargo depende de reincidência e deve ser declarada motivadamente na sentença (art. 4º, parágrafo único).",
+        "C": "INCORRETA. A ação é pública incondicionada (art. 3º), admitida a ação privada subsidiária.",
+        "D": "CORRETA. Arts. 1º, § 1º, 3º e 38 da Lei 13.869/2019.",
+        "E": "INCORRETA. O art. 1º, § 2º, diz o contrário: a divergência na interpretação de lei ou na avaliação de fatos e provas não configura abuso."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q14",
+      "numero": 14,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-penal",
+        "nome": "Direito Penal"
+      },
+      "assunto": {
+        "id": "DPE-19",
+        "itemEdital": "19",
+        "nome": "Estatuto do Desarmamento (Lei nº 10.826/2003)"
+      },
+      "topico": "Posse irregular de arma de uso permitido",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [
+        "Lei 10.826/2003, arts. 12 a 16"
+      ],
+      "textoBase": null,
+      "enunciado": "Em cumprimento de mandado de busca, policiais encontraram, no interior de uma loja, guardado em uma gaveta do balcão, um revólver de calibre permitido, sem registro, pertencente ao proprietário e responsável legal pelo estabelecimento. Nessa situação, a conduta do comerciante se amolda, em tese, ao crime de",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "porte ilegal de arma de fogo de uso permitido."
+        },
+        {
+          "letra": "B",
+          "texto": "posse irregular de arma de fogo de uso permitido."
+        },
+        {
+          "letra": "C",
+          "texto": "posse ou porte ilegal de arma de fogo de uso restrito."
+        },
+        {
+          "letra": "D",
+          "texto": "disparo de arma de fogo."
+        },
+        {
+          "letra": "E",
+          "texto": "omissão de cautela."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "Art. 12 do Estatuto do Desarmamento: possuir arma de uso permitido em desacordo com a lei no local de trabalho, desde que seja o titular ou o responsável legal do estabelecimento.",
+      "justificativas": {
+        "A": "INCORRETA. O porte (art. 14) pressupõe a arma fora da residência ou do local de trabalho do titular.",
+        "B": "CORRETA. Hipótese literal do art. 12 da Lei 10.826/2003.",
+        "C": "INCORRETA. O revólver é de calibre permitido, o que afasta o art. 16.",
+        "D": "INCORRETA. Não houve disparo (art. 15).",
+        "E": "INCORRETA. A omissão de cautela (art. 13) pune deixar menor ou deficiente se apoderar da arma."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q15",
+      "numero": 15,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-penal",
+        "nome": "Direito Penal"
+      },
+      "assunto": {
+        "id": "DPE-12",
+        "itemEdital": "12",
+        "nome": "Estatuto da Criança e do Adolescente (Lei nº 8.069/1990)"
+      },
+      "topico": "ECA: internação provisória e medida de internação",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "ECA, arts. 108 e 121"
+      ],
+      "textoBase": null,
+      "enunciado": "De acordo com o Estatuto da Criança e do Adolescente, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A liberação será compulsória quando o adolescente completar dezoito anos."
+        },
+        {
+          "letra": "B",
+          "texto": "A internação provisória pode durar até noventa dias, prorrogáveis por igual período."
+        },
+        {
+          "letra": "C",
+          "texto": "A medida de internação não pode exceder cinco anos."
+        },
+        {
+          "letra": "D",
+          "texto": "A manutenção da internação deve ser reavaliada, no máximo, a cada doze meses."
+        },
+        {
+          "letra": "E",
+          "texto": "A internação antes da sentença pode ser determinada pelo prazo máximo de quarenta e cinco dias."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "Art. 108 do ECA.",
+      "justificativas": {
+        "A": "INCORRETA. A liberação compulsória ocorre aos 21 anos (art. 121, § 5º).",
+        "B": "INCORRETA. O prazo máximo é de 45 dias, sem prorrogação (arts. 108 e 183).",
+        "C": "INCORRETA. O limite é de três anos (art. 121, § 3º).",
+        "D": "INCORRETA. A reavaliação ocorre, no máximo, a cada seis meses (art. 121, § 2º).",
+        "E": "CORRETA. Reproduz o art. 108 do ECA."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q16",
+      "numero": 16,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-processual-penal",
+        "nome": "Direito Processual Penal"
+      },
+      "assunto": {
+        "id": "DPP-2",
+        "itemEdital": "2",
+        "nome": "Inquérito policial"
+      },
+      "topico": "Instauração do inquérito policial",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CPP, art. 5º"
+      ],
+      "textoBase": null,
+      "enunciado": "Acerca da instauração do inquérito policial, assinale a opção correta conforme o Código de Processo Penal.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Nos crimes de ação privada, a autoridade policial somente poderá proceder a inquérito a requerimento de quem tenha qualidade para intentá-la."
+        },
+        {
+          "letra": "B",
+          "texto": "Nos crimes de ação pública condicionada, o inquérito pode ser instaurado de ofício, colhendo-se a representação até o relatório final."
+        },
+        {
+          "letra": "C",
+          "texto": "Do despacho que indeferir o requerimento de abertura de inquérito caberá recurso ao juiz competente."
+        },
+        {
+          "letra": "D",
+          "texto": "Apenas a vítima pode comunicar à autoridade policial a ocorrência de infração penal de ação pública."
+        },
+        {
+          "letra": "E",
+          "texto": "O inquérito policial é indispensável ao oferecimento da denúncia."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "Art. 5º, § 5º, do CPP.",
+      "justificativas": {
+        "A": "CORRETA. Reproduz o art. 5º, § 5º, do CPP.",
+        "B": "INCORRETA. Sem representação, o inquérito não pode ser iniciado (art. 5º, § 4º).",
+        "C": "INCORRETA. O recurso é dirigido ao chefe de Polícia (art. 5º, § 2º).",
+        "D": "INCORRETA. Qualquer pessoa do povo pode comunicar a infração (art. 5º, § 3º).",
+        "E": "INCORRETA. O inquérito é dispensável quando houver elementos suficientes (arts. 12, 27 e 39, § 5º)."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q17",
+      "numero": 17,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-processual-penal",
+        "nome": "Direito Processual Penal"
+      },
+      "assunto": {
+        "id": "DPP-4",
+        "itemEdital": "4",
+        "nome": "Prisão e liberdade provisória"
+      },
+      "topico": "Prisão preventiva: revisão periódica",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CPP, arts. 311, 313 e 316"
+      ],
+      "textoBase": null,
+      "enunciado": "Com relação à prisão preventiva, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Na fase de investigação, o juiz pode decretá-la de ofício."
+        },
+        {
+          "letra": "B",
+          "texto": "É cabível em crimes culposos punidos com pena máxima superior a quatro anos."
+        },
+        {
+          "letra": "C",
+          "texto": "Segundo o STF, o simples decurso do prazo de revisão acarreta a revogação automática da prisão."
+        },
+        {
+          "letra": "D",
+          "texto": "A necessidade de manutenção deve ser revista a cada cento e oitenta dias."
+        },
+        {
+          "letra": "E",
+          "texto": "O órgão que a decretou deve revisar a necessidade de sua manutenção a cada noventa dias, mediante decisão fundamentada, de ofício."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "Art. 316, parágrafo único, do CPP (Lei 13.964/2019).",
+      "justificativas": {
+        "A": "INCORRETA. Após a Lei 13.964/2019, a preventiva depende de requerimento ou representação (art. 311).",
+        "B": "INCORRETA. A hipótese do art. 313, I, refere-se a crimes dolosos.",
+        "C": "INCORRETA. O STF (SL 1.395) fixou que a inobservância do prazo não implica revogação automática; o juízo deve ser instado a reavaliar.",
+        "D": "INCORRETA. O prazo é de 90 dias.",
+        "E": "CORRETA. Reproduz o art. 316, parágrafo único."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q18",
+      "numero": 18,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-processual-penal",
+        "nome": "Direito Processual Penal"
+      },
+      "assunto": {
+        "id": "DPP-4",
+        "itemEdital": "4",
+        "nome": "Prisão e liberdade provisória"
+      },
+      "topico": "Fiança arbitrada pela autoridade policial",
+      "dificuldade": "facil",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [
+        "CPP, arts. 322 a 325 e 335"
+      ],
+      "textoBase": null,
+      "enunciado": "João foi preso em flagrante pela prática de furto simples (CP, art. 155, caput: reclusão de um a quatro anos, e multa). Nesse caso, segundo o CPP,",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "somente o juiz poderá conceder fiança."
+        },
+        {
+          "letra": "B",
+          "texto": "o crime é inafiançável, por ser punido com reclusão."
+        },
+        {
+          "letra": "C",
+          "texto": "a autoridade policial poderá conceder fiança, pois a pena máxima não é superior a quatro anos."
+        },
+        {
+          "letra": "D",
+          "texto": "a autoridade policial poderia conceder fiança mesmo se o furto fosse qualificado."
+        },
+        {
+          "letra": "E",
+          "texto": "recusada a fiança pela autoridade policial, o preso não pode requerê-la ao juiz."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "Art. 322 do CPP: a autoridade policial concede fiança quando a pena máxima não supera 4 anos.",
+      "justificativas": {
+        "A": "INCORRETA. A autoridade policial também pode conceder fiança nessa hipótese (art. 322).",
+        "B": "INCORRETA. Ser punido com reclusão não torna o crime inafiançável; as hipóteses estão nos arts. 323 e 324.",
+        "C": "CORRETA. Reproduz a regra do art. 322 do CPP.",
+        "D": "INCORRETA. O furto qualificado tem pena de 2 a 8 anos, acima do limite do art. 322.",
+        "E": "INCORRETA. O preso pode requerê-la ao juiz (art. 335)."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q19",
+      "numero": 19,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-processual-penal",
+        "nome": "Direito Processual Penal"
+      },
+      "assunto": {
+        "id": "DPP-3",
+        "itemEdital": "3",
+        "nome": "Prova"
+      },
+      "topico": "Busca pessoal e fundada suspeita",
+      "dificuldade": "media",
+      "habilidade": "compreensao",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CPP, arts. 244 e 249",
+        "CF, art. 5º, XI",
+        "STJ, RHC 158.580"
+      ],
+      "textoBase": null,
+      "enunciado": "No que se refere à busca pessoal, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Independe de mandado quando houver fundada suspeita, que, segundo o STJ, deve estar amparada em elementos objetivos e não em impressões subjetivas do agente."
+        },
+        {
+          "letra": "B",
+          "texto": "Depende sempre de mandado judicial."
+        },
+        {
+          "letra": "C",
+          "texto": "O nervosismo do abordado, por si só, autoriza a busca pessoal sem mandado."
+        },
+        {
+          "letra": "D",
+          "texto": "A busca em mulher deve ser feita por outra mulher, ainda que isso retarde ou prejudique a diligência."
+        },
+        {
+          "letra": "E",
+          "texto": "A busca domiciliar pode ser cumprida à noite, desde que haja mandado judicial."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "Art. 244 do CPP e jurisprudência do STJ (ex.: RHC 158.580).",
+      "justificativas": {
+        "A": "CORRETA. Art. 244 do CPP, com a exigência de justa causa objetiva fixada pelo STJ.",
+        "B": "INCORRETA. O art. 244 dispensa mandado na prisão, na fundada suspeita e na busca domiciliar.",
+        "C": "INCORRETA. O STJ rechaça buscas baseadas apenas em nervosismo ou 'atitude suspeita'.",
+        "D": "INCORRETA. A regra do art. 249 cede se importar retardamento ou prejuízo da diligência.",
+        "E": "INCORRETA. Por determinação judicial, a entrada se dá durante o dia (CF, art. 5º, XI)."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q20",
+      "numero": 20,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-processual-penal",
+        "nome": "Direito Processual Penal"
+      },
+      "assunto": {
+        "id": "DPP-8",
+        "itemEdital": "8",
+        "nome": "Investigação criminal (Lei nº 12.830/2013)"
+      },
+      "topico": "Avocação e redistribuição do inquérito",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "Lei 12.830/2013, art. 2º, § 4º"
+      ],
+      "textoBase": null,
+      "enunciado": "Segundo a Lei nº 12.830/2013, o inquérito policial em curso somente poderá ser avocado ou redistribuído",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "por superior hierárquico, mediante despacho fundamentado, por motivo de interesse público ou por inobservância de procedimentos regulamentares que prejudique a eficácia da investigação."
+        },
+        {
+          "letra": "B",
+          "texto": "pelo juiz das garantias, de ofício."
+        },
+        {
+          "letra": "C",
+          "texto": "pelo Ministério Público, quando discordar da linha investigativa."
+        },
+        {
+          "letra": "D",
+          "texto": "por superior hierárquico, independentemente de fundamentação, por se tratar de ato discricionário."
+        },
+        {
+          "letra": "E",
+          "texto": "pelo secretário de defesa social, a pedido do investigado."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "Art. 2º, § 4º, da Lei 12.830/2013.",
+      "justificativas": {
+        "A": "CORRETA. Reproduz o art. 2º, § 4º, da Lei 12.830/2013.",
+        "B": "INCORRETA. O juiz não avoca inquérito.",
+        "C": "INCORRETA. A lei atribui a avocação ao superior hierárquico, não ao MP.",
+        "D": "INCORRETA. Exige-se despacho fundamentado.",
+        "E": "INCORRETA. Não há essa previsão."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q21",
+      "numero": 21,
+      "prova": "P2",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-1",
+        "itemEdital": "1",
+        "nome": "Compreensão e interpretação de textos de gêneros variados"
+      },
+      "topico": "Compreensão: ideia central",
+      "dificuldade": "media",
+      "habilidade": "compreensao",
+      "formato": "assertiva_unica",
+      "contexto": "texto_base",
+      "referencias": [],
+      "textoBase": "pcpe-2026-agente-2-1A1-I",
+      "enunciado": "De acordo com as ideias do texto 1A1-I,",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "a maioria dos estados brasileiros esclarece mais da metade dos homicídios."
+        },
+        {
+          "letra": "B",
+          "texto": "a certeza de que o crime será descoberto inibe mais a delinquência do que a dureza das penas."
+        },
+        {
+          "letra": "C",
+          "texto": "a baixa taxa de esclarecimento deve-se exclusivamente à falta de peritos e investigadores."
+        },
+        {
+          "letra": "D",
+          "texto": "o endurecimento das penas é a principal solução para a impunidade nos homicídios."
+        },
+        {
+          "letra": "E",
+          "texto": "o país ainda não dispõe de bancos de dados úteis à investigação criminal."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "O último período afirma que 'mais do que a severidade das penas, é a probabilidade de ser descoberto que inibe quem pensa em delinquir'.",
+      "justificativas": {
+        "A": "INCORRETA. O texto diz que, em muitos estados, menos da metade dos casos é esclarecida.",
+        "B": "CORRETA. Paráfrase do último período do texto.",
+        "C": "INCORRETA. O 2º parágrafo afirma que a taxa 'não decorre de uma única causa'.",
+        "D": "INCORRETA. O texto defende investimento em investigação, não penas mais duras.",
+        "E": "INCORRETA. Os bancos de dados existem, mas 'raramente conversam entre si'."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q22",
+      "numero": 22,
+      "prova": "P2",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-2",
+        "itemEdital": "2",
+        "nome": "Reconhecimento de tipos e gêneros textuais"
+      },
+      "topico": "Tipologia textual",
+      "dificuldade": "facil",
+      "habilidade": "compreensao",
+      "formato": "assertiva_unica",
+      "contexto": "texto_base",
+      "referencias": [],
+      "textoBase": "pcpe-2026-agente-2-1A1-I",
+      "enunciado": "O texto 1A1-I classifica-se como predominantemente",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "dissertativo-argumentativo, pois defende um ponto de vista com base em argumentos."
+        },
+        {
+          "letra": "B",
+          "texto": "narrativo, pois relata a sequência de etapas de uma investigação."
+        },
+        {
+          "letra": "C",
+          "texto": "injuntivo, pois instrui o leitor sobre como preservar um local de crime."
+        },
+        {
+          "letra": "D",
+          "texto": "descritivo, pois caracteriza o ambiente de uma delegacia especializada."
+        },
+        {
+          "letra": "E",
+          "texto": "expositivo neutro, pois apresenta dados sem tomar posição."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "O texto sustenta a tese de que investir na investigação é condição para a punição e a prevenção.",
+      "justificativas": {
+        "A": "CORRETA. Há tese (investir na investigação) e argumentos (causas, experiências exitosas).",
+        "B": "INCORRETA. Não há enredo nem personagens; a enumeração de rotinas serve à argumentação.",
+        "C": "INCORRETA. A enumeração do 3º parágrafo é pontual e serve de argumento.",
+        "D": "INCORRETA. Não há descrição de ambiente.",
+        "E": "INCORRETA. O autor toma posição explícita ('não é luxo nem gasto supérfluo')."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q23",
+      "numero": 23,
+      "prova": "P2",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-4.1",
+        "itemEdital": "4.1",
+        "nome": "Referenciação, substituição, repetição, conectores e sequenciação textual"
+      },
+      "topico": "Referenciação: pronome demonstrativo",
+      "dificuldade": "media",
+      "habilidade": "analise",
+      "formato": "assertiva_unica",
+      "contexto": "texto_base",
+      "referencias": [],
+      "textoBase": "pcpe-2026-agente-2-1A1-I",
+      "enunciado": "No trecho 'Soma-se a isso a dificuldade de integrar bancos de dados' (segundo parágrafo), o pronome 'isso' retoma",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "o conjunto de fatores mencionados no período anterior."
+        },
+        {
+          "letra": "B",
+          "texto": "'a demanda'."
+        },
+        {
+          "letra": "C",
+          "texto": "'testemunhas'."
+        },
+        {
+          "letra": "D",
+          "texto": "'represálias'."
+        },
+        {
+          "letra": "E",
+          "texto": "'a chegada da equipe técnica'."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "'Isso' resume as causas enumeradas no período anterior (falta de pessoal, alteração do local, silêncio das testemunhas).",
+      "justificativas": {
+        "A": "CORRETA. O demonstrativo neutro tem valor resumitivo e retoma os fatores listados.",
+        "B": "INCORRETA. 'A demanda' é complemento de 'compatível', não o referente.",
+        "C": "INCORRETA. 'Testemunhas' é plural e é apenas um dos fatores.",
+        "D": "INCORRETA. 'Represálias' é apenas complemento de 'temendo'.",
+        "E": "INCORRETA. É apenas parte de um dos fatores."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q24",
+      "numero": 24,
+      "prova": "P2",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-4.1",
+        "itemEdital": "4.1",
+        "nome": "Referenciação, substituição, repetição, conectores e sequenciação textual"
+      },
+      "topico": "Conectores: valor adversativo",
+      "dificuldade": "facil",
+      "habilidade": "analise",
+      "formato": "assertiva_unica",
+      "contexto": "texto_base",
+      "referencias": [],
+      "textoBase": "pcpe-2026-agente-2-1A1-I",
+      "enunciado": "Sem prejuízo do sentido e da correção gramatical do texto, o conector 'contudo' (terceiro parágrafo) poderia ser substituído por",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "portanto."
+        },
+        {
+          "letra": "B",
+          "texto": "porque."
+        },
+        {
+          "letra": "C",
+          "texto": "ou seja."
+        },
+        {
+          "letra": "D",
+          "texto": "no entanto."
+        },
+        {
+          "letra": "E",
+          "texto": "assim."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "'Contudo' é adversativo; 'no entanto' tem o mesmo valor.",
+      "justificativas": {
+        "A": "INCORRETA. 'Portanto' é conclusivo.",
+        "B": "INCORRETA. 'Porque' é explicativo/causal.",
+        "C": "INCORRETA. 'Ou seja' é explicativo (reformulação).",
+        "D": "CORRETA. Conector adversativo equivalente.",
+        "E": "INCORRETA. 'Assim' é conclusivo."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q25",
+      "numero": 25,
+      "prova": "P2",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-5.4",
+        "itemEdital": "5.4",
+        "nome": "Emprego dos sinais de pontuação"
+      },
+      "topico": "Pontuação",
+      "dificuldade": "media",
+      "habilidade": "analise",
+      "formato": "assertiva_unica",
+      "contexto": "texto_base",
+      "referencias": [],
+      "textoBase": "pcpe-2026-agente-2-1A1-I",
+      "enunciado": "Assinale a opção correta a respeito da pontuação do texto 1A1-I.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A supressão da vírgula empregada logo após 'No Brasil' (primeiro parágrafo) prejudicaria a correção gramatical do texto."
+        },
+        {
+          "letra": "B",
+          "texto": "As vírgulas que isolam a expressão 'isto é' (primeiro parágrafo) poderiam ser suprimidas sem prejuízo gramatical."
+        },
+        {
+          "letra": "C",
+          "texto": "Os dois-pontos empregados no terceiro parágrafo introduzem uma enumeração que especifica o termo 'rotinas'."
+        },
+        {
+          "letra": "D",
+          "texto": "A vírgula após 'testemunhas' (segundo parágrafo) separa indevidamente o sujeito do verbo."
+        },
+        {
+          "letra": "E",
+          "texto": "O ponto e vírgula do primeiro parágrafo separa uma oração subordinada de sua oração principal."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "Após 'rotinas:' vem a enumeração das rotinas (preservar, ouvir, priorizar, acompanhar).",
+      "justificativas": {
+        "A": "INCORRETA. Adjunto adverbial curto anteposto admite vírgula facultativa.",
+        "B": "INCORRETA. Expressões explicativas como 'isto é' devem vir isoladas por vírgulas.",
+        "C": "CORRETA. Os dois-pontos anunciam a especificação das 'rotinas'.",
+        "D": "INCORRETA. As vírgulas isolam a oração intercalada 'temendo represálias'; não há separação indevida.",
+        "E": "INCORRETA. O ponto e vírgula separa orações coordenadas."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q26",
+      "numero": 26,
+      "prova": "P2",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-5.5",
+        "itemEdital": "5.5",
+        "nome": "Concordância verbal e nominal"
+      },
+      "topico": "Concordância verbal",
+      "dificuldade": "media",
+      "habilidade": "analise",
+      "formato": "assertiva_unica",
+      "contexto": "texto_base",
+      "referencias": [],
+      "textoBase": "pcpe-2026-agente-2-1A1-I",
+      "enunciado": "Assinale a opção correta quanto à concordância verbal no texto 1A1-I.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O sujeito de 'existam' é indeterminado."
+        },
+        {
+          "letra": "B",
+          "texto": "A forma 'Soma-se' deveria estar no plural, para concordar com 'bancos de dados'."
+        },
+        {
+          "letra": "C",
+          "texto": "A forma 'cresceram' concorda com 'equipes'."
+        },
+        {
+          "letra": "D",
+          "texto": "A forma 'Faltam' está no plural para concordar com o sujeito composto posposto 'peritos e investigadores'."
+        },
+        {
+          "letra": "E",
+          "texto": "A forma 'transmite' poderia ser flexionada no plural para concordar com 'resposta'."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "O sujeito de 'Faltam' é 'peritos e investigadores', posposto.",
+      "justificativas": {
+        "A": "INCORRETA. O sujeito de 'existam' é o pronome relativo 'que', referente a 'bancos de dados'.",
+        "B": "INCORRETA. O sujeito de 'Soma-se' é 'a dificuldade (...)', singular.",
+        "C": "INCORRETA. 'Cresceram' concorda com 'os índices de elucidação'.",
+        "D": "CORRETA. O verbo concorda com o sujeito posposto 'peritos e investigadores'.",
+        "E": "INCORRETA. O sujeito de 'transmite' é 'cada crime sem resposta', singular."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q27",
+      "numero": 27,
+      "prova": "P2",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-6.3",
+        "itemEdital": "6.3",
+        "nome": "Reorganização da estrutura de orações e de períodos do texto"
+      },
+      "topico": "Reescrita com manutenção de sentido",
+      "dificuldade": "dificil",
+      "habilidade": "analise",
+      "formato": "assertiva_unica",
+      "contexto": "texto_base",
+      "referencias": [],
+      "textoBase": "pcpe-2026-agente-2-1A1-I",
+      "enunciado": "Assinale a opção que apresenta reescrita gramaticalmente correta e que mantém o sentido original do período 'Onde se criaram delegacias especializadas, com equipes dedicadas exclusivamente aos crimes contra a vida, os índices de elucidação cresceram de forma consistente' (terceiro parágrafo).",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Onde se criou delegacias especializadas, com equipes dedicadas exclusivamente aos crimes contra a vida, os índices de elucidação cresceram de forma consistente."
+        },
+        {
+          "letra": "B",
+          "texto": "Aonde se criaram delegacias especializadas, com equipes dedicadas exclusivamente aos crimes contra a vida, os índices de elucidação cresceram de forma consistente."
+        },
+        {
+          "letra": "C",
+          "texto": "Embora se tenham criado delegacias especializadas, com equipes dedicadas exclusivamente aos crimes contra a vida, os índices de elucidação cresceram de forma consistente."
+        },
+        {
+          "letra": "D",
+          "texto": "Os índices de elucidação cresceram de forma consistente nos locais em que foram criadas delegacias especializadas, com equipes dedicadas exclusivamente aos crimes contra a vida."
+        },
+        {
+          "letra": "E",
+          "texto": "Os índices de elucidação cresceram de forma consistente, razão pela qual se criaram delegacias especializadas, com equipes dedicadas exclusivamente aos crimes contra a vida."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "A reescrita transforma a voz passiva sintética em analítica e mantém a circunstância de lugar.",
+      "justificativas": {
+        "A": "INCORRETA. Com 'se' apassivador, o verbo concorda com o sujeito plural: 'criaram'.",
+        "B": "INCORRETA. 'Aonde' indica movimento (ir a); o correto é 'onde'.",
+        "C": "INCORRETA. 'Embora' introduz concessão e altera o sentido.",
+        "D": "CORRETA. Mantém sentido e correção ('foram criadas' = 'se criaram').",
+        "E": "INCORRETA. Inverte a relação: a criação das delegacias passa a ser consequência."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q28",
+      "numero": 28,
+      "prova": "P2",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-6.1",
+        "itemEdital": "6.1",
+        "nome": "Significação das palavras"
+      },
+      "topico": "Significação das palavras",
+      "dificuldade": "facil",
+      "habilidade": "compreensao",
+      "formato": "assertiva_unica",
+      "contexto": "texto_base",
+      "referencias": [],
+      "textoBase": "pcpe-2026-agente-2-1A1-I",
+      "enunciado": "Mantendo-se o sentido do texto 1A1-I, a palavra",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "'elucidação' (terceiro parágrafo) poderia ser substituída por complicação."
+        },
+        {
+          "letra": "B",
+          "texto": "'inibe' (quarto parágrafo) poderia ser substituída por estimula."
+        },
+        {
+          "letra": "C",
+          "texto": "'represálias' (segundo parágrafo) poderia ser substituída por retaliações."
+        },
+        {
+          "letra": "D",
+          "texto": "'supérfluo' (quarto parágrafo) poderia ser substituída por indispensável."
+        },
+        {
+          "letra": "E",
+          "texto": "'consistente' (terceiro parágrafo) poderia ser substituída por esporádica."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "Represália = retaliação, vingança.",
+      "justificativas": {
+        "A": "INCORRETA. 'Elucidação' significa esclarecimento.",
+        "B": "INCORRETA. 'Estimula' é o oposto de 'inibe'.",
+        "C": "CORRETA. Sinônimos no contexto.",
+        "D": "INCORRETA. 'Supérfluo' significa desnecessário, o oposto de indispensável.",
+        "E": "INCORRETA. 'Consistente' indica algo firme e contínuo, o oposto de esporádico."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q29",
+      "numero": 29,
+      "prova": "P2",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-7.1",
+        "itemEdital": "7.1",
+        "nome": "Aspectos gerais da redação oficial"
+      },
+      "topico": "Atributos da redação oficial",
+      "dificuldade": "facil",
+      "habilidade": "compreensao",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "MRPR, 3ª ed., cap. II"
+      ],
+      "textoBase": null,
+      "enunciado": "Conforme o Manual de Redação da Presidência da República, a redação oficial",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "deve empregar jargões técnicos e burocráticos para conferir precisão ao texto."
+        },
+        {
+          "letra": "B",
+          "texto": "admite gírias quando o destinatário for jovem, para aproximar o Estado do cidadão."
+        },
+        {
+          "letra": "C",
+          "texto": "busca a concisão, ainda que isso exija suprimir informações essenciais."
+        },
+        {
+          "letra": "D",
+          "texto": "caracteriza-se pela impessoalidade, que decorre de princípio constitucional e implica a ausência de impressões individuais de quem comunica."
+        },
+        {
+          "letra": "E",
+          "texto": "dispensa a padronização quando há formalidade de linguagem."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "O MRPR liga a impessoalidade ao art. 37 da CF e exige ausência de impressões individuais.",
+      "justificativas": {
+        "A": "INCORRETA. O manual recomenda evitar jargões que comprometam a clareza.",
+        "B": "INCORRETA. Gírias são incompatíveis com a formalidade.",
+        "C": "INCORRETA. Concisão é eliminar excessos sem perder conteúdo essencial.",
+        "D": "CORRETA. Atributo descrito no MRPR (3ª ed.).",
+        "E": "INCORRETA. Formalidade e padronização são atributos complementares."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q30",
+      "numero": 30,
+      "prova": "P2",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-7.3",
+        "itemEdital": "7.3",
+        "nome": "Adequação da linguagem ao tipo de documento"
+      },
+      "topico": "Pronomes de tratamento: concordância",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [
+        "MRPR, 3ª ed., pronomes de tratamento"
+      ],
+      "textoBase": null,
+      "enunciado": "Ao redigir expediente dirigido ao governador do estado, um servidor deve observar que",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "os adjetivos referidos a Vossa Excelência concordam com o sexo da pessoa, como em 'Vossa Excelência está convencido', dirigido a um homem."
+        },
+        {
+          "letra": "B",
+          "texto": "os verbos referidos a Vossa Excelência vão para a segunda pessoa do plural, como em 'Vossa Excelência sabeis'."
+        },
+        {
+          "letra": "C",
+          "texto": "os possessivos referentes a Vossa Excelência são 'vosso' e 'vossa'."
+        },
+        {
+          "letra": "D",
+          "texto": "o pronome adequado é Vossa Senhoria."
+        },
+        {
+          "letra": "E",
+          "texto": "deve usar Sua Excelência ao se dirigir diretamente ao governador."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "Pronomes de tratamento levam verbos e possessivos à 3ª pessoa; adjetivos concordam com o sexo da pessoa.",
+      "justificativas": {
+        "A": "CORRETA. Regra de concordância do MRPR.",
+        "B": "INCORRETA. A concordância é na 3ª pessoa: 'Vossa Excelência sabe'.",
+        "C": "INCORRETA. Possessivos na 3ª pessoa: 'seu', 'sua'.",
+        "D": "INCORRETA. Governador recebe Vossa Excelência.",
+        "E": "INCORRETA. 'Vossa' é para quem se fala; 'Sua', para quem se fala sobre."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q31",
+      "numero": 31,
+      "prova": "P2",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-7.4",
+        "itemEdital": "7.4",
+        "nome": "Adequação do formato do texto ao gênero"
+      },
+      "topico": "Padrão ofício: local e data",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "MRPR, 3ª ed., local e data"
+      ],
+      "textoBase": null,
+      "enunciado": "Assinale a opção em que o local e a data de um expediente estão grafados de acordo com o Manual de Redação da Presidência da República.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Recife-PE, 1º de março de 2027."
+        },
+        {
+          "letra": "B",
+          "texto": "Recife, 01 de março de 2027."
+        },
+        {
+          "letra": "C",
+          "texto": "Recife, 1º de Março de 2027."
+        },
+        {
+          "letra": "D",
+          "texto": "Recife, 1 de março de 2027."
+        },
+        {
+          "letra": "E",
+          "texto": "Recife, 1º de março de 2027."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "Cidade sem sigla da UF, ordinal no 1º dia do mês, sem zero à esquerda, mês com inicial minúscula, ponto final.",
+      "justificativas": {
+        "A": "INCORRETA. Não se usa a sigla da UF após o nome da cidade.",
+        "B": "INCORRETA. Não se usa zero à esquerda.",
+        "C": "INCORRETA. O mês é escrito com inicial minúscula.",
+        "D": "INCORRETA. O primeiro dia do mês é grafado em ordinal (1º).",
+        "E": "CORRETA. Segue todas as regras do MRPR."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q32",
+      "numero": 32,
+      "prova": "P2",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-7.2",
+        "itemEdital": "7.2",
+        "nome": "Finalidade dos expedientes oficiais"
+      },
+      "topico": "Finalidade de expedientes: mensagem e exposição de motivos",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "MRPR, 3ª ed."
+      ],
+      "textoBase": null,
+      "enunciado": "Quanto à finalidade dos expedientes oficiais, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A exposição de motivos é dirigida pelo presidente da República aos ministros de Estado."
+        },
+        {
+          "letra": "B",
+          "texto": "O ofício destina-se exclusivamente a comunicações internas de um mesmo órgão."
+        },
+        {
+          "letra": "C",
+          "texto": "A mensagem é instrumento de comunicação entre chefes de Poderes, usada, por exemplo, para o chefe do Executivo encaminhar projeto de lei ao Legislativo."
+        },
+        {
+          "letra": "D",
+          "texto": "O correio eletrônico não pode ser considerado documento oficial."
+        },
+        {
+          "letra": "E",
+          "texto": "A mensagem é o expediente padrão para comunicações entre servidores do mesmo setor."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "Definição de mensagem no MRPR.",
+      "justificativas": {
+        "A": "INCORRETA. A exposição de motivos é dirigida ao presidente da República por ministro de Estado.",
+        "B": "INCORRETA. O ofício serve a comunicações entre órgãos e com particulares.",
+        "C": "CORRETA. Corresponde à finalidade da mensagem no MRPR.",
+        "D": "INCORRETA. O e-mail pode ser documento oficial (MRPR, 3ª ed.).",
+        "E": "INCORRETA. A mensagem é para comunicação entre chefes de Poderes."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q33",
+      "numero": 33,
+      "prova": "P2",
+      "disciplina": {
+        "id": "informatica",
+        "nome": "Informática"
+      },
+      "assunto": {
+        "id": "INF-1.2",
+        "itemEdital": "1.2",
+        "nome": "Trabalho com pastas e arquivos"
+      },
+      "topico": "Arrastar arquivos: mover ou copiar",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "No Windows, ao arrastar um arquivo com o botão esquerdo do mouse, sem pressionar nenhuma tecla, de uma pasta da unidade C: para um pen drive identificado como unidade E:, o sistema, por padrão,",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "move o arquivo."
+        },
+        {
+          "letra": "B",
+          "texto": "copia o arquivo."
+        },
+        {
+          "letra": "C",
+          "texto": "cria um atalho para o arquivo."
+        },
+        {
+          "letra": "D",
+          "texto": "exclui o arquivo da origem e o envia à Lixeira."
+        },
+        {
+          "letra": "E",
+          "texto": "solicita confirmação para compactar o arquivo."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "Entre unidades diferentes, arrastar copia; na mesma unidade, move. Ctrl força cópia, Shift força movimento, Alt cria atalho.",
+      "justificativas": {
+        "A": "INCORRETA. Mover é o padrão dentro da mesma unidade.",
+        "B": "CORRETA. Comportamento padrão entre unidades distintas.",
+        "C": "INCORRETA. O atalho é criado com Alt (ou Ctrl+Shift) ao arrastar.",
+        "D": "INCORRETA. Não há exclusão para a Lixeira.",
+        "E": "INCORRETA. Não há compactação automática."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q34",
+      "numero": 34,
+      "prova": "P2",
+      "disciplina": {
+        "id": "informatica",
+        "nome": "Informática"
+      },
+      "assunto": {
+        "id": "INF-2.2",
+        "itemEdital": "2.2",
+        "nome": "Planilha eletrônica Excel"
+      },
+      "topico": "Excel: PROCV",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Em uma planilha Excel, o intervalo A2:C100 contém, na coluna A, a matrícula; na B, o nome; e na C, a lotação de servidores. Para exibir em G2 a lotação do servidor cuja matrícula está em F2, com correspondência exata, a fórmula correta é",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "=PROCV(F2;A2:C100;2;FALSO)"
+        },
+        {
+          "letra": "B",
+          "texto": "=PROCV(F2;A2:C100;3;VERDADEIRO)"
+        },
+        {
+          "letra": "C",
+          "texto": "=PROCV(A2:C100;F2;3;FALSO)"
+        },
+        {
+          "letra": "D",
+          "texto": "=PROCV(F2;A2:C100;3;FALSO)"
+        },
+        {
+          "letra": "E",
+          "texto": "=PROCH(F2;A2:C100;3;FALSO)"
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "PROCV(valor procurado; matriz; nº da coluna; FALSO para correspondência exata). Lotação é a 3ª coluna.",
+      "justificativas": {
+        "A": "INCORRETA. A coluna 2 traria o nome.",
+        "B": "INCORRETA. VERDADEIRO faz correspondência aproximada.",
+        "C": "INCORRETA. A ordem dos argumentos está invertida.",
+        "D": "CORRETA. Fórmula correta.",
+        "E": "INCORRETA. PROCH busca em linhas, não em colunas."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q35",
+      "numero": 35,
+      "prova": "P2",
+      "disciplina": {
+        "id": "informatica",
+        "nome": "Informática"
+      },
+      "assunto": {
+        "id": "INF-2.1",
+        "itemEdital": "2.1",
+        "nome": "Processador de textos Word"
+      },
+      "topico": "Word: sumário automático",
+      "dificuldade": "facil",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "No Microsoft Word, para gerar um sumário automático atualizável, é necessário",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "inserir quebras de seção antes de cada capítulo."
+        },
+        {
+          "letra": "B",
+          "texto": "formatar os títulos do documento com os estilos de título (Título 1, Título 2 etc.) e inserir o sumário pela guia Referências."
+        },
+        {
+          "letra": "C",
+          "texto": "digitar os títulos no cabeçalho de cada página."
+        },
+        {
+          "letra": "D",
+          "texto": "usar o recurso de mala direta com uma lista de títulos."
+        },
+        {
+          "letra": "E",
+          "texto": "vincular o documento a uma planilha Excel com a lista de capítulos."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "O sumário automático lê os estilos de título; insere-se em Referências > Sumário.",
+      "justificativas": {
+        "A": "INCORRETA. Quebras de seção não alimentam o sumário.",
+        "B": "CORRETA. Procedimento correto.",
+        "C": "INCORRETA. O cabeçalho não é fonte do sumário.",
+        "D": "INCORRETA. Mala direta serve para documentos personalizados em série.",
+        "E": "INCORRETA. Não é necessário vínculo com Excel."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q36",
+      "numero": 36,
+      "prova": "P2",
+      "disciplina": {
+        "id": "informatica",
+        "nome": "Informática"
+      },
+      "assunto": {
+        "id": "INF-3.4",
+        "itemEdital": "3.4",
+        "nome": "Conceitos de segurança da informação"
+      },
+      "topico": "Criptografia assimétrica e assinatura digital",
+      "dificuldade": "dificil",
+      "habilidade": "compreensao",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Acerca de assinatura digital baseada em criptografia assimétrica, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O remetente assina o documento com a chave pública do destinatário."
+        },
+        {
+          "letra": "B",
+          "texto": "A assinatura digital garante a confidencialidade do conteúdo do documento."
+        },
+        {
+          "letra": "C",
+          "texto": "Na criptografia simétrica, cada usuário possui um par de chaves, uma pública e outra privada."
+        },
+        {
+          "letra": "D",
+          "texto": "A função hash usada na assinatura é reversível, permitindo reconstruir o documento a partir do resumo."
+        },
+        {
+          "letra": "E",
+          "texto": "O signatário usa sua chave privada para assinar, e qualquer pessoa pode verificar a assinatura com a chave pública dele, o que garante autenticidade, integridade e não repúdio."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "Assinatura: chave privada do signatário; verificação: chave pública dele.",
+      "justificativas": {
+        "A": "INCORRETA. Com a chave pública do destinatário se cifra para sigilo, não se assina.",
+        "B": "INCORRETA. A assinatura não cifra o conteúdo; não garante sigilo.",
+        "C": "INCORRETA. Par de chaves é característica da criptografia assimétrica.",
+        "D": "INCORRETA. Hash é função de mão única.",
+        "E": "CORRETA. Descreve corretamente o mecanismo e suas garantias."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q37",
+      "numero": 37,
+      "prova": "P2",
+      "disciplina": {
+        "id": "informatica",
+        "nome": "Informática"
+      },
+      "assunto": {
+        "id": "INF-3.4",
+        "itemEdital": "3.4",
+        "nome": "Conceitos de segurança da informação"
+      },
+      "topico": "Programas maliciosos e golpes: phishing",
+      "dificuldade": "facil",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Um servidor recebeu e-mail que imitava a identidade visual de seu banco e pedia que clicasse em um link para 'atualizar o cadastro', informando agência, conta e senha. Essa situação caracteriza",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "ransomware."
+        },
+        {
+          "letra": "B",
+          "texto": "worm."
+        },
+        {
+          "letra": "C",
+          "texto": "ataque de negação de serviço."
+        },
+        {
+          "letra": "D",
+          "texto": "phishing."
+        },
+        {
+          "letra": "E",
+          "texto": "backdoor."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "Phishing: mensagem falsa que se passa por instituição confiável para obter dados.",
+      "justificativas": {
+        "A": "INCORRETA. Ransomware cifra dados e exige resgate.",
+        "B": "INCORRETA. Worm se propaga sozinho pela rede.",
+        "C": "INCORRETA. Negação de serviço sobrecarrega um serviço para torná-lo indisponível.",
+        "D": "CORRETA. Descreve o golpe de phishing.",
+        "E": "INCORRETA. Backdoor é um acesso oculto ao sistema comprometido."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q38",
+      "numero": 38,
+      "prova": "P2",
+      "disciplina": {
+        "id": "informatica",
+        "nome": "Informática"
+      },
+      "assunto": {
+        "id": "INF-3.3",
+        "itemEdital": "3.3",
+        "nome": "Navegadores, sítios de busca e pesquisa na Internet"
+      },
+      "topico": "Navegação privada",
+      "dificuldade": "media",
+      "habilidade": "compreensao",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Ao utilizar o modo de navegação privada (anônima) de um navegador, o usuário",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "fica anônimo perante o provedor de acesso e a rede da instituição."
+        },
+        {
+          "letra": "B",
+          "texto": "faz com que o histórico e os cookies daquela sessão não fiquem guardados no computador após o fechamento da janela, embora o provedor e a rede ainda possam registrar os sites acessados."
+        },
+        {
+          "letra": "C",
+          "texto": "impede a instalação de programas maliciosos."
+        },
+        {
+          "letra": "D",
+          "texto": "tem os arquivos baixados apagados automaticamente ao fechar a janela."
+        },
+        {
+          "letra": "E",
+          "texto": "criptografa todo o tráfego entre o computador e os sites visitados."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "O modo privado só evita registros locais da sessão.",
+      "justificativas": {
+        "A": "INCORRETA. Provedor e rede continuam vendo o tráfego.",
+        "B": "CORRETA. Descreve corretamente o alcance do recurso.",
+        "C": "INCORRETA. Não oferece proteção contra malware.",
+        "D": "INCORRETA. Downloads permanecem salvos.",
+        "E": "INCORRETA. A criptografia depende do HTTPS do site, não do modo privado."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q39",
+      "numero": 39,
+      "prova": "P2",
+      "disciplina": {
+        "id": "raciocinio-logico",
+        "nome": "Raciocínio Lógico"
+      },
+      "assunto": {
+        "id": "RL-3.1",
+        "itemEdital": "3.1",
+        "nome": "Divisão proporcional"
+      },
+      "topico": "Divisão proporcional",
+      "dificuldade": "facil",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Uma gratificação de R$ 18.000 será dividida entre três equipes em partes diretamente proporcionais ao número de operações realizadas por cada uma: 2, 3 e 4. A maior parte corresponderá a",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "R$ 7.200."
+        },
+        {
+          "letra": "B",
+          "texto": "R$ 8.000."
+        },
+        {
+          "letra": "C",
+          "texto": "R$ 9.000."
+        },
+        {
+          "letra": "D",
+          "texto": "R$ 10.000."
+        },
+        {
+          "letra": "E",
+          "texto": "R$ 12.000."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "Constante: 18.000/(2+3+4) = 2.000. Maior parte: 4 × 2.000 = 8.000.",
+      "justificativas": {
+        "A": "INCORRETA. Seria 40% do total, sem base na proporção.",
+        "B": "CORRETA. 4 × 2.000 = 8.000.",
+        "C": "INCORRETA. Corresponde à metade do total.",
+        "D": "INCORRETA. Valor sem relação com a constante.",
+        "E": "INCORRETA. Corresponde a 2/3 do total."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q40",
+      "numero": 40,
+      "prova": "P2",
+      "disciplina": {
+        "id": "raciocinio-logico",
+        "nome": "Raciocínio Lógico"
+      },
+      "assunto": {
+        "id": "RL-7",
+        "itemEdital": "7",
+        "nome": "Princípios de contagem"
+      },
+      "topico": "Combinações com restrição",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Um grupo de 8 agentes, sendo 5 homens e 3 mulheres, deverá formar uma comissão de 3 pessoas com pelo menos uma mulher. O número de comissões possíveis é",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "26."
+        },
+        {
+          "letra": "B",
+          "texto": "30."
+        },
+        {
+          "letra": "C",
+          "texto": "36."
+        },
+        {
+          "letra": "D",
+          "texto": "40."
+        },
+        {
+          "letra": "E",
+          "texto": "46."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "Total C(8,3) = 56; sem mulheres C(5,3) = 10; 56 − 10 = 46.",
+      "justificativas": {
+        "A": "INCORRETA. Valor incorreto.",
+        "B": "INCORRETA. Valor incorreto.",
+        "C": "INCORRETA. Valor incorreto.",
+        "D": "INCORRETA. Valor incorreto.",
+        "E": "CORRETA. 56 − 10 = 46."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q41",
+      "numero": 41,
+      "prova": "P2",
+      "disciplina": {
+        "id": "raciocinio-logico",
+        "nome": "Raciocínio Lógico"
+      },
+      "assunto": {
+        "id": "RL-8",
+        "itemEdital": "8",
+        "nome": "Progressões aritméticas e geométricas"
+      },
+      "topico": "Soma de progressão aritmética",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Em uma central de atendimento, foram registradas 10 ocorrências no primeiro dia de uma operação, e o número diário cresceu em 2 a cada dia. Ao final de 12 dias, o total de ocorrências registradas foi",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "252."
+        },
+        {
+          "letra": "B",
+          "texto": "264."
+        },
+        {
+          "letra": "C",
+          "texto": "276."
+        },
+        {
+          "letra": "D",
+          "texto": "288."
+        },
+        {
+          "letra": "E",
+          "texto": "300."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "a12 = 10 + 11 × 2 = 32; S12 = (10 + 32) × 12/2 = 252.",
+      "justificativas": {
+        "A": "CORRETA. (10 + 32) × 6 = 252.",
+        "B": "INCORRETA. Valor incorreto.",
+        "C": "INCORRETA. Valor incorreto.",
+        "D": "INCORRETA. Valor incorreto.",
+        "E": "INCORRETA. Valor incorreto."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q42",
+      "numero": 42,
+      "prova": "P2",
+      "disciplina": {
+        "id": "raciocinio-logico",
+        "nome": "Raciocínio Lógico"
+      },
+      "assunto": {
+        "id": "RL-12",
+        "itemEdital": "12",
+        "nome": "Lógica de primeira ordem"
+      },
+      "topico": "Negação de proposição universal",
+      "dificuldade": "facil",
+      "habilidade": "analise",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "A negação da proposição 'Todo agente de polícia é servidor concursado' é",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Nenhum agente de polícia é servidor concursado."
+        },
+        {
+          "letra": "B",
+          "texto": "Todo servidor concursado é agente de polícia."
+        },
+        {
+          "letra": "C",
+          "texto": "Todo agente de polícia não é servidor concursado."
+        },
+        {
+          "letra": "D",
+          "texto": "Algum agente de polícia é servidor concursado."
+        },
+        {
+          "letra": "E",
+          "texto": "Algum agente de polícia não é servidor concursado."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "A negação de 'todo A é B' é 'algum A não é B'.",
+      "justificativas": {
+        "A": "INCORRETA. É a contrária, não a negação.",
+        "B": "INCORRETA. É a recíproca.",
+        "C": "INCORRETA. Equivale a 'nenhum', também contrária.",
+        "D": "INCORRETA. Não contradiz a original.",
+        "E": "CORRETA. Negação correta."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q43",
+      "numero": 43,
+      "prova": "P2",
+      "disciplina": {
+        "id": "raciocinio-logico",
+        "nome": "Raciocínio Lógico"
+      },
+      "assunto": {
+        "id": "RL-10",
+        "itemEdital": "10",
+        "nome": "Lógica de argumentação"
+      },
+      "topico": "Silogismo categórico",
+      "dificuldade": "media",
+      "habilidade": "analise",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Considere verdadeiras as premissas: 'Nenhum agente de polícia é empresário' e 'Todo sócio-gerente é empresário'. Conclui-se corretamente que",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "algum agente de polícia é sócio-gerente."
+        },
+        {
+          "letra": "B",
+          "texto": "nenhum sócio-gerente é agente de polícia."
+        },
+        {
+          "letra": "C",
+          "texto": "nenhum empresário é servidor público."
+        },
+        {
+          "letra": "D",
+          "texto": "todo empresário é sócio-gerente."
+        },
+        {
+          "letra": "E",
+          "texto": "algum empresário não é sócio-gerente."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "Sócio-gerentes estão contidos nos empresários, que são disjuntos dos agentes.",
+      "justificativas": {
+        "A": "INCORRETA. Contradiz as premissas.",
+        "B": "CORRETA. Conclusão válida.",
+        "C": "INCORRETA. Não há premissa sobre servidores em geral.",
+        "D": "INCORRETA. Não se pode inverter a universal afirmativa.",
+        "E": "INCORRETA. Possível, mas não necessária."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q44",
+      "numero": 44,
+      "prova": "P2",
+      "disciplina": {
+        "id": "raciocinio-logico",
+        "nome": "Raciocínio Lógico"
+      },
+      "assunto": {
+        "id": "RL-11.2",
+        "itemEdital": "11.2",
+        "nome": "Tabelas-verdade"
+      },
+      "topico": "Tabela-verdade de condicional composta",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Na tabela-verdade da proposição (p ∧ q) → r, o número de linhas em que ela é verdadeira é",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "1."
+        },
+        {
+          "letra": "B",
+          "texto": "3."
+        },
+        {
+          "letra": "C",
+          "texto": "4."
+        },
+        {
+          "letra": "D",
+          "texto": "6."
+        },
+        {
+          "letra": "E",
+          "texto": "7."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "Só é falsa quando p e q são V e r é F (1 de 8 linhas). Verdadeira em 7.",
+      "justificativas": {
+        "A": "INCORRETA. É o número de linhas falsas.",
+        "B": "INCORRETA. Valor incorreto.",
+        "C": "INCORRETA. Valor incorreto.",
+        "D": "INCORRETA. Valor incorreto.",
+        "E": "CORRETA. 8 − 1 = 7."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q45",
+      "numero": 45,
+      "prova": "P2",
+      "disciplina": {
+        "id": "raciocinio-logico",
+        "nome": "Raciocínio Lógico"
+      },
+      "assunto": {
+        "id": "RL-11.3",
+        "itemEdital": "11.3",
+        "nome": "Equivalências"
+      },
+      "topico": "Contrapositiva",
+      "dificuldade": "facil",
+      "habilidade": "analise",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Uma proposição logicamente equivalente a 'Se o suspeito estava no local, então suas digitais estão na arma' é",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Se as digitais do suspeito estão na arma, então ele estava no local."
+        },
+        {
+          "letra": "B",
+          "texto": "Se o suspeito não estava no local, então suas digitais não estão na arma."
+        },
+        {
+          "letra": "C",
+          "texto": "Se as digitais do suspeito não estão na arma, então ele não estava no local."
+        },
+        {
+          "letra": "D",
+          "texto": "O suspeito estava no local ou suas digitais não estão na arma."
+        },
+        {
+          "letra": "E",
+          "texto": "O suspeito estava no local e suas digitais não estão na arma."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "p → q ≡ ¬q → ¬p (contrapositiva).",
+      "justificativas": {
+        "A": "INCORRETA. Recíproca (q → p), não equivalente.",
+        "B": "INCORRETA. Inversa (¬p → ¬q), não equivalente.",
+        "C": "CORRETA. Contrapositiva.",
+        "D": "INCORRETA. p ∨ ¬q não equivale a p → q.",
+        "E": "INCORRETA. É a negação (p ∧ ¬q)."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q46",
+      "numero": 46,
+      "prova": "P2",
+      "disciplina": {
+        "id": "contabilidade-geral",
+        "nome": "Contabilidade Geral"
+      },
+      "assunto": {
+        "id": "CON-4",
+        "itemEdital": "4",
+        "nome": "Contas"
+      },
+      "topico": "Contas patrimoniais e de resultado",
+      "dificuldade": "facil",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Entre as contas a seguir, é conta de resultado",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Fornecedores."
+        },
+        {
+          "letra": "B",
+          "texto": "Capital Social."
+        },
+        {
+          "letra": "C",
+          "texto": "Despesa com Salários."
+        },
+        {
+          "letra": "D",
+          "texto": "Estoque de Mercadorias."
+        },
+        {
+          "letra": "E",
+          "texto": "Depreciação Acumulada."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "Despesas e receitas são contas de resultado.",
+      "justificativas": {
+        "A": "INCORRETA. Passivo (patrimonial).",
+        "B": "INCORRETA. Patrimônio líquido (patrimonial).",
+        "C": "CORRETA. Conta de despesa, de resultado.",
+        "D": "INCORRETA. Ativo (patrimonial).",
+        "E": "INCORRETA. Retificadora do ativo (patrimonial)."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q47",
+      "numero": 47,
+      "prova": "P2",
+      "disciplina": {
+        "id": "contabilidade-geral",
+        "nome": "Contabilidade Geral"
+      },
+      "assunto": {
+        "id": "CON-2",
+        "itemEdital": "2",
+        "nome": "Patrimônio"
+      },
+      "topico": "Equação fundamental do patrimônio",
+      "dificuldade": "facil",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Uma empresa apresenta: Caixa R$ 10.000; Estoques R$ 25.000; Veículos R$ 40.000; Fornecedores R$ 30.000; Empréstimos a pagar R$ 15.000. O patrimônio líquido é de",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "R$ 15.000."
+        },
+        {
+          "letra": "B",
+          "texto": "R$ 30.000."
+        },
+        {
+          "letra": "C",
+          "texto": "R$ 45.000."
+        },
+        {
+          "letra": "D",
+          "texto": "R$ 60.000."
+        },
+        {
+          "letra": "E",
+          "texto": "R$ 75.000."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "Ativo 75.000 − Passivo 45.000 = PL 30.000.",
+      "justificativas": {
+        "A": "INCORRETA. Valor incorreto.",
+        "B": "CORRETA. 75.000 − 45.000.",
+        "C": "INCORRETA. É o passivo exigível.",
+        "D": "INCORRETA. Valor incorreto.",
+        "E": "INCORRETA. É o ativo total."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q48",
+      "numero": 48,
+      "prova": "P2",
+      "disciplina": {
+        "id": "contabilidade-geral",
+        "nome": "Contabilidade Geral"
+      },
+      "assunto": {
+        "id": "CON-6",
+        "itemEdital": "6",
+        "nome": "Escrituração"
+      },
+      "topico": "Fórmulas de lançamento",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Uma empresa comprou mercadorias por R$ 10.000, pagando metade à vista e metade a prazo. O registro desse fato, em um único lançamento, utiliza a",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "primeira fórmula (um débito e um crédito)."
+        },
+        {
+          "letra": "B",
+          "texto": "terceira fórmula (mais de um débito e um crédito)."
+        },
+        {
+          "letra": "C",
+          "texto": "segunda fórmula (um débito e mais de um crédito)."
+        },
+        {
+          "letra": "D",
+          "texto": "quarta fórmula (mais de um débito e mais de um crédito)."
+        },
+        {
+          "letra": "E",
+          "texto": "técnica de estorno."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "D Mercadorias 10.000; C Caixa 5.000; C Fornecedores 5.000.",
+      "justificativas": {
+        "A": "INCORRETA. Há dois créditos.",
+        "B": "INCORRETA. Há um só débito.",
+        "C": "CORRETA. Um débito e dois créditos.",
+        "D": "INCORRETA. Há um só débito.",
+        "E": "INCORRETA. Não há erro a corrigir."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q49",
+      "numero": 49,
+      "prova": "P2",
+      "disciplina": {
+        "id": "contabilidade-geral",
+        "nome": "Contabilidade Geral"
+      },
+      "assunto": {
+        "id": "CON-6",
+        "itemEdital": "6",
+        "nome": "Escrituração"
+      },
+      "topico": "Livros Diário e Razão",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Acerca dos livros de escrituração, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "No livro Razão, os lançamentos são registrados em ordem estritamente cronológica, e no Diário, agrupados por conta."
+        },
+        {
+          "letra": "B",
+          "texto": "O livro Diário é facultativo para as sociedades empresárias."
+        },
+        {
+          "letra": "C",
+          "texto": "O livro Caixa é obrigatório para todas as sociedades anônimas, substituindo o Diário."
+        },
+        {
+          "letra": "D",
+          "texto": "O livro Razão dispensa o método das partidas dobradas."
+        },
+        {
+          "letra": "E",
+          "texto": "No livro Diário, os fatos são registrados em ordem cronológica, e sua escrituração é exigida pela legislação comercial."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "O Diário é obrigatório (Código Civil, art. 1.180) e cronológico; o Razão agrupa por conta.",
+      "justificativas": {
+        "A": "INCORRETA. Inverte as características dos livros.",
+        "B": "INCORRETA. O Diário é obrigatório.",
+        "C": "INCORRETA. O Caixa não substitui o Diário.",
+        "D": "INCORRETA. O Razão reflete as partidas dobradas do Diário.",
+        "E": "CORRETA. Características do Diário."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q50",
+      "numero": 50,
+      "prova": "P2",
+      "disciplina": {
+        "id": "contabilidade-geral",
+        "nome": "Contabilidade Geral"
+      },
+      "assunto": {
+        "id": "CON-6",
+        "itemEdital": "6",
+        "nome": "Escrituração"
+      },
+      "topico": "Regime de competência",
+      "dificuldade": "media",
+      "habilidade": "compreensao",
+      "formato": "julgamento_itens",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Acerca do regime de competência, julgue os itens.\n\nI A receita é reconhecida quando ganha, independentemente do recebimento.\nII A despesa de aluguel de dezembro, paga em janeiro, deve ser reconhecida em dezembro.\nIII O adiantamento recebido de cliente por serviço ainda não prestado é receita do período do recebimento.\nIV A Lei nº 6.404/1976 determina o regime de caixa para a escrituração das companhias.\n\nEstão certos apenas os itens",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "II e IV."
+        },
+        {
+          "letra": "B",
+          "texto": "I e III."
+        },
+        {
+          "letra": "C",
+          "texto": "I e II."
+        },
+        {
+          "letra": "D",
+          "texto": "I, II e IV."
+        },
+        {
+          "letra": "E",
+          "texto": "III e IV."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "I e II certos. III: adiantamento é passivo até a prestação do serviço. IV: a Lei 6.404 adota a competência (art. 177).",
+      "justificativas": {
+        "A": "INCORRETA. O item IV está errado.",
+        "B": "INCORRETA. O item III está errado.",
+        "C": "CORRETA. Itens I e II traduzem o regime de competência.",
+        "D": "INCORRETA. O item IV está errado.",
+        "E": "INCORRETA. Ambos errados."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q51",
+      "numero": 51,
+      "prova": "P2",
+      "disciplina": {
+        "id": "contabilidade-geral",
+        "nome": "Contabilidade Geral"
+      },
+      "assunto": {
+        "id": "CON-7",
+        "itemEdital": "7",
+        "nome": "Contabilização de operações contábeis diversas"
+      },
+      "topico": "Perdas estimadas em créditos de liquidação duvidosa",
+      "dificuldade": "media",
+      "habilidade": "compreensao",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "A constituição de perdas estimadas em créditos de liquidação duvidosa (PECLD) é contabilizada a débito de",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "conta de passivo e a crédito de clientes."
+        },
+        {
+          "letra": "B",
+          "texto": "conta de patrimônio líquido e a crédito de caixa."
+        },
+        {
+          "letra": "C",
+          "texto": "despesa, mas só quando o cliente efetivamente deixa de pagar."
+        },
+        {
+          "letra": "D",
+          "texto": "clientes e a crédito de receita."
+        },
+        {
+          "letra": "E",
+          "texto": "despesa e a crédito de conta retificadora do ativo."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "D Despesa com PECLD; C PECLD (redutora de Clientes).",
+      "justificativas": {
+        "A": "INCORRETA. Não é passivo.",
+        "B": "INCORRETA. Não afeta PL diretamente nem caixa.",
+        "C": "INCORRETA. A estimativa é feita antes da perda efetiva (competência).",
+        "D": "INCORRETA. Inverte natureza.",
+        "E": "CORRETA. Lançamento correto."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q52",
+      "numero": 52,
+      "prova": "P2",
+      "disciplina": {
+        "id": "contabilidade-geral",
+        "nome": "Contabilidade Geral"
+      },
+      "assunto": {
+        "id": "CON-9",
+        "itemEdital": "9",
+        "nome": "Balanço patrimonial"
+      },
+      "topico": "Classificação no balanço: intangível",
+      "dificuldade": "facil",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Segundo a Lei nº 6.404/1976, os direitos que tenham por objeto bens incorpóreos destinados à manutenção da companhia, como marcas e softwares adquiridos, classificam-se no",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "intangível."
+        },
+        {
+          "letra": "B",
+          "texto": "ativo realizável a longo prazo."
+        },
+        {
+          "letra": "C",
+          "texto": "investimentos."
+        },
+        {
+          "letra": "D",
+          "texto": "imobilizado."
+        },
+        {
+          "letra": "E",
+          "texto": "ativo circulante."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "Art. 179, VI, da Lei 6.404/1976.",
+      "justificativas": {
+        "A": "CORRETA. Definição do art. 179, VI.",
+        "B": "INCORRETA. Não são créditos a receber.",
+        "C": "INCORRETA. Investimentos são participações e bens não usados na atividade.",
+        "D": "INCORRETA. Imobilizado abrange bens corpóreos.",
+        "E": "INCORRETA. Não se destinam à realização no curto prazo."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q53",
+      "numero": 53,
+      "prova": "P2",
+      "disciplina": {
+        "id": "contabilidade-geral",
+        "nome": "Contabilidade Geral"
+      },
+      "assunto": {
+        "id": "CON-10",
+        "itemEdital": "10",
+        "nome": "Demonstração do resultado do exercício"
+      },
+      "topico": "DRE e lucro líquido",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Uma empresa apurou: receita bruta R$ 200.000; tributos sobre vendas R$ 20.000; custo das mercadorias vendidas R$ 100.000; despesas operacionais R$ 30.000; imposto de renda e contribuição social de 34% sobre o lucro antes desses tributos. O lucro líquido do exercício foi de",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "R$ 17.000."
+        },
+        {
+          "letra": "B",
+          "texto": "R$ 26.400."
+        },
+        {
+          "letra": "C",
+          "texto": "R$ 30.000."
+        },
+        {
+          "letra": "D",
+          "texto": "R$ 33.000."
+        },
+        {
+          "letra": "E",
+          "texto": "R$ 50.000."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "RL 180.000; LB 80.000; LAIR 50.000; IR/CSLL 17.000; LL 33.000.",
+      "justificativas": {
+        "A": "INCORRETA. É o IR/CSLL.",
+        "B": "INCORRETA. Valor incorreto.",
+        "C": "INCORRETA. Valor incorreto.",
+        "D": "CORRETA. 50.000 − 17.000.",
+        "E": "INCORRETA. É o LAIR."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q54",
+      "numero": 54,
+      "prova": "P2",
+      "disciplina": {
+        "id": "estatistica",
+        "nome": "Estatística"
+      },
+      "assunto": {
+        "id": "EST-1",
+        "itemEdital": "1",
+        "nome": "Estatística descritiva e análise exploratória de dados"
+      },
+      "topico": "Média, mediana e moda",
+      "dificuldade": "facil",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Em 10 dias, uma delegacia registrou o seguinte número diário de ocorrências: 3, 5, 2, 5, 7, 4, 5, 6, 3, 10. Assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Média, mediana e moda são iguais a 5."
+        },
+        {
+          "letra": "B",
+          "texto": "A mediana é 4,5."
+        },
+        {
+          "letra": "C",
+          "texto": "A amplitude é 10."
+        },
+        {
+          "letra": "D",
+          "texto": "A média é 5,5."
+        },
+        {
+          "letra": "E",
+          "texto": "A moda é 3."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "Soma 50 → média 5; ordenados: 2,3,3,4,5,5,5,6,7,10 → mediana 5; moda 5; amplitude 8.",
+      "justificativas": {
+        "A": "CORRETA. Todas valem 5.",
+        "B": "INCORRETA. Mediana = (5+5)/2 = 5.",
+        "C": "INCORRETA. Amplitude = 10 − 2 = 8.",
+        "D": "INCORRETA. Média = 50/10 = 5.",
+        "E": "INCORRETA. A moda é 5 (três ocorrências)."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q55",
+      "numero": 55,
+      "prova": "P2",
+      "disciplina": {
+        "id": "estatistica",
+        "nome": "Estatística"
+      },
+      "assunto": {
+        "id": "EST-1",
+        "itemEdital": "1",
+        "nome": "Estatística descritiva e análise exploratória de dados"
+      },
+      "topico": "Propriedades da variância",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Os salários de um grupo têm variância V. Se todos os salários forem multiplicados por 1,1 e, em seguida, acrescidos de R$ 200, a nova variância será",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "1,1V."
+        },
+        {
+          "letra": "B",
+          "texto": "1,1V + 200."
+        },
+        {
+          "letra": "C",
+          "texto": "1,21V + 200."
+        },
+        {
+          "letra": "D",
+          "texto": "V + 200."
+        },
+        {
+          "letra": "E",
+          "texto": "1,21V."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "Var(aX + b) = a²Var(X); somar constante não altera a variância.",
+      "justificativas": {
+        "A": "INCORRETA. O fator deve ser elevado ao quadrado.",
+        "B": "INCORRETA. Erros nos dois aspectos.",
+        "C": "INCORRETA. Somar constante não altera a variância.",
+        "D": "INCORRETA. Ignora a multiplicação.",
+        "E": "CORRETA. 1,1² × V."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q56",
+      "numero": 56,
+      "prova": "P2",
+      "disciplina": {
+        "id": "estatistica",
+        "nome": "Estatística"
+      },
+      "assunto": {
+        "id": "EST-1",
+        "itemEdital": "1",
+        "nome": "Estatística descritiva e análise exploratória de dados"
+      },
+      "topico": "Curtose percentílica",
+      "dificuldade": "dificil",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Uma distribuição apresenta Q1 = 20, Q3 = 40, P10 = 10 e P90 = 60. O coeficiente percentílico de curtose e a classificação da distribuição são, respectivamente,",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "0,20 e platicúrtica."
+        },
+        {
+          "letra": "B",
+          "texto": "0,20 e leptocúrtica."
+        },
+        {
+          "letra": "C",
+          "texto": "0,263 e mesocúrtica."
+        },
+        {
+          "letra": "D",
+          "texto": "0,40 e platicúrtica."
+        },
+        {
+          "letra": "E",
+          "texto": "0,40 e leptocúrtica."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "K = (Q3 − Q1)/[2(P90 − P10)] = 20/100 = 0,20 < 0,263 → leptocúrtica.",
+      "justificativas": {
+        "A": "INCORRETA. Abaixo de 0,263 é leptocúrtica.",
+        "B": "CORRETA. Cálculo e classificação corretos.",
+        "C": "INCORRETA. K = 0,20.",
+        "D": "INCORRETA. K = 0,20.",
+        "E": "INCORRETA. K = 0,20."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q57",
+      "numero": 57,
+      "prova": "P2",
+      "disciplina": {
+        "id": "estatistica",
+        "nome": "Estatística"
+      },
+      "assunto": {
+        "id": "EST-2.1",
+        "itemEdital": "2.1",
+        "nome": "Definições básicas e axiomas"
+      },
+      "topico": "Probabilidade da união",
+      "dificuldade": "facil",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Sejam A e B eventos com P(A) = 0,5, P(B) = 0,4 e P(A ∩ B) = 0,2. A probabilidade P(A ∪ B) é",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "0,10."
+        },
+        {
+          "letra": "B",
+          "texto": "0,20."
+        },
+        {
+          "letra": "C",
+          "texto": "0,50."
+        },
+        {
+          "letra": "D",
+          "texto": "0,60."
+        },
+        {
+          "letra": "E",
+          "texto": "0,70."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "0,5 + 0,4 − 0,2 = 0,7.",
+      "justificativas": {
+        "A": "INCORRETA. Valor incorreto.",
+        "B": "INCORRETA. É a interseção.",
+        "C": "INCORRETA. É P(A).",
+        "D": "INCORRETA. Valor incorreto.",
+        "E": "CORRETA. Regra da adição."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q58",
+      "numero": 58,
+      "prova": "P2",
+      "disciplina": {
+        "id": "estatistica",
+        "nome": "Estatística"
+      },
+      "assunto": {
+        "id": "EST-2.2",
+        "itemEdital": "2.2",
+        "nome": "Probabilidade condicional e independência"
+      },
+      "topico": "Eventos independentes: pelo menos um sucesso",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "A probabilidade de um suspeito ser localizado em cada uma de três bases de dados, de forma independente, é de 0,2. A probabilidade de ele ser localizado em pelo menos uma delas é",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "0,008."
+        },
+        {
+          "letra": "B",
+          "texto": "0,200."
+        },
+        {
+          "letra": "C",
+          "texto": "0,488."
+        },
+        {
+          "letra": "D",
+          "texto": "0,512."
+        },
+        {
+          "letra": "E",
+          "texto": "0,600."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "1 − 0,8³ = 1 − 0,512 = 0,488.",
+      "justificativas": {
+        "A": "INCORRETA. É 0,2³ (as três).",
+        "B": "INCORRETA. É uma só base.",
+        "C": "CORRETA. Complemento de nenhuma.",
+        "D": "INCORRETA. É a probabilidade de nenhuma.",
+        "E": "INCORRETA. Soma indevida."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q59",
+      "numero": 59,
+      "prova": "P2",
+      "disciplina": {
+        "id": "estatistica",
+        "nome": "Estatística"
+      },
+      "assunto": {
+        "id": "EST-3.1",
+        "itemEdital": "3.1",
+        "nome": "Amostragem aleatória simples, estratificada, sistemática e por conglomerados"
+      },
+      "topico": "Amostragem estratificada proporcional",
+      "dificuldade": "facil",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Um órgão tem 2.000 servidores: 1.200 agentes, 500 escrivães e 300 delegados. Em uma amostra estratificada proporcional de 200 servidores, o número de escrivães será",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "25."
+        },
+        {
+          "letra": "B",
+          "texto": "30."
+        },
+        {
+          "letra": "C",
+          "texto": "40."
+        },
+        {
+          "letra": "D",
+          "texto": "50."
+        },
+        {
+          "letra": "E",
+          "texto": "67."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "200 × 500/2.000 = 50.",
+      "justificativas": {
+        "A": "INCORRETA. Valor incorreto.",
+        "B": "INCORRETA. É o de delegados.",
+        "C": "INCORRETA. Valor incorreto.",
+        "D": "CORRETA. Proporção correta.",
+        "E": "INCORRETA. Divisão igual entre estratos."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-agente-2-q60",
+      "numero": 60,
+      "prova": "P2",
+      "disciplina": {
+        "id": "estatistica",
+        "nome": "Estatística"
+      },
+      "assunto": {
+        "id": "EST-3.2",
+        "itemEdital": "3.2",
+        "nome": "Tamanho amostral"
+      },
+      "topico": "Tamanho amostral para a média",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Deseja-se estimar a média de uma variável com desvio padrão populacional de 15, admitindo erro máximo de 1,5 e usando z = 2. O tamanho mínimo da amostra é",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "20."
+        },
+        {
+          "letra": "B",
+          "texto": "40."
+        },
+        {
+          "letra": "C",
+          "texto": "200."
+        },
+        {
+          "letra": "D",
+          "texto": "400."
+        },
+        {
+          "letra": "E",
+          "texto": "800."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "n = (zσ/E)² = (2 × 15/1,5)² = 20² = 400.",
+      "justificativas": {
+        "A": "INCORRETA. É zσ/E, sem elevar ao quadrado.",
+        "B": "INCORRETA. Valor incorreto.",
+        "C": "INCORRETA. Valor incorreto.",
+        "D": "CORRETA. (20)² = 400.",
+        "E": "INCORRETA. Valor incorreto."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "agente-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    }
+  ]
+}

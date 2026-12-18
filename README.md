@@ -76,7 +76,16 @@ Cada simulado pronto é um JSON em `src/data/simulados/` no formato `totem-simul
 
 Além disso: `textoBase` (id), `enunciado`, `alternativas` A–E, `gabarito`, `comentario` e `justificativas` de cada alternativa.
 
-Hoje há o `pcpe-2026-agente-1` (PC PE 2026, Agente, Cebraspe, 60 questões), já importado e publicado no Supabase.
+Simulados da PC PE 2026 (Cebraspe, 60 questões cada):
+
+| Arquivo | Cargo | Acesso | No Supabase |
+| --- | --- | --- | --- |
+| `pcpe-2026-agente-1` | Agente de Polícia | grátis | importado e publicado |
+| `pcpe-2026-agente-2` | Agente de Polícia | pago | a importar |
+| `pcpe-2026-agente-3` | Agente de Polícia | pago | a importar |
+| `pcpe-2026-escrivao-1` | Escrivão de Polícia (P2 com Arquivologia no lugar de Contabilidade) | grátis | a importar |
+
+O acesso vem do campo `simulado.status` (`gratis` = grátis; outro valor = pago, preço em `simulados.preco_centavos`).
 
 Para levar um simulado novo (ou uma correção) para o banco:
 
