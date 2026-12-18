@@ -1,0 +1,3781 @@
+{
+  "formato": "totem-simulado@2",
+  "dicionario": {
+    "dificuldade": {
+      "facil": "fácil",
+      "media": "média",
+      "dificil": "difícil",
+      "_obs": "estimativa do autor; recalibrar pelo % de acerto real dos alunos"
+    },
+    "habilidade": {
+      "conhecimento": "lembrar texto legal ou conceito",
+      "compreensao": "entender sentido, texto ou conceito",
+      "aplicacao": "aplicar regra a caso ou cálculo",
+      "analise": "comparar, deduzir, reescrever"
+    },
+    "formato": {
+      "assertiva_unica": "uma opção correta entre afirmações diretas",
+      "julgamento_itens": "julgar itens I, II, III... e escolher a combinação"
+    },
+    "contexto": {
+      "texto_base": "depende de texto de leitura",
+      "situacao_hipotetica": "caso prático ou situação hipotética",
+      "sem_contexto": "pergunta direta"
+    },
+    "assunto.id": "sigla da disciplina + número do item no conteúdo programático do edital (ex.: DPE-5 = Direito Penal, item 5)"
+  },
+  "simulado": {
+    "id": "pcpe-2026-escrivao-1",
+    "concurso": "Polícia Civil de Pernambuco",
+    "concursoCurto": "PC PE",
+    "cargo": "Escrivão de Polícia",
+    "banca": "Cebraspe",
+    "titulo": "Simulado 1",
+    "edital": "Edital nº 1 – PCPE, de 2 de outubro de 2026 (atualizado até o Edital nº 3, de 9/11/2026)",
+    "duracaoMin": 240,
+    "observacaoDuracao": "Na prova real, as 4 horas incluem a redação (P3). Para treinar só a objetiva, use cerca de 3 horas.",
+    "formato": "Múltipla escolha, 5 opções (A a E), uma correta; 1 ponto por acerto, sem desconto por erro.",
+    "notaMinima": "Eliminado quem fizer menos de 30 dos 60 pontos nas objetivas (subitem 8.11.4 do edital).",
+    "provas": [
+      {
+        "codigo": "P1",
+        "nome": "Noções de Direito",
+        "questoes": 20
+      },
+      {
+        "codigo": "P2",
+        "nome": "Conhecimentos Específicos",
+        "questoes": 40
+      }
+    ],
+    "materias": [
+      {
+        "id": "legislacao-estadual",
+        "nome": "Legislação Estadual",
+        "questoes": 5
+      },
+      {
+        "id": "direito-constitucional",
+        "nome": "Direito Constitucional",
+        "questoes": 3
+      },
+      {
+        "id": "direito-administrativo",
+        "nome": "Direito Administrativo",
+        "questoes": 3
+      },
+      {
+        "id": "direito-penal",
+        "nome": "Direito Penal",
+        "questoes": 5
+      },
+      {
+        "id": "direito-processual-penal",
+        "nome": "Direito Processual Penal",
+        "questoes": 4
+      },
+      {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa",
+        "questoes": 12
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "questoes": 6
+      },
+      {
+        "id": "raciocinio-logico",
+        "nome": "Raciocínio Lógico",
+        "questoes": 5
+      },
+      {
+        "id": "estatistica",
+        "nome": "Estatística",
+        "questoes": 7
+      },
+      {
+        "id": "arquivologia",
+        "nome": "Arquivologia",
+        "questoes": 10
+      }
+    ],
+    "status": "gratis",
+    "versao": "2026-12-18",
+    "concursoId": "pcpe-2026",
+    "orgao": "Polícia Civil de Pernambuco",
+    "cargoId": "escrivao-de-policia",
+    "bancaId": "cebraspe",
+    "ano": 2026
+  },
+  "textosBase": [
+    {
+      "id": "pcpe-2026-escrivao-1-1A1-I",
+      "codigo": "1A1-I",
+      "titulo": "Texto 1A1-I",
+      "conteudo": "Toda instituição pública produz, diariamente, uma quantidade enorme de papéis e arquivos digitais: ofícios, requerimentos, laudos, relatórios, despachos. À primeira vista, trata-se de mera burocracia, um rastro inevitável do funcionamento do Estado. Esse rastro, no entanto, é bem mais do que um subproduto da administração: é a própria memória dela.\n\nQuando um documento se perde, não se perde apenas uma folha de papel. Perde-se a prova de um direito, a explicação de uma decisão, o fio que permitiria reconstituir o que de fato aconteceu. No campo da investigação criminal, essa perda pode ser ainda mais grave, pois um registro malfeito ou extraviado pode comprometer a apuração de um crime e, em última instância, a própria realização da justiça.\n\nNão é por acaso, portanto, que a legislação brasileira atribui ao poder público o dever de gerir seus documentos e de protegê-los de forma especial. A gestão documental não se resume a guardar papéis em caixas; ela envolve decidir o que deve ser produzido, como deve ser organizado, por quanto tempo deve ser mantido e quando pode ser eliminado — sempre com critérios técnicos e transparentes.\n\nA transformação digital tornou essa tarefa ao mesmo tempo mais fácil e mais complexa. Se, por um lado, os sistemas eletrônicos agilizam a tramitação e reduzem o espaço físico necessário, por outro, impõem desafios novos: formatos que se tornam obsoletos, mídias que se degradam, senhas que se perdem com a aposentadoria de quem as criou. Um documento digital que ninguém consegue abrir equivale, na prática, a um documento destruído.\n\nCuidar dos arquivos é, assim, cuidar da capacidade de o Estado prestar contas de seus atos. Instituições que conhecem sua própria história decidem melhor, erram menos e respondem com mais rapidez às demandas dos cidadãos.",
+      "fonte": "Texto elaborado para este simulado."
+    }
+  ],
+  "questoes": [
+    {
+      "id": "pcpe-2026-escrivao-1-q01",
+      "numero": 1,
+      "prova": "P1",
+      "disciplina": {
+        "id": "legislacao-estadual",
+        "nome": "Legislação Estadual"
+      },
+      "assunto": {
+        "id": "LE-1",
+        "itemEdital": "1",
+        "nome": "Constituição do Estado de Pernambuco (artigos 101 a 105-B)"
+      },
+      "topico": "Sistema de segurança pública na CE-PE",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CE-PE, arts. 101 e 102"
+      ],
+      "textoBase": null,
+      "enunciado": "Segundo a Constituição do Estado de Pernambuco, assinale a opção correta acerca da segurança pública.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A política de segurança pública é estabelecida pela Assembleia Legislativa, que coordena as ações dos órgãos policiais."
+        },
+        {
+          "letra": "B",
+          "texto": "A Polícia Penal não integra os órgãos de segurança pública do estado."
+        },
+        {
+          "letra": "C",
+          "texto": "Os órgãos de segurança pública regem-se pelo estatuto geral dos servidores civis, vedada a edição de estatutos próprios."
+        },
+        {
+          "letra": "D",
+          "texto": "As atividades de segurança pública são organizadas de forma independente por cada órgão, vedada sua organização em sistema."
+        },
+        {
+          "letra": "E",
+          "texto": "O governador, assessorado por um Conselho de Defesa Social, estabelece a política de segurança pública e coordena as ações."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "Art. 101, § 2º, da CE-PE.",
+      "justificativas": {
+        "A": "INCORRETA. Cabe ao governador, assessorado pelo Conselho de Defesa Social.",
+        "B": "INCORRETA. A Polícia Penal integra o art. 101 desde a EC 53/2020.",
+        "C": "INCORRETA. Os órgãos têm estatutos próprios, com carreira, hierarquia e disciplina (art. 102).",
+        "D": "INCORRETA. As atividades são organizadas em sistema, na forma da lei (art. 101, § 1º).",
+        "E": "CORRETA. Reproduz o art. 101, § 2º."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q02",
+      "numero": 2,
+      "prova": "P1",
+      "disciplina": {
+        "id": "legislacao-estadual",
+        "nome": "Legislação Estadual"
+      },
+      "assunto": {
+        "id": "LE-2",
+        "itemEdital": "2",
+        "nome": "Lei nº 6.425/1972 (Estatuto do Policial Civil)"
+      },
+      "topico": "Demissão por faltas interpoladas",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [
+        "Lei 6.425/1972, arts. 49, 52 e 58"
+      ],
+      "textoBase": null,
+      "enunciado": "Um escrivão de polícia faltou ao serviço, sem causa justificada, por sessenta dias interpolados no período de doze meses. Segundo a Lei estadual nº 6.425/1972, ele está sujeito à pena de",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "demissão, de competência privativa do governador, precedida de processo disciplinar."
+        },
+        {
+          "letra": "B",
+          "texto": "repreensão escrita, aplicada pelo titular da delegacia."
+        },
+        {
+          "letra": "C",
+          "texto": "suspensão de até trinta dias, aplicada pelo chefe de Gabinete."
+        },
+        {
+          "letra": "D",
+          "texto": "demissão, aplicada pelo titular da delegacia, dispensado o processo por se tratar de fato objetivo."
+        },
+        {
+          "letra": "E",
+          "texto": "multa, convertida em detenção disciplinar em caso de reincidência."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "Art. 49, IX (60 faltas interpoladas em 12 meses), art. 52 (demissão é privativa do governador) e art. 58 (processo precede a demissão).",
+      "justificativas": {
+        "A": "CORRETA. Arts. 49, IX, 52 e 58 da Lei 6.425/1972.",
+        "B": "INCORRETA. A hipótese é de demissão.",
+        "C": "INCORRETA. A hipótese é de demissão (art. 49, IX).",
+        "D": "INCORRETA. A demissão é privativa do governador e exige processo (arts. 52 e 58).",
+        "E": "INCORRETA. A hipótese é de demissão."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q03",
+      "numero": 3,
+      "prova": "P1",
+      "disciplina": {
+        "id": "legislacao-estadual",
+        "nome": "Legislação Estadual"
+      },
+      "assunto": {
+        "id": "LE-3",
+        "itemEdital": "3",
+        "nome": "Lei nº 6.123/1968 (Estatuto do Servidor do Estado de Pernambuco)"
+      },
+      "topico": "Posse, exercício e reintegração",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "Lei 6.123/1968, arts. 28, 33, 43 e 66"
+      ],
+      "textoBase": null,
+      "enunciado": "De acordo com a Lei estadual nº 6.123/1968, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A posse deve ocorrer em até sessenta dias da publicação do ato de provimento."
+        },
+        {
+          "letra": "B",
+          "texto": "No caso de reintegração, o prazo de trinta dias para entrar em exercício conta-se da publicação do ato."
+        },
+        {
+          "letra": "C",
+          "texto": "O prazo para entrar em exercício, nos casos em geral, é de quinze dias."
+        },
+        {
+          "letra": "D",
+          "texto": "A reintegração ocorre sem ressarcimento das vantagens do cargo."
+        },
+        {
+          "letra": "E",
+          "texto": "O estágio probatório tem duração de dois anos."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "Art. 33: 30 dias, contados da publicação na reintegração e da posse nos demais casos.",
+      "justificativas": {
+        "A": "INCORRETA. O prazo de posse é de 30 dias (art. 28).",
+        "B": "CORRETA. Reproduz o art. 33.",
+        "C": "INCORRETA. É de 30 dias (art. 33).",
+        "D": "INCORRETA. A reintegração se dá com ressarcimento (art. 66).",
+        "E": "INCORRETA. O estágio é de três anos (art. 43)."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q04",
+      "numero": 4,
+      "prova": "P1",
+      "disciplina": {
+        "id": "legislacao-estadual",
+        "nome": "Legislação Estadual"
+      },
+      "assunto": {
+        "id": "LE-4",
+        "itemEdital": "4",
+        "nome": "Lei Complementar nº 137/2008"
+      },
+      "topico": "Ingresso e progressão na carreira",
+      "dificuldade": "dificil",
+      "habilidade": "conhecimento",
+      "formato": "julgamento_itens",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "LC 137/2008, arts. 10, 11 e 15"
+      ],
+      "textoBase": null,
+      "enunciado": "Com base na Lei Complementar estadual nº 137/2008, julgue os itens.\n\nI Exige-se diploma de curso superior para o ingresso nos cargos da carreira policial civil.\nII O ingresso ocorre na classe e na faixa iniciais do cargo.\nIII O curso de formação, segunda etapa do concurso, tem caráter apenas classificatório.\nIV O servidor que não possuir o curso de formação exigido para o cargo não concorre à progressão.\n\nEstão certos apenas os itens",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I e III."
+        },
+        {
+          "letra": "B",
+          "texto": "II e III."
+        },
+        {
+          "letra": "C",
+          "texto": "III e IV."
+        },
+        {
+          "letra": "D",
+          "texto": "I, II e IV."
+        },
+        {
+          "letra": "E",
+          "texto": "I, III e IV."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "I: art. 11. II: art. 10. IV: art. 15, II. O item III está errado: as duas etapas são eliminatórias e classificatórias (art. 10).",
+      "justificativas": {
+        "A": "INCORRETA. O item III está errado.",
+        "B": "INCORRETA. O item III está errado.",
+        "C": "INCORRETA. O item III está errado.",
+        "D": "CORRETA. Itens I, II e IV certos (arts. 10, 11 e 15).",
+        "E": "INCORRETA. O item III está errado."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q05",
+      "numero": 5,
+      "prova": "P1",
+      "disciplina": {
+        "id": "legislacao-estadual",
+        "nome": "Legislação Estadual"
+      },
+      "assunto": {
+        "id": "LE-1",
+        "itemEdital": "1",
+        "nome": "Constituição do Estado de Pernambuco (artigos 101 a 105-B)"
+      },
+      "topico": "Polícia Civil na CE-PE: atribuições e órgãos",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CE-PE, arts. 103 a 105"
+      ],
+      "textoBase": null,
+      "enunciado": "Ao tratar da Polícia Civil, a Constituição do Estado de Pernambuco prevê, na forma da lei, a existência de órgãos destinados a",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "perícias criminais e médico-legais, apuração de atos infracionais atribuídos a menores e vistoria e habilitação de veículos."
+        },
+        {
+          "letra": "B",
+          "texto": "custódia de presos condenados em estabelecimentos penais."
+        },
+        {
+          "letra": "C",
+          "texto": "policiamento ostensivo de trânsito nas rodovias estaduais."
+        },
+        {
+          "letra": "D",
+          "texto": "execução de atividades de defesa civil."
+        },
+        {
+          "letra": "E",
+          "texto": "apuração das infrações penais militares."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "Art. 103, § 1º, da CE-PE.",
+      "justificativas": {
+        "A": "CORRETA. Corresponde ao art. 103, § 1º.",
+        "B": "INCORRETA. Segurança dos estabelecimentos penais é da Polícia Penal (art. 104).",
+        "C": "INCORRETA. Policiamento ostensivo é da Polícia Militar (art. 105).",
+        "D": "INCORRETA. Defesa civil cabe ao Corpo de Bombeiros Militar (art. 105).",
+        "E": "INCORRETA. As infrações militares são ressalvadas da atribuição da Polícia Civil (art. 103, caput)."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q06",
+      "numero": 6,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-constitucional",
+        "nome": "Direito Constitucional"
+      },
+      "assunto": {
+        "id": "DC-8",
+        "itemEdital": "8",
+        "nome": "Poder Judiciário"
+      },
+      "topico": "Poder Judiciário: STF e CNJ",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CF, arts. 95, 101, 103-B e 104"
+      ],
+      "textoBase": null,
+      "enunciado": "A respeito do Poder Judiciário na Constituição Federal de 1988, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O Supremo Tribunal Federal compõe-se de onze ministros, escolhidos entre cidadãos com mais de 35 e menos de 70 anos de idade, de notável saber jurídico e reputação ilibada."
+        },
+        {
+          "letra": "B",
+          "texto": "O Conselho Nacional de Justiça julga recursos contra decisões dos tribunais estaduais."
+        },
+        {
+          "letra": "C",
+          "texto": "Os ministros do STF são nomeados após aprovação por três quintos do Senado Federal."
+        },
+        {
+          "letra": "D",
+          "texto": "O Supremo Tribunal Federal compõe-se de, no mínimo, trinta e três ministros."
+        },
+        {
+          "letra": "E",
+          "texto": "Os juízes de primeiro grau adquirem vitaliciedade no ato da posse."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "Art. 101 da CF (com a EC 122/2022).",
+      "justificativas": {
+        "A": "CORRETA. Reproduz o art. 101.",
+        "B": "INCORRETA. O CNJ não exerce função jurisdicional; faz controle administrativo e financeiro (art. 103-B, § 4º).",
+        "C": "INCORRETA. A aprovação é pela maioria absoluta do Senado (art. 101, parágrafo único).",
+        "D": "INCORRETA. Essa é a composição mínima do STJ (art. 104).",
+        "E": "INCORRETA. No primeiro grau, a vitaliciedade vem após dois anos de exercício (art. 95, I)."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q07",
+      "numero": 7,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-constitucional",
+        "nome": "Direito Constitucional"
+      },
+      "assunto": {
+        "id": "DC-9.3",
+        "itemEdital": "9.3",
+        "nome": "Defensoria Pública"
+      },
+      "topico": "Defensoria Pública e advocacia pública",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CF, arts. 131, 132 e 134"
+      ],
+      "textoBase": null,
+      "enunciado": "Quanto às funções essenciais à justiça, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Os defensores públicos podem exercer a advocacia privada fora de suas atribuições institucionais."
+        },
+        {
+          "letra": "B",
+          "texto": "Os procuradores dos estados são livremente nomeados pelo governador, sem concurso."
+        },
+        {
+          "letra": "C",
+          "texto": "São princípios institucionais da Defensoria Pública a hierarquia e a divisibilidade."
+        },
+        {
+          "letra": "D",
+          "texto": "A Advocacia-Geral da União é chefiada pelo procurador-geral da República."
+        },
+        {
+          "letra": "E",
+          "texto": "Às defensorias públicas estaduais são asseguradas autonomia funcional e administrativa e a iniciativa de sua proposta orçamentária."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "Art. 134, § 2º, da CF.",
+      "justificativas": {
+        "A": "INCORRETA. É vedada a advocacia fora das atribuições institucionais (art. 134, § 1º).",
+        "B": "INCORRETA. Ingresso por concurso, com participação da OAB em todas as fases (art. 132).",
+        "C": "INCORRETA. Os princípios são unidade, indivisibilidade e independência funcional (art. 134, § 4º).",
+        "D": "INCORRETA. A AGU é chefiada pelo advogado-geral da União (art. 131, § 1º).",
+        "E": "CORRETA. Reproduz o art. 134, § 2º."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q08",
+      "numero": 8,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-constitucional",
+        "nome": "Direito Constitucional"
+      },
+      "assunto": {
+        "id": "DC-2",
+        "itemEdital": "2",
+        "nome": "Aplicabilidade das normas constitucionais"
+      },
+      "topico": "Aplicabilidade: eficácia contida",
+      "dificuldade": "media",
+      "habilidade": "compreensao",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CF, art. 5º, XIII"
+      ],
+      "textoBase": null,
+      "enunciado": "O dispositivo constitucional segundo o qual 'é livre o exercício de qualquer trabalho, ofício ou profissão, atendidas as qualificações profissionais que a lei estabelecer' é classificado, quanto à aplicabilidade, como norma de eficácia",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "plena."
+        },
+        {
+          "letra": "B",
+          "texto": "limitada de caráter programático."
+        },
+        {
+          "letra": "C",
+          "texto": "limitada de princípio institutivo."
+        },
+        {
+          "letra": "D",
+          "texto": "contida."
+        },
+        {
+          "letra": "E",
+          "texto": "exaurida."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "Norma de eficácia contida: aplicabilidade imediata, mas a lei pode restringi-la.",
+      "justificativas": {
+        "A": "INCORRETA. A lei pode restringir seu alcance, o que afasta a eficácia plena.",
+        "B": "INCORRETA. Não é norma programática.",
+        "C": "INCORRETA. Não depende de lei para produzir efeitos.",
+        "D": "CORRETA. Classificação correta (art. 5º, XIII).",
+        "E": "INCORRETA. Não é norma de efeitos já esgotados."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q09",
+      "numero": 9,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-administrativo",
+        "nome": "Direito Administrativo"
+      },
+      "assunto": {
+        "id": "DA-7",
+        "itemEdital": "7",
+        "nome": "Serviços públicos"
+      },
+      "topico": "Concessão e permissão de serviços públicos",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "Lei 8.987/1995, arts. 2º e 6º"
+      ],
+      "textoBase": null,
+      "enunciado": "De acordo com a Lei nº 8.987/1995, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A concessão de serviço público pode ser feita a pessoa física."
+        },
+        {
+          "letra": "B",
+          "texto": "A permissão de serviço público dispensa licitação."
+        },
+        {
+          "letra": "C",
+          "texto": "A concessão é celebrada por prazo indeterminado."
+        },
+        {
+          "letra": "D",
+          "texto": "Na concessão, o poder concedente transfere a titularidade do serviço ao concessionário."
+        },
+        {
+          "letra": "E",
+          "texto": "Não caracteriza descontinuidade a interrupção do serviço em situação de emergência ou, após aviso prévio, por inadimplemento do usuário, considerado o interesse da coletividade."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "Art. 6º, § 3º, da Lei 8.987/1995.",
+      "justificativas": {
+        "A": "INCORRETA. A concessão é feita a pessoa jurídica ou consórcio de empresas (art. 2º, II).",
+        "B": "INCORRETA. A permissão também exige licitação (art. 2º, IV).",
+        "C": "INCORRETA. A concessão tem prazo determinado (art. 2º, II).",
+        "D": "INCORRETA. Transfere-se só a execução; a titularidade permanece com o poder público.",
+        "E": "CORRETA. Reproduz o art. 6º, § 3º."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q10",
+      "numero": 10,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-administrativo",
+        "nome": "Direito Administrativo"
+      },
+      "assunto": {
+        "id": "DA-10",
+        "itemEdital": "10",
+        "nome": "Processo administrativo"
+      },
+      "topico": "Processo administrativo federal: prazos e recursos",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "Lei 9.784/1999, arts. 49, 56, 57, 59 e 64"
+      ],
+      "textoBase": null,
+      "enunciado": "Segundo a Lei nº 9.784/1999, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O recurso administrativo tramita por até cinco instâncias."
+        },
+        {
+          "letra": "B",
+          "texto": "Salvo disposição legal específica, é de dez dias o prazo para interposição de recurso, contado da ciência ou da divulgação oficial da decisão."
+        },
+        {
+          "letra": "C",
+          "texto": "O recurso é dirigido diretamente à autoridade superior à que proferiu a decisão."
+        },
+        {
+          "letra": "D",
+          "texto": "Concluída a instrução, a administração tem até sessenta dias para decidir."
+        },
+        {
+          "letra": "E",
+          "texto": "É vedada, em qualquer hipótese, a decisão do recurso que agrave a situação do recorrente."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "Art. 59 da Lei 9.784/1999.",
+      "justificativas": {
+        "A": "INCORRETA. Máximo de três instâncias (art. 57).",
+        "B": "CORRETA. Reproduz o art. 59.",
+        "C": "INCORRETA. É dirigido a quem decidiu, que pode reconsiderar em 5 dias (art. 56, § 1º).",
+        "D": "INCORRETA. 30 dias, prorrogáveis por igual período (art. 49).",
+        "E": "INCORRETA. A reformatio in pejus é possível, com ciência prévia ao recorrente (art. 64, parágrafo único)."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q11",
+      "numero": 11,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-administrativo",
+        "nome": "Direito Administrativo"
+      },
+      "assunto": {
+        "id": "DA-13",
+        "itemEdital": "13",
+        "nome": "Cargo, emprego e função pública"
+      },
+      "topico": "Cargos em comissão e funções de confiança",
+      "dificuldade": "facil",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CF, arts. 37, 41 e 173"
+      ],
+      "textoBase": null,
+      "enunciado": "Acerca de cargo, emprego e função pública, assinale a opção correta à luz da Constituição Federal.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Cargos em comissão podem ser criados para atribuições técnicas permanentes."
+        },
+        {
+          "letra": "B",
+          "texto": "As funções de confiança são exercidas exclusivamente por servidores ocupantes de cargo efetivo."
+        },
+        {
+          "letra": "C",
+          "texto": "A estabilidade é adquirida após dois anos de efetivo exercício."
+        },
+        {
+          "letra": "D",
+          "texto": "Os empregados de sociedades de economia mista são regidos por estatuto."
+        },
+        {
+          "letra": "E",
+          "texto": "A contratação temporária pode ser usada por prazo indeterminado para suprir cargos permanentes."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "Art. 37, V, da CF.",
+      "justificativas": {
+        "A": "INCORRETA. Destinam-se apenas a direção, chefia e assessoramento (art. 37, V).",
+        "B": "CORRETA. Reproduz o art. 37, V.",
+        "C": "INCORRETA. Três anos (art. 41).",
+        "D": "INCORRETA. Seguem o regime trabalhista (art. 173, § 1º, II).",
+        "E": "INCORRETA. Exige-se necessidade temporária de excepcional interesse público (art. 37, IX)."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q12",
+      "numero": 12,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-penal",
+        "nome": "Direito Penal"
+      },
+      "assunto": {
+        "id": "DPE-4",
+        "itemEdital": "4",
+        "nome": "Crimes contra a pessoa"
+      },
+      "topico": "Lesão corporal gravíssima",
+      "dificuldade": "facil",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CP, art. 129, §§ 1º e 2º"
+      ],
+      "textoBase": null,
+      "enunciado": "Segundo o Código Penal, é resultado que qualifica a lesão corporal como gravíssima",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "a deformidade permanente."
+        },
+        {
+          "letra": "B",
+          "texto": "a incapacidade para as ocupações habituais por mais de trinta dias."
+        },
+        {
+          "letra": "C",
+          "texto": "a aceleração de parto."
+        },
+        {
+          "letra": "D",
+          "texto": "o perigo de vida."
+        },
+        {
+          "letra": "E",
+          "texto": "a debilidade permanente de membro, sentido ou função."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "Art. 129, § 2º, IV, do CP.",
+      "justificativas": {
+        "A": "CORRETA. Gravíssima (§ 2º, IV).",
+        "B": "INCORRETA. Lesão grave (§ 1º, I).",
+        "C": "INCORRETA. Lesão grave (§ 1º, IV).",
+        "D": "INCORRETA. Lesão grave (§ 1º, II).",
+        "E": "INCORRETA. Lesão grave (§ 1º, III)."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q13",
+      "numero": 13,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-penal",
+        "nome": "Direito Penal"
+      },
+      "assunto": {
+        "id": "DPE-5",
+        "itemEdital": "5",
+        "nome": "Crimes contra o patrimônio"
+      },
+      "topico": "Escusa absolutória",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [
+        "CP, arts. 181 a 183"
+      ],
+      "textoBase": null,
+      "enunciado": "Pedro, de 25 anos de idade, subtraiu, sem violência ou grave ameaça, R$ 1.000 de seu pai, de 45 anos de idade, com quem morava. Nessa situação, segundo o Código Penal,",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "a isenção se aplicaria mesmo que o pai tivesse 65 anos de idade."
+        },
+        {
+          "letra": "B",
+          "texto": "a ação penal é pública condicionada à representação do pai."
+        },
+        {
+          "letra": "C",
+          "texto": "a isenção de pena se estenderia a um amigo que tivesse participado da subtração."
+        },
+        {
+          "letra": "D",
+          "texto": "a isenção de pena também se aplicaria caso Pedro tivesse praticado roubo."
+        },
+        {
+          "letra": "E",
+          "texto": "Pedro é isento de pena."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "Art. 181, II, do CP: isenção para o crime patrimonial contra ascendente, sem violência e com vítima menor de 60 anos.",
+      "justificativas": {
+        "A": "INCORRETA. Não se aplica se a vítima tem 60 anos ou mais (art. 183, III).",
+        "B": "INCORRETA. A representação (art. 182) vale para cônjuge separado, irmão e tio ou sobrinho com quem o agente coabita.",
+        "C": "INCORRETA. Não se aplica ao estranho que participa do crime (art. 183, II).",
+        "D": "INCORRETA. Não se aplica a roubo ou extorsão (art. 183, I).",
+        "E": "CORRETA. Escusa absolutória do art. 181, II."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q14",
+      "numero": 14,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-penal",
+        "nome": "Direito Penal"
+      },
+      "assunto": {
+        "id": "DPE-9",
+        "itemEdital": "9",
+        "nome": "Crimes resultantes de preconceito de raça ou de cor (Lei nº 7.716/1989)"
+      },
+      "topico": "Injúria racial na Lei 7.716/1989",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "Lei 7.716/1989, art. 2º-A",
+        "CF, art. 5º, XLII"
+      ],
+      "textoBase": null,
+      "enunciado": "Após a Lei nº 14.532/2023, a injúria racial",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "foi tipificada na Lei nº 7.716/1989, com pena de reclusão de dois a cinco anos, e é crime inafiançável e imprescritível."
+        },
+        {
+          "letra": "B",
+          "texto": "é crime de ação penal privada."
+        },
+        {
+          "letra": "C",
+          "texto": "passou a ser crime prescritível, punido com detenção de um a três anos."
+        },
+        {
+          "letra": "D",
+          "texto": "continua tipificada exclusivamente no Código Penal, como forma qualificada de injúria."
+        },
+        {
+          "letra": "E",
+          "texto": "deixou de ser crime e passou a ser ilícito civil."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "Art. 2º-A da Lei 7.716/1989; equiparação ao racismo (CF, art. 5º, XLII; STF, HC 154.248).",
+      "justificativas": {
+        "A": "CORRETA. Lei 14.532/2023 e art. 5º, XLII, da CF.",
+        "B": "INCORRETA. A ação é pública incondicionada.",
+        "C": "INCORRETA. É imprescritível e punida com reclusão de 2 a 5 anos.",
+        "D": "INCORRETA. Foi deslocada para a Lei 7.716/1989.",
+        "E": "INCORRETA. Continua sendo crime."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q15",
+      "numero": 15,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-penal",
+        "nome": "Direito Penal"
+      },
+      "assunto": {
+        "id": "DPE-13",
+        "itemEdital": "13",
+        "nome": "Organizações criminosas (Lei nº 12.850/2013)"
+      },
+      "topico": "Organizações criminosas",
+      "dificuldade": "dificil",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "Lei 12.850/2013, arts. 1º, 4º e 10",
+        "STF, ADI 5.508"
+      ],
+      "textoBase": null,
+      "enunciado": "De acordo com a Lei nº 12.850/2013 e a jurisprudência do STF, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Considera-se organização criminosa a associação de três ou mais pessoas."
+        },
+        {
+          "letra": "B",
+          "texto": "A infiltração de agentes de polícia dispensa autorização judicial quando representada pelo delegado."
+        },
+        {
+          "letra": "C",
+          "texto": "O conceito de organização criminosa abrange infrações com penas máximas iguais ou superiores a quatro anos."
+        },
+        {
+          "letra": "D",
+          "texto": "A colaboração premiada só pode ser firmada após o oferecimento da denúncia."
+        },
+        {
+          "letra": "E",
+          "texto": "O delegado de polícia pode celebrar acordo de colaboração premiada na fase de inquérito, com manifestação do Ministério Público."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "Art. 4º, §§ 2º e 6º, validado pelo STF na ADI 5.508.",
+      "justificativas": {
+        "A": "INCORRETA. Quatro ou mais pessoas (art. 1º, § 1º).",
+        "B": "INCORRETA. Depende de autorização judicial (art. 10).",
+        "C": "INCORRETA. Penas máximas superiores a quatro anos ou caráter transnacional (art. 1º, § 1º).",
+        "D": "INCORRETA. Pode ocorrer na investigação e até após a sentença (art. 4º, § 5º).",
+        "E": "CORRETA. Art. 4º, § 6º, e ADI 5.508."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q16",
+      "numero": 16,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-penal",
+        "nome": "Direito Penal"
+      },
+      "assunto": {
+        "id": "DPE-18",
+        "itemEdital": "18",
+        "nome": "Crimes ambientais (Lei nº 9.605/1998)"
+      },
+      "topico": "Responsabilidade penal da pessoa jurídica",
+      "dificuldade": "media",
+      "habilidade": "compreensao",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "Lei 9.605/1998, arts. 3º e 21",
+        "CF, art. 225, § 3º",
+        "STF, RE 548.181"
+      ],
+      "textoBase": null,
+      "enunciado": "Acerca da responsabilidade penal da pessoa jurídica por crimes ambientais, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A pessoa jurídica responde apenas nas esferas civil e administrativa."
+        },
+        {
+          "letra": "B",
+          "texto": "Segundo o STF, a responsabilização penal da pessoa jurídica não depende da persecução simultânea da pessoa física."
+        },
+        {
+          "letra": "C",
+          "texto": "A responsabilização da pessoa jurídica exclui a das pessoas físicas autoras."
+        },
+        {
+          "letra": "D",
+          "texto": "Pode ser aplicada à pessoa jurídica pena privativa de liberdade."
+        },
+        {
+          "letra": "E",
+          "texto": "Basta que o crime seja praticado por qualquer empregado, ainda que contra o interesse da empresa."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "STF, RE 548.181: afastada a teoria da dupla imputação obrigatória.",
+      "justificativas": {
+        "A": "INCORRETA. Responde também penalmente (CF, art. 225, § 3º; Lei 9.605, art. 3º).",
+        "B": "CORRETA. Entendimento do STF.",
+        "C": "INCORRETA. Não exclui a das pessoas físicas (art. 3º, parágrafo único).",
+        "D": "INCORRETA. As penas são multa, restritivas de direitos e prestação de serviços à comunidade (art. 21).",
+        "E": "INCORRETA. Exige decisão do representante ou órgão colegiado, no interesse ou benefício da entidade (art. 3º)."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q17",
+      "numero": 17,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-processual-penal",
+        "nome": "Direito Processual Penal"
+      },
+      "assunto": {
+        "id": "DPP-1",
+        "itemEdital": "1",
+        "nome": "Aplicação da lei processual penal no tempo, no espaço e em relação às pessoas"
+      },
+      "topico": "Lei processual penal no tempo",
+      "dificuldade": "facil",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CPP, arts. 1º a 3º"
+      ],
+      "textoBase": null,
+      "enunciado": "Quanto à aplicação da lei processual penal, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A lei processual penal aplica-se desde logo, sem prejuízo da validade dos atos realizados sob a vigência da lei anterior."
+        },
+        {
+          "letra": "B",
+          "texto": "A lei processual penal nova invalida os atos praticados sob a lei anterior."
+        },
+        {
+          "letra": "C",
+          "texto": "Aplica-se ao processo a lei processual vigente ao tempo do crime."
+        },
+        {
+          "letra": "D",
+          "texto": "A lei processual penal não admite interpretação extensiva nem aplicação analógica."
+        },
+        {
+          "letra": "E",
+          "texto": "A lei processual penal brasileira não se aplica a crimes praticados no território nacional por estrangeiros."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "Art. 2º do CPP (tempus regit actum).",
+      "justificativas": {
+        "A": "CORRETA. Reproduz o art. 2º.",
+        "B": "INCORRETA. Os atos anteriores permanecem válidos.",
+        "C": "INCORRETA. Vale a lei do tempo do ato processual.",
+        "D": "INCORRETA. O art. 3º admite ambas.",
+        "E": "INCORRETA. Vale o princípio da territorialidade (art. 1º)."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q18",
+      "numero": 18,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-processual-penal",
+        "nome": "Direito Processual Penal"
+      },
+      "assunto": {
+        "id": "DPP-4",
+        "itemEdital": "4",
+        "nome": "Prisão e liberdade provisória"
+      },
+      "topico": "Prisão domiciliar substitutiva",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CPP, art. 318"
+      ],
+      "textoBase": null,
+      "enunciado": "Segundo o CPP, o juiz poderá substituir a prisão preventiva pela domiciliar quando o agente for",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "maior de 70 anos."
+        },
+        {
+          "letra": "B",
+          "texto": "primário e de bons antecedentes."
+        },
+        {
+          "letra": "C",
+          "texto": "portador de qualquer doença, ainda que leve."
+        },
+        {
+          "letra": "D",
+          "texto": "mulher com filho de até 12 anos de idade incompletos."
+        },
+        {
+          "letra": "E",
+          "texto": "homem com filho de 10 anos, ainda que haja outra pessoa responsável pelos cuidados da criança."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "Art. 318, V, do CPP.",
+      "justificativas": {
+        "A": "INCORRETA. A idade é maior de 80 anos (art. 318, I).",
+        "B": "INCORRETA. Não é hipótese legal.",
+        "C": "INCORRETA. Exige-se extrema debilidade por doença grave (art. 318, II).",
+        "D": "CORRETA. Reproduz o art. 318, V.",
+        "E": "INCORRETA. O homem precisa ser o único responsável (art. 318, VI)."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q19",
+      "numero": 19,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-processual-penal",
+        "nome": "Direito Processual Penal"
+      },
+      "assunto": {
+        "id": "DPP-3",
+        "itemEdital": "3",
+        "nome": "Prova"
+      },
+      "topico": "Documentos e indícios",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CPP, arts. 231 a 239"
+      ],
+      "textoBase": null,
+      "enunciado": "Acerca das provas no CPP, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Documentos só podem ser apresentados até o oferecimento da denúncia."
+        },
+        {
+          "letra": "B",
+          "texto": "As cartas particulares não podem ser exibidas em juízo pelo destinatário sem o consentimento do signatário."
+        },
+        {
+          "letra": "C",
+          "texto": "Considera-se indício a circunstância conhecida e provada que, tendo relação com o fato, autorize, por indução, concluir-se a existência de outra ou outras circunstâncias."
+        },
+        {
+          "letra": "D",
+          "texto": "A fotografia do documento, devidamente autenticada, não tem valor probatório."
+        },
+        {
+          "letra": "E",
+          "texto": "Indício é sinônimo de prova ilícita."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "Art. 239 do CPP.",
+      "justificativas": {
+        "A": "INCORRETA. Podem ser apresentados em qualquer fase (art. 231).",
+        "B": "INCORRETA. O destinatário pode exibi-las para defesa de seu direito (art. 233, parágrafo único).",
+        "C": "CORRETA. Reproduz o art. 239.",
+        "D": "INCORRETA. Tem o mesmo valor do original (art. 232, parágrafo único).",
+        "E": "INCORRETA. Indício é meio de prova lícito."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q20",
+      "numero": 20,
+      "prova": "P1",
+      "disciplina": {
+        "id": "direito-processual-penal",
+        "nome": "Direito Processual Penal"
+      },
+      "assunto": {
+        "id": "DPP-9",
+        "itemEdital": "9",
+        "nome": "Disposições constitucionais aplicáveis ao direito processual penal"
+      },
+      "topico": "Garantias constitucionais do preso",
+      "dificuldade": "facil",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CF, art. 5º"
+      ],
+      "textoBase": null,
+      "enunciado": "Conforme a Constituição Federal de 1988, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A prisão deve ser comunicada ao juiz em até quarenta e oito horas."
+        },
+        {
+          "letra": "B",
+          "texto": "Admite-se prisão por ordem escrita e fundamentada de autoridade policial."
+        },
+        {
+          "letra": "C",
+          "texto": "As provas obtidas por meios ilícitos são admissíveis quando favoráveis à acusação."
+        },
+        {
+          "letra": "D",
+          "texto": "Admite-se a criação de juízo ou tribunal de exceção em situações graves."
+        },
+        {
+          "letra": "E",
+          "texto": "O preso tem direito à identificação dos responsáveis por sua prisão ou por seu interrogatório policial."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "Art. 5º, LXIV, da CF.",
+      "justificativas": {
+        "A": "INCORRETA. A comunicação é imediata (art. 5º, LXII).",
+        "B": "INCORRETA. A ordem é de autoridade judiciária (art. 5º, LXI).",
+        "C": "INCORRETA. São inadmissíveis (art. 5º, LVI).",
+        "D": "INCORRETA. Vedado (art. 5º, XXXVII).",
+        "E": "CORRETA. Reproduz o art. 5º, LXIV."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q21",
+      "numero": 21,
+      "prova": "P2",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-1",
+        "itemEdital": "1",
+        "nome": "Compreensão e interpretação de textos de gêneros variados"
+      },
+      "topico": "Ideia central do texto",
+      "dificuldade": "facil",
+      "habilidade": "compreensao",
+      "formato": "assertiva_unica",
+      "contexto": "texto_base",
+      "referencias": [],
+      "textoBase": "pcpe-2026-escrivao-1-1A1-I",
+      "enunciado": "O texto 1A1-I tem como ideia central a de que",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "os documentos públicos são mera burocracia, um rastro inevitável do funcionamento do Estado."
+        },
+        {
+          "letra": "B",
+          "texto": "os documentos produzidos pela administração constituem sua memória, e sua gestão é condição para que o Estado preste contas de seus atos."
+        },
+        {
+          "letra": "C",
+          "texto": "a transformação digital resolveu os problemas de conservação dos documentos públicos."
+        },
+        {
+          "letra": "D",
+          "texto": "a gestão documental consiste em guardar papéis em caixas pelo maior tempo possível."
+        },
+        {
+          "letra": "E",
+          "texto": "a eliminação de documentos públicos deve ser proibida em qualquer circunstância."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "Tese do 1º parágrafo retomada na conclusão.",
+      "justificativas": {
+        "A": "INCORRETA. O texto apresenta essa visão para refutá-la ('no entanto').",
+        "B": "CORRETA. Síntese da tese e da conclusão.",
+        "C": "INCORRETA. O texto aponta novos desafios trazidos pelo digital.",
+        "D": "INCORRETA. O 3º parágrafo diz que a gestão 'não se resume a guardar papéis'.",
+        "E": "INCORRETA. O texto admite a eliminação com critérios técnicos."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q22",
+      "numero": 22,
+      "prova": "P2",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-1",
+        "itemEdital": "1",
+        "nome": "Compreensão e interpretação de textos de gêneros variados"
+      },
+      "topico": "Inferência",
+      "dificuldade": "media",
+      "habilidade": "compreensao",
+      "formato": "assertiva_unica",
+      "contexto": "texto_base",
+      "referencias": [],
+      "textoBase": "pcpe-2026-escrivao-1-1A1-I",
+      "enunciado": "Do período 'Um documento digital que ninguém consegue abrir equivale, na prática, a um documento destruído' (quarto parágrafo), infere-se que",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "documentos digitais são menos confiáveis que os de papel."
+        },
+        {
+          "letra": "B",
+          "texto": "o uso de senhas deve ser abolido na administração pública."
+        },
+        {
+          "letra": "C",
+          "texto": "documentos digitais devem ser impressos e eliminados."
+        },
+        {
+          "letra": "D",
+          "texto": "a preservação digital exige garantir que os documentos continuem acessíveis e legíveis ao longo do tempo."
+        },
+        {
+          "letra": "E",
+          "texto": "a destruição de documentos digitais é permitida quando eles não puderem ser abertos."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "Preservar é manter o acesso, apesar de formatos obsoletos, mídias degradadas e senhas perdidas.",
+      "justificativas": {
+        "A": "INCORRETA. O texto não compara confiabilidade.",
+        "B": "INCORRETA. O texto cita a perda de senhas como risco, não propõe aboli-las.",
+        "C": "INCORRETA. Não há essa recomendação.",
+        "D": "CORRETA. Inferência autorizada.",
+        "E": "INCORRETA. O texto não trata de autorização para destruir."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q23",
+      "numero": 23,
+      "prova": "P2",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-4.1",
+        "itemEdital": "4.1",
+        "nome": "Referenciação, substituição, repetição, conectores e sequenciação textual"
+      },
+      "topico": "Referenciação",
+      "dificuldade": "media",
+      "habilidade": "analise",
+      "formato": "assertiva_unica",
+      "contexto": "texto_base",
+      "referencias": [],
+      "textoBase": "pcpe-2026-escrivao-1-1A1-I",
+      "enunciado": "No trecho 'é a própria memória dela' (primeiro parágrafo), o pronome 'dela' refere-se a",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "'burocracia'."
+        },
+        {
+          "letra": "B",
+          "texto": "'transformação digital'."
+        },
+        {
+          "letra": "C",
+          "texto": "'folha de papel'."
+        },
+        {
+          "letra": "D",
+          "texto": "'justiça'."
+        },
+        {
+          "letra": "E",
+          "texto": "'administração'."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "O rastro é a memória da administração.",
+      "justificativas": {
+        "A": "INCORRETA. A burocracia é a visão refutada, não o referente.",
+        "B": "INCORRETA. Termo do 4º parágrafo.",
+        "C": "INCORRETA. Termo do 2º parágrafo.",
+        "D": "INCORRETA. Termo do 2º parágrafo.",
+        "E": "CORRETA. Referente correto."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q24",
+      "numero": 24,
+      "prova": "P2",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-4.1",
+        "itemEdital": "4.1",
+        "nome": "Referenciação, substituição, repetição, conectores e sequenciação textual"
+      },
+      "topico": "Conectores: valor conclusivo",
+      "dificuldade": "facil",
+      "habilidade": "analise",
+      "formato": "assertiva_unica",
+      "contexto": "texto_base",
+      "referencias": [],
+      "textoBase": "pcpe-2026-escrivao-1-1A1-I",
+      "enunciado": "No início do terceiro parágrafo, o termo 'portanto' introduz",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "uma oposição ao que foi dito, podendo ser substituído por todavia."
+        },
+        {
+          "letra": "B",
+          "texto": "uma concessão, podendo ser substituído por embora."
+        },
+        {
+          "letra": "C",
+          "texto": "uma condição, podendo ser substituído por caso."
+        },
+        {
+          "letra": "D",
+          "texto": "uma explicação, podendo ser substituído por porque."
+        },
+        {
+          "letra": "E",
+          "texto": "uma conclusão baseada no que foi exposto, podendo ser substituído por por conseguinte."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "Valor conclusivo; 'por conseguinte' é equivalente.",
+      "justificativas": {
+        "A": "INCORRETA. 'Todavia' é adversativo.",
+        "B": "INCORRETA. Não há concessão.",
+        "C": "INCORRETA. Não há condição.",
+        "D": "INCORRETA. Não é explicativo.",
+        "E": "CORRETA. Correto."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q25",
+      "numero": 25,
+      "prova": "P2",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-5.4",
+        "itemEdital": "5.4",
+        "nome": "Emprego dos sinais de pontuação"
+      },
+      "topico": "Pontuação",
+      "dificuldade": "media",
+      "habilidade": "analise",
+      "formato": "assertiva_unica",
+      "contexto": "texto_base",
+      "referencias": [],
+      "textoBase": "pcpe-2026-escrivao-1-1A1-I",
+      "enunciado": "Assinale a opção correta a respeito da pontuação do texto 1A1-I.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Os dois-pontos empregados no primeiro período poderiam ser suprimidos sem prejuízo gramatical."
+        },
+        {
+          "letra": "B",
+          "texto": "O ponto e vírgula do terceiro parágrafo separa termos de uma enumeração."
+        },
+        {
+          "letra": "C",
+          "texto": "As vírgulas que isolam 'por um lado' (quarto parágrafo) são obrigatórias por isolarem o sujeito da oração."
+        },
+        {
+          "letra": "D",
+          "texto": "O travessão empregado no terceiro parágrafo poderia ser substituído por vírgula, sem prejuízo da correção gramatical."
+        },
+        {
+          "letra": "E",
+          "texto": "A vírgula após 'Cuidar dos arquivos é' (último parágrafo) separa o verbo de seu predicativo de forma indevida."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "O travessão introduz acréscimo enfático; a vírgula também é aceitável.",
+      "justificativas": {
+        "A": "INCORRETA. Os dois-pontos introduzem a enumeração; suprimi-los prejudicaria a estrutura.",
+        "B": "INCORRETA. Separa orações.",
+        "C": "INCORRETA. 'Por um lado' é expressão adverbial intercalada, não sujeito.",
+        "D": "CORRETA. Substituição aceitável.",
+        "E": "INCORRETA. As vírgulas isolam o conectivo 'assim', o que é correto."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q26",
+      "numero": 26,
+      "prova": "P2",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-5.5",
+        "itemEdital": "5.5",
+        "nome": "Concordância verbal e nominal"
+      },
+      "topico": "Concordância verbal",
+      "dificuldade": "dificil",
+      "habilidade": "analise",
+      "formato": "assertiva_unica",
+      "contexto": "texto_base",
+      "referencias": [],
+      "textoBase": "pcpe-2026-escrivao-1-1A1-I",
+      "enunciado": "Quanto à concordância no texto 1A1-I, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A forma 'Perde-se' (segundo parágrafo) poderia ser flexionada no plural, Perdem-se, sem prejuízo da correção, por estar o sujeito composto posposto ao verbo."
+        },
+        {
+          "letra": "B",
+          "texto": "A forma 'impõem' (quarto parágrafo) concorda com 'desafios novos'."
+        },
+        {
+          "letra": "C",
+          "texto": "A forma 'decidem' (último parágrafo) concorda com 'história'."
+        },
+        {
+          "letra": "D",
+          "texto": "A forma 'se degradam' concorda com 'formatos'."
+        },
+        {
+          "letra": "E",
+          "texto": "A locução 'deve ser produzido' concorda com 'gestão documental'."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "Com sujeito composto posposto, admite-se concordância com o núcleo mais próximo ou com todos.",
+      "justificativas": {
+        "A": "CORRETA. Correto.",
+        "B": "INCORRETA. O sujeito de 'impõem' é 'os sistemas eletrônicos'.",
+        "C": "INCORRETA. O sujeito é 'Instituições' (via 'que').",
+        "D": "INCORRETA. Concorda com 'mídias' (via 'que').",
+        "E": "INCORRETA. O sujeito é o pronome 'o que'."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q27",
+      "numero": 27,
+      "prova": "P2",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-5.6",
+        "itemEdital": "5.6",
+        "nome": "Regência verbal e nominal"
+      },
+      "topico": "Regência verbal",
+      "dificuldade": "media",
+      "habilidade": "analise",
+      "formato": "assertiva_unica",
+      "contexto": "texto_base",
+      "referencias": [],
+      "textoBase": "pcpe-2026-escrivao-1-1A1-I",
+      "enunciado": "Assinale a opção correta quanto à regência no texto 1A1-I.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Em 'cuidar da capacidade', a preposição poderia ser suprimida sem prejuízo da correção."
+        },
+        {
+          "letra": "B",
+          "texto": "O verbo 'equivale' (quarto parágrafo) poderia ter seu complemento escrito sem preposição: equivale um documento destruído."
+        },
+        {
+          "letra": "C",
+          "texto": "Em 'respondem com mais rapidez às demandas', o acento grave é facultativo."
+        },
+        {
+          "letra": "D",
+          "texto": "O verbo 'reduzem' (quarto parágrafo) exige complemento introduzido pela preposição de."
+        },
+        {
+          "letra": "E",
+          "texto": "O verbo 'atribui' (terceiro parágrafo) tem como complementos 'ao poder público' (indireto) e 'o dever de gerir seus documentos' (direto)."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "Atribuir algo a alguém: verbo transitivo direto e indireto.",
+      "justificativas": {
+        "A": "INCORRETA. 'Cuidar' pede a preposição de.",
+        "B": "INCORRETA. Equivaler exige a preposição a.",
+        "C": "INCORRETA. 'Responder a' + 'as demandas': crase obrigatória.",
+        "D": "INCORRETA. 'Reduzir' é transitivo direto.",
+        "E": "CORRETA. Correto."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q28",
+      "numero": 28,
+      "prova": "P2",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-5.1",
+        "itemEdital": "5.1",
+        "nome": "Emprego das classes de palavras"
+      },
+      "topico": "Classes de palavras",
+      "dificuldade": "media",
+      "habilidade": "analise",
+      "formato": "assertiva_unica",
+      "contexto": "texto_base",
+      "referencias": [],
+      "textoBase": "pcpe-2026-escrivao-1-1A1-I",
+      "enunciado": "Assinale a opção correta quanto às classes de palavras no texto 1A1-I.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Em 'por quanto tempo', 'quanto' é conjunção."
+        },
+        {
+          "letra": "B",
+          "texto": "Em 'decidem melhor', 'melhor' é adjetivo."
+        },
+        {
+          "letra": "C",
+          "texto": "Em 'mera burocracia', 'mera' é advérbio."
+        },
+        {
+          "letra": "D",
+          "texto": "'Diariamente' (primeiro parágrafo) é adjetivo."
+        },
+        {
+          "letra": "E",
+          "texto": "Em 'o fio que permitiria reconstituir', o 'que' é pronome relativo e retoma 'o fio'."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "Pronome relativo com antecedente 'o fio'.",
+      "justificativas": {
+        "A": "INCORRETA. É determinante interrogativo (pronome).",
+        "B": "INCORRETA. 'Melhor' modifica o verbo: advérbio.",
+        "C": "INCORRETA. 'Mera' modifica substantivo: adjetivo.",
+        "D": "INCORRETA. É advérbio de tempo.",
+        "E": "CORRETA. Correto."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q29",
+      "numero": 29,
+      "prova": "P2",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-6.1",
+        "itemEdital": "6.1",
+        "nome": "Significação das palavras"
+      },
+      "topico": "Significação de palavras",
+      "dificuldade": "facil",
+      "habilidade": "compreensao",
+      "formato": "assertiva_unica",
+      "contexto": "texto_base",
+      "referencias": [],
+      "textoBase": "pcpe-2026-escrivao-1-1A1-I",
+      "enunciado": "Mantém-se o sentido do texto 1A1-I caso se substitua",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "'agilizam' (quarto parágrafo) por retardam."
+        },
+        {
+          "letra": "B",
+          "texto": "'extraviado' (segundo parágrafo) por encontrado."
+        },
+        {
+          "letra": "C",
+          "texto": "'obsoletos' (quarto parágrafo) por ultrapassados."
+        },
+        {
+          "letra": "D",
+          "texto": "'inevitável' (primeiro parágrafo) por evitável."
+        },
+        {
+          "letra": "E",
+          "texto": "'rastro' (primeiro parágrafo) por planejamento."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "Obsoleto = ultrapassado, fora de uso.",
+      "justificativas": {
+        "A": "INCORRETA. Sentido oposto.",
+        "B": "INCORRETA. Sentido oposto.",
+        "C": "CORRETA. Sinônimos.",
+        "D": "INCORRETA. Sentido oposto.",
+        "E": "INCORRETA. Sem relação de sentido."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q30",
+      "numero": 30,
+      "prova": "P2",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-6.3",
+        "itemEdital": "6.3",
+        "nome": "Reorganização da estrutura de orações e de períodos do texto"
+      },
+      "topico": "Reescrita de período",
+      "dificuldade": "dificil",
+      "habilidade": "analise",
+      "formato": "assertiva_unica",
+      "contexto": "texto_base",
+      "referencias": [],
+      "textoBase": "pcpe-2026-escrivao-1-1A1-I",
+      "enunciado": "Assinale a opção que apresenta reescrita correta e de mesmo sentido do período 'Quando um documento se perde, não se perde apenas uma folha de papel' (segundo parágrafo).",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Embora um documento se perca, não se perde apenas uma folha de papel."
+        },
+        {
+          "letra": "B",
+          "texto": "A perda de um documento não implica apenas a perda de uma folha de papel."
+        },
+        {
+          "letra": "C",
+          "texto": "Se perde um documento, não se perde apenas uma folha de papel."
+        },
+        {
+          "letra": "D",
+          "texto": "Quando um documento se perde, perde-se apenas uma folha de papel."
+        },
+        {
+          "letra": "E",
+          "texto": "Quando se perdem documentos, não se perde apenas folhas de papel."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "Nominalização que preserva o sentido.",
+      "justificativas": {
+        "A": "INCORRETA. 'Embora' introduz concessão.",
+        "B": "CORRETA. Correto.",
+        "C": "INCORRETA. Pronome átono iniciando oração; e o sentido muda.",
+        "D": "INCORRETA. Inverte o sentido (retira a negação).",
+        "E": "INCORRETA. Com 'se' apassivador, o verbo concorda com 'folhas': 'não se perdem'."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q31",
+      "numero": 31,
+      "prova": "P2",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-7.3",
+        "itemEdital": "7.3",
+        "nome": "Adequação da linguagem ao tipo de documento"
+      },
+      "topico": "Vocativos nas comunicações oficiais",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "MRPR, 3ª ed., vocativos"
+      ],
+      "textoBase": null,
+      "enunciado": "Conforme o Manual de Redação da Presidência da República, está correto o vocativo",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Excelentíssimo Senhor Delegado de Polícia,"
+        },
+        {
+          "letra": "B",
+          "texto": "Ilustríssimo Senhor Ministro,"
+        },
+        {
+          "letra": "C",
+          "texto": "Excelentíssimo Senhor Presidente do Supremo Tribunal Federal,"
+        },
+        {
+          "letra": "D",
+          "texto": "Digníssimo Senhor Secretário,"
+        },
+        {
+          "letra": "E",
+          "texto": "Meritíssimo Senhor Presidente da República,"
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "'Excelentíssimo Senhor' + cargo é reservado aos chefes de Poder; demais autoridades: 'Senhor' + cargo.",
+      "justificativas": {
+        "A": "INCORRETA. Para as demais autoridades usa-se 'Senhor Delegado,'.",
+        "B": "INCORRETA. 'Ilustríssimo' foi abolido; usa-se 'Senhor Ministro,'.",
+        "C": "CORRETA. Chefe de Poder: correto.",
+        "D": "INCORRETA. 'Digníssimo' foi abolido.",
+        "E": "INCORRETA. O vocativo é 'Excelentíssimo Senhor Presidente da República,'."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q32",
+      "numero": 32,
+      "prova": "P2",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-7.4",
+        "itemEdital": "7.4",
+        "nome": "Adequação do formato do texto ao gênero"
+      },
+      "topico": "Identificação do signatário",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "MRPR, 3ª ed."
+      ],
+      "textoBase": null,
+      "enunciado": "De acordo com o Manual de Redação da Presidência da República, quanto à identificação do signatário,",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "deve-se incluir o título Doutor antes do nome de quem assina."
+        },
+        {
+          "letra": "B",
+          "texto": "o signatário é identificado apenas pelo número de matrícula."
+        },
+        {
+          "letra": "C",
+          "texto": "a identificação do signatário vem antes do fecho."
+        },
+        {
+          "letra": "D",
+          "texto": "excluídas as comunicações assinadas pelo presidente da República, todas as demais devem informar o nome e o cargo de quem assina."
+        },
+        {
+          "letra": "E",
+          "texto": "comunicações dos chefes de Poder dispensam assinatura."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "Regra do MRPR.",
+      "justificativas": {
+        "A": "INCORRETA. 'Doutor' não é forma de tratamento.",
+        "B": "INCORRETA. Informam-se nome e cargo.",
+        "C": "INCORRETA. Vem após o fecho e a assinatura.",
+        "D": "CORRETA. Correto.",
+        "E": "INCORRETA. Não há dispensa de assinatura."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q33",
+      "numero": 33,
+      "prova": "P2",
+      "disciplina": {
+        "id": "informatica",
+        "nome": "Informática"
+      },
+      "assunto": {
+        "id": "INF-1.4",
+        "itemEdital": "1.4",
+        "nome": "Windows Explorer"
+      },
+      "topico": "Explorador de Arquivos: atalhos",
+      "dificuldade": "facil",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "No Windows, o atalho de teclado que abre o Explorador de Arquivos é",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Windows + L."
+        },
+        {
+          "letra": "B",
+          "texto": "Windows + E."
+        },
+        {
+          "letra": "C",
+          "texto": "Ctrl + N."
+        },
+        {
+          "letra": "D",
+          "texto": "F2."
+        },
+        {
+          "letra": "E",
+          "texto": "Ctrl + A."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "Windows + E abre o Explorador.",
+      "justificativas": {
+        "A": "INCORRETA. Bloqueia a sessão.",
+        "B": "CORRETA. Correto.",
+        "C": "INCORRETA. Abre nova janela do aplicativo ativo.",
+        "D": "INCORRETA. Renomeia.",
+        "E": "INCORRETA. Seleciona tudo."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q34",
+      "numero": 34,
+      "prova": "P2",
+      "disciplina": {
+        "id": "informatica",
+        "nome": "Informática"
+      },
+      "assunto": {
+        "id": "INF-2.2",
+        "itemEdital": "2.2",
+        "nome": "Planilha eletrônica Excel"
+      },
+      "topico": "Excel: classificação de dados",
+      "dificuldade": "media",
+      "habilidade": "compreensao",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "No Excel, deseja-se ordenar uma lista de servidores pela lotação, em ordem alfabética, e, dentro de cada lotação, pela data de admissão, da mais antiga para a mais recente. Para isso,",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "usa-se o filtro, que exclui da planilha as linhas não exibidas."
+        },
+        {
+          "letra": "B",
+          "texto": "basta classificar a coluna de datas isoladamente, pois as linhas sempre se mantêm íntegras."
+        },
+        {
+          "letra": "C",
+          "texto": "aplica-se formatação condicional, que reordena os dados automaticamente."
+        },
+        {
+          "letra": "D",
+          "texto": "usa-se a classificação personalizada com dois níveis de critério: lotação e data de admissão."
+        },
+        {
+          "letra": "E",
+          "texto": "é preciso copiar os dados para o Word, que permite ordenação em vários níveis."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "Dados > Classificar > Adicionar nível.",
+      "justificativas": {
+        "A": "INCORRETA. O filtro oculta, não exclui.",
+        "B": "INCORRETA. Classificar só uma coluna pode desalinhar as linhas.",
+        "C": "INCORRETA. Formatação condicional não altera a ordem.",
+        "D": "CORRETA. Correto.",
+        "E": "INCORRETA. O Excel tem o recurso."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q35",
+      "numero": 35,
+      "prova": "P2",
+      "disciplina": {
+        "id": "informatica",
+        "nome": "Informática"
+      },
+      "assunto": {
+        "id": "INF-2.1",
+        "itemEdital": "2.1",
+        "nome": "Processador de textos Word"
+      },
+      "topico": "Word: cabeçalhos diferentes",
+      "dificuldade": "facil",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "No Microsoft Word, para que as páginas pares e ímpares de um documento tenham cabeçalhos distintos, deve-se",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "criar um documento separado para cada tipo de página."
+        },
+        {
+          "letra": "B",
+          "texto": "usar a opção 'Primeira página diferente'."
+        },
+        {
+          "letra": "C",
+          "texto": "inserir quebra de página manual antes de cada página par."
+        },
+        {
+          "letra": "D",
+          "texto": "marcar a opção 'Diferentes em páginas pares e ímpares' nas ferramentas de cabeçalho e rodapé."
+        },
+        {
+          "letra": "E",
+          "texto": "formatar o documento em duas colunas."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "Opção específica de cabeçalho e rodapé.",
+      "justificativas": {
+        "A": "INCORRETA. Não é necessário.",
+        "B": "INCORRETA. Afeta apenas a primeira página.",
+        "C": "INCORRETA. Não altera cabeçalhos.",
+        "D": "CORRETA. Correto.",
+        "E": "INCORRETA. Colunas não alteram cabeçalhos."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q36",
+      "numero": 36,
+      "prova": "P2",
+      "disciplina": {
+        "id": "informatica",
+        "nome": "Informática"
+      },
+      "assunto": {
+        "id": "INF-3.2",
+        "itemEdital": "3.2",
+        "nome": "Correio eletrônico"
+      },
+      "topico": "Correio eletrônico: Cc e Cco",
+      "dificuldade": "facil",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Acerca do envio de mensagens de correio eletrônico, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Os destinatários incluídos em Cco não são vistos pelos demais destinatários da mensagem."
+        },
+        {
+          "letra": "B",
+          "texto": "Os destinatários incluídos em Cc ficam ocultos para os demais."
+        },
+        {
+          "letra": "C",
+          "texto": "A opção 'Responder a todos' inclui os destinatários que estavam em Cco."
+        },
+        {
+          "letra": "D",
+          "texto": "Anexos não são entregues a destinatários em Cco."
+        },
+        {
+          "letra": "E",
+          "texto": "Ao encaminhar a mensagem, os destinatários em Cco passam a ser exibidos."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "Cco = cópia oculta.",
+      "justificativas": {
+        "A": "CORRETA. Correto.",
+        "B": "INCORRETA. Cc é cópia visível.",
+        "C": "INCORRETA. Cco não aparece para os demais.",
+        "D": "INCORRETA. Recebem a mensagem completa.",
+        "E": "INCORRETA. Continuam ocultos."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q37",
+      "numero": 37,
+      "prova": "P2",
+      "disciplina": {
+        "id": "informatica",
+        "nome": "Informática"
+      },
+      "assunto": {
+        "id": "INF-3.4",
+        "itemEdital": "3.4",
+        "nome": "Conceitos de segurança da informação"
+      },
+      "topico": "Firewall e antivírus",
+      "dificuldade": "media",
+      "habilidade": "compreensao",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Assinale a opção correta acerca de ferramentas de segurança.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O firewall controla o tráfego de rede segundo regras definidas, e o antivírus detecta e remove programas maliciosos."
+        },
+        {
+          "letra": "B",
+          "texto": "O antivírus controla as portas de comunicação da rede."
+        },
+        {
+          "letra": "C",
+          "texto": "O firewall remove vírus de arquivos infectados."
+        },
+        {
+          "letra": "D",
+          "texto": "Com firewall ativo, o antivírus é dispensável."
+        },
+        {
+          "letra": "E",
+          "texto": "VPN é sinônimo de antivírus."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "Funções distintas e complementares.",
+      "justificativas": {
+        "A": "CORRETA. Correto.",
+        "B": "INCORRETA. Função do firewall.",
+        "C": "INCORRETA. Função do antivírus.",
+        "D": "INCORRETA. São complementares.",
+        "E": "INCORRETA. VPN cria túnel criptografado de comunicação."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q38",
+      "numero": 38,
+      "prova": "P2",
+      "disciplina": {
+        "id": "informatica",
+        "nome": "Informática"
+      },
+      "assunto": {
+        "id": "INF-3.5",
+        "itemEdital": "3.5",
+        "nome": "Procedimentos de backup e armazenamento em nuvem"
+      },
+      "topico": "Backup diferencial",
+      "dificuldade": "media",
+      "habilidade": "compreensao",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Em uma rotina com backup completo no domingo e backups diferenciais de segunda a sábado, para restaurar os dados após falha na sexta-feira à noite, são necessários",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "todos os backups de segunda a sexta-feira."
+        },
+        {
+          "letra": "B",
+          "texto": "apenas o backup diferencial de sexta-feira."
+        },
+        {
+          "letra": "C",
+          "texto": "o backup completo de domingo e o diferencial de sexta-feira."
+        },
+        {
+          "letra": "D",
+          "texto": "o backup completo de domingo e todos os diferenciais da semana."
+        },
+        {
+          "letra": "E",
+          "texto": "apenas o backup completo de domingo."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "O diferencial acumula as alterações desde o último completo.",
+      "justificativas": {
+        "A": "INCORRETA. Falta o completo e sobra o resto.",
+        "B": "INCORRETA. Falta o completo.",
+        "C": "CORRETA. Correto.",
+        "D": "INCORRETA. Necessário no incremental, não no diferencial.",
+        "E": "INCORRETA. Perderia as alterações da semana."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q39",
+      "numero": 39,
+      "prova": "P2",
+      "disciplina": {
+        "id": "raciocinio-logico",
+        "nome": "Raciocínio Lógico"
+      },
+      "assunto": {
+        "id": "RL-3.3",
+        "itemEdital": "3.3",
+        "nome": "Porcentagens"
+      },
+      "topico": "Porcentagens sucessivas",
+      "dificuldade": "facil",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Um material de expediente teve aumento de 20% e, no mês seguinte, desconto de 20% sobre o novo preço. Em relação ao preço inicial, o preço final",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "permaneceu igual."
+        },
+        {
+          "letra": "B",
+          "texto": "ficou 2% menor."
+        },
+        {
+          "letra": "C",
+          "texto": "ficou 4% maior."
+        },
+        {
+          "letra": "D",
+          "texto": "ficou 4% menor."
+        },
+        {
+          "letra": "E",
+          "texto": "ficou 2% maior."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "1,2 × 0,8 = 0,96.",
+      "justificativas": {
+        "A": "INCORRETA. Os percentuais incidem sobre bases diferentes.",
+        "B": "INCORRETA. Valor incorreto.",
+        "C": "INCORRETA. Sinal invertido.",
+        "D": "CORRETA. Correto.",
+        "E": "INCORRETA. Valor incorreto."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q40",
+      "numero": 40,
+      "prova": "P2",
+      "disciplina": {
+        "id": "raciocinio-logico",
+        "nome": "Raciocínio Lógico"
+      },
+      "assunto": {
+        "id": "RL-4",
+        "itemEdital": "4",
+        "nome": "Equações e inequações de 1º e de 2º graus"
+      },
+      "topico": "Equação do 2º grau",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Uma sala retangular tem área de 40 m², e seu comprimento excede a largura em 3 m. O perímetro da sala é",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "13 m."
+        },
+        {
+          "letra": "B",
+          "texto": "18 m."
+        },
+        {
+          "letra": "C",
+          "texto": "26 m."
+        },
+        {
+          "letra": "D",
+          "texto": "30 m."
+        },
+        {
+          "letra": "E",
+          "texto": "40 m."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "x(x + 3) = 40 → x = 5; lados 5 e 8; perímetro 26.",
+      "justificativas": {
+        "A": "INCORRETA. É a soma de dois lados.",
+        "B": "INCORRETA. Valor incorreto.",
+        "C": "CORRETA. 2 × (5 + 8).",
+        "D": "INCORRETA. Valor incorreto.",
+        "E": "INCORRETA. É a área."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q41",
+      "numero": 41,
+      "prova": "P2",
+      "disciplina": {
+        "id": "raciocinio-logico",
+        "nome": "Raciocínio Lógico"
+      },
+      "assunto": {
+        "id": "RL-14",
+        "itemEdital": "14",
+        "nome": "Operações com conjuntos"
+      },
+      "topico": "Operações com conjuntos",
+      "dificuldade": "facil",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Em um grupo de 50 servidores, 30 fazem o curso A, 25 fazem o curso B e 10 não fazem nenhum dos dois. O número de servidores que fazem somente o curso B é",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "5."
+        },
+        {
+          "letra": "B",
+          "texto": "10."
+        },
+        {
+          "letra": "C",
+          "texto": "15."
+        },
+        {
+          "letra": "D",
+          "texto": "20."
+        },
+        {
+          "letra": "E",
+          "texto": "25."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "A ∪ B = 40; A ∩ B = 15; somente B = 25 − 15 = 10.",
+      "justificativas": {
+        "A": "INCORRETA. Valor incorreto.",
+        "B": "CORRETA. Correto.",
+        "C": "INCORRETA. É a interseção.",
+        "D": "INCORRETA. Valor incorreto.",
+        "E": "INCORRETA. É o total de B."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q42",
+      "numero": 42,
+      "prova": "P2",
+      "disciplina": {
+        "id": "raciocinio-logico",
+        "nome": "Raciocínio Lógico"
+      },
+      "assunto": {
+        "id": "RL-11.4",
+        "itemEdital": "11.4",
+        "nome": "Leis de De Morgan"
+      },
+      "topico": "Leis de De Morgan",
+      "dificuldade": "facil",
+      "habilidade": "analise",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "A negação da proposição 'O escrivão lavrou o termo e o delegado assinou o documento' é",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O escrivão não lavrou o termo ou o delegado não assinou o documento."
+        },
+        {
+          "letra": "B",
+          "texto": "O escrivão não lavrou o termo e o delegado não assinou o documento."
+        },
+        {
+          "letra": "C",
+          "texto": "Se o escrivão lavrou o termo, então o delegado assinou o documento."
+        },
+        {
+          "letra": "D",
+          "texto": "O escrivão lavrou o termo ou o delegado assinou o documento."
+        },
+        {
+          "letra": "E",
+          "texto": "O delegado assinou o documento e o escrivão não lavrou o termo."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "¬(p ∧ q) ≡ ¬p ∨ ¬q.",
+      "justificativas": {
+        "A": "CORRETA. Correto.",
+        "B": "INCORRETA. Troca indevida de conectivo.",
+        "C": "INCORRETA. Condicional não é a negação.",
+        "D": "INCORRETA. Não nega.",
+        "E": "INCORRETA. Não equivale à negação."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q43",
+      "numero": 43,
+      "prova": "P2",
+      "disciplina": {
+        "id": "raciocinio-logico",
+        "nome": "Raciocínio Lógico"
+      },
+      "assunto": {
+        "id": "RL-10",
+        "itemEdital": "10",
+        "nome": "Lógica de argumentação"
+      },
+      "topico": "Dedução com quantificadores",
+      "dificuldade": "media",
+      "habilidade": "analise",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Considere verdadeiras as premissas: 'Todo escrivão é servidor público' e 'Algum escrivão é bacharel em direito'. Conclui-se necessariamente que",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "algum servidor público é bacharel em direito."
+        },
+        {
+          "letra": "B",
+          "texto": "todo servidor público é escrivão."
+        },
+        {
+          "letra": "C",
+          "texto": "algum bacharel em direito não é servidor público."
+        },
+        {
+          "letra": "D",
+          "texto": "nenhum servidor público é bacharel em direito."
+        },
+        {
+          "letra": "E",
+          "texto": "todo bacharel em direito é escrivão."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "O escrivão bacharel também é servidor.",
+      "justificativas": {
+        "A": "CORRETA. Conclusão necessária.",
+        "B": "INCORRETA. Não decorre.",
+        "C": "INCORRETA. Não decorre.",
+        "D": "INCORRETA. Contradiz as premissas.",
+        "E": "INCORRETA. Não decorre."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q44",
+      "numero": 44,
+      "prova": "P2",
+      "disciplina": {
+        "id": "estatistica",
+        "nome": "Estatística"
+      },
+      "assunto": {
+        "id": "EST-1",
+        "itemEdital": "1",
+        "nome": "Estatística descritiva e análise exploratória de dados"
+      },
+      "topico": "Variância populacional",
+      "dificuldade": "facil",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "A variância populacional do conjunto {2, 4, 6, 8} é",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "2."
+        },
+        {
+          "letra": "B",
+          "texto": "4."
+        },
+        {
+          "letra": "C",
+          "texto": "5."
+        },
+        {
+          "letra": "D",
+          "texto": "6,67."
+        },
+        {
+          "letra": "E",
+          "texto": "20."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "Média 5; desvios²: 9, 1, 1, 9; soma 20; 20/4 = 5.",
+      "justificativas": {
+        "A": "INCORRETA. Valor incorreto.",
+        "B": "INCORRETA. Valor incorreto.",
+        "C": "CORRETA. Correto.",
+        "D": "INCORRETA. É a variância amostral (20/3).",
+        "E": "INCORRETA. É a soma dos quadrados dos desvios."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q45",
+      "numero": 45,
+      "prova": "P2",
+      "disciplina": {
+        "id": "estatistica",
+        "nome": "Estatística"
+      },
+      "assunto": {
+        "id": "EST-1",
+        "itemEdital": "1",
+        "nome": "Estatística descritiva e análise exploratória de dados"
+      },
+      "topico": "Assimetria e medidas de posição",
+      "dificuldade": "media",
+      "habilidade": "compreensao",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Em uma distribuição unimodal com assimetria positiva (cauda à direita), em geral,",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "média < mediana < moda."
+        },
+        {
+          "letra": "B",
+          "texto": "mediana < moda < média."
+        },
+        {
+          "letra": "C",
+          "texto": "média = mediana = moda."
+        },
+        {
+          "letra": "D",
+          "texto": "moda < mediana < média."
+        },
+        {
+          "letra": "E",
+          "texto": "moda < média < mediana."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "A cauda à direita puxa a média para cima.",
+      "justificativas": {
+        "A": "INCORRETA. Assimetria negativa.",
+        "B": "INCORRETA. Ordem incorreta.",
+        "C": "INCORRETA. Distribuição simétrica.",
+        "D": "CORRETA. Correto.",
+        "E": "INCORRETA. Ordem incorreta."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q46",
+      "numero": 46,
+      "prova": "P2",
+      "disciplina": {
+        "id": "estatistica",
+        "nome": "Estatística"
+      },
+      "assunto": {
+        "id": "EST-1",
+        "itemEdital": "1",
+        "nome": "Estatística descritiva e análise exploratória de dados"
+      },
+      "topico": "Coeficiente de variação",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "O tempo de atendimento no grupo A tem média 50 min e desvio padrão 10 min; no grupo B, média 200 min e desvio padrão 30 min. Assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O grupo A tem menor dispersão relativa."
+        },
+        {
+          "letra": "B",
+          "texto": "Os dois grupos têm a mesma dispersão relativa."
+        },
+        {
+          "letra": "C",
+          "texto": "O grupo B tem menor dispersão relativa, pois seu coeficiente de variação é 15%, contra 20% do grupo A."
+        },
+        {
+          "letra": "D",
+          "texto": "O grupo B tem maior dispersão relativa, pois seu desvio padrão é maior."
+        },
+        {
+          "letra": "E",
+          "texto": "O coeficiente de variação do grupo A é 5%."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "CV A = 10/50 = 20%; CV B = 30/200 = 15%.",
+      "justificativas": {
+        "A": "INCORRETA. CV de A é maior.",
+        "B": "INCORRETA. CVs distintos.",
+        "C": "CORRETA. Correto.",
+        "D": "INCORRETA. A dispersão relativa usa o CV, não o DP.",
+        "E": "INCORRETA. CV de A é 20%."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q47",
+      "numero": 47,
+      "prova": "P2",
+      "disciplina": {
+        "id": "estatistica",
+        "nome": "Estatística"
+      },
+      "assunto": {
+        "id": "EST-2.1",
+        "itemEdital": "2.1",
+        "nome": "Definições básicas e axiomas"
+      },
+      "topico": "Eventos mutuamente exclusivos",
+      "dificuldade": "facil",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "A e B são eventos mutuamente exclusivos, com P(A) = 0,3 e P(B) = 0,5. A probabilidade de não ocorrer nem A nem B é",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "0,15."
+        },
+        {
+          "letra": "B",
+          "texto": "0,20."
+        },
+        {
+          "letra": "C",
+          "texto": "0,35."
+        },
+        {
+          "letra": "D",
+          "texto": "0,50."
+        },
+        {
+          "letra": "E",
+          "texto": "0,80."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "1 − (0,3 + 0,5) = 0,2.",
+      "justificativas": {
+        "A": "INCORRETA. É o produto.",
+        "B": "CORRETA. Correto.",
+        "C": "INCORRETA. Valor incorreto.",
+        "D": "INCORRETA. É P(B).",
+        "E": "INCORRETA. É P(A ∪ B)."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q48",
+      "numero": 48,
+      "prova": "P2",
+      "disciplina": {
+        "id": "estatistica",
+        "nome": "Estatística"
+      },
+      "assunto": {
+        "id": "EST-2.2",
+        "itemEdital": "2.2",
+        "nome": "Probabilidade condicional e independência"
+      },
+      "topico": "Probabilidade total",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Em uma delegacia, 60% dos inquéritos são de furto e 40% de roubo. Há prisão em flagrante em 10% dos de furto e em 25% dos de roubo. Escolhido um inquérito ao acaso, a probabilidade de ter havido prisão em flagrante é",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "0,035."
+        },
+        {
+          "letra": "B",
+          "texto": "0,10."
+        },
+        {
+          "letra": "C",
+          "texto": "0,16."
+        },
+        {
+          "letra": "D",
+          "texto": "0,175."
+        },
+        {
+          "letra": "E",
+          "texto": "0,35."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "0,6 × 0,1 + 0,4 × 0,25 = 0,06 + 0,10 = 0,16.",
+      "justificativas": {
+        "A": "INCORRETA. Valor incorreto.",
+        "B": "INCORRETA. É só a parcela do roubo.",
+        "C": "CORRETA. Correto.",
+        "D": "INCORRETA. Média simples.",
+        "E": "INCORRETA. Soma das taxas."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q49",
+      "numero": 49,
+      "prova": "P2",
+      "disciplina": {
+        "id": "estatistica",
+        "nome": "Estatística"
+      },
+      "assunto": {
+        "id": "EST-3.1",
+        "itemEdital": "3.1",
+        "nome": "Amostragem aleatória simples, estratificada, sistemática e por conglomerados"
+      },
+      "topico": "Amostragem sistemática",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "De uma lista de 1.200 processos, será retirada amostra sistemática de 60 processos. Se o primeiro processo sorteado é o de número 7, o quarto processo da amostra é o de número",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "27."
+        },
+        {
+          "letra": "B",
+          "texto": "47."
+        },
+        {
+          "letra": "C",
+          "texto": "60."
+        },
+        {
+          "letra": "D",
+          "texto": "67."
+        },
+        {
+          "letra": "E",
+          "texto": "87."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "k = 20; 7, 27, 47, 67.",
+      "justificativas": {
+        "A": "INCORRETA. É o segundo.",
+        "B": "INCORRETA. É o terceiro.",
+        "C": "INCORRETA. Valor incorreto.",
+        "D": "CORRETA. Correto.",
+        "E": "INCORRETA. É o quinto."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q50",
+      "numero": 50,
+      "prova": "P2",
+      "disciplina": {
+        "id": "estatistica",
+        "nome": "Estatística"
+      },
+      "assunto": {
+        "id": "EST-3.2",
+        "itemEdital": "3.2",
+        "nome": "Tamanho amostral"
+      },
+      "topico": "Tamanho amostral para proporção",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Para estimar uma proporção sem informação prévia (p = 0,5), com erro máximo de 5 pontos percentuais e z = 2, o tamanho mínimo de amostra é",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "100."
+        },
+        {
+          "letra": "B",
+          "texto": "200."
+        },
+        {
+          "letra": "C",
+          "texto": "385."
+        },
+        {
+          "letra": "D",
+          "texto": "400."
+        },
+        {
+          "letra": "E",
+          "texto": "1.600."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "n = z²p(1 − p)/E² = 4 × 0,25/0,0025 = 400.",
+      "justificativas": {
+        "A": "INCORRETA. Valor incorreto.",
+        "B": "INCORRETA. Valor incorreto.",
+        "C": "INCORRETA. Seria com z = 1,96.",
+        "D": "CORRETA. Correto.",
+        "E": "INCORRETA. Valor incorreto."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q51",
+      "numero": 51,
+      "prova": "P2",
+      "disciplina": {
+        "id": "arquivologia",
+        "nome": "Arquivologia"
+      },
+      "assunto": {
+        "id": "ARQ-1.1",
+        "itemEdital": "1.1",
+        "nome": "Princípios e conceitos"
+      },
+      "topico": "Princípio da proveniência",
+      "dificuldade": "facil",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "O princípio arquivístico segundo o qual os documentos de uma entidade produtora devem manter sua individualidade, sem ser misturados aos de outras entidades, denomina-se princípio da",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "organicidade."
+        },
+        {
+          "letra": "B",
+          "texto": "unicidade."
+        },
+        {
+          "letra": "C",
+          "texto": "proveniência."
+        },
+        {
+          "letra": "D",
+          "texto": "cumulatividade."
+        },
+        {
+          "letra": "E",
+          "texto": "territorialidade."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "Proveniência (respeito aos fundos).",
+      "justificativas": {
+        "A": "INCORRETA. Organicidade: relações entre documentos e funções.",
+        "B": "INCORRETA. Unicidade: caráter único no contexto de produção.",
+        "C": "CORRETA. Correto.",
+        "D": "INCORRETA. Cumulatividade: formação natural e progressiva.",
+        "E": "INCORRETA. Territorialidade: arquivos ficam no território onde foram produzidos."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q52",
+      "numero": 52,
+      "prova": "P2",
+      "disciplina": {
+        "id": "arquivologia",
+        "nome": "Arquivologia"
+      },
+      "assunto": {
+        "id": "ARQ-2",
+        "itemEdital": "2",
+        "nome": "Legislação arquivística"
+      },
+      "topico": "Lei nº 8.159/1991",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "Lei 8.159/1991, arts. 2º, 8º, 9º e 10"
+      ],
+      "textoBase": null,
+      "enunciado": "Conforme a Lei nº 8.159/1991, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A eliminação de documentos públicos fica a critério do servidor responsável pelo setor."
+        },
+        {
+          "letra": "B",
+          "texto": "Somente documentos em papel são considerados documentos de arquivo."
+        },
+        {
+          "letra": "C",
+          "texto": "Os documentos de valor permanente são inalienáveis e imprescritíveis."
+        },
+        {
+          "letra": "D",
+          "texto": "Documentos intermediários são os de uso frequente pelas unidades produtoras."
+        },
+        {
+          "letra": "E",
+          "texto": "O Conselho Nacional de Arquivos é órgão do Poder Judiciário."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "Art. 10 da Lei 8.159/1991.",
+      "justificativas": {
+        "A": "INCORRETA. Depende de autorização da instituição arquivística pública competente (art. 9º).",
+        "B": "INCORRETA. Qualquer suporte (art. 2º).",
+        "C": "CORRETA. Reproduz o art. 10.",
+        "D": "INCORRETA. Uso frequente caracteriza a fase corrente (art. 8º).",
+        "E": "INCORRETA. O CONARQ integra o Poder Executivo federal, vinculado ao Arquivo Nacional."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q53",
+      "numero": 53,
+      "prova": "P2",
+      "disciplina": {
+        "id": "arquivologia",
+        "nome": "Arquivologia"
+      },
+      "assunto": {
+        "id": "ARQ-4",
+        "itemEdital": "4",
+        "nome": "Gestão da informação e de documentos"
+      },
+      "topico": "Gestão de documentos e ciclo vital",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "Lei 8.159/1991, art. 3º"
+      ],
+      "textoBase": null,
+      "enunciado": "Acerca da gestão de documentos e da teoria das três idades, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A gestão de documentos restringe-se à fase permanente."
+        },
+        {
+          "letra": "B",
+          "texto": "A gestão de documentos abrange produção, tramitação, uso, avaliação e arquivamento nas fases corrente e intermediária, visando à eliminação ou ao recolhimento para guarda permanente."
+        },
+        {
+          "letra": "C",
+          "texto": "Transferência é a passagem dos documentos da fase intermediária para a permanente."
+        },
+        {
+          "letra": "D",
+          "texto": "Na fase intermediária, os documentos são consultados com frequência pela unidade produtora."
+        },
+        {
+          "letra": "E",
+          "texto": "Recolhimento é a passagem dos documentos da fase corrente para a intermediária."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "Art. 3º da Lei 8.159/1991.",
+      "justificativas": {
+        "A": "INCORRETA. Abrange as fases corrente e intermediária.",
+        "B": "CORRETA. Reproduz o art. 3º.",
+        "C": "INCORRETA. Isso é recolhimento.",
+        "D": "INCORRETA. Uso esporádico.",
+        "E": "INCORRETA. Isso é transferência."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q54",
+      "numero": 54,
+      "prova": "P2",
+      "disciplina": {
+        "id": "arquivologia",
+        "nome": "Arquivologia"
+      },
+      "assunto": {
+        "id": "ARQ-5.1",
+        "itemEdital": "5.1",
+        "nome": "Recebimento, registro, distribuição, tramitação e expedição de documentos"
+      },
+      "topico": "Protocolo: recebimento de correspondência",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "O setor de protocolo de uma delegacia recebeu envelope com a indicação 'confidencial', endereçado nominalmente ao delegado titular. O procedimento adequado é",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "abrir o envelope, registrar o conteúdo e distribuí-lo."
+        },
+        {
+          "letra": "B",
+          "texto": "não abrir o envelope e encaminhá-lo ao destinatário, registrando apenas os dados externos."
+        },
+        {
+          "letra": "C",
+          "texto": "eliminar o envelope após digitalizar o conteúdo."
+        },
+        {
+          "letra": "D",
+          "texto": "autuar o documento como processo antes de entregá-lo."
+        },
+        {
+          "letra": "E",
+          "texto": "arquivar o envelope sem registro, por ser sigiloso."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "Correspondência sigilosa ou particular não é aberta pelo protocolo.",
+      "justificativas": {
+        "A": "INCORRETA. Violaria o sigilo.",
+        "B": "CORRETA. Correto.",
+        "C": "INCORRETA. Não há base para eliminar.",
+        "D": "INCORRETA. A autuação, se cabível, é posterior.",
+        "E": "INCORRETA. O registro dos dados externos é necessário para controle."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q55",
+      "numero": 55,
+      "prova": "P2",
+      "disciplina": {
+        "id": "arquivologia",
+        "nome": "Arquivologia"
+      },
+      "assunto": {
+        "id": "ARQ-6",
+        "itemEdital": "6",
+        "nome": "Avaliação e classificação de documentos de arquivo"
+      },
+      "topico": "Tabela de temporalidade e eliminação",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Acerca da avaliação de documentos, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A tabela de temporalidade apenas classifica os documentos por assunto, sem fixar prazos."
+        },
+        {
+          "letra": "B",
+          "texto": "A eliminação de documentos públicos dispensa listagem e publicidade."
+        },
+        {
+          "letra": "C",
+          "texto": "Documentos de guarda permanente podem ser eliminados após microfilmados."
+        },
+        {
+          "letra": "D",
+          "texto": "A avaliação ocorre depois da eliminação dos documentos."
+        },
+        {
+          "letra": "E",
+          "texto": "A tabela de temporalidade define os prazos de guarda nas fases corrente e intermediária e a destinação final, que pode ser a eliminação ou a guarda permanente."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "Função da tabela de temporalidade e destinação.",
+      "justificativas": {
+        "A": "INCORRETA. Quem classifica é o plano/código de classificação.",
+        "B": "INCORRETA. Exige listagem, edital de ciência e termo de eliminação (Resolução CONARQ nº 40/2014).",
+        "C": "INCORRETA. Documentos permanentes não são eliminados.",
+        "D": "INCORRETA. A avaliação precede a destinação.",
+        "E": "CORRETA. Correto."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q56",
+      "numero": 56,
+      "prova": "P2",
+      "disciplina": {
+        "id": "arquivologia",
+        "nome": "Arquivologia"
+      },
+      "assunto": {
+        "id": "ARQ-7",
+        "itemEdital": "7",
+        "nome": "Arquivamento, descrição e ordenação de documentos de arquivo"
+      },
+      "topico": "Métodos de arquivamento",
+      "dificuldade": "media",
+      "habilidade": "compreensao",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Quanto aos métodos de arquivamento, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O método alfabético é indireto, pois depende sempre de índice."
+        },
+        {
+          "letra": "B",
+          "texto": "O método ideográfico organiza os documentos pelo nome das pessoas."
+        },
+        {
+          "letra": "C",
+          "texto": "O método geográfico ordena os documentos pela data de produção."
+        },
+        {
+          "letra": "D",
+          "texto": "O método variadex dispensa o uso de letras."
+        },
+        {
+          "letra": "E",
+          "texto": "O método numérico simples é indireto, pois exige consulta prévia a um índice."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "No numérico, consulta-se primeiro um índice para achar o número.",
+      "justificativas": {
+        "A": "INCORRETA. O alfabético é direto.",
+        "B": "INCORRETA. O ideográfico organiza por assunto.",
+        "C": "INCORRETA. O geográfico organiza por local.",
+        "D": "INCORRETA. O variadex combina letras e cores.",
+        "E": "CORRETA. Correto."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q57",
+      "numero": 57,
+      "prova": "P2",
+      "disciplina": {
+        "id": "arquivologia",
+        "nome": "Arquivologia"
+      },
+      "assunto": {
+        "id": "ARQ-9",
+        "itemEdital": "9",
+        "nome": "Preservação e conservação de documentos de arquivo"
+      },
+      "topico": "Preservação e conservação",
+      "dificuldade": "facil",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Constitui prática adequada de conservação de documentos em papel",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "remover ou substituir grampos e clipes metálicos, que oxidam e danificam o papel."
+        },
+        {
+          "letra": "B",
+          "texto": "expor os documentos à luz solar direta para evitar fungos."
+        },
+        {
+          "letra": "C",
+          "texto": "manter a umidade relativa elevada no depósito."
+        },
+        {
+          "letra": "D",
+          "texto": "reparar rasgos com fita adesiva comum."
+        },
+        {
+          "letra": "E",
+          "texto": "plastificar os documentos para protegê-los."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "Metais oxidam e mancham o papel.",
+      "justificativas": {
+        "A": "CORRETA. Correto.",
+        "B": "INCORRETA. A luz acelera a degradação.",
+        "C": "INCORRETA. Umidade elevada favorece fungos.",
+        "D": "INCORRETA. A fita adesiva comum danifica o papel.",
+        "E": "INCORRETA. A plastificação é irreversível e danosa."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q58",
+      "numero": 58,
+      "prova": "P2",
+      "disciplina": {
+        "id": "arquivologia",
+        "nome": "Arquivologia"
+      },
+      "assunto": {
+        "id": "ARQ-11",
+        "itemEdital": "11",
+        "nome": "Políticas de acesso aos documentos de arquivo"
+      },
+      "topico": "Acesso à informação (Lei 12.527/2011)",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [
+        "Lei 12.527/2011, arts. 10, 11, 24 e 31"
+      ],
+      "textoBase": null,
+      "enunciado": "Um cidadão requereu a um órgão público informação de interesse público, sem explicar por que a queria. Conforme a Lei federal nº 12.527/2011,",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "o órgão pode exigir que o requerente informe os motivos do pedido."
+        },
+        {
+          "letra": "B",
+          "texto": "é vedada qualquer exigência relativa aos motivos determinantes da solicitação de informações de interesse público."
+        },
+        {
+          "letra": "C",
+          "texto": "a informação classificada como secreta tem prazo máximo de restrição de 25 anos."
+        },
+        {
+          "letra": "D",
+          "texto": "informações pessoais relativas à intimidade têm acesso restrito por até 50 anos."
+        },
+        {
+          "letra": "E",
+          "texto": "o órgão tem 30 dias, prorrogáveis por mais 15, para responder."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "Art. 10, § 3º, da LAI.",
+      "justificativas": {
+        "A": "INCORRETA. Vedado (art. 10, § 3º).",
+        "B": "CORRETA. Reproduz o art. 10, § 3º.",
+        "C": "INCORRETA. Secreta: 15 anos; ultrassecreta: 25 (art. 24, § 1º).",
+        "D": "INCORRETA. Até 100 anos (art. 31, § 1º, I).",
+        "E": "INCORRETA. 20 dias, prorrogáveis por 10 (art. 11, §§ 1º e 2º)."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q59",
+      "numero": 59,
+      "prova": "P2",
+      "disciplina": {
+        "id": "arquivologia",
+        "nome": "Arquivologia"
+      },
+      "assunto": {
+        "id": "ARQ-12",
+        "itemEdital": "12",
+        "nome": "Sistemas informatizados de gestão arquivística de documentos"
+      },
+      "topico": "SIGAD, e-ARQ Brasil e metadados",
+      "dificuldade": "dificil",
+      "habilidade": "compreensao",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "e-ARQ Brasil (CONARQ)"
+      ],
+      "textoBase": null,
+      "enunciado": "Acerca dos sistemas informatizados de gestão arquivística de documentos (SIGAD), assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "GED e SIGAD são sinônimos."
+        },
+        {
+          "letra": "B",
+          "texto": "Metadados são o próprio conteúdo textual do documento."
+        },
+        {
+          "letra": "C",
+          "texto": "O SIGAD deve gerenciar documentos digitais e convencionais, aplicando plano de classificação e tabela de temporalidade, conforme o e-ARQ Brasil."
+        },
+        {
+          "letra": "D",
+          "texto": "O SIGAD dispensa trilha de auditoria."
+        },
+        {
+          "letra": "E",
+          "texto": "Documento digitalizado é sinônimo de documento nato-digital."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "Requisitos do e-ARQ Brasil.",
+      "justificativas": {
+        "A": "INCORRETA. GED não aplica necessariamente os procedimentos arquivísticos.",
+        "B": "INCORRETA. Metadados descrevem contexto, conteúdo e estrutura.",
+        "C": "CORRETA. Correto.",
+        "D": "INCORRETA. Trilha de auditoria é requisito.",
+        "E": "INCORRETA. O digitalizado é representante digital de documento não digital."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "pcpe-2026-escrivao-1-q60",
+      "numero": 60,
+      "prova": "P2",
+      "disciplina": {
+        "id": "arquivologia",
+        "nome": "Arquivologia"
+      },
+      "assunto": {
+        "id": "ARQ-13",
+        "itemEdital": "13",
+        "nome": "Microfilmagem de documentos de arquivo"
+      },
+      "topico": "Microfilmagem",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "Lei 5.433/1968, art. 1º",
+        "Decreto 1.799/1996"
+      ],
+      "textoBase": null,
+      "enunciado": "De acordo com a legislação sobre microfilmagem (Lei nº 5.433/1968 e Decreto nº 1.799/1996), assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Só documentos oficiais podem ser microfilmados."
+        },
+        {
+          "letra": "B",
+          "texto": "O microfilme não tem valor legal."
+        },
+        {
+          "letra": "C",
+          "texto": "Os microfilmes e suas certidões produzem os mesmos efeitos legais dos originais, mas documentos de valor histórico não devem ser eliminados."
+        },
+        {
+          "letra": "D",
+          "texto": "Após a microfilmagem, todos os originais devem ser eliminados."
+        },
+        {
+          "letra": "E",
+          "texto": "A microfilmagem é proibida a particulares."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "Lei 5.433/1968, art. 1º e § 2º.",
+      "justificativas": {
+        "A": "INCORRETA. Também os particulares.",
+        "B": "INCORRETA. Tem os mesmos efeitos legais dos originais.",
+        "C": "CORRETA. Correto.",
+        "D": "INCORRETA. Documentos históricos não devem ser eliminados.",
+        "E": "INCORRETA. É autorizada para documentos particulares."
+      },
+      "origem": {
+        "concurso": "pcpe-2026",
+        "cargo": "escrivao-de-policia",
+        "banca": "cebraspe",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    }
+  ]
+}
