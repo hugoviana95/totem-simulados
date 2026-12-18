@@ -316,4 +316,13 @@ export type Edital = {
   formato: string;
   simulados: string[]; // ids de SIMULADOS
   inscricoesAte?: string; // dd/mm/aaaa
+  /** Órgão do edital (ex.: "pcpe"), para o menu de carreiras. */
+  orgaoId?: string;
+};
+
+/** Carreira (PM, Bombeiros, PC...) com todos os órgãos dela, tenham edital ou não. */
+export type Carreira = {
+  id: string;
+  nome: string;
+  orgaos: { id: string; sigla: string; nome: string; uf: string }[];
 };

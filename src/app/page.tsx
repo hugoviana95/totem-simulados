@@ -12,7 +12,7 @@ const PASSOS = [
 
 export default async function Home() {
   // Tudo o que aparece aqui vem do banco (lib/catalogo).
-  const { editais, simulados, precoAvulso } = await catalogo();
+  const { editais, carreiras, simulados, precoAvulso } = await catalogo();
   return (
     <>
       <SiteHeader />
@@ -33,7 +33,7 @@ export default async function Home() {
               Sem assinatura{precoAvulso != null && ` · ${formatarPreco(precoAvulso)} por simulado`} · Pix
             </p>
           </div>
-          <EscolhaEdital editais={editais} simulados={simulados} precoAvulso={precoAvulso} />
+          <EscolhaEdital editais={editais} carreiras={carreiras} simulados={simulados} precoAvulso={precoAvulso} />
         </Container>
 
         {/* Como funciona */}

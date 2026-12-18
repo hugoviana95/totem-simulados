@@ -27,8 +27,11 @@ export function SimuladosDaVaga({ vaga }: { vaga: ItemBusca }) {
           ) : vaga.situacao === "previsto" ? (
             <Etiqueta tom="warn">PREVISTO</Etiqueta>
           ) : null}
-          <Link href="/simulados" className="text-sm font-medium text-accent-text hover:underline">
-            Trocar edital ou vaga
+          <Link
+            href={vaga.orgaoId ? `/simulados?orgao=${vaga.orgaoId}` : "/simulados"}
+            className="text-sm font-medium text-accent-text hover:underline"
+          >
+            Ver outras vagas
           </Link>
         </div>
       </Cartao>
@@ -37,38 +40,43 @@ export function SimuladosDaVaga({ vaga }: { vaga: ItemBusca }) {
         <h2 id="disponiveis" className="text-xl font-semibold">
           Simulados disponíveis
         </h2>
-        {vaga.simulados.length > 0 ? (
-          <Cartao>
-            <ul>
-              {vaga.simulados.map((s, i) => {
-                const a = ACAO[s.estado];
-                return (
-                  <li key={s.id} className={`flex flex-wrap items-center justify-between gap-3 px-5 py-4 ${i > 0 ? "border-t border-line" : ""}`}>
-                    <span className="flex flex-col gap-0.5">
-                      <span className="flex flex-wrap items-center gap-2">
-                        <span className="text-[15px] font-medium">{s.titulo}</span>
-                        <EtiquetaFase fase={s.fase} />
-                      </span>
-                      <span className="text-[13px] text-muted tabular-nums">{a.meta(s.nota, s.preco)}</span>
-                    </span>
-                    <BotaoLink
-                      href={a.resultado ? `/simulados/${s.id}/resultado` : `/simulados/${s.id}`}
-                      variante={a.primario ? "primario" : "secundario"}
-                      className="flex-none whitespace-nowrap"
-                    >
-                      {a.acao}
-                    </BotaoLink>
-                  </li>
-                );
-              })}
-            </ul>
-          </Cartao>
-        ) : (
-          <p className="rounded-xl border border-dashed border-line p-5 text-sm text-muted">
-            Ainda não há simulado para esta vaga. Estamos preparando e ele aparece aqui assim que sair.
-          </p>
-        )}
+        <ListaSimulados simulados={vaga.simulados} />
       </section>
     </div>
+  );
+}
+
+/** Lista de simulados de uma vaga, com Começar / Comprar / Ver resultado. */
+export function ListaSimulados({ simulados }: { simulados: ItemBusca["simulados"] }) {
+  return simulados.length > 0 ? (
+    <Cartao>
+      <ul>
+        {simulados.map((s, i) => {
+          const a = ACAO[s.estado];
+          return (
+            <li key={s.id} className={`flex flex-wrap items-center justify-between gap-3 px-5 py-4 ${i > 0 ? "border-t border-line" : ""}`}>
+              <span className="flex flex-col gap-0.5">
+                <span className="flex flex-wrap items-center gap-2">
+                  <span className="text-[15px] font-medium">{s.titulo}</span>
+                  <EtiquetaFase fase={s.fase} />
+                </span>
+                <span className="text-[13px] text-muted tabular-nums">{a.meta(s.nota, s.preco)}</span>
+              </span>
+              <BotaoLink
+                href={a.resultado ? `/simulados/${s.id}/resultado` : `/simulados/${s.id}`}
+                variante={a.primario ? "primario" : "secundario"}
+                className="flex-none whitespace-nowrap"
+              >
+                {a.acao}
+              </BotaoLink>
+            </li>
+          );
+        })}
+      </ul>
+    </Cartao>
+  ) : (
+    <p className="rounded-xl border border-dashed border-line p-5 text-sm text-muted">
+      Ainda não há simulado para esta vaga. Estamos preparando e ele aparece aqui assim que sair.
+    </p>
   );
 }
