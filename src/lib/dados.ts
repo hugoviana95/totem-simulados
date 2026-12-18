@@ -22,9 +22,63 @@ export type Simulado = {
   materias: Materia[];
   status: "gratis" | "pago" | "em-breve";
   lancamento?: string;
+  /** Quantos alunos já entregaram este simulado (vem do banco). */
+  participantes: number;
+  /** Notas de corte de provas anteriores do mesmo cargo, para comparar enquanto não há ranking. */
+  cortes?: CorteHistorico[];
 };
 
-export const PRECO_AVULSO = 9.99;
+/** O ranking só aparece quando o simulado tem pelo menos este número de participantes. */
+export const RANKING_MINIMO = 30;
+
+export type CorteHistorico = {
+  ano: number;
+  cargo: string;
+  /** Pontuação da objetiva do último candidato da ampla concorrência que seguiu para a fase seguinte. */
+  nota: number;
+  maximo: number;
+  /** Quanto cada erro descontava naquela prova (0 = sem desconto). */
+  descontoPorErro: number;
+  criterio: string;
+  fonte: { nome: string; url: string };
+};
+
+/** Pontuação pela regra de uma prova anterior (acertos menos o desconto por erro). */
+export function pontuarComRegra(acertos: number, erros: number, corte: CorteHistorico) {
+  return Math.max(0, acertos - erros * corte.descontoPorErro);
+}
+
+/**
+ * PC PE, Agente de Polícia (Cebraspe). Mesmo formato do simulado: 60 questões A–E (P1 20 + P2 40).
+ * Corte = menor nota da ampla concorrência entre os que tiveram a redação corrigida.
+ */
+const CORTES_PCPE_AGENTE: CorteHistorico[] = [
+  {
+    ano: 2023,
+    cargo: "Agente de Polícia",
+    nota: 42,
+    maximo: 60,
+    descontoPorErro: 0,
+    criterio: "Menor nota da ampla concorrência entre os 1.425 candidatos que tiveram a redação corrigida.",
+    fonte: {
+      nome: "Edital nº 5 (PC PE 2023), resultado final nas objetivas",
+      url: "https://cdn.cebraspe.org.br/concursos/pc_pe_23/arquivos/ED_5_2023_PC_PE_RES_FINAL_OBJ_PROV_DISC.PDF",
+    },
+  },
+  {
+    ano: 2016,
+    cargo: "Agente de Polícia",
+    nota: 39.25,
+    maximo: 60,
+    descontoPorErro: 0.25,
+    criterio:
+      "Menor nota da ampla concorrência entre os 1.940 candidatos que tiveram a redação corrigida. Em 2016 cada erro descontava 0,25.",
+    fonte: {
+      nome: "Edital nº 7 (SDS PE 2016), resultado final nas objetivas",
+      url: "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_Civil/arquivos/ED_7_2016_SDS_PE_16_CIVIL_FINAL_OBJ_PROV_DISC_AGENTE_E_ESCRIVAO.PDF",
+    },
+  },
+];
 
 export type Pacote = {
   id: string;
@@ -33,12 +87,6 @@ export type Pacote = {
   preco: number | null; // null = ainda não definido
   destaque?: boolean;
 };
-
-export const PACOTES: Pacote[] = [
-  { id: "avulso", nome: "Avulso", creditos: 1, preco: PRECO_AVULSO },
-  { id: "pacote-5", nome: "Pacote 5 créditos", creditos: 5, preco: null, destaque: true },
-  { id: "pacote-10", nome: "Pacote 10 créditos", creditos: 10, preco: null },
-];
 
 const MATERIAS_GM_CAMPINAS: Materia[] = [
   { nome: "Língua Portuguesa", questoes: 20 },
@@ -58,6 +106,8 @@ export const SIMULADOS: Simulado[] = [
     duracaoMin: 240,
     materias: pcpe2026Agente1.simulado.materias,
     status: "gratis",
+    participantes: 7, // exemplo
+    cortes: CORTES_PCPE_AGENTE,
   },
   {
     id: "gm-campinas-1",
@@ -69,6 +119,7 @@ export const SIMULADOS: Simulado[] = [
     duracaoMin: 180,
     materias: MATERIAS_GM_CAMPINAS,
     status: "gratis",
+    participantes: 310, // exemplo
   },
   {
     id: "gm-campinas-2",
@@ -81,6 +132,7 @@ export const SIMULADOS: Simulado[] = [
     materias: MATERIAS_GM_CAMPINAS,
     status: "pago",
     lancamento: "[DATA]",
+    participantes: 0,
   },
   {
     id: "pm-sp-1",
@@ -92,6 +144,7 @@ export const SIMULADOS: Simulado[] = [
     duracaoMin: 240,
     materias: [],
     status: "em-breve",
+    participantes: 0,
   },
 ];
 
@@ -217,11 +270,10 @@ export function totalQuestoes(simulado: Simulado) {
 export const ALUNO_EXEMPLO = {
   nome: "[Nome]",
   creditos: 2,
-  concursoAlvo: "gm-campinas-1",
-  ultimaNota: 68,
+  ultimoSimulado: "pcpe-2026-agente-1",
+  ultimaNota: 68, // % de acertos no último simulado
   variacao: 9,
-  posicao: 42,
-  candidatos: 310,
+  posicao: 42, // posição no ranking da tela de resultado
   feitos: { total: 3, gratis: 1, comprados: 2 },
   evolucao: [
     { rotulo: "Sim. 1", nota: 52 },
@@ -229,10 +281,16 @@ export const ALUNO_EXEMPLO = {
     { rotulo: "Sim. 3", nota: 68 },
   ],
   porMateria: [
-    { nome: "Língua Portuguesa", pct: 74 },
-    { nome: "Matemática", pct: 55 },
-    { nome: "Legislação", pct: 70 },
-    { nome: "Conhecimentos Gerais", pct: 61 },
+    { nome: "Direito Penal", pct: 74 },
+    { nome: "Língua Portuguesa", pct: 55 },
+    { nome: "Direito Processual Penal", pct: 70 },
+    { nome: "Informática", pct: 61 },
+    { nome: "Direito Constitucional", pct: 67 },
+    { nome: "Direito Administrativo", pct: 58 },
+    { nome: "Legislação Estadual", pct: 50 },
+    { nome: "Raciocínio Lógico", pct: 43 },
+    { nome: "Contabilidade Geral", pct: 38 },
+    { nome: "Estatística", pct: 57 },
   ],
 };
 
@@ -240,3 +298,21 @@ export function formatarPreco(valor: number | null) {
   if (valor == null) return "[PREÇO]";
   return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
+
+/**
+ * Editais que o site atende. A página inicial pede para o aluno escolher o dele,
+ * e tudo depois (simulados, cadastro, comparação com o corte) parte dessa escolha.
+ */
+export type Edital = {
+  id: string;
+  orgao: string;
+  orgaoCurto: string;
+  cargo: string;
+  banca: string;
+  uf: string;
+  situacao: "aberto" | "previsto" | "encerrado";
+  dataProva: string;
+  formato: string;
+  simulados: string[]; // ids de SIMULADOS
+  inscricoesAte?: string; // dd/mm/aaaa
+};

@@ -15,12 +15,30 @@ npm run dev
 
 Abra http://localhost:3000.
 
+## Login (Supabase Auth)
+
+O login usa o Supabase. Sem as chaves no `.env.local`, o site abre em modo prévia (o formulário avisa que não está ligado ao banco).
+
+1. Copie `.env.example` para `.env.local` e preencha com os dados do projeto (Project Settings > API Keys).
+2. Aplique as tabelas de `supabase/migrations/` no projeto (SQL Editor ou `npx supabase db push`).
+3. Em Authentication > URL Configuration, coloque o endereço do site em **Site URL** e adicione
+   `http://localhost:3000/**` (e depois o domínio de produção, ex. `https://seusite.com.br/**`) em **Redirect URLs**.
+   Sem isso, os links de “Esqueci minha senha” e de confirmação de e-mail não voltam para o site.
+4. Crie o administrador: `npm run criar-admin -- voce@email.com "Seu Nome"`. Se a conta não existir,
+   ela é criada com uma senha provisória mostrada uma única vez no terminal; troque-a em “Esqueci minha senha”.
+
+- Quem é admin fica na coluna `papel` da tabela `perfis`. O aluno não consegue mudar o próprio papel (RLS + permissão por coluna).
+- Áreas que exigem login: `/painel`, `/comprar`, `/simulados/*` e `/admin` (só admin). A regra fica em `src/proxy.ts`.
+- Para rodar um Supabase local (precisa de Docker): `npx supabase start`, e use a URL e as chaves que ele mostrar.
+
 ## Telas
 
 | Rota | O que é |
 | --- | --- |
 | `/` | Página inicial: chamada, como funciona, lista de simulados, preços |
-| `/entrar` | Entrar / criar conta (`?cadastro=1` abre direto no cadastro) |
+| `/entrar` | Entrar / criar conta / esqueci a senha (`?cadastro=1` abre direto no cadastro) |
+| `/redefinir-senha` | Criar senha nova (chega aqui pelo link do e-mail) |
+| `/admin` | Administração: contas criadas (só para admin) |
 | `/painel` | Área do aluno: nota, ranking, evolução, desempenho por matéria, meus simulados |
 | `/comprar` | Compra de créditos com Pix (`?pacote=pacote-5`) |
 | `/simulados/[id]` | Tela de prova: cronômetro, cartão-resposta, marcar para revisar, entrega |
@@ -57,10 +75,46 @@ Cada simulado pronto é um JSON em `src/data/simulados/` no formato `totem-simul
 
 Além disso: `textoBase` (id), `enunciado`, `alternativas` A–E, `gabarito`, `comentario` e `justificativas` de cada alternativa.
 
-Hoje há o `pcpe-2026-agente-1` (PC PE 2026, Agente, Cebraspe, 60 questões).
+Hoje há o `pcpe-2026-agente-1` (PC PE 2026, Agente, Cebraspe, 60 questões), já importado e publicado no Supabase.
+
+Para levar um simulado novo (ou uma correção) para o banco:
+
+```bash
+npm run importar-simulado -- src/data/simulados/arquivo.json --publicar
+```
+
+Precisa de `SUPABASE_SECRET_KEY` no `.env.local`. O script chama a função `importar_simulado` do banco,
+que atualiza pelo id estável de cada questão e não apaga nada. Sem `--publicar`, o simulado entra como rascunho.
+
+## Banco de dados (Supabase)
+
+Migração principal: `supabase/migrations/20261217000003_conteudo_vendas_desempenho.sql`.
+
+| Grupo | Tabelas |
+| --- | --- |
+| Conteúdo | `bancas`, `concursos` (o edital), `cargos` (cada cargo do edital; simulados e notas de corte apontam para o cargo), `notas_corte`, `disciplinas`, `assuntos` (itens do edital), `simulados`, `textos_base`, `questoes`, `alternativas` |
+| Vendas e acesso | `pacotes`, `pedidos` (Pix/Mercado Pago), `creditos_extrato` (saldo = soma), `acessos` (quem liberou qual simulado) |
+| Desempenho | `tentativas` (início, entrega, `duracao_seg`, nota), `respostas` (letra, revisar, `tempo_seg` por questão, se acertou) |
+
+Visões: `saldos_creditos` e `desempenho_disciplinas` (acertos e tempo médio por matéria). Ambas respeitam a RLS de quem consulta.
+
+Segurança:
+
+- Tudo com RLS. O navegador não escreve direto em nenhuma tabela: as escritas passam pelas funções
+  `liberar_simulado`, `iniciar_tentativa`, `salvar_respostas` e `entregar_tentativa`, que conferem o usuário logado.
+- Questões só aparecem para quem liberou o simulado. `gabarito`, `comentario` e `justificativa` não podem ser lidos pela API;
+  saem só por `correcao_tentativa`, depois da entrega.
+- A correção e a duração da prova são calculadas no servidor (relógio do banco). O tempo por questão vem do navegador
+  e é limitado ao tempo decorrido desde o início da tentativa.
 
 ## O que ainda é de mentira (prévia)
 
-- Login, créditos, ranking e questões são dados de exemplo em `src/lib/dados.ts`; o próximo passo é ligar ao Supabase.
-- A tentativa de prova fica salva no navegador (`src/lib/tentativa.ts`); no produto real, cada resposta vai para o banco e a correção roda no servidor.
+- Com o Supabase configurado, prova, entrega, resultado, painel e saldo de créditos já usam o banco (`src/lib/banco.ts`).
+  Simulados que só existem em `src/lib/dados.ts` (GM Campinas, PM SP) continuam como prévia, com questões de exemplo e respostas no navegador.
+- A página inicial mostra só o que está no banco (`src/lib/catalogo.ts`, cache de 1 minuto): concursos, simulados publicados e pacotes.
+  A lista é por cargo (ex.: PC PE Agente e PC PE Escrivão). Entra o cargo que tem simulado publicado, ou cujo concurso e cargo estão com `visivel = true` (aparece com a etiqueta "Simulado em breve").
+  Para anunciar um concurso novo, cadastre o edital em `concursos` e cada cargo em `cargos`; para tirar, `visivel = false` no concurso (todos os cargos) ou só no cargo.
+  Sem Supabase configurado, a página inicial fica sem concursos (não há mais dados de exemplo nela).
+- A tela de compra (`/comprar`) lê os pacotes e preços da tabela `pacotes` (pacote sem preço aparece como "em breve" e não pode ser escolhido).
+- A posição no ranking ainda é de exemplo (o ranking só abre com 30 participantes; a contagem já vem do banco).
 - O Pix mostra um QR de exemplo e um botão "Simular pagamento confirmado"; no produto real, a confirmação vem pelo webhook do Mercado Pago.

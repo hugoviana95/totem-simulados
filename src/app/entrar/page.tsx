@@ -1,14 +1,29 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { Caminho } from "@/components/caminho";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { supabaseConfigurado } from "@/lib/supabase/config";
 import { FormularioEntrar } from "./formulario";
 
 export const metadata: Metadata = { title: "Entrar" };
 
 async function Formulario({ searchParams }: Pick<PageProps<"/entrar">, "searchParams">) {
-  const { cadastro } = await searchParams;
-  return <FormularioEntrar modoInicial={cadastro ? "cadastro" : "entrar"} />;
+  const { cadastro, proximo, erro } = await searchParams;
+  return (
+    <div className="flex w-full max-w-[420px] flex-col gap-4">
+      {erro === "link" && (
+        <p role="alert" className="rounded-lg bg-warn-soft px-3.5 py-2.5 text-sm text-warn">
+          Esse link expirou ou já foi usado. Entre com sua senha ou peça um link novo.
+        </p>
+      )}
+      <FormularioEntrar
+        modoInicial={cadastro ? "cadastro" : "entrar"}
+        proximo={typeof proximo === "string" ? proximo : "/painel"}
+        configurado={supabaseConfigurado}
+      />
+    </div>
+  );
 }
 
 export default function EntrarPage({ searchParams }: PageProps<"/entrar">) {
@@ -18,8 +33,9 @@ export default function EntrarPage({ searchParams }: PageProps<"/entrar">) {
         <Logo />
         <ThemeToggle />
       </header>
+      <Caminho passos={[{ rotulo: "Início", href: "/" }, { rotulo: "Entrar ou criar conta" }]} />
       <main className="flex flex-1 items-center justify-center px-6 py-10">
-        <Suspense fallback={<FormularioEntrar modoInicial="entrar" />}>
+        <Suspense fallback={<FormularioEntrar modoInicial="entrar" configurado={supabaseConfigurado} />}>
           <Formulario searchParams={searchParams} />
         </Suspense>
       </main>

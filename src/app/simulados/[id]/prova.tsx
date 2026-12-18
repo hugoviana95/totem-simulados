@@ -2,14 +2,21 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LogoMark } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Botao } from "@/components/ui";
 import type { Letra, Questao, Simulado } from "@/lib/dados";
-import { lerTentativa, salvarTentativa, type Tentativa } from "@/lib/tentativa";
+import { apagarTentativa, lerTentativa, salvarTentativa, type Tentativa } from "@/lib/tentativa";
+import { descartarTentativa, entregarTentativa, salvarRespostas, type RespostaParaSalvar } from "./acoes";
 
-type QuestaoProva = Pick<Questao, "numero" | "materia" | "enunciado" | "alternativas" | "textoBase">;
+type QuestaoProva = Pick<Questao, "id" | "numero" | "materia" | "enunciado" | "alternativas" | "textoBase">;
+
+/** Com banco: a tentativa vem do servidor e as respostas são salvas no Supabase. */
+type ProvaBanco = { tentativaId: string; tentativa: Tentativa };
+
+/** Intervalo entre os salvamentos automáticos no banco. */
+const SALVAR_A_CADA_MS = 15000;
 
 function formatarTempo(seg: number) {
   const h = Math.floor(seg / 3600);
@@ -18,57 +25,188 @@ function formatarTempo(seg: number) {
   return [h, m, s].map((v) => String(v).padStart(2, "0")).join(":");
 }
 
-export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: QuestaoProva[] }) {
+export function Prova({ simulado, questoes, banco }: { simulado: Simulado; questoes: QuestaoProva[]; banco?: ProvaBanco }) {
   const router = useRouter();
   const total = questoes.length;
-  const duracao = simulado.duracaoMin * 60;
+
+  // Blocos de matérias na ordem da prova, para dividir o cartão-resposta.
+  const materias = useMemo(() => {
+    const lista: { nome: string; inicio: number; fim: number }[] = [];
+    questoes.forEach((qq, i) => {
+      const ultima = lista[lista.length - 1];
+      if (ultima && ultima.nome === qq.materia) ultima.fim = i;
+      else lista.push({ nome: qq.materia, inicio: i, fim: i });
+    });
+    return lista;
+  }, [questoes]);
 
   const [tentativa, setTentativa] = useState<Tentativa | null>(null);
+  const [entregando, setEntregando] = useState(false);
+  const [erroEntrega, setErroEntrega] = useState<string | null>(null);
+  // Cópia da tentativa para os salvamentos no banco (fora do ciclo de render).
+  const tentativaRef = useRef<Tentativa | null>(null);
   const [atual, setAtual] = useState(0);
   const [agora, setAgora] = useState<number | null>(null);
   const dialogo = useRef<HTMLDialogElement>(null);
+  // Confirmação de saída: voltar do navegador ou links para fora no meio da prova.
+  const dialogoSair = useRef<HTMLDialogElement>(null);
+  const destinoSaida = useRef<"voltar" | string>("voltar");
+  const saidaLiberada = useRef(false);
+  // Tentativa descartada ao sair: nada mais é salvo (nem no navegador, nem no banco).
+  const descartada = useRef(false);
   const enunciadoRef = useRef<HTMLHeadingElement>(null);
+  // Cronometragem por questão: soma o tempo da questão na tela enquanto a aba está visível.
+  const questaoNaTela = useRef(questoes[0].numero);
+  const ultimoRegistro = useRef<number | null>(null);
 
-  // Carrega (ou começa) a tentativa salva no navegador.
-  useEffect(() => {
-    const salva = lerTentativa(simulado.id);
-    const t = salva && !salva.entregueEm ? salva : { inicio: Date.now(), respostas: {}, revisar: [] };
-    salvarTentativa(simulado.id, t);
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- estado só existe no navegador
-    setTentativa(t);
-    setAgora(Date.now());
-    const relogio = setInterval(() => setAgora(Date.now()), 1000);
-    return () => clearInterval(relogio);
-  }, [simulado.id]);
 
   const atualizar = useCallback(
     (fn: (t: Tentativa) => Tentativa) => {
       setTentativa((anterior) => {
         if (!anterior) return anterior;
         const nova = fn(anterior);
-        salvarTentativa(simulado.id, nova);
+        if (!banco && !descartada.current) salvarTentativa(simulado.id, nova);
+        tentativaRef.current = nova;
         return nova;
       });
     },
-    [simulado.id],
+    [simulado.id, banco],
   );
 
-  const entregar = useCallback(() => {
+  /** Monta a lista de respostas para o banco (todas as questões com resposta, revisão ou tempo). */
+  const paraSalvar = useCallback((): RespostaParaSalvar[] => {
+    const t = tentativaRef.current;
+    if (!t) return [];
+    return questoes
+      .filter((q) => q.id && (t.respostas[q.numero] != null || t.revisar.includes(q.numero) || t.tempos?.[q.numero]))
+      .map((q) => ({
+        questao_id: q.id!,
+        letra: t.respostas[q.numero] ?? null,
+        revisar: t.revisar.includes(q.numero),
+        tempo_seg: Math.round((t.tempos?.[q.numero] ?? 0) / 1000),
+      }));
+  }, [questoes]);
+
+  /** Soma à questão na tela o tempo desde o último registro (nada enquanto a aba está oculta). */
+  const registrarTempo = useCallback(() => {
+    const agoraMs = Date.now();
+    const desde = ultimoRegistro.current;
+    ultimoRegistro.current = document.hidden ? null : agoraMs;
+    if (desde == null || agoraMs <= desde) return;
+    const numero = questaoNaTela.current;
+    atualizar((t) => ({ ...t, tempos: { ...t.tempos, [numero]: (t.tempos?.[numero] ?? 0) + (agoraMs - desde) } }));
+  }, [atualizar]);
+
+  // Carrega (ou começa) a tentativa salva no navegador.
+  useEffect(() => {
+    let t: Tentativa;
+    if (banco) {
+      t = banco.tentativa;
+    } else {
+      const salva = lerTentativa(simulado.id);
+      t = salva && !salva.entregueEm ? salva : { inicio: Date.now(), respostas: {}, revisar: [] };
+      salvarTentativa(simulado.id, t);
+    }
+    tentativaRef.current = t;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- estado só existe no navegador
+    setTentativa(t);
+    setAgora(Date.now());
+    ultimoRegistro.current = document.hidden ? null : Date.now();
+    const relogio = setInterval(() => {
+      registrarTempo();
+      setAgora(Date.now());
+    }, 1000);
+    // Com banco: salva de tempos em tempos e quando a aba fica oculta.
+    const salvarNoBanco = () => {
+      if (banco && !descartada.current) void salvarRespostas(banco.tentativaId, paraSalvar());
+    };
+    const autosave = banco ? setInterval(salvarNoBanco, SALVAR_A_CADA_MS) : undefined;
+    const aoMudarVisibilidade = () => {
+      if (document.hidden) {
+        registrarTempo();
+        salvarNoBanco();
+      } else ultimoRegistro.current = Date.now();
+    };
+    document.addEventListener("visibilitychange", aoMudarVisibilidade);
+    return () => {
+      clearInterval(relogio);
+      clearInterval(autosave);
+      document.removeEventListener("visibilitychange", aoMudarVisibilidade);
+    };
+  }, [simulado.id, registrarTempo, banco, paraSalvar]);
+
+  // Bloqueio contra sair sem querer: o botão Voltar abre a confirmação e fechar/recarregar a aba pede confirmação do navegador.
+  useEffect(() => {
+    // Entrada extra no histórico: o Voltar consome ela e fica na prova.
+    window.history.pushState(null, "", window.location.href);
+    const aoVoltar = () => {
+      if (saidaLiberada.current) return;
+      window.history.pushState(null, "", window.location.href);
+      destinoSaida.current = "voltar";
+      if (!dialogoSair.current?.open) dialogoSair.current?.showModal();
+    };
+    const aoFecharAba = (e: BeforeUnloadEvent) => {
+      if (saidaLiberada.current) return;
+      e.preventDefault();
+    };
+    window.addEventListener("popstate", aoVoltar);
+    window.addEventListener("beforeunload", aoFecharAba);
+    return () => {
+      window.removeEventListener("popstate", aoVoltar);
+      window.removeEventListener("beforeunload", aoFecharAba);
+    };
+  }, []);
+
+  /** Link para fora da prova: pede confirmação antes de navegar. */
+  function pedirSaida(e: React.MouseEvent, href: string) {
+    e.preventDefault();
+    destinoSaida.current = href;
+    dialogoSair.current?.showModal();
+  }
+
+  /** Sair no meio da prova descarta a tentativa: na volta, o simulado recomeça do zero. */
+  async function confirmarSaida() {
+    saidaLiberada.current = true;
+    descartada.current = true;
+    ultimoRegistro.current = null;
+    if (banco) await descartarTentativa(banco.tentativaId);
+    else apagarTentativa(simulado.id);
+    dialogoSair.current?.close();
+    // Duas entradas: a extra do bloqueio e a própria prova.
+    if (destinoSaida.current === "voltar") window.history.go(-2);
+    else router.push(destinoSaida.current);
+  }
+
+  const entregar = useCallback(async () => {
+    registrarTempo();
+    ultimoRegistro.current = null;
+    if (banco) {
+      // A correção é feita no servidor; só sai da prova se a entrega foi gravada.
+      setEntregando(true);
+      setErroEntrega(null);
+      const r = await entregarTentativa(banco.tentativaId, paraSalvar());
+      if ("erro" in r) {
+        setEntregando(false);
+        setErroEntrega("Não deu para entregar agora. Verifique sua conexão e tente de novo.");
+        return;
+      }
+    }
+    // Fecha o modal antes de sair: a página anterior fica guardada oculta e o diálogo aberto bloquearia cliques no resultado.
+    saidaLiberada.current = true;
+    dialogo.current?.close();
     atualizar((t) => ({ ...t, entregueEm: Date.now() }));
     router.push(`/simulados/${simulado.id}/resultado`);
-  }, [atualizar, router, simulado.id]);
+  }, [atualizar, registrarTempo, router, simulado.id, banco, paraSalvar]);
 
-  const restante = tentativa && agora ? Math.max(0, Math.round(duracao - (agora - tentativa.inicio) / 1000)) : duracao;
-
-  // Tempo esgotado: entrega automática.
-  useEffect(() => {
-    if (!tentativa || !agora || restante > 0 || tentativa.entregueEm) return;
-    const t = setTimeout(entregar, 0);
-    return () => clearTimeout(t);
-  }, [restante, tentativa, agora, entregar]);
+  // Cronômetro crescente: mede quanto o aluno levou no simulado inteiro.
+  const decorrido = tentativa && agora ? Math.max(0, Math.round(((tentativa.entregueEm ?? agora) - tentativa.inicio) / 1000)) : 0;
+  const passouDoTempo = decorrido > simulado.duracaoMin * 60;
 
   function irPara(i: number) {
-    setAtual(Math.min(total - 1, Math.max(0, i)));
+    const destino = Math.min(total - 1, Math.max(0, i));
+    registrarTempo();
+    questaoNaTela.current = questoes[destino].numero;
+    setAtual(destino);
     enunciadoRef.current?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -79,7 +217,6 @@ export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: Qu
   const marcada = respostas[q.numero];
   const emRevisao = revisar.includes(q.numero);
   const respondidas = Object.keys(respostas).length;
-  const pouco = restante < 15 * 60;
 
   function responder(letra: Letra) {
     atualizar((t) => {
@@ -101,17 +238,33 @@ export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: Qu
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-10 border-b border-line bg-bg">
         <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-4 px-6 py-3.5">
-          <Link href="/painel" className="flex items-center gap-2.5 text-[15px] font-semibold">
-            <LogoMark size={26} />
-            {simulado.concursoCurto} · {simulado.titulo}
-          </Link>
+          <div className="flex items-center gap-2.5">
+            <Link href="/painel" aria-label="Meu painel" onClick={(e) => pedirSaida(e, "/painel")}>
+              <LogoMark size={26} />
+            </Link>
+            <nav aria-label="Você está em">
+              <ol className="flex flex-wrap items-center gap-2 text-[14px] text-muted">
+                <li className="flex items-center gap-2">
+                  <Link href="/painel" onClick={(e) => pedirSaida(e, "/painel")} className="hover:text-fg hover:underline">
+                    Meu painel
+                  </Link>
+                  <span aria-hidden="true" className="text-line">/</span>
+                </li>
+                <li aria-current="page" className="font-semibold text-fg">
+                  {simulado.concursoCurto} · {simulado.titulo}
+                </li>
+              </ol>
+            </nav>
+          </div>
           <div className="flex items-center gap-2.5">
             <span
-              className={`rounded-lg border px-3.5 py-2.5 font-mono text-[15px] text-warn ${pouco ? "border-warn-fill bg-warn-soft" : "border-warn-fill"}`}
-              aria-label={`Tempo restante: ${formatarTempo(restante)}`}
+              className={`flex items-center gap-2 rounded-lg border px-3.5 py-2.5 font-mono text-[15px] ${passouDoTempo ? "border-warn-fill text-warn" : "border-line text-fg"}`}
+              aria-label={`Tempo de prova: ${formatarTempo(decorrido)}`}
+              title={`Tempo da prova oficial: ${simulado.duracaoMin / 60}h`}
               role="timer"
             >
-              {formatarTempo(restante)}
+              <span aria-hidden="true" className="text-[13px] text-muted">⏱</span>
+              {formatarTempo(decorrido)}
             </span>
             <ThemeToggle />
             <Botao onClick={() => dialogo.current?.showModal()}>Entregar</Botao>
@@ -199,8 +352,12 @@ export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: Qu
               {respondidas}/{total}
             </span>
           </div>
+          {materias.map((m) => (
+          <div key={m.inicio} className="flex flex-col gap-1.5">
+          <span className="text-xs text-muted">{m.nome}</span>
           <div className="grid grid-cols-6 gap-1.5">
-            {questoes.map((qq, i) => {
+            {questoes.slice(m.inicio, m.fim + 1).map((qq, j) => {
+              const i = m.inicio + j;
               const feita = respostas[qq.numero] != null;
               const rev = revisar.includes(qq.numero);
               const cur = i === atual;
@@ -219,6 +376,8 @@ export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: Qu
               );
             })}
           </div>
+          </div>
+          ))}
           <div className="flex flex-wrap gap-3.5 font-mono text-xs text-muted">
             <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[3px] bg-accent" />respondida</span>
             <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[3px] border border-fg" />atual</span>
@@ -244,9 +403,32 @@ export function Prova({ simulado, questoes }: { simulado: Simulado; questoes: Qu
             {revisar.length > 0 && <>, com {revisar.length} marcada(s) para revisar</>}. Depois de entregar, não dá para
             mudar as respostas.
           </p>
+          {erroEntrega && (
+            <p role="alert" className="text-sm text-danger">
+              {erroEntrega}
+            </p>
+          )}
           <div className="flex flex-wrap justify-end gap-2.5">
             <Botao variante="secundario" onClick={() => dialogo.current?.close()}>Continuar a prova</Botao>
-            <Botao onClick={entregar}>Entregar agora</Botao>
+            <Botao onClick={entregar} disabled={entregando}>{entregando ? "Entregando…" : "Entregar agora"}</Botao>
+          </div>
+        </div>
+      </dialog>
+
+      <dialog
+        ref={dialogoSair}
+        aria-labelledby="titulo-sair"
+        className="m-auto w-[min(440px,calc(100vw-48px))] rounded-[14px] border border-line bg-surface p-0 text-fg backdrop:bg-black/60"
+      >
+        <div className="flex flex-col gap-4 p-6">
+          <h2 id="titulo-sair" className="text-xl font-bold">Sair da prova?</h2>
+          <p className="text-[15px] leading-relaxed text-muted">
+            Se você sair agora, <strong className="text-fg">tudo será perdido</strong>: as respostas e o tempo desta
+            tentativa são apagados e o simulado recomeça do zero na próxima vez.
+          </p>
+          <div className="flex flex-wrap justify-end gap-2.5">
+            <Botao variante="secundario" onClick={() => void confirmarSaida()}>Sair e perder tudo</Botao>
+            <Botao onClick={() => dialogoSair.current?.close()} autoFocus>Continuar a prova</Botao>
           </div>
         </div>
       </dialog>

@@ -8,6 +8,8 @@ export type Tentativa = {
   inicio: number; // epoch ms
   respostas: Record<number, Letra>;
   revisar: number[];
+  /** ms gastos em cada questão (número → ms), só com a aba visível. */
+  tempos?: Record<number, number>;
   entregueEm?: number;
 };
 
@@ -32,4 +34,12 @@ export function apagarTentativa(id: string) {
   try {
     localStorage.removeItem(chave(id));
   } catch {}
+}
+
+/** "1min 05s" / "42s" */
+export function formatarSegundos(ms: number) {
+  const seg = Math.round(ms / 1000);
+  const m = Math.floor(seg / 60);
+  const s = seg % 60;
+  return m ? `${m}min ${String(s).padStart(2, "0")}s` : `${s}s`;
 }
