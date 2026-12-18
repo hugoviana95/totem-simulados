@@ -2,19 +2,17 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AppHeader } from "@/components/app-header";
-import { Botao, BotaoLink, Cartao, Container } from "@/components/ui";
+import { BotaoLink, Cartao, Container } from "@/components/ui";
 import { exigirUsuario } from "@/lib/auth";
 import {
   cliente,
   iniciarTentativa,
   paraTentativa,
   questoesDoBanco,
-  saldoCreditos,
   simuladoDoBanco,
   temAcesso,
 } from "@/lib/banco";
-import { getQuestoes, getSimulado } from "@/lib/dados";
-import { liberarComCredito } from "./acoes";
+import { formatarPreco, getQuestoes, getSimulado } from "@/lib/dados";
 import { Prova } from "./prova";
 
 export async function generateMetadata({ params }: PageProps<"/simulados/[id]">): Promise<Metadata> {
@@ -44,7 +42,7 @@ async function Conteudo({ params }: { params: PageProps<"/simulados/[id]">["para
   const doBanco = await simuladoDoBanco(id);
   if (!doBanco) return <ProvaPrevia id={id} />;
 
-  const { simulado, precoCreditos } = doBanco;
+  const { simulado } = doBanco;
   const usuario = await exigirUsuario(`/simulados/${id}`);
   const db = (await cliente())!;
 
@@ -53,8 +51,7 @@ async function Conteudo({ params }: { params: PageProps<"/simulados/[id]">["para
       const { error } = await db.rpc("liberar_simulado", { p_simulado: id });
       if (error) throw error;
     } else {
-      const saldo = await saldoCreditos(db, usuario.id);
-      return <Liberar simuladoId={id} titulo={`${simulado.concursoCurto} · ${simulado.titulo}`} preco={precoCreditos} saldo={saldo} />;
+      return <Comprar simuladoId={id} titulo={`${simulado.concursoCurto} · ${simulado.titulo}`} preco={simulado.preco ?? null} />;
     }
   }
 
@@ -79,29 +76,20 @@ async function Conteudo({ params }: { params: PageProps<"/simulados/[id]">["para
   );
 }
 
-function Liberar({ simuladoId, titulo, preco, saldo }: { simuladoId: string; titulo: string; preco: number; saldo: number }) {
-  const falta = saldo < preco;
+/** Simulado pago que o aluno ainda não comprou. */
+function Comprar({ simuladoId, titulo, preco }: { simuladoId: string; titulo: string; preco: number | null }) {
   return (
     <>
       <AppHeader caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: titulo }]} />
       <main>
         <Container className="flex justify-center pt-16 pb-16">
           <Cartao className="flex w-full max-w-[440px] flex-col gap-4 p-6">
-            <h1 className="text-xl font-bold">Liberar {titulo}</h1>
+            <h1 className="text-xl font-bold">{titulo}</h1>
             <p className="text-[15px] leading-relaxed text-muted">
-              Este simulado custa <strong className="text-fg">{preco} {preco === 1 ? "crédito" : "créditos"}</strong>. Você tem{" "}
-              <strong className="text-fg tabular-nums">{saldo}</strong>. Depois de liberado, ele fica na sua conta.
+              Este simulado custa <strong className="text-fg tabular-nums">{formatarPreco(preco)}</strong>. Depois da
+              compra, ele fica na sua conta e você pode refazer quantas vezes quiser.
             </p>
-            {falta ? (
-              <BotaoLink href="/comprar">Comprar créditos</BotaoLink>
-            ) : (
-              <form action={liberarComCredito}>
-                <input type="hidden" name="simulado" value={simuladoId} />
-                <Botao type="submit" className="w-full">
-                  Usar {preco} {preco === 1 ? "crédito" : "créditos"} e começar
-                </Botao>
-              </form>
-            )}
+            <BotaoLink href={`/comprar?simulado=${simuladoId}`}>Comprar com Pix</BotaoLink>
           </Cartao>
         </Container>
       </main>

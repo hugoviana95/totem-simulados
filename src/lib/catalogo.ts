@@ -2,11 +2,11 @@ import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { cacheLife, cacheTag } from "next/cache";
 import { COLUNAS_SIMULADO, paraSimulado, type LinhaSimulado } from "./banco";
-import type { Edital, Pacote, Simulado } from "./dados";
+import type { Edital, Simulado } from "./dados";
 import { SUPABASE_CHAVE_PUBLICA, SUPABASE_URL, supabaseConfigurado } from "./supabase/config";
 
 /**
- * Catálogo público da página inicial: concursos, simulados publicados e pacotes.
+ * Catálogo público da página inicial: concursos e simulados publicados (cada um com seu preço).
  * Tudo vem do banco (nada de dados de exemplo). Não depende de quem está logado,
  * então fica em cache e é renovado a cada minuto.
  *
@@ -14,9 +14,14 @@ import { SUPABASE_CHAVE_PUBLICA, SUPABASE_URL, supabaseConfigurado } from "./sup
  * Um cargo aparece quando tem simulado publicado, ou quando o concurso e o cargo estão
  * marcados como visíveis (concursos.visivel e cargos.visivel); sem simulado, aparece como "Simulado em breve".
  */
-export type Catalogo = { editais: Edital[]; simulados: Simulado[]; pacotes: Pacote[] };
+export type Catalogo = {
+  editais: Edital[];
+  simulados: Simulado[];
+  /** Menor preço de um simulado no site (para "R$ X por simulado"); null se não há simulado. */
+  precoAvulso: number | null;
+};
 
-const VAZIO: Catalogo = { editais: [], simulados: [], pacotes: [] };
+const VAZIO: Catalogo = { editais: [], simulados: [], precoAvulso: null };
 
 type LinhaCargo = {
   id: string;
@@ -33,14 +38,6 @@ type LinhaCargo = {
     visivel: boolean;
     bancas: { nome: string } | null;
   };
-};
-
-type LinhaPacote = {
-  id: string;
-  nome: string;
-  creditos: number;
-  preco_centavos: number | null;
-  destaque: boolean;
 };
 
 function data(iso: string | null) {
@@ -64,7 +61,7 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const [cargos, simulados, participantes, pacotes] = await Promise.all([
+  const [cargos, simulados, participantes] = await Promise.all([
     db
       .from("cargos")
       .select(
@@ -72,9 +69,8 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
       ),
     db.from("simulados").select(`cargo_id, ${COLUNAS_SIMULADO}`).order("criado_em"),
     db.rpc("participantes_simulados"),
-    db.from("pacotes").select("id, nome, creditos, preco_centavos, destaque").eq("ativo", true).order("ordem"),
   ]);
-  const erro = cargos.error ?? simulados.error ?? pacotes.error;
+  const erro = cargos.error ?? simulados.error;
   if (erro) {
     console.error("Catálogo: falha ao ler o Supabase", erro);
     return null;
@@ -117,18 +113,13 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
       }),
     );
 
+  const precos = linhas.map((l) => l.preco_centavos);
   return {
     editais,
     simulados: linhas.map((l) => {
       const s = paraSimulado(l, qtd.get(l.id) ?? 0);
       return s.dataProva === "[DATA]" ? { ...s, dataProva: "a definir" } : s;
     }),
-    pacotes: (pacotes.data as LinhaPacote[]).map((p) => ({
-      id: p.id,
-      nome: p.nome,
-      creditos: p.creditos,
-      preco: p.preco_centavos == null ? null : p.preco_centavos / 100,
-      destaque: p.destaque,
-    })),
+    precoAvulso: precos.length ? Math.min(...precos) / 100 : null,
   };
 }

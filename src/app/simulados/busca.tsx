@@ -11,12 +11,12 @@ function normalizar(t: string) {
   return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
 
-const ACAO: Record<EstadoSimulado, { meta: (nota?: number) => string; acao: string; primario: boolean; resultado?: boolean }> = {
+const ACAO: Record<EstadoSimulado, { meta: (nota?: number, preco?: number) => string; acao: string; primario: boolean; resultado?: boolean }> = {
   andamento: { meta: () => "em andamento", acao: "Continuar", primario: true },
   feito: { meta: (n) => (n != null ? `${n}% de acertos` : "feito"), acao: "Ver resultado", primario: false, resultado: true },
   liberado: { meta: () => "liberado", acao: "Começar", primario: true },
   gratis: { meta: () => "grátis", acao: "Começar", primario: true },
-  pago: { meta: () => "1 crédito", acao: "Liberar", primario: false },
+  pago: { meta: (_n, preco) => (preco != null ? preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : "pago"), acao: "Comprar", primario: false },
 };
 
 export function BuscaSimulados({ itens, exemplo }: { itens: ItemBusca[]; exemplo: boolean }) {
@@ -120,7 +120,7 @@ export function BuscaSimulados({ itens, exemplo }: { itens: ItemBusca[]; exemplo
                   return (
                     <li key={s.id} className="flex items-center justify-between gap-3 border-t border-line pt-3">
                       <span className="text-[15px]">
-                        {s.titulo} <span className="font-mono text-[13px] text-muted">· {a.meta(s.nota)}</span>
+                        {s.titulo} <span className="font-mono text-[13px] text-muted">· {a.meta(s.nota, s.preco)}</span>
                       </span>
                       <BotaoLink
                         href={a.resultado ? `/simulados/${s.id}/resultado` : `/simulados/${s.id}`}

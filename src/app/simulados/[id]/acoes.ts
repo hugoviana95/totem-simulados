@@ -1,6 +1,5 @@
 "use server";
 
-import { redirect } from "next/navigation";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 
 export type RespostaParaSalvar = {
@@ -32,14 +31,4 @@ export async function entregarTentativa(tentativaId: string, respostas: Resposta
   if (salvar.error && !salvar.error.message.includes("tentativa_entregue")) return { erro: salvar.error.message };
   const { error } = await supabase.rpc("entregar_tentativa", { p_tentativa: tentativaId });
   return error ? { erro: error.message } : { ok: true as const };
-}
-
-/** Libera um simulado pago usando créditos e abre a prova. */
-export async function liberarComCredito(form: FormData) {
-  const id = String(form.get("simulado") ?? "");
-  const supabase = await criarClienteServidor();
-  const { error } = await supabase.rpc("liberar_simulado", { p_simulado: id });
-  if (error?.message.includes("saldo_insuficiente")) redirect("/comprar");
-  if (error) throw error;
-  redirect(`/simulados/${id}`);
 }

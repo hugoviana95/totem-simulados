@@ -118,3 +118,36 @@ body {
 .rolagem:hover::-webkit-scrollbar-thumb {
   background: var(--muted);
 }
+
+/* Anotações na prova: marca-texto e caneta. */
+:root,
+[data-theme="dark"] {
+  --grifo: #facc1559;
+  --caneta: #f87171;
+}
+[data-theme="light"] {
+  --grifo: #fde04799;
+  --caneta: #dc2626;
+}
+.grifo {
+  background: var(--grifo);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0.05em 0;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.modo-grifar,
+.modo-grifar [role="radio"] {
+  cursor: text;
+}
+.modo-grifar ::selection {
+  background: var(--grifo);
+}
+.caneta-traco {
+  fill: none;
+  stroke: var(--caneta);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

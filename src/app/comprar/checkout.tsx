@@ -1,19 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Botao, BotaoLink, Cartao, Etiqueta } from "@/components/ui";
-import { formatarPreco, type Pacote } from "@/lib/dados";
+import { Botao, BotaoLink, Cartao } from "@/components/ui";
+
 
 type Etapa = "escolher" | "pix" | "pago";
 
 const PIX_EXEMPLO = "00020126580014br.gov.bcb.pix0136[CHAVE-DE-EXEMPLO]5204000053039865802BR5913TOTEM6009SAO PAULO";
 
-export function Checkout({ pacotes, pacoteInicial }: { pacotes: Pacote[]; pacoteInicial: string }) {
-  const [pacoteId, setPacoteId] = useState(pacoteInicial);
+export type SimuladoAVenda = { id: string; nome: string; detalhe: string; preco: number };
+
+function formatarPreco(valor: number) {
+  return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+export function Checkout({ simulado }: { simulado: SimuladoAVenda }) {
   const [etapa, setEtapa] = useState<Etapa>("escolher");
   const [copiado, setCopiado] = useState(false);
   const [restante, setRestante] = useState(30 * 60);
-  const pacote = pacotes.find((p) => p.id === pacoteId)!;
 
   useEffect(() => {
     if (etapa !== "pix") return;
@@ -34,40 +38,17 @@ export function Checkout({ pacotes, pacoteInicial }: { pacotes: Pacote[]; pacote
 
   return (
     <div className="flex flex-wrap items-start gap-6">
-      {/* Pacotes */}
-      <fieldset disabled={etapa !== "escolher"} className="flex min-w-0 flex-[1_1_360px] flex-col gap-3">
-        <legend className="mb-3 text-base font-semibold">Escolha o pacote</legend>
-        {pacotes.map((p) => {
-          const on = p.id === pacoteId;
-          return (
-            <label
-              key={p.id}
-              className={`flex cursor-pointer items-center gap-4 rounded-xl border p-5 ${on ? "border-accent bg-accent-soft" : "border-line bg-surface"} has-[:disabled]:cursor-default`}
-            >
-              <input
-                type="radio"
-                name="pacote"
-                value={p.id}
-                checked={on}
-                disabled={p.preco == null}
-                onChange={() => setPacoteId(p.id)}
-                className="h-4 w-4 accent-[var(--accent)]"
-              />
-              <span className="flex flex-1 flex-col gap-0.5">
-                <span className="flex items-center gap-2 font-medium">
-                  {p.nome} {p.destaque && <Etiqueta tom="accent">MAIS ESCOLHIDO</Etiqueta>}
-                </span>
-                <span className="text-sm text-muted">
-                  {p.creditos} {p.creditos === 1 ? "simulado" : "simulados"}
-                </span>
-              </span>
-              <span className="font-mono text-lg font-semibold">
-                {p.preco != null ? formatarPreco(p.preco) : <span className="text-sm text-muted">em breve</span>}
-              </span>
-            </label>
-          );
-        })}
-      </fieldset>
+      {/* Simulado */}
+      <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-3">
+        <h2 className="text-base font-semibold">Simulado</h2>
+        <div className="flex items-center gap-4 rounded-xl border border-accent bg-accent-soft p-5">
+          <span className="flex flex-1 flex-col gap-0.5">
+            <span className="font-medium">{simulado.nome}</span>
+            <span className="text-sm text-muted">{simulado.detalhe}</span>
+          </span>
+          <span className="text-lg font-semibold tabular-nums">{formatarPreco(simulado.preco)}</span>
+        </div>
+      </div>
 
       {/* Pagamento */}
       <Cartao className="flex min-w-0 flex-[1_1_340px] flex-col gap-5 p-6">
@@ -75,12 +56,12 @@ export function Checkout({ pacotes, pacoteInicial }: { pacotes: Pacote[]; pacote
           <>
             <h2 className="text-base font-semibold">Resumo</h2>
             <div className="flex justify-between text-[15px]">
-              <span className="text-muted">{pacote.nome}</span>
-              <span className="font-mono font-semibold">{formatarPreco(pacote.preco)}</span>
+              <span className="text-muted">{simulado.nome}</span>
+              <span className="font-semibold tabular-nums">{formatarPreco(simulado.preco)}</span>
             </div>
             <div className="flex justify-between border-t border-line pt-4 text-lg font-semibold">
               <span>Total</span>
-              <span className="font-mono">{formatarPreco(pacote.preco)}</span>
+              <span className="tabular-nums">{formatarPreco(simulado.preco)}</span>
             </div>
             <Botao tamanho="lg" onClick={() => setEtapa("pix")}>Gerar Pix</Botao>
             <p className="font-mono text-xs text-muted">Pagamento processado pelo Mercado Pago.</p>
@@ -113,7 +94,7 @@ export function Checkout({ pacotes, pacoteInicial }: { pacotes: Pacote[]; pacote
             </label>
             <div className="flex items-center gap-2.5 rounded-lg bg-warn-soft px-3.5 py-3 text-sm text-warn" role="status">
               <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-warn-fill motion-reduce:animate-none" />
-              Aguardando pagamento de {formatarPreco(pacote.preco)}
+              Aguardando pagamento de {formatarPreco(simulado.preco)}
             </div>
             {/* Só na prévia: simula a confirmação que virá pelo webhook. */}
             <Botao variante="fantasma" onClick={() => setEtapa("pago")} className="self-start px-0 text-xs underline">
@@ -125,9 +106,9 @@ export function Checkout({ pacotes, pacoteInicial }: { pacotes: Pacote[]; pacote
         {etapa === "pago" && (
           <>
             <div className="flex items-center gap-2.5 rounded-lg bg-ok-soft px-3.5 py-3 text-sm font-medium text-ok" role="status">
-              Pagamento confirmado. {pacote.creditos} {pacote.creditos === 1 ? "crédito liberado" : "créditos liberados"}.
+              Pagamento confirmado. O simulado já está na sua conta.
             </div>
-            <BotaoLink href="/painel" tamanho="lg">Ir para meus simulados</BotaoLink>
+            <BotaoLink href={`/simulados/${simulado.id}`} tamanho="lg">Começar o simulado</BotaoLink>
           </>
         )}
       </Cartao>

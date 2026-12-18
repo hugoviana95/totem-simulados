@@ -7,7 +7,9 @@ import { LogoMark } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Botao } from "@/components/ui";
 import type { Letra, Questao, Simulado } from "@/lib/dados";
+import { anotacoesVazias, apagarAnotacoes, juntarTrecho, lerAnotacoes, salvarAnotacoes, type Anotacoes } from "@/lib/anotacoes";
 import { apagarTentativa, lerTentativa, salvarTentativa, type Tentativa } from "@/lib/tentativa";
+import { BarraFerramentas, CamadaCaneta, TextoGrifavel, trechosDaSelecao, type Ferramenta } from "./anotacoes";
 import { descartarTentativa, entregarTentativa, salvarRespostas, type RespostaParaSalvar } from "./acoes";
 
 type QuestaoProva = Pick<Questao, "id" | "numero" | "materia" | "enunciado" | "alternativas" | "textoBase">;
@@ -42,6 +44,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
 
   const [tentativa, setTentativa] = useState<Tentativa | null>(null);
   const [entregando, setEntregando] = useState(false);
+  const [saindo, setSaindo] = useState(false);
   const [erroEntrega, setErroEntrega] = useState<string | null>(null);
   // Cópia da tentativa para os salvamentos no banco (fora do ciclo de render).
   const tentativaRef = useRef<Tentativa | null>(null);
@@ -58,7 +61,11 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
   // Cronometragem por questão: soma o tempo da questão na tela enquanto a aba está visível.
   const questaoNaTela = useRef(questoes[0].numero);
   const ultimoRegistro = useRef<number | null>(null);
-
+  // Anotações (grifos, alternativas riscadas e caneta): só no navegador, por tentativa.
+  const [ferramenta, setFerramenta] = useState<Ferramenta>(null);
+  const [anotacoes, setAnotacoes] = useState<Anotacoes>(anotacoesVazias);
+  const chaveAnotacoes = useRef<string | null>(null);
+  const areaQuestao = useRef<HTMLDivElement>(null);
 
   const atualizar = useCallback(
     (fn: (t: Tentativa) => Tentativa) => {
@@ -108,8 +115,10 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
       salvarTentativa(simulado.id, t);
     }
     tentativaRef.current = t;
+    chaveAnotacoes.current = banco ? banco.tentativaId : String(t.inicio);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- estado só existe no navegador
     setTentativa(t);
+    setAnotacoes(lerAnotacoes(simulado.id, chaveAnotacoes.current));
     setAgora(Date.now());
     ultimoRegistro.current = document.hidden ? null : Date.now();
     const relogio = setInterval(() => {
@@ -166,15 +175,24 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
 
   /** Sair no meio da prova descarta a tentativa: na volta, o simulado recomeça do zero. */
   async function confirmarSaida() {
+    if (saindo) return;
+    setSaindo(true);
     saidaLiberada.current = true;
     descartada.current = true;
     ultimoRegistro.current = null;
-    if (banco) await descartarTentativa(banco.tentativaId);
-    else apagarTentativa(simulado.id);
-    dialogoSair.current?.close();
-    // Duas entradas: a extra do bloqueio e a própria prova.
-    if (destinoSaida.current === "voltar") window.history.go(-2);
-    else router.push(destinoSaida.current);
+    apagarAnotacoes(simulado.id);
+    apagarTentativa(simulado.id);
+    if (banco) {
+      try {
+        await descartarTentativa(banco.tentativaId);
+      } catch {
+        // Sem conexão: a tentativa fica aberta no banco e é retomada na volta; a saída segue mesmo assim.
+      }
+    }
+    // Navegação completa (não pelo roteador do Next): a prova não fica guardada oculta na memória
+    // e nenhuma atualização pendente da ação no servidor segura o aluno na página.
+    // "Voltar" leva ao painel; replace tira a prova do histórico.
+    window.location.replace(destinoSaida.current === "voltar" ? "/painel" : destinoSaida.current);
   }
 
   const entregar = useCallback(async () => {
@@ -193,6 +211,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
     }
     // Fecha o modal antes de sair: a página anterior fica guardada oculta e o diálogo aberto bloquearia cliques no resultado.
     saidaLiberada.current = true;
+    apagarAnotacoes(simulado.id);
     dialogo.current?.close();
     atualizar((t) => ({ ...t, entregueEm: Date.now() }));
     router.push(`/simulados/${simulado.id}/resultado`);
@@ -224,6 +243,87 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
       if (r[q.numero] === letra) delete r[q.numero];
       else r[q.numero] = letra;
       return { ...t, respostas: r };
+    });
+  }
+
+  /** Altera as anotações e guarda no navegador. */
+  const anotar = useCallback(
+    (fn: (a: Anotacoes) => Anotacoes) => {
+      setAnotacoes((anterior) => {
+        const nova = fn(anterior);
+        if (chaveAnotacoes.current && !descartada.current && !saidaLiberada.current) salvarAnotacoes(simulado.id, chaveAnotacoes.current, nova);
+        return nova;
+      });
+    },
+    [simulado.id],
+  );
+
+  /** Grifa o texto selecionado dentro da questão. Devolve true quando havia seleção. */
+  const grifarSelecao = useCallback(() => {
+    if (!areaQuestao.current) return false;
+    const novos = trechosDaSelecao(areaQuestao.current);
+    if (novos.length === 0) return false;
+    anotar((a) => {
+      const grifos = { ...a.grifos };
+      for (const { bloco, trecho } of novos) grifos[bloco] = juntarTrecho(grifos[bloco] ?? [], trecho);
+      return { ...a, grifos };
+    });
+    window.getSelection()?.removeAllRanges();
+    return true;
+  }, [anotar]);
+
+  // Com o marca-texto ligado, grifa ao soltar o mouse/dedo. Esc desliga qualquer ferramenta.
+  useEffect(() => {
+    const aoSoltar = () => {
+      // Depois do clique: assim o clique sobre uma alternativa vê a seleção e não marca a resposta.
+      if (ferramenta === "grifar") setTimeout(grifarSelecao, 0);
+    };
+    const aoTeclar = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && ferramenta && !document.querySelector("dialog[open]")) setFerramenta(null);
+    };
+    document.addEventListener("pointerup", aoSoltar);
+    document.addEventListener("keydown", aoTeclar);
+    return () => {
+      document.removeEventListener("pointerup", aoSoltar);
+      document.removeEventListener("keydown", aoTeclar);
+    };
+  }, [ferramenta, grifarSelecao]);
+
+  const removerGrifo = (bloco: string) => (indice: number) =>
+    anotar((a) => ({ ...a, grifos: { ...a.grifos, [bloco]: (a.grifos[bloco] ?? []).filter((_, i) => i !== indice) } }));
+  const grifoRemovivel = ferramenta === "grifar" || ferramenta === "borracha";
+  const grifavel = (bloco: string, texto: string) => (
+    <TextoGrifavel id={bloco} texto={texto} trechos={anotacoes.grifos[bloco]} removivel={grifoRemovivel} aoRemover={removerGrifo(bloco)} />
+  );
+
+  const riscadas = anotacoes.riscadas[q.numero] ?? [];
+  function alternarRisco(letra: Letra) {
+    const riscar = !riscadas.includes(letra);
+    anotar((a) => {
+      const atuais = a.riscadas[q.numero] ?? [];
+      return { ...a, riscadas: { ...a.riscadas, [q.numero]: riscar ? [...atuais, letra] : atuais.filter((l) => l !== letra) } };
+    });
+    // Riscar a alternativa marcada desmarca a resposta.
+    if (riscar && marcada === letra) responder(letra);
+  }
+
+  /** Blocos de texto visíveis na questão atual (para "Limpar anotações"). */
+  const blocosDaQuestao = [
+    ...(q.textoBase ? q.textoBase.conteudo.split("\n\n").map((_, i) => `texto:${q.textoBase!.id}:${i}`) : []),
+    `enunciado:${q.numero}`,
+    ...q.alternativas.map((a) => `alt:${q.numero}:${a.letra}`),
+  ];
+  const temAnotacoes =
+    riscadas.length > 0 || (anotacoes.tracos[q.numero]?.length ?? 0) > 0 || blocosDaQuestao.some((b) => (anotacoes.grifos[b]?.length ?? 0) > 0);
+  function limparAnotacoes() {
+    anotar((a) => {
+      const grifos = { ...a.grifos };
+      blocosDaQuestao.forEach((b) => delete grifos[b]);
+      const riscadasN = { ...a.riscadas };
+      delete riscadasN[q.numero];
+      const tracos = { ...a.tracos };
+      delete tracos[q.numero];
+      return { grifos, riscadas: riscadasN, tracos };
     });
   }
 
@@ -283,42 +383,87 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
             </span>
             <span>{q.materia}</span>
           </div>
+          <BarraFerramentas
+            ferramenta={ferramenta}
+            aoEscolher={setFerramenta}
+            aoGrifarSelecao={grifarSelecao}
+            aoLimpar={limparAnotacoes}
+            temAnotacoes={temAnotacoes}
+          />
+          <div ref={areaQuestao} className={`relative flex flex-col gap-5 ${ferramenta === "grifar" ? "modo-grifar" : ""}`}>
+          <CamadaCaneta
+            tracos={anotacoes.tracos[q.numero] ?? []}
+            ferramenta={ferramenta}
+            aoDesenhar={(t) => anotar((a) => ({ ...a, tracos: { ...a.tracos, [q.numero]: [...(a.tracos[q.numero] ?? []), t] } }))}
+            aoApagar={(i) => anotar((a) => ({ ...a, tracos: { ...a.tracos, [q.numero]: (a.tracos[q.numero] ?? []).filter((_, j) => j !== i) } }))}
+          />
           {q.textoBase && (
             <details open className="rounded-xl border border-line bg-surface">
               <summary className="cursor-pointer px-5 py-3 text-[15px] font-semibold">{q.textoBase.titulo}</summary>
               <div className="flex flex-col gap-3 border-t border-line px-5 py-4 text-[15px] leading-[1.7] whitespace-pre-line">
                 {q.textoBase.conteudo.split("\n\n").map((p, i) => (
-                  <p key={i}>{p}</p>
+                  <p key={i}>{grifavel(`texto:${q.textoBase!.id}:${i}`, p)}</p>
                 ))}
                 <p className="text-[13px] text-muted">{q.textoBase.fonte}</p>
               </div>
             </details>
           )}
           <h1 id="enunciado" ref={enunciadoRef} tabIndex={-1} className="text-lg leading-[1.7] font-normal whitespace-pre-line outline-none">
-            {q.enunciado}
+            {grifavel(`enunciado:${q.numero}`, q.enunciado)}
           </h1>
 
           <div role="radiogroup" aria-labelledby="enunciado" className="flex flex-col gap-2.5">
             {q.alternativas.map((a) => {
               const on = marcada === a.letra;
+              const riscada = riscadas.includes(a.letra);
               return (
-                <button
+                <div
                   key={a.letra}
-                  type="button"
-                  role="radio"
-                  aria-checked={on}
-                  onClick={() => responder(a.letra)}
-                  className={`flex min-h-[52px] cursor-pointer items-center gap-3.5 rounded-[10px] border px-4 py-3 text-left text-base text-fg ${on ? "border-accent bg-accent-soft" : "border-line hover:border-muted"}`}
+                  className={`flex min-h-[52px] items-stretch rounded-[10px] border text-base text-fg ${on ? "border-accent bg-accent-soft" : "border-line hover:border-muted"}`}
                 >
-                  <span
-                    className={`flex h-7 w-7 flex-none items-center justify-center rounded-md font-mono text-[13px] font-semibold ${on ? "bg-accent text-ink" : "bg-line text-fg"}`}
+                  {/* div em vez de botão: dentro de <button> o navegador não deixa selecionar texto para grifar. */}
+                  <div
+                    role="radio"
+                    aria-checked={on}
+                    tabIndex={0}
+                    onClick={() => {
+                      // Arrastar para selecionar texto não marca a resposta.
+                      if (!window.getSelection()?.isCollapsed) return;
+                      responder(a.letra);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === " " || e.key === "Enter") {
+                        e.preventDefault();
+                        responder(a.letra);
+                      }
+                    }}
+                    className={`flex min-w-0 flex-1 cursor-pointer items-center gap-3.5 rounded-l-[10px] py-3 pl-4 text-left ${riscada ? "text-muted" : ""}`}
                   >
-                    {a.letra}
-                  </span>
-                  <span>{a.texto}</span>
-                </button>
+                    <span
+                      className={`flex h-7 w-7 flex-none items-center justify-center rounded-md font-mono text-[13px] font-semibold ${on ? "bg-accent text-ink" : riscada ? "bg-line text-muted" : "bg-line text-fg"}`}
+                    >
+                      {a.letra}
+                    </span>
+                    <span className={riscada ? "line-through decoration-2" : ""}>{grifavel(`alt:${q.numero}:${a.letra}`, a.texto)}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => alternarRisco(a.letra)}
+                    aria-pressed={riscada}
+                    aria-label={riscada ? `Desfazer risco da alternativa ${a.letra}` : `Riscar alternativa ${a.letra}`}
+                    title={riscada ? "Desfazer risco" : "Riscar (eliminar) esta alternativa"}
+                    className={`relative z-[2] flex w-11 flex-none cursor-pointer items-center justify-center rounded-r-[10px] ${riscada ? "text-warn" : "text-muted hover:text-fg"}`}
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="6" cy="6" r="3" />
+                      <circle cx="6" cy="18" r="3" />
+                      <path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12" />
+                    </svg>
+                  </button>
+                </div>
               );
             })}
+          </div>
           </div>
 
           <div className="grid grid-cols-2 items-center gap-3 sm:flex sm:justify-between">
@@ -410,7 +555,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
           )}
           <div className="flex flex-wrap justify-end gap-2.5">
             <Botao variante="secundario" onClick={() => dialogo.current?.close()}>Continuar a prova</Botao>
-            <Botao onClick={entregar} disabled={entregando}>{entregando ? "Entregando…" : "Entregar agora"}</Botao>
+            <Botao onClick={entregar} carregando={entregando}>Entregar agora</Botao>
           </div>
         </div>
       </dialog>
@@ -427,8 +572,8 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
             tentativa são apagados e o simulado recomeça do zero na próxima vez.
           </p>
           <div className="flex flex-wrap justify-end gap-2.5">
-            <Botao variante="secundario" onClick={() => void confirmarSaida()}>Sair e perder tudo</Botao>
-            <Botao onClick={() => dialogoSair.current?.close()} autoFocus>Continuar a prova</Botao>
+            <Botao variante="secundario" onClick={() => void confirmarSaida()} carregando={saindo}>Sair e perder tudo</Botao>
+            <Botao onClick={() => dialogoSair.current?.close()} disabled={saindo} autoFocus>Continuar a prova</Botao>
           </div>
         </div>
       </dialog>

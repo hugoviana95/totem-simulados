@@ -1,35 +1,66 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { AppHeader } from "@/components/app-header";
 import { Container } from "@/components/ui";
+import { exigirUsuario } from "@/lib/auth";
+import { cliente, temAcesso } from "@/lib/banco";
 import { catalogo } from "@/lib/catalogo";
+import { getSimulado } from "@/lib/dados";
 import { Checkout } from "./checkout";
 
-export const metadata: Metadata = { title: "Comprar créditos" };
+export const metadata: Metadata = { title: "Comprar simulado" };
 
-async function CheckoutComPacote({ searchParams }: Pick<PageProps<"/comprar">, "searchParams">) {
-  const [{ pacote }, { pacotes }] = await Promise.all([searchParams, catalogo()]);
-  // Pacotes e preços vêm da tabela `pacotes` do banco; sem preço, o pacote aparece mas não pode ser escolhido.
-  const venda = pacotes.filter((p) => p.preco != null);
-  if (venda.length === 0) {
-    return <p className="text-muted">Nenhum pacote à venda no momento.</p>;
+/** Compra do acesso a um simulado: /comprar?simulado=<id>. */
+async function CheckoutDoSimulado({ searchParams }: Pick<PageProps<"/comprar">, "searchParams">) {
+  const [{ simulado: param }, { simulados }] = await Promise.all([searchParams, catalogo()]);
+  const id = typeof param === "string" ? param : "";
+  const db = await cliente();
+  // Com banco, o simulado e o preço vêm do catálogo; sem banco (prévia), dos dados de exemplo.
+  const simulado = db ? simulados.find((s) => s.id === id) : getSimulado(id);
+
+  if (!simulado || simulado.status === "em-breve" || simulado.preco == null) {
+    return (
+      <p className="text-muted">
+        Escolha o simulado que quer comprar em{" "}
+        <Link href="/simulados" className="text-accent-text underline">
+          Simulados
+        </Link>
+        .
+      </p>
+    );
   }
-  const inicial = venda.find((p) => p.id === pacote)?.id ?? venda[0].id;
-  return <Checkout pacotes={pacotes} pacoteInicial={inicial} />;
+  if (simulado.status === "gratis") redirect(`/simulados/${simulado.id}`);
+  if (db) {
+    const usuario = await exigirUsuario(`/comprar?simulado=${simulado.id}`);
+    if (await temAcesso(db, usuario.id, simulado.id)) redirect(`/simulados/${simulado.id}`);
+  }
+
+  return (
+    <Checkout
+      simulado={{
+        id: simulado.id,
+        nome: `${simulado.concursoCurto} · ${simulado.titulo}`,
+        detalhe: [simulado.banca, `${simulado.materias.reduce((a, m) => a + m.questoes, 0)} questões`].filter(Boolean).join(" · "),
+        preco: simulado.preco,
+      }}
+    />
+  );
 }
 
 export default function ComprarPage({ searchParams }: PageProps<"/comprar">) {
   return (
     <>
-      <AppHeader caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: "Comprar créditos" }]} />
+      <AppHeader caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: "Comprar simulado" }]} />
       <main>
         <Container className="flex flex-col gap-6 pt-10 pb-16">
           <div className="flex flex-col gap-1.5">
-            <h1 className="text-[32px] font-bold tracking-tight">Comprar créditos</h1>
-            <p className="text-muted">1 crédito libera 1 simulado. Créditos não vencem.</p>
+            <h1 className="text-[32px] font-bold tracking-tight">Comprar simulado</h1>
+            <p className="text-muted">Pague uma vez e o simulado fica na sua conta. Refaça quantas vezes quiser.</p>
           </div>
-          <Suspense fallback={<p className="text-muted">Carregando pacotes…</p>}>
-            <CheckoutComPacote searchParams={searchParams} />
+          <Suspense fallback={<p className="text-muted">Carregando…</p>}>
+            <CheckoutDoSimulado searchParams={searchParams} />
           </Suspense>
         </Container>
       </main>

@@ -7,7 +7,7 @@ import { BotaoLink, Cartao, Container, Etiqueta } from "@/components/ui";
 import { exigirUsuario } from "@/lib/auth";
 import { cliente, simuladosDoBanco } from "@/lib/banco";
 import { catalogo } from "@/lib/catalogo";
-import { ALUNO_EXEMPLO, SIMULADOS, getSimulado } from "@/lib/dados";
+import { ALUNO_EXEMPLO, SIMULADOS, formatarPreco, getSimulado } from "@/lib/dados";
 
 export const metadata: Metadata = { title: "Área do aluno" };
 
@@ -62,7 +62,7 @@ function dadosDeExemplo(): DadosPainel {
         detalhe: "Vunesp · prova em 21/03/2027",
         aberto: true,
         simulados: [
-          { chave: "g2", nome: "Simulado 2", meta: "1 crédito", acao: "Liberar", href: `/simulados/${SIMULADOS[2].id}`, gratis: false },
+          { chave: "g2", nome: "Simulado 2", meta: formatarPreco(SIMULADOS[2].preco ?? null), acao: "Comprar", href: `/simulados/${SIMULADOS[2].id}`, gratis: false },
         ],
       },
       { chave: "pm", titulo: "PM SP · Soldado", detalhe: "Vunesp · prova em 28/02/2027", aberto: true, simulados: [] },
@@ -122,7 +122,7 @@ async function dadosDoBanco(): Promise<DadosPainel | null> {
       };
     if (origem.has(s.id) || s.status === "gratis")
       return { chave: s.id, nome, meta: s.status === "gratis" ? "grátis" : "liberado", acao: "Começar", href: `/simulados/${s.id}`, primario: true };
-    return { chave: s.id, nome, meta: "1 crédito", acao: "Liberar", href: `/simulados/${s.id}`, primario: false };
+    return { chave: s.id, nome, meta: formatarPreco(s.preco ?? null), acao: "Comprar", href: `/simulados/${s.id}`, primario: false };
   });
 
   return {
@@ -138,7 +138,7 @@ async function dadosDoBanco(): Promise<DadosPainel | null> {
     feitos: {
       total: feitosIds.size,
       gratis: [...feitosIds].filter((id) => origem.get(id) === "gratis").length,
-      comprados: [...feitosIds].filter((id) => origem.get(id) === "credito").length,
+      comprados: [...feitosIds].filter((id) => origem.get(id) === "compra").length,
     },
     evolucao: entregues.slice(-8).map((t, i) => ({ rotulo: `${i + 1}º`, nota: Math.round(Number(t.nota)) })),
     porMateria: ((materias ?? []) as { disciplina: string; pct_acertos: number; tempo_medio_seg: number | null }[]).map((m) => ({
@@ -160,8 +160,8 @@ async function dadosDoBanco(): Promise<DadosPainel | null> {
           .map((s) => ({
             chave: s.id,
             nome: s.titulo,
-            meta: s.status === "gratis" ? "grátis" : "1 crédito",
-            acao: s.status === "gratis" ? "Começar" : "Liberar",
+            meta: s.status === "gratis" ? "grátis" : formatarPreco(s.preco ?? null),
+            acao: s.status === "gratis" ? "Começar" : "Comprar",
             href: `/simulados/${s.id}`,
             gratis: s.status === "gratis",
           })),
