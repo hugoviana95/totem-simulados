@@ -1,6 +1,6 @@
 # Totem · regras para o agente
 
-Site de simulados para concursos (carreiras policiais). Next.js 16 (App Router, `cacheComponents`), React 19, Tailwind 4, Supabase (Auth + Postgres). Leia também @AGENTS.md: esta versão do Next.js tem mudanças em relação ao que você conhece; consulte `node_modules/next/dist/docs/` antes de escrever código.
+Site de simulados para concursos públicos de qualquer área (não só carreiras policiais). Next.js 16 (App Router, `cacheComponents`), React 19, Tailwind 4, Supabase (Auth + Postgres). Leia também @AGENTS.md: esta versão do Next.js tem mudanças em relação ao que você conhece; consulte `node_modules/next/dist/docs/` antes de escrever código.
 
 ## Branches e deploy
 
