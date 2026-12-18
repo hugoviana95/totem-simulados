@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Agente } from "@/components/agente";
 import { Cartao, Etiqueta } from "@/components/ui";
 import type { ItemBusca } from "@/lib/busca-simulados";
 import type { Carreira } from "@/lib/dados";
@@ -186,16 +185,10 @@ export function BlocosOrgaos({ carreira, resumo }: { carreira: Carreira; resumo:
               className={`group flex flex-col overflow-hidden rounded-xl border bg-surface transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 ${qtd > 0 ? "border-accent/60 hover:border-accent" : "border-line hover:border-muted"}`}
             >
               <span className="relative block aspect-[10/7] w-full overflow-hidden border-b border-line bg-line">
-                {/* Fundo: bandeira do estado com um véu escuro e roxo; na frente, o agente da carreira. */}
                 <Bandeira
                   uf={o.uf}
                   tamanho={240}
-                  className={`absolute inset-0 h-full w-full transition duration-500 group-hover:scale-110 ${qtd > 0 || r?.aberto ? "" : "grayscale group-hover:grayscale-0"}`}
-                />
-                <span className="absolute inset-0 bg-linear-to-b from-accent/25 via-black/10 to-black/85" />
-                <Agente
-                  carreira={carreira.id}
-                  className="absolute bottom-0 left-1/2 w-[80%] -translate-x-1/2 drop-shadow-[0_0_12px_rgba(139,92,246,0.35)] transition-transform duration-500 group-hover:translate-y-[-3%]"
+                  className={`h-full w-full transition duration-300 group-hover:scale-105 ${qtd > 0 || r?.aberto ? "" : "opacity-50 grayscale group-hover:opacity-100 group-hover:grayscale-0"}`}
                 />
                 {qtd > 0 && (
                   <span className="absolute top-2 right-2 rounded-full bg-accent px-2 py-0.5 text-[11px] font-semibold text-ink tabular-nums shadow">
@@ -230,25 +223,19 @@ export function SimuladosDoOrgao({
 }) {
   return (
     <div className="flex flex-col gap-6">
-      {/* Faixa do órgão: bandeira ao fundo, agente da carreira à direita. */}
-      <div className="relative overflow-hidden rounded-2xl border border-line">
-        <Bandeira uf={orgao.uf} tamanho={960} className="absolute inset-0 h-full w-full" />
-        <span className="absolute inset-0 bg-linear-to-r from-black/90 via-black/70 to-accent/20" />
-        {carreira && (
-          <Agente
-            carreira={carreira.id}
-            className="absolute right-4 bottom-0 h-[92%] drop-shadow-[0_0_16px_rgba(139,92,246,0.4)] sm:right-10"
-          />
-        )}
-        <div className="relative flex min-h-40 flex-col justify-end gap-1 p-6 pr-40 sm:min-h-48 sm:pr-64">
-          <h1 className="text-[32px] leading-tight font-bold tracking-tight text-white">{orgao.sigla}</h1>
-          <p className="text-white/80">{orgao.nome}</p>
-          {carreira && carreira.orgaos.length > 1 && (
-            <Link href={`/simulados?carreira=${carreira.id}`} className="mt-2 text-sm font-medium text-white/90 underline-offset-4 hover:underline">
-              ← Trocar órgão
-            </Link>
-          )}
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="flex items-center gap-4">
+          <Bandeira uf={orgao.uf} tamanho={80} className="h-14 w-20 flex-none rounded-lg border border-line" />
+          <div className="flex flex-col gap-0.5">
+            <h1 className="text-[28px] font-bold tracking-tight">{orgao.sigla}</h1>
+            <p className="text-muted">{orgao.nome}</p>
+          </div>
         </div>
+        {carreira && carreira.orgaos.length > 1 && (
+          <Link href={`/simulados?carreira=${carreira.id}`} className="text-sm font-medium text-accent-text hover:underline">
+            Trocar órgão
+          </Link>
+        )}
       </div>
 
       {itens.length === 0 ? (
