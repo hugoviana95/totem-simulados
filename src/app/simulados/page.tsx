@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Simulados" };
  * com ?cargo=<id>, vê os simulados disponíveis daquela vaga.
  */
 async function Conteudo({ searchParams }: Pick<PageProps<"/simulados">, "searchParams">) {
-  const [{ cargo }, { itens, exemplo }] = await Promise.all([searchParams, buscaDeSimulados()]);
+  const [{ cargo }, { itens, carreiras, exemplo }] = await Promise.all([searchParams, buscaDeSimulados()]);
   const vaga = typeof cargo === "string" ? itens.find((i) => i.id === cargo) : undefined;
 
   if (vaga) {
@@ -27,7 +27,7 @@ async function Conteudo({ searchParams }: Pick<PageProps<"/simulados">, "searchP
   return (
     <>
       <Titulo texto="Simulados" sub="Primeiro, escolha o edital e a vaga que você quer disputar." />
-      <EscolhaVaga itens={itens} exemplo={exemplo} />
+      <EscolhaVaga itens={itens} carreiras={carreiras} exemplo={exemplo} />
     </>
   );
 }

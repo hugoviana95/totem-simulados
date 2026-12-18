@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { MenuCarreiras, carreiraInicial, noFiltro, resumirOrgaos } from "@/components/menu-carreiras";
 import { Cartao, Etiqueta } from "@/components/ui";
 import type { ItemBusca } from "@/lib/busca-simulados";
+import type { Carreira } from "@/lib/dados";
 
 /** Mesma chave da página inicial: o edital escolhido lá já aparece marcado aqui. */
 const CHAVE = "totem:edital";
@@ -41,10 +43,20 @@ function agrupar(itens: ItemBusca[]): Concurso[] {
  * Primeiro passo da tela de simulados: o aluno escolhe o edital e a vaga (cargo).
  * Cada vaga leva para /simulados?cargo=<id>, com os simulados disponíveis dela.
  */
-export function EscolhaVaga({ itens, exemplo }: { itens: ItemBusca[]; exemplo: boolean }) {
+export function EscolhaVaga({ itens, carreiras, exemplo }: { itens: ItemBusca[]; carreiras: Carreira[]; exemplo: boolean }) {
   const [termo, setTermo] = useState("");
   const [filtro, setFiltro] = useState<Filtro>("todos");
   const [salvo, setSalvo] = useState<string | null>(null);
+
+  // Menu de carreiras: carreira aberta e órgão escolhido (null = todos os órgãos da carreira).
+  const resumo = useMemo(
+    () => resumirOrgaos(itens.map((i) => ({ orgaoId: i.orgaoId, simulados: i.simulados.length, aberto: i.situacao === "aberto" }))),
+    [itens],
+  );
+  const [carreiraId, setCarreiraId] = useState(() => carreiraInicial(carreiras, resumo));
+  const [orgao, setOrgao] = useState<string | null>(null);
+  const carreira = carreiras.find((c) => c.id === carreiraId);
+  const orgaoEscolhido = carreira?.orgaos.find((o) => o.id === orgao);
 
   useEffect(() => {
     try {
@@ -64,6 +76,7 @@ export function EscolhaVaga({ itens, exemplo }: { itens: ItemBusca[]; exemplo: b
   const visiveis = useMemo(() => {
     const t = normalizar(termo.trim());
     return concursos
+      .filter((c) => noFiltro(c.vagas[0]?.orgaoId, carreira, orgao))
       .filter((c) => (filtro === "aberto" ? c.situacao === "aberto" : true))
       .map((c) => {
         const vagas = c.vagas.filter((v) => {
@@ -76,10 +89,10 @@ export function EscolhaVaga({ itens, exemplo }: { itens: ItemBusca[]; exemplo: b
         return { ...c, vagas };
       })
       .filter((c) => c.vagas.length > 0);
-  }, [concursos, termo, filtro]);
+  }, [concursos, termo, filtro, carreira, orgao]);
 
   const contagem = (f: Filtro) =>
-    concursos.filter((c) => (f === "com-simulado" ? c.vagas.some((v) => v.simulados.length > 0) : f === "aberto" ? c.situacao === "aberto" : true)).length;
+    concursos.filter((c) => noFiltro(c.vagas[0]?.orgaoId, carreira, orgao)).filter((c) => (f === "com-simulado" ? c.vagas.some((v) => v.simulados.length > 0) : f === "aberto" ? c.situacao === "aberto" : true)).length;
 
   const vagaSalva = salvo ? itens.find((i) => i.id === salvo) : undefined;
 
@@ -98,6 +111,20 @@ export function EscolhaVaga({ itens, exemplo }: { itens: ItemBusca[]; exemplo: b
           </span>
           <span className="text-sm font-medium text-accent-text">Ver simulados →</span>
         </Link>
+      )}
+
+      {carreiras.length > 0 && (
+        <MenuCarreiras
+          carreiras={carreiras}
+          resumo={resumo}
+          carreira={carreiraId}
+          orgao={orgao}
+          aoTrocarCarreira={(id) => {
+            setCarreiraId(id);
+            setOrgao(null);
+          }}
+          aoEscolherOrgao={setOrgao}
+        />
       )}
 
       <div className="flex flex-col gap-3">
@@ -185,7 +212,15 @@ export function EscolhaVaga({ itens, exemplo }: { itens: ItemBusca[]; exemplo: b
           </Cartao>
         ))}
       </div>
-      {visiveis.length === 0 && <p className="text-muted">Nenhum edital com esse filtro. Tente outra palavra.</p>}
+      {visiveis.length === 0 &&
+        (orgaoEscolhido && !termo.trim() && filtro === "todos" ? (
+          <p className="rounded-xl border border-dashed border-line p-5 text-sm text-muted">
+            Ainda não temos edital da <strong className="text-fg">{orgaoEscolhido.sigla}</strong> ({orgaoEscolhido.nome}). Quando
+            sair, ele aparece aqui.
+          </p>
+        ) : (
+          <p className="text-muted">Nenhum edital com esse filtro. Tente outra palavra.</p>
+        ))}
     </div>
   );
 }

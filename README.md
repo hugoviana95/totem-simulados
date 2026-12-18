@@ -35,13 +35,13 @@ O login usa o Supabase. Sem as chaves no `.env.local`, o site abre em modo prév
 
 | Rota | O que é |
 | --- | --- |
-| `/` | Página inicial: chamada, como funciona, lista de simulados, preço por simulado |
+| `/` | Página inicial: chamada, menu de carreiras com a grade de órgãos, escolha do edital, como funciona, lista de simulados, preço por simulado |
 | `/entrar` | Entrar / criar conta / esqueci a senha (`?cadastro=1` abre direto no cadastro) |
 | `/redefinir-senha` | Criar senha nova (chega aqui pelo link do e-mail) |
 | `/admin` | Administração: contas criadas (só para admin) |
 | `/painel` | Área do aluno: nota, ranking, evolução, desempenho por matéria, meus simulados |
 | `/comprar` | Compra de um simulado com Pix (`?simulado=pcpe-2026-agente-2`) |
-| `/simulados` | Em dois passos: escolher o edital e a vaga (cargo); depois, com `?cargo=<id>`, os simulados disponíveis da vaga. A última vaga escolhida fica no navegador |
+| `/simulados` | Em dois passos: escolher o edital e a vaga (cargo), com o menu de carreiras e a grade de órgãos no topo; depois, com `?cargo=<id>`, os simulados disponíveis da vaga. A última vaga escolhida fica no navegador |
 | `/simulados/[id]` | Antes de abrir a tentativa, tela de avisos (papel e caneta, sem interrupções, aba visível) com o botão "iniciar" (`?iniciar=1`). Sair, fechar ou recarregar a prova descarta a tentativa (fechar/recarregar avisa via `sendBeacon` para `/simulados/[id]/descartar`; tentativa aberta que sobrar é descartada ao voltar aos avisos). Tela de prova: cronômetro, cartão-resposta, marcar para revisar, grifar texto, riscar alternativas, caneta em toda a tela, inclusive nas laterais (anotações só no navegador), botão Abandonar (descarta a tentativa), entrega |
 | `/simulados/[id]/resultado` | Nota, acertos por matéria e gabarito comentado |
 
@@ -88,6 +88,8 @@ Simulados da PC PE 2026 (Cebraspe, 60 questões cada):
 
 O acesso vem do campo `simulado.status` (`gratis` = grátis; outro valor = pago, preço em `simulados.preco_centavos`).
 
+O órgão do concurso vem do campo opcional `simulado.orgaoId` (id em `orgaos`, ex.: `pcpe`); sem ele, a reimportação mantém o órgão já ligado.
+
 A etiqueta **pré-edital / pós-edital** vem do campo `simulado.fase`: `pre-edital` (feito antes do edital sair, com base no anterior) ou `pos-edital` (feito sobre o edital publicado). Vai para `simulados.fase`; sem o campo, um simulado novo entra como pós-edital e a reimportação mantém o valor que já estava. A etiqueta aparece na lista de simulados, no painel, na página inicial e na tela de avisos.
 
 Para levar um simulado novo (ou uma correção) para o banco:
@@ -105,7 +107,7 @@ Migração principal: `supabase/migrations/20261217000003_conteudo_vendas_desemp
 
 | Grupo | Tabelas |
 | --- | --- |
-| Conteúdo | `bancas`, `concursos` (o edital), `cargos` (cada cargo do edital; simulados e notas de corte apontam para o cargo), `notas_corte`, `disciplinas`, `assuntos` (itens do edital), `simulados`, `textos_base`, `questoes`, `alternativas` |
+| Conteúdo | `carreiras` (PM, Bombeiros, PC, Polícia Penal, PF, PRF) e `orgaos` (todos os órgãos de cada carreira, ex.: `pcpe`, `pmesp`; `concursos.orgao_id` liga o edital ao órgão), `bancas`, `concursos` (o edital), `cargos` (cada cargo do edital; simulados e notas de corte apontam para o cargo), `notas_corte`, `disciplinas`, `assuntos` (itens do edital), `simulados`, `textos_base`, `questoes`, `alternativas` |
 | Vendas e acesso | `pedidos` (um simulado por pedido, Pix/Mercado Pago), `acessos` (quem tem qual simulado; origem `gratis`, `compra` ou `cortesia`). Preço em `simulados.preco_centavos` |
 | Desempenho | `tentativas` (início, entrega, `duracao_seg`, nota), `respostas` (letra, revisar, `tempo_seg` por questão, se acertou) |
 

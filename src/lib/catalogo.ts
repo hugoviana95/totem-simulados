@@ -2,7 +2,7 @@ import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { cacheLife, cacheTag } from "next/cache";
 import { COLUNAS_SIMULADO, paraSimulado, type LinhaSimulado } from "./banco";
-import type { Edital, Simulado } from "./dados";
+import type { Carreira, Edital, Simulado } from "./dados";
 import { SUPABASE_CHAVE_PUBLICA, SUPABASE_URL, supabaseConfigurado } from "./supabase/config";
 
 /**
@@ -16,12 +16,14 @@ import { SUPABASE_CHAVE_PUBLICA, SUPABASE_URL, supabaseConfigurado } from "./sup
  */
 export type Catalogo = {
   editais: Edital[];
+  /** Carreiras do menu, cada uma com todos os seus órgãos (tabelas carreiras e orgaos). */
+  carreiras: Carreira[];
   simulados: Simulado[];
   /** Menor preço de um simulado no site (para "R$ X por simulado"); null se não há simulado. */
   precoAvulso: number | null;
 };
 
-const VAZIO: Catalogo = { editais: [], simulados: [], precoAvulso: null };
+const VAZIO: Catalogo = { editais: [], carreiras: [], simulados: [], precoAvulso: null };
 
 type LinhaCargo = {
   id: string;
@@ -36,6 +38,7 @@ type LinhaCargo = {
     situacao: Edital["situacao"];
     inscricoes_ate: string | null;
     visivel: boolean;
+    orgao_id: string | null;
     bancas: { nome: string } | null;
   };
 };
@@ -61,14 +64,16 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const [cargos, simulados, participantes] = await Promise.all([
+  const [cargos, simulados, participantes, carreiras, orgaos] = await Promise.all([
     db
       .from("cargos")
       .select(
-        "id, nome, data_prova, formato, visivel, concursos!inner ( orgao, orgao_curto, uf, situacao, inscricoes_ate, visivel, bancas ( nome ) )",
+        "id, nome, data_prova, formato, visivel, concursos!inner ( orgao, orgao_curto, uf, situacao, inscricoes_ate, visivel, orgao_id, bancas ( nome ) )",
       ),
     db.from("simulados").select(`cargo_id, ${COLUNAS_SIMULADO}`).order("criado_em"),
     db.rpc("participantes_simulados"),
+    db.from("carreiras").select("id, nome").order("ordem"),
+    db.from("orgaos").select("id, sigla, nome, uf, carreira_id").order("uf", { nullsFirst: true }).order("sigla"),
   ]);
   const erro = cargos.error ?? simulados.error;
   if (erro) {
@@ -110,12 +115,24 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
         inscricoesAte: g.concursos.inscricoes_ate ? data(g.concursos.inscricoes_ate) : undefined,
         formato: g.formato ?? "a definir",
         simulados: porCargo.get(g.id) ?? [],
+        orgaoId: g.concursos.orgao_id ?? undefined,
       }),
     );
+
+  // Sem as tabelas de carreiras (ou com erro), o menu some e o resto da página continua.
+  const listaOrgaos = (orgaos.data ?? []) as { id: string; sigla: string; nome: string; uf: string | null; carreira_id: string }[];
+  const menu: Carreira[] = ((carreiras.data ?? []) as { id: string; nome: string }[]).map((c) => ({
+    id: c.id,
+    nome: c.nome,
+    orgaos: listaOrgaos
+      .filter((o) => o.carreira_id === c.id)
+      .map((o) => ({ id: o.id, sigla: o.sigla, nome: o.nome, uf: o.uf ?? "" })),
+  }));
 
   const precos = linhas.map((l) => l.preco_centavos);
   return {
     editais,
+    carreiras: menu,
     simulados: linhas.map((l) => {
       const s = paraSimulado(l, qtd.get(l.id) ?? 0);
       return s.dataProva === "[DATA]" ? { ...s, dataProva: "a definir" } : s;

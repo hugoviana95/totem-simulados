@@ -2,7 +2,7 @@ import "server-only";
 import { exigirUsuario } from "./auth";
 import { cliente } from "./banco";
 import { catalogo } from "./catalogo";
-import { SIMULADOS, type Simulado } from "./dados";
+import { SIMULADOS, type Carreira, type Simulado } from "./dados";
 
 /** Situação de um simulado para o aluno logado. */
 export type EstadoSimulado = "feito" | "liberado" | "gratis" | "pago";
@@ -12,6 +12,8 @@ export type ItemBusca = {
   id: string;
   orgao: string;
   orgaoCurto: string;
+  /** Órgão do edital (menu de carreiras). */
+  orgaoId?: string;
   cargo: string;
   banca: string;
   uf: string;
@@ -25,12 +27,12 @@ export type ItemBusca = {
  * de cada simulado para o aluno (feito, liberado, grátis ou pago).
  * Sem banco (prévia): dados de exemplo.
  */
-export async function buscaDeSimulados(): Promise<{ itens: ItemBusca[]; exemplo: boolean }> {
+export async function buscaDeSimulados(): Promise<{ itens: ItemBusca[]; carreiras: Carreira[]; exemplo: boolean }> {
   const db = await cliente();
-  if (!db) return { itens: exemplo(), exemplo: true };
+  if (!db) return { itens: exemplo(), carreiras: CARREIRAS_EXEMPLO, exemplo: true };
   const usuario = await exigirUsuario("/simulados");
 
-  const [{ editais, simulados }, { data: tentativas }, { data: acessos }] = await Promise.all([
+  const [{ editais, simulados, carreiras }, { data: tentativas }, { data: acessos }] = await Promise.all([
     catalogo(),
     db.from("tentativas").select("simulado_id, entregue_em, nota").eq("usuario_id", usuario.id).order("iniciada_em"),
     db.from("acessos").select("simulado_id").eq("usuario_id", usuario.id),
@@ -43,10 +45,12 @@ export async function buscaDeSimulados(): Promise<{ itens: ItemBusca[]; exemplo:
 
   return {
     exemplo: false,
+    carreiras,
     itens: editais.map((e) => ({
       id: e.id,
       orgao: e.orgao,
       orgaoCurto: e.orgaoCurto,
+      orgaoId: e.orgaoId,
       cargo: e.cargo,
       banca: e.banca,
       uf: e.uf,
@@ -77,6 +81,7 @@ function exemplo(): ItemBusca[] {
       id: "pcpe-2026-agente",
       orgao: "Polícia Civil de Pernambuco",
       orgaoCurto: "PC PE",
+      orgaoId: "pcpe",
       cargo: "Agente de Polícia",
       banca: "Cebraspe",
       uf: "PE",
@@ -102,6 +107,7 @@ function exemplo(): ItemBusca[] {
       id: "pm-sp",
       orgao: "Polícia Militar de SP",
       orgaoCurto: "PM SP",
+      orgaoId: "pmesp",
       cargo: "Soldado",
       banca: "Vunesp",
       uf: "SP",
@@ -111,3 +117,26 @@ function exemplo(): ItemBusca[] {
     },
   ];
 }
+
+const CARREIRAS_EXEMPLO: Carreira[] = [
+  {
+    id: "pm",
+    nome: "Polícia Militar",
+    orgaos: [
+      { id: "pmba", sigla: "PMBA", nome: "Polícia Militar da Bahia", uf: "BA" },
+      { id: "pmerj", sigla: "PMERJ", nome: "Polícia Militar do Estado do Rio de Janeiro", uf: "RJ" },
+      { id: "pmesp", sigla: "PMESP", nome: "Polícia Militar do Estado de São Paulo", uf: "SP" },
+    ],
+  },
+  {
+    id: "pc",
+    nome: "Polícia Civil",
+    orgaos: [
+      { id: "pcba", sigla: "PCBA", nome: "Polícia Civil da Bahia", uf: "BA" },
+      { id: "pcpa", sigla: "PCPA", nome: "Polícia Civil do Pará", uf: "PA" },
+      { id: "pcpe", sigla: "PCPE", nome: "Polícia Civil de Pernambuco", uf: "PE" },
+      { id: "pcsp", sigla: "PCSP", nome: "Polícia Civil do Estado de São Paulo", uf: "SP" },
+    ],
+  },
+  { id: "pf", nome: "Polícia Federal", orgaos: [{ id: "pf", sigla: "PF", nome: "Polícia Federal", uf: "" }] },
+];
