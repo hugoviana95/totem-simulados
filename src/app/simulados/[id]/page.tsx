@@ -11,8 +11,10 @@ import {
   questoesDoBanco,
   simuladoDoBanco,
   temAcesso,
+  temTentativaAberta,
 } from "@/lib/banco";
 import { formatarPreco, getQuestoes, getSimulado } from "@/lib/dados";
+import { Avisos } from "./avisos";
 import { Prova } from "./prova";
 
 export async function generateMetadata({ params }: PageProps<"/simulados/[id]">): Promise<Metadata> {
@@ -22,9 +24,19 @@ export async function generateMetadata({ params }: PageProps<"/simulados/[id]">)
 }
 
 /** Prévia sem banco: questões do arquivo/exemplo e respostas guardadas no navegador. */
-function ProvaPrevia({ id }: { id: string }) {
+function ProvaPrevia({ id, iniciar }: { id: string; iniciar: boolean }) {
   const simulado = getSimulado(id);
   if (!simulado || simulado.status === "em-breve") notFound();
+  if (!iniciar) {
+    return (
+      <Avisos
+        simuladoId={id}
+        titulo={`${simulado.concursoCurto} · ${simulado.titulo}`}
+        questoes={getQuestoes(simulado).length}
+        duracaoMin={simulado.duracaoMin}
+      />
+    );
+  }
   // O gabarito não vai para o navegador durante a prova.
   const questoes = getQuestoes(simulado).map(({ id, numero, materia, enunciado, alternativas, textoBase }) => ({
     id,
@@ -37,10 +49,18 @@ function ProvaPrevia({ id }: { id: string }) {
   return <Prova simulado={simulado} questoes={questoes} />;
 }
 
-async function Conteudo({ params }: { params: PageProps<"/simulados/[id]">["params"] }) {
+async function Conteudo({
+  params,
+  searchParams,
+}: {
+  params: PageProps<"/simulados/[id]">["params"];
+  searchParams: PageProps<"/simulados/[id]">["searchParams"];
+}) {
   const { id } = await params;
+  // Sem ?iniciar=1, mostra os avisos antes de abrir a tentativa (o cronômetro começa ao abrir).
+  const iniciar = (await searchParams).iniciar === "1";
   const doBanco = await simuladoDoBanco(id);
-  if (!doBanco) return <ProvaPrevia id={id} />;
+  if (!doBanco) return <ProvaPrevia id={id} iniciar={iniciar} />;
 
   const { simulado } = doBanco;
   const usuario = await exigirUsuario(`/simulados/${id}`);
@@ -57,6 +77,17 @@ async function Conteudo({ params }: { params: PageProps<"/simulados/[id]">["para
 
   const questoes = await questoesDoBanco(db, id);
   if (questoes.length === 0) notFound();
+  // Quem está retomando uma prova em andamento vai direto para ela.
+  if (!iniciar && !(await temTentativaAberta(db, usuario.id, id))) {
+    return (
+      <Avisos
+        simuladoId={id}
+        titulo={`${simulado.concursoCurto} · ${simulado.titulo}`}
+        questoes={questoes.length}
+        duracaoMin={simulado.duracaoMin}
+      />
+    );
+  }
   const linha = await iniciarTentativa(db, id);
   const tentativa = paraTentativa(linha, questoes);
 
@@ -97,10 +128,10 @@ function Comprar({ simuladoId, titulo, preco }: { simuladoId: string; titulo: st
   );
 }
 
-export default function SimuladoPage({ params }: PageProps<"/simulados/[id]">) {
+export default function SimuladoPage({ params, searchParams }: PageProps<"/simulados/[id]">) {
   return (
     <Suspense fallback={<Container className="py-16 text-muted">Carregando a prova…</Container>}>
-      <Conteudo params={params} />
+      <Conteudo params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
