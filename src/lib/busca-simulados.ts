@@ -5,7 +5,7 @@ import { catalogo } from "./catalogo";
 import { SIMULADOS } from "./dados";
 
 /** Situação de um simulado para o aluno logado. */
-export type EstadoSimulado = "andamento" | "feito" | "liberado" | "gratis" | "pago";
+export type EstadoSimulado = "feito" | "liberado" | "gratis" | "pago";
 
 export type ItemBusca = {
   /** id do cargo (concurso + cargo) */
@@ -22,7 +22,7 @@ export type ItemBusca = {
 
 /**
  * Todos os concursos/cargos do catálogo, com os simulados de cada um e a situação
- * de cada simulado para o aluno (em andamento, feito, liberado, grátis ou pago).
+ * de cada simulado para o aluno (feito, liberado, grátis ou pago).
  * Sem banco (prévia): dados de exemplo.
  */
 export async function buscaDeSimulados(): Promise<{ itens: ItemBusca[]; exemplo: boolean }> {
@@ -38,7 +38,6 @@ export async function buscaDeSimulados(): Promise<{ itens: ItemBusca[]; exemplo:
 
   const porId = new Map(simulados.map((s) => [s.id, s]));
   const liberados = new Set((acessos ?? []).map((a) => a.simulado_id as string));
-  const andamento = new Set((tentativas ?? []).filter((t) => !t.entregue_em).map((t) => t.simulado_id as string));
   const ultimaNota = new Map<string, number>();
   (tentativas ?? []).filter((t) => t.entregue_em).forEach((t) => ultimaNota.set(t.simulado_id as string, Math.round(Number(t.nota))));
 
@@ -57,15 +56,14 @@ export async function buscaDeSimulados(): Promise<{ itens: ItemBusca[]; exemplo:
         .map((id) => porId.get(id))
         .filter((s) => s != null)
         .map((s) => {
-          const estado: EstadoSimulado = andamento.has(s.id)
-            ? "andamento"
-            : ultimaNota.has(s.id)
-              ? "feito"
-              : liberados.has(s.id)
-                ? "liberado"
-                : s.status === "gratis"
-                  ? "gratis"
-                  : "pago";
+          // Tentativa aberta não conta: sair da prova no meio descarta a tentativa.
+          const estado: EstadoSimulado = ultimaNota.has(s.id)
+            ? "feito"
+            : liberados.has(s.id)
+              ? "liberado"
+              : s.status === "gratis"
+                ? "gratis"
+                : "pago";
           return { id: s.id, titulo: s.titulo, estado, nota: ultimaNota.get(s.id), preco: s.preco };
         }),
     })),

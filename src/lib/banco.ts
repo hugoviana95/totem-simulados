@@ -177,17 +177,22 @@ export function paraTentativa(t: LinhaTentativa, questoes: Pick<Questao, "id" | 
   return tentativa;
 }
 
-/** O aluno já tem uma tentativa aberta (não entregue) neste simulado? */
-export async function temTentativaAberta(db: Db, usuarioId: string, simuladoId: string) {
+/**
+ * Descarta as tentativas abertas (não entregues) do aluno neste simulado.
+ * Sair da prova no meio perde tudo: uma tentativa aberta aqui foi abandonada
+ * (aba fechada ou recarregada sem o descarte chegar ao servidor).
+ */
+export async function descartarTentativasAbertas(db: Db, usuarioId: string, simuladoId: string) {
   const { data } = await db
     .from("tentativas")
     .select("id")
     .eq("usuario_id", usuarioId)
     .eq("simulado_id", simuladoId)
-    .is("entregue_em", null)
-    .limit(1)
-    .maybeSingle();
-  return Boolean(data);
+    .is("entregue_em", null);
+  for (const t of data ?? []) {
+    const { error } = await db.rpc("descartar_tentativa", { p_tentativa: t.id });
+    if (error) throw error;
+  }
 }
 
 /** Abre (ou retoma) a tentativa em andamento do aluno. */

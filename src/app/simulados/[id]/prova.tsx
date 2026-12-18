@@ -58,6 +58,9 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
   // Tentativa descartada ao sair: nada mais é salvo (nem no navegador, nem no banco).
   const descartada = useRef(false);
   const enunciadoRef = useRef<HTMLHeadingElement>(null);
+  // Para o descarte ao fechar a página (o efeito do bloqueio roda uma vez só).
+  const idSimulado = useRef(simulado.id);
+  const tentativaBanco = useRef(banco?.tentativaId ?? null);
   // Cronometragem por questão: soma o tempo da questão na tela enquanto a aba está visível.
   const questaoNaTela = useRef(questoes[0].numero);
   const ultimoRegistro = useRef<number | null>(null);
@@ -146,6 +149,12 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
 
   // Bloqueio contra sair sem querer: o botão Voltar abre a confirmação e fechar/recarregar a aba pede confirmação do navegador.
   useEffect(() => {
+    // Tira o ?iniciar=1 do endereço: recarregar a página volta para os avisos (e a tentativa é descartada).
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("iniciar")) {
+      url.searchParams.delete("iniciar");
+      window.history.replaceState(window.history.state, "", url);
+    }
     // Entrada extra no histórico: o Voltar consome ela e fica na prova.
     window.history.pushState(null, "", window.location.href);
     const aoVoltar = () => {
@@ -158,11 +167,22 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
       if (saidaLiberada.current) return;
       e.preventDefault();
     };
+    // Página fechada ou recarregada (depois do aviso do navegador): descarta a tentativa, como o botão Sair.
+    const aoFecharPagina = () => {
+      if (saidaLiberada.current) return;
+      saidaLiberada.current = true;
+      descartada.current = true;
+      apagarAnotacoes(idSimulado.current);
+      apagarTentativa(idSimulado.current);
+      if (tentativaBanco.current) navigator.sendBeacon(`/simulados/${idSimulado.current}/descartar`, tentativaBanco.current);
+    };
     window.addEventListener("popstate", aoVoltar);
     window.addEventListener("beforeunload", aoFecharAba);
+    window.addEventListener("pagehide", aoFecharPagina);
     return () => {
       window.removeEventListener("popstate", aoVoltar);
       window.removeEventListener("beforeunload", aoFecharAba);
+      window.removeEventListener("pagehide", aoFecharPagina);
     };
   }, []);
 
