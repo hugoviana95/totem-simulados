@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Caminho, type Passo } from "./caminho";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
+import { BotaoEnviar } from "./botao-enviar";
 import { Container } from "./ui";
 import { ALUNO_EXEMPLO } from "@/lib/dados";
 import { getUsuario } from "@/lib/auth";
@@ -60,12 +61,9 @@ export function AppHeader({ caminho }: { caminho?: Passo[] }) {
             </Link>
             <ThemeToggle />
             <form action={sair}>
-              <button
-                type="submit"
-                className="cursor-pointer px-2 py-2.5 text-sm text-muted hover:text-fg"
-              >
+              <BotaoEnviar variante="fantasma" className="px-2 py-2.5">
                 Sair
-              </button>
+              </BotaoEnviar>
             </form>
           </div>
         </Container>

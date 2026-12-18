@@ -103,10 +103,8 @@ export function FormularioEntrar({
         {estado?.aviso && (
           <p role="status" className="rounded-lg bg-ok-soft px-3.5 py-2.5 text-sm text-ok">{estado.aviso}</p>
         )}
-        <Botao type="submit" tamanho="lg" disabled={enviando} className="mt-1">
-          {enviando
-            ? "Aguarde..."
-            : modo === "cadastro"
+        <Botao type="submit" tamanho="lg" carregando={enviando} className="mt-1">
+          {modo === "cadastro"
               ? "Criar conta e começar"
               : modo === "esqueci"
                 ? "Enviar link"

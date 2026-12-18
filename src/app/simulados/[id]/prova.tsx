@@ -44,6 +44,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
 
   const [tentativa, setTentativa] = useState<Tentativa | null>(null);
   const [entregando, setEntregando] = useState(false);
+  const [saindo, setSaindo] = useState(false);
   const [erroEntrega, setErroEntrega] = useState<string | null>(null);
   // Cópia da tentativa para os salvamentos no banco (fora do ciclo de render).
   const tentativaRef = useRef<Tentativa | null>(null);
@@ -174,16 +175,24 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
 
   /** Sair no meio da prova descarta a tentativa: na volta, o simulado recomeça do zero. */
   async function confirmarSaida() {
+    if (saindo) return;
+    setSaindo(true);
     saidaLiberada.current = true;
     descartada.current = true;
     ultimoRegistro.current = null;
     apagarAnotacoes(simulado.id);
-    if (banco) await descartarTentativa(banco.tentativaId);
-    else apagarTentativa(simulado.id);
-    dialogoSair.current?.close();
-    // Duas entradas: a extra do bloqueio e a própria prova.
-    if (destinoSaida.current === "voltar") window.history.go(-2);
-    else router.push(destinoSaida.current);
+    apagarTentativa(simulado.id);
+    if (banco) {
+      try {
+        await descartarTentativa(banco.tentativaId);
+      } catch {
+        // Sem conexão: a tentativa fica aberta no banco e é retomada na volta; a saída segue mesmo assim.
+      }
+    }
+    // Navegação completa (não pelo roteador do Next): a prova não fica guardada oculta na memória
+    // e nenhuma atualização pendente da ação no servidor segura o aluno na página.
+    // "Voltar" leva ao painel; replace tira a prova do histórico.
+    window.location.replace(destinoSaida.current === "voltar" ? "/painel" : destinoSaida.current);
   }
 
   const entregar = useCallback(async () => {
@@ -546,7 +555,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
           )}
           <div className="flex flex-wrap justify-end gap-2.5">
             <Botao variante="secundario" onClick={() => dialogo.current?.close()}>Continuar a prova</Botao>
-            <Botao onClick={entregar} disabled={entregando}>{entregando ? "Entregando…" : "Entregar agora"}</Botao>
+            <Botao onClick={entregar} carregando={entregando}>Entregar agora</Botao>
           </div>
         </div>
       </dialog>
@@ -563,8 +572,8 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
             tentativa são apagados e o simulado recomeça do zero na próxima vez.
           </p>
           <div className="flex flex-wrap justify-end gap-2.5">
-            <Botao variante="secundario" onClick={() => void confirmarSaida()}>Sair e perder tudo</Botao>
-            <Botao onClick={() => dialogoSair.current?.close()} autoFocus>Continuar a prova</Botao>
+            <Botao variante="secundario" onClick={() => void confirmarSaida()} carregando={saindo}>Sair e perder tudo</Botao>
+            <Botao onClick={() => dialogoSair.current?.close()} disabled={saindo} autoFocus>Continuar a prova</Botao>
           </div>
         </div>
       </dialog>
