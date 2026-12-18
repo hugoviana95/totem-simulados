@@ -12,8 +12,7 @@ const PASSOS = [
 
 export default async function Home() {
   // Tudo o que aparece aqui vem do banco (lib/catalogo).
-  const { editais, simulados, pacotes } = await catalogo();
-  const precoAvulso = pacotes.find((p) => p.creditos === 1)?.preco ?? null;
+  const { editais, simulados, precoAvulso } = await catalogo();
   return (
     <>
       <SiteHeader />
@@ -77,10 +76,10 @@ export default async function Home() {
                       </>
                     ) : (
                       <>
-                        {precoAvulso != null && (
-                          <span className="font-mono text-sm font-semibold">{formatarPreco(precoAvulso)}</span>
+                        {s.preco != null && (
+                          <span className="text-sm font-semibold tabular-nums">{formatarPreco(s.preco)}</span>
                         )}
-                        <BotaoLink href="/comprar" variante="secundario">Comprar</BotaoLink>
+                        <BotaoLink href={`/comprar?simulado=${s.id}`} variante="secundario">Comprar</BotaoLink>
                       </>
                     )}
                   </li>
@@ -90,44 +89,23 @@ export default async function Home() {
           </section>
         )}
 
-        {/* Preços */}
-        {pacotes.length > 0 && (
+        {/* Preço */}
+        {precoAvulso != null && (
           <section id="precos" className="scroll-mt-4 border-t border-line">
             <Container className="flex flex-col gap-8 py-18">
               <div className="flex flex-col gap-2">
-                <h2 className="text-[32px] font-bold tracking-tight">Preços</h2>
+                <h2 className="text-[32px] font-bold tracking-tight">Preço</h2>
                 <p className="text-base text-muted">
-                  Sem assinatura. Você compra cada simulado quando ele sai, ou leva créditos com desconto.
+                  Sem assinatura e sem pacote. Você compra só o simulado que quer fazer, quando ele sai.
                 </p>
               </div>
-              <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4">
-                {pacotes.map((p) => (
-                  <div
-                    key={p.id}
-                    className={`flex flex-col gap-3.5 rounded-xl border p-7 ${p.destaque ? "border-accent bg-surface" : "border-line"}`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[15px] text-muted">{p.nome}</span>
-                      {p.destaque && <Etiqueta tom="accent">MAIS ESCOLHIDO</Etiqueta>}
-                    </div>
-                    <span className="text-[40px] font-bold tracking-[-0.03em]">
-                      {p.preco != null ? formatarPreco(p.preco) : <span className="text-2xl text-muted">Preço em breve</span>}
-                    </span>
-                    <span className="text-sm text-muted">{p.creditos === 1 ? "1 simulado" : `${p.creditos} simulados`}</span>
-                    {p.preco != null && (
-                      <BotaoLink
-                        href={`/comprar?pacote=${p.id}`}
-                        variante={p.destaque ? "primario" : "secundario"}
-                        className="mt-2 py-[13px]"
-                      >
-                        {p.creditos === 1 ? "Comprar" : "Comprar créditos"}
-                      </BotaoLink>
-                    )}
-                  </div>
-                ))}
+              <div className="flex max-w-[360px] flex-col gap-3.5 rounded-xl border border-accent bg-surface p-7">
+                <span className="text-[15px] text-muted">Por simulado</span>
+                <span className="text-[40px] font-bold tracking-[-0.03em] tabular-nums">{formatarPreco(precoAvulso)}</span>
+                <span className="text-sm text-muted">Fica na sua conta: refaça quantas vezes quiser.</span>
               </div>
-              <p className="font-mono text-[13px] text-muted">
-                Pagamento por Pix · <span className="text-ok">créditos liberados na hora</span>
+              <p className="text-[13px] text-muted">
+                Pagamento por Pix · <span className="text-ok">simulado liberado na hora</span>
               </p>
             </Container>
           </section>

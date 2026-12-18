@@ -24,7 +24,7 @@ Site de simulados para concursos (carreiras policiais). Next.js 16 (App Router, 
 
 ## Dados e páginas
 
-- A página inicial mostra **só o que está no banco** (`src/lib/catalogo.ts`): concursos, cargos, simulados publicados e pacotes. Nada de dados de exemplo.
+- A página inicial mostra **só o que está no banco** (`src/lib/catalogo.ts`): concursos, cargos e simulados publicados (com o preço de cada um). Não há créditos nem pacotes: o aluno compra cada simulado. Nada de dados de exemplo.
 - Simulados entram pelo JSON `totem-simulado@2` em `src/data/simulados/` e `npm run importar-simulado -- arquivo.json --publicar` (formato no README).
 
 ## Código

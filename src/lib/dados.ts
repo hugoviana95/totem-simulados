@@ -3,7 +3,7 @@ import pcpe2026Agente1 from "@/data/simulados/pcpe-2026-agente-1.json";
 /**
  * Dados de exemplo da interface.
  * Tudo aqui será trocado por consultas ao Supabase (simulados, questões,
- * créditos, tentativas e ranking). A correção oficial vai rodar no servidor.
+ * compras, tentativas e ranking). A correção oficial vai rodar no servidor.
  */
 
 export type Materia = {
@@ -21,6 +21,8 @@ export type Simulado = {
   duracaoMin: number;
   materias: Materia[];
   status: "gratis" | "pago" | "em-breve";
+  /** Preço do acesso ao simulado, em reais (o aluno compra cada simulado). */
+  preco?: number;
   lancamento?: string;
   /** Quantos alunos já entregaram este simulado (vem do banco). */
   participantes: number;
@@ -80,14 +82,6 @@ const CORTES_PCPE_AGENTE: CorteHistorico[] = [
   },
 ];
 
-export type Pacote = {
-  id: string;
-  nome: string;
-  creditos: number;
-  preco: number | null; // null = ainda não definido
-  destaque?: boolean;
-};
-
 const MATERIAS_GM_CAMPINAS: Materia[] = [
   { nome: "Língua Portuguesa", questoes: 20 },
   { nome: "Matemática", questoes: 10 },
@@ -131,6 +125,7 @@ export const SIMULADOS: Simulado[] = [
     duracaoMin: 180,
     materias: MATERIAS_GM_CAMPINAS,
     status: "pago",
+    preco: 9.99,
     lancamento: "[DATA]",
     participantes: 0,
   },
@@ -269,7 +264,6 @@ export function totalQuestoes(simulado: Simulado) {
 /** Aluno de exemplo para a área do aluno. */
 export const ALUNO_EXEMPLO = {
   nome: "[Nome]",
-  creditos: 2,
   ultimoSimulado: "pcpe-2026-agente-1",
   ultimaNota: 68, // % de acertos no último simulado
   variacao: 9,

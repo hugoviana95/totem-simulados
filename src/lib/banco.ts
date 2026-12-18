@@ -16,7 +16,7 @@ export type LinhaSimulado = {
   titulo: string;
   duracao_min: number;
   gratis: boolean;
-  preco_creditos: number;
+  preco_centavos: number;
   lancamento: string | null;
   detalhes: { materias?: { id: string; nome: string; questoes: number }[] } | null;
   cargos: {
@@ -36,7 +36,7 @@ export type LinhaSimulado = {
   } | null;
 };
 
-export const COLUNAS_SIMULADO = `id, titulo, duracao_min, gratis, preco_creditos, lancamento, detalhes,
+export const COLUNAS_SIMULADO = `id, titulo, duracao_min, gratis, preco_centavos, lancamento, detalhes,
   cargos ( nome, data_prova, concursos ( orgao, orgao_curto, bancas ( nome ) ),
     notas_corte ( ano, cargo, nota, maximo, desconto_por_erro, criterio, fonte_nome, fonte_url ) )`;
 
@@ -71,6 +71,7 @@ export function paraSimulado(l: LinhaSimulado, participantes: number): Simulado 
     duracaoMin: l.duracao_min,
     materias,
     status: l.gratis ? "gratis" : "pago",
+    preco: l.preco_centavos / 100,
     lancamento: l.lancamento ? dataBr(l.lancamento) : undefined,
     participantes,
     cortes: cortes.length ? cortes : undefined,
@@ -87,14 +88,14 @@ export async function cliente(): Promise<Db | null> {
 }
 
 /** Simulado publicado no banco, ou null (não existe no banco ou Supabase não configurado). */
-export async function simuladoDoBanco(id: string): Promise<{ simulado: Simulado; precoCreditos: number } | null> {
+export async function simuladoDoBanco(id: string): Promise<{ simulado: Simulado } | null> {
   const db = await cliente();
   if (!db) return null;
   const { data } = await db.from("simulados").select(COLUNAS_SIMULADO).eq("id", id).maybeSingle();
   if (!data) return null;
   const l = data as unknown as LinhaSimulado;
   const p = await participantes(db);
-  return { simulado: paraSimulado(l, p.get(id) ?? 0), precoCreditos: l.preco_creditos };
+  return { simulado: paraSimulado(l, p.get(id) ?? 0) };
 }
 
 /** Simulados publicados (para o painel). */
@@ -112,11 +113,6 @@ export async function temAcesso(db: Db, usuarioId: string, simuladoId: string) {
     .eq("simulado_id", simuladoId)
     .maybeSingle();
   return Boolean(data);
-}
-
-export async function saldoCreditos(db: Db, usuarioId: string) {
-  const { data } = await db.from("saldos_creditos").select("saldo").eq("usuario_id", usuarioId).maybeSingle();
-  return (data?.saldo as number | undefined) ?? 0;
 }
 
 type LinhaQuestao = {
