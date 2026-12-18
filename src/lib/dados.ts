@@ -285,6 +285,12 @@ export const ALUNO_EXEMPLO = {
     { nome: "Língua Portuguesa", pct: 55 },
     { nome: "Direito Processual Penal", pct: 70 },
     { nome: "Informática", pct: 61 },
+    { nome: "Direito Constitucional", pct: 67 },
+    { nome: "Direito Administrativo", pct: 58 },
+    { nome: "Legislação Estadual", pct: 50 },
+    { nome: "Raciocínio Lógico", pct: 43 },
+    { nome: "Contabilidade Geral", pct: 38 },
+    { nome: "Estatística", pct: 57 },
   ],
 };
 

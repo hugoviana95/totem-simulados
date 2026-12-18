@@ -96,3 +96,25 @@ body {
     transition: none;
   }
 }
+
+/* Barra de rolagem fina para listas dentro de cartões (ex.: matérias no painel). */
+.rolagem {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.rolagem::-webkit-scrollbar {
+  width: 6px;
+}
+.rolagem::-webkit-scrollbar-track {
+  background: transparent;
+}
+.rolagem::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+}
+.rolagem:hover {
+  scrollbar-color: var(--muted) transparent;
+}
+.rolagem:hover::-webkit-scrollbar-thumb {
+  background: var(--muted);
+}

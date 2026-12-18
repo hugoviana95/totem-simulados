@@ -11,12 +11,6 @@ import { ALUNO_EXEMPLO, SIMULADOS, getSimulado } from "@/lib/dados";
 
 export const metadata: Metadata = { title: "Área do aluno" };
 
-function corMateria(pct: number) {
-  if (pct >= 65) return { barra: "bg-ok-fill", texto: "text-ok" };
-  if (pct < 60) return { barra: "bg-warn-fill", texto: "text-warn" };
-  return { barra: "bg-accent", texto: "text-fg" };
-}
-
 type ItemMeu = {
   chave: string;
   nome: string;
@@ -57,7 +51,7 @@ function dadosDeExemplo(): DadosPainel {
     ultima: { nota: aluno.ultimaNota, variacao: aluno.variacao, rotulo: `${ultimo.concursoCurto} · ${ultimo.titulo}` },
     feitos: aluno.feitos,
     evolucao: aluno.evolucao,
-    porMateria: aluno.porMateria.map((m) => ({ ...m, tempoMedioSeg: null })),
+    porMateria: aluno.porMateria.map((m, i) => ({ ...m, tempoMedioSeg: [95, 140, 110, 72, 88, 101, 79, 165, 150, 132][i] ?? null })),
     meus: [
       { chave: "1", nome: `${ultimo.titulo} · ${ultimo.concursoCurto}`, meta: `${aluno.ultimaNota}% de acertos`, acao: "Ver resultado", href: `/simulados/${ultimo.id}/resultado`, primario: false },
     ],
@@ -184,6 +178,12 @@ function tempoCurto(seg: number) {
 
 async function Conteudo() {
   const d = (await dadosDoBanco()) ?? dadosDeExemplo();
+  // Tempo médio por questão, da matéria mais demorada para a mais rápida.
+  const tempos = d.porMateria
+    .filter((m) => m.tempoMedioSeg != null)
+    .map((m) => ({ nome: m.nome, seg: m.tempoMedioSeg! }))
+    .sort((x, y) => y.seg - x.seg);
+  const maiorTempo = Math.max(1, ...tempos.map((t) => t.seg));
 
   return (
     <>
@@ -220,8 +220,8 @@ async function Conteudo() {
         </Cartao>
       </div>
 
-      <div className="flex flex-wrap gap-4">
-        <Cartao className="flex min-w-0 flex-[2_1_460px] flex-col gap-4 p-6">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
+        <Cartao className="flex min-w-0 flex-col gap-4 p-6 md:col-span-2 lg:col-span-1">
           <h2 className="text-base font-semibold">Evolução da nota</h2>
           {d.evolucao.length > 0 ? (
             <GraficoEvolucao pontos={d.evolucao} />
@@ -229,30 +229,39 @@ async function Conteudo() {
             <p className="text-sm text-muted">O gráfico aparece quando você entregar o primeiro simulado.</p>
           )}
         </Cartao>
-        <Cartao className="flex min-w-0 flex-[1_1_300px] flex-col gap-4 p-6">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-base font-semibold">Por matéria</h2>
-            <span className="font-mono text-[11px] text-muted">
-              <span className="text-ok">● forte</span> · <span className="text-warn">● reforçar</span>
-            </span>
-          </div>
+        <Cartao className="flex min-w-0 flex-col gap-4 p-6">
+          <h2 className="text-base font-semibold">Acertos por matéria</h2>
           {d.porMateria.length === 0 && <p className="text-sm text-muted">Sem simulados entregues ainda.</p>}
-          {d.porMateria.map((m) => {
-            const c = corMateria(m.pct);
-            return (
+          <div className="rolagem -mr-3 flex max-h-[232px] flex-col gap-4 overflow-y-auto pr-3">
+            {d.porMateria.map((m) => (
               <div key={m.nome} className="flex flex-col gap-1.5">
                 <div className="flex justify-between text-sm">
                   <span>{m.nome}</span>
-                  <span className={`font-mono ${c.texto}`}>
-                    {m.pct}%{m.tempoMedioSeg != null && <span className="text-muted"> · {tempoCurto(m.tempoMedioSeg)}/questão</span>}
-                  </span>
+                  <span className="font-mono">{m.pct}%</span>
                 </div>
                 <div className="h-1.5 rounded-md bg-line">
-                  <div className={`h-1.5 rounded-md ${c.barra}`} style={{ width: `${m.pct}%` }} />
+                  <div className="h-1.5 rounded-md bg-accent" style={{ width: `${m.pct}%` }} />
                 </div>
               </div>
-            );
-          })}
+            ))}
+          </div>
+        </Cartao>
+        <Cartao className="flex min-w-0 flex-col gap-4 p-6">
+          <h2 className="text-base font-semibold">Tempo médio por questão</h2>
+          {tempos.length === 0 && <p className="text-sm text-muted">Sem tempo registrado ainda.</p>}
+          <div className="rolagem -mr-3 flex max-h-[232px] flex-col gap-4 overflow-y-auto pr-3">
+            {tempos.map((m) => (
+              <div key={m.nome} className="flex flex-col gap-1.5">
+                <div className="flex justify-between text-sm">
+                  <span>{m.nome}</span>
+                  <span className="font-mono">{tempoCurto(m.seg)}</span>
+                </div>
+                <div className="h-1.5 rounded-md bg-line">
+                  <div className="h-1.5 rounded-md bg-accent" style={{ width: `${(m.seg / maiorTempo) * 100}%` }} />
+                </div>
+              </div>
+            ))}
+          </div>
         </Cartao>
       </div>
 
