@@ -80,8 +80,10 @@ const caminho = (p: number[]) =>
     : p.reduce((d, v, i) => d + (i % 2 === 0 ? `${i === 0 ? "M" : " L"}${v}` : ` ${v}`), "");
 
 /**
- * Camada de caneta sobre a questão. Com a caneta, desenha com mouse, dedo ou caneta stylus;
- * com a borracha, toca/passa sobre um traço para apagá-lo.
+ * Camada de caneta sobre toda a página da prova (inclusive as laterais). Com a caneta, desenha com
+ * mouse, dedo ou caneta stylus; com a borracha, toca/passa sobre um traço para apagá-lo.
+ * O x de cada ponto é medido a partir do centro da camada: como o conteúdo é centralizado,
+ * os traços continuam no mesmo lugar do texto se a janela mudar de largura.
  */
 export function CamadaCaneta({
   tracos,
@@ -101,7 +103,7 @@ export function CamadaCaneta({
 
   function ponto(e: React.PointerEvent) {
     const r = svg.current!.getBoundingClientRect();
-    return [Math.round((e.clientX - r.left) * 10) / 10, Math.round((e.clientY - r.top) * 10) / 10];
+    return [Math.round((e.clientX - r.left - r.width / 2) * 10) / 10, Math.round((e.clientY - r.top) * 10) / 10];
   }
 
   return (
@@ -130,6 +132,7 @@ export function CamadaCaneta({
       }
       onPointerCancel={() => setAtual(null)}
     >
+      <svg x="50%" overflow="visible">
       {tracos.map((t, i) => (
         <g key={i}>
           <path d={caminho(t)} className="caneta-traco" />
@@ -153,6 +156,7 @@ export function CamadaCaneta({
         </g>
       ))}
       {atual && <path d={caminho(atual)} className="caneta-traco" />}
+      </svg>
     </svg>
   );
 }
@@ -186,7 +190,7 @@ export function BarraFerramentas({
     { f: "borracha", rotulo: "Borracha", dica: "Toque num traço de caneta ou num grifo para apagá-lo." },
   ];
   return (
-    <div role="toolbar" aria-label="Ferramentas de anotação" className="flex flex-wrap items-center gap-1.5">
+    <div role="toolbar" aria-label="Ferramentas de anotação" className="relative z-[2] flex flex-wrap items-center gap-1.5">
       {botoes.map(({ f, rotulo, dica }) => {
         const on = ferramenta === f;
         return (

@@ -387,6 +387,22 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
               {formatarTempo(decorrido)}
             </span>
             <ThemeToggle />
+            <Botao
+              variante="secundario"
+              title="Abandonar esta tentativa: respostas e tempo são apagados"
+              aria-label="Abandonar"
+              className="px-3 sm:px-4"
+              onClick={() => {
+                destinoSaida.current = "/painel";
+                dialogoSair.current?.showModal();
+              }}
+            >
+              {/* No celular, só o ícone (porta de saída), para caber ao lado do cronômetro e do Entregar. */}
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 sm:hidden" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+              </svg>
+              <span className="hidden sm:inline">Abandonar</span>
+            </Botao>
             <Botao onClick={() => dialogo.current?.showModal()}>Entregar</Botao>
           </div>
         </div>
@@ -395,6 +411,14 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
         </div>
       </header>
 
+      {/* A caneta cobre a página toda abaixo do cabeçalho, inclusive as laterais. */}
+      <div className="relative flex-1">
+      <CamadaCaneta
+        tracos={anotacoes.tracos[q.numero] ?? []}
+        ferramenta={ferramenta}
+        aoDesenhar={(t) => anotar((a) => ({ ...a, tracos: { ...a.tracos, [q.numero]: [...(a.tracos[q.numero] ?? []), t] } }))}
+        aoApagar={(i) => anotar((a) => ({ ...a, tracos: { ...a.tracos, [q.numero]: (a.tracos[q.numero] ?? []).filter((_, j) => j !== i) } }))}
+      />
       <main className="mx-auto flex w-full max-w-[1120px] flex-wrap items-start gap-8 px-6 pt-10 pb-16">
         <section className="flex min-w-0 flex-[999_1_560px] flex-col gap-5" aria-labelledby="enunciado">
           <div className="flex justify-between font-mono text-[13px] text-muted">
@@ -410,13 +434,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
             aoLimpar={limparAnotacoes}
             temAnotacoes={temAnotacoes}
           />
-          <div ref={areaQuestao} className={`relative flex flex-col gap-5 ${ferramenta === "grifar" ? "modo-grifar" : ""}`}>
-          <CamadaCaneta
-            tracos={anotacoes.tracos[q.numero] ?? []}
-            ferramenta={ferramenta}
-            aoDesenhar={(t) => anotar((a) => ({ ...a, tracos: { ...a.tracos, [q.numero]: [...(a.tracos[q.numero] ?? []), t] } }))}
-            aoApagar={(i) => anotar((a) => ({ ...a, tracos: { ...a.tracos, [q.numero]: (a.tracos[q.numero] ?? []).filter((_, j) => j !== i) } }))}
-          />
+          <div ref={areaQuestao} className={`flex flex-col gap-5 ${ferramenta === "grifar" ? "modo-grifar" : ""}`}>
           {q.textoBase && (
             <details open className="rounded-xl border border-line bg-surface">
               <summary className="cursor-pointer px-5 py-3 text-[15px] font-semibold">{q.textoBase.titulo}</summary>
@@ -486,7 +504,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
           </div>
           </div>
 
-          <div className="grid grid-cols-2 items-center gap-3 sm:flex sm:justify-between">
+          <div className="relative z-[2] grid grid-cols-2 items-center gap-3 sm:flex sm:justify-between">
             <Botao variante="secundario" onClick={() => irPara(atual - 1)} disabled={atual === 0} className="py-[13px] text-[15px]">
               ← Anterior
             </Botao>
@@ -510,7 +528,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
           </div>
         </section>
 
-        <aside className="flex min-w-0 flex-[1_1_280px] flex-col gap-3.5 rounded-xl border border-line bg-surface p-5 lg:sticky lg:top-24" aria-label="Cartão-resposta">
+        <aside className="relative z-[2] flex min-w-0 flex-[1_1_280px] flex-col gap-3.5 rounded-xl border border-line bg-surface p-5 lg:sticky lg:top-24" aria-label="Cartão-resposta">
           <div className="flex justify-between text-sm">
             <strong>Cartão-resposta</strong>
             <span className="font-mono text-muted">
@@ -550,6 +568,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
           </div>
         </aside>
       </main>
+      </div>
 
       <dialog
         ref={dialogo}
@@ -586,13 +605,13 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
         className="m-auto w-[min(440px,calc(100vw-48px))] rounded-[14px] border border-line bg-surface p-0 text-fg backdrop:bg-black/60"
       >
         <div className="flex flex-col gap-4 p-6">
-          <h2 id="titulo-sair" className="text-xl font-bold">Sair da prova?</h2>
+          <h2 id="titulo-sair" className="text-xl font-bold">Abandonar a prova?</h2>
           <p className="text-[15px] leading-relaxed text-muted">
-            Se você sair agora, <strong className="text-fg">tudo será perdido</strong>: as respostas e o tempo desta
+            Se você abandonar agora, <strong className="text-fg">tudo será perdido</strong>: as respostas e o tempo desta
             tentativa são apagados e o simulado recomeça do zero na próxima vez.
           </p>
           <div className="flex flex-wrap justify-end gap-2.5">
-            <Botao variante="secundario" onClick={() => void confirmarSaida()} carregando={saindo}>Sair e perder tudo</Botao>
+            <Botao variante="secundario" onClick={() => void confirmarSaida()} carregando={saindo}>Abandonar e perder tudo</Botao>
             <Botao onClick={() => dialogoSair.current?.close()} disabled={saindo} autoFocus>Continuar a prova</Botao>
           </div>
         </div>
