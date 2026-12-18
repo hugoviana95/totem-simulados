@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Cartao, Etiqueta } from "@/components/ui";
@@ -66,6 +67,20 @@ function ImagemCarreira({ id, className = "" }: { id: string; className?: string
   );
 }
 
+/** Bandeira do estado do órgão (public/bandeiras, domínio público); órgão federal usa a do Brasil. */
+function Bandeira({ uf, className = "", tamanho = 64 }: { uf: string; className?: string; tamanho?: number }) {
+  return (
+    <Image
+      src={`/bandeiras/${uf ? uf.toLowerCase() : "br"}.svg`}
+      alt=""
+      width={tamanho}
+      height={Math.round((tamanho * 7) / 10)}
+      unoptimized
+      className={`object-cover ${className}`}
+    />
+  );
+}
+
 type Resumo = { simulados: number; aberto: boolean; editais: number };
 
 /** Por órgão: quantos simulados, quantas vagas e se há edital aberto. */
@@ -81,6 +96,12 @@ export function resumoPorOrgao(itens: ItemBusca[]) {
     });
   }
   return mapa;
+}
+
+/** Até 9 órgãos para mostrar as bandeiras na barra: primeiro os com simulado ou edital aberto. */
+function destaques(c: Carreira, resumo: Map<string, Resumo>) {
+  const peso = (id: string) => ((resumo.get(id)?.simulados ?? 0) > 0 ? 2 : resumo.get(id)?.aberto ? 1 : 0);
+  return [...c.orgaos].sort((a, b) => peso(b.id) - peso(a.id)).slice(0, 9);
 }
 
 const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
@@ -99,20 +120,36 @@ export function BarrasCarreiras({ carreiras, resumo }: { carreiras: Carreira[]; 
           <li key={c.id}>
             <Link
               href={href}
-              className="group flex items-stretch overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-accent"
+              className="group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-line bg-surface p-3.5 pr-5 transition hover:-translate-y-0.5 hover:border-accent hover:shadow-lg hover:shadow-accent/10 sm:gap-6 sm:p-4 sm:pr-6"
             >
-              <span className="flex w-24 flex-none items-center justify-center bg-accent-soft text-accent-text sm:w-32">
-                <ImagemCarreira id={c.id} className="h-11 w-11 transition-transform group-hover:scale-110 sm:h-14 sm:w-14" />
+              {/* Marca d'água com a mesma imagem, ao fundo */}
+              <ImagemCarreira
+                id={c.id}
+                className="pointer-events-none absolute -right-6 -bottom-10 h-44 w-44 text-accent opacity-[0.07] transition-transform group-hover:-rotate-6"
+              />
+              <span className="relative flex h-20 w-20 flex-none items-center justify-center rounded-xl bg-linear-to-br from-accent to-[#4c1d95] text-white shadow-md shadow-accent/30 sm:h-24 sm:w-24">
+                <ImagemCarreira id={c.id} className="h-10 w-10 sm:h-12 sm:w-12" />
               </span>
-              <span className="flex min-w-0 flex-1 flex-col justify-center gap-1 px-5 py-5">
-                <span className="text-lg font-semibold">{c.nome}</span>
+              <span className="relative flex min-w-0 flex-1 flex-col gap-1.5">
+                <span className="text-lg font-bold tracking-tight sm:text-xl">{c.nome}</span>
                 <span className="text-[13px] text-muted tabular-nums">
                   {unico ? unico.nome : plural(c.orgaos.length, "órgão", "órgãos")}
-                  {comSimulado > 0 && ` · ${plural(comSimulado, "com simulado", "com simulado")}`}
+                  {comSimulado > 0 && ` · ${comSimulado} com simulado`}
                   {abertos > 0 && ` · ${plural(abertos, "edital aberto", "editais abertos")}`}
                 </span>
+                {!unico && (
+                  <span className="mt-0.5 hidden items-center sm:flex" aria-hidden="true">
+                    {destaques(c, resumo).map((o) => (
+                      <Bandeira key={o.id} uf={o.uf} tamanho={24} className="-mr-1.5 h-[17px] w-6 rounded-[3px] ring-2 ring-surface" />
+                    ))}
+                    {c.orgaos.length > 9 && <span className="ml-3 text-[12px] text-muted">+{c.orgaos.length - 9}</span>}
+                  </span>
+                )}
               </span>
-              <span aria-hidden="true" className="flex items-center pr-5 text-xl text-muted group-hover:text-fg">
+              <span
+                aria-hidden="true"
+                className="relative flex h-10 w-10 flex-none items-center justify-center rounded-full border border-line bg-surface text-muted transition group-hover:border-accent group-hover:bg-accent group-hover:text-ink"
+              >
                 →
               </span>
             </Link>
@@ -128,7 +165,7 @@ export function BlocosOrgaos({ carreira, resumo }: { carreira: Carreira; resumo:
   return (
     <div className="flex flex-col gap-5">
       <div className="flex items-center gap-4">
-        <span className="flex h-14 w-14 flex-none items-center justify-center rounded-xl bg-accent-soft text-accent-text">
+        <span className="flex h-14 w-14 flex-none items-center justify-center rounded-xl bg-linear-to-br from-accent to-[#4c1d95] text-white shadow-md shadow-accent/30">
           <ImagemCarreira id={carreira.id} className="h-8 w-8" />
         </span>
         <div className="flex flex-col gap-0.5">
@@ -136,23 +173,35 @@ export function BlocosOrgaos({ carreira, resumo }: { carreira: Carreira; resumo:
           <p className="text-muted">Escolha o órgão.</p>
         </div>
       </div>
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-3">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-4">
         {carreira.orgaos.map((o) => {
           const r = resumo.get(o.id);
           const qtd = r?.simulados ?? 0;
-          const estilo =
-            qtd > 0 ? "border-accent/60 hover:border-accent" : r?.aberto ? "hover:border-muted" : "opacity-60 hover:opacity-100";
           return (
             <Link
               key={o.id}
               href={`/simulados?orgao=${o.id}`}
               title={o.nome}
-              className={`flex flex-col gap-1 rounded-xl border border-line bg-surface p-4 transition ${estilo}`}
+              className={`group flex flex-col overflow-hidden rounded-xl border bg-surface transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 ${qtd > 0 ? "border-accent/60 hover:border-accent" : "border-line hover:border-muted"}`}
             >
-              <span className="text-lg font-bold">{o.sigla}</span>
-              <span className="line-clamp-2 text-[12px] leading-snug text-muted">{o.nome}</span>
-              <span className={`mt-1 text-[12px] font-medium ${qtd > 0 ? "text-accent-text" : r?.aberto ? "text-ok" : "text-muted"}`}>
-                {qtd > 0 ? plural(qtd, "simulado", "simulados") : r?.aberto ? "edital aberto" : "sem edital"}
+              <span className="relative block aspect-[10/7] w-full overflow-hidden border-b border-line bg-line">
+                <Bandeira
+                  uf={o.uf}
+                  tamanho={240}
+                  className={`h-full w-full transition duration-300 group-hover:scale-105 ${qtd > 0 || r?.aberto ? "" : "opacity-50 grayscale group-hover:opacity-100 group-hover:grayscale-0"}`}
+                />
+                {qtd > 0 && (
+                  <span className="absolute top-2 right-2 rounded-full bg-accent px-2 py-0.5 text-[11px] font-semibold text-ink tabular-nums shadow">
+                    {plural(qtd, "simulado", "simulados")}
+                  </span>
+                )}
+              </span>
+              <span className="flex flex-col gap-0.5 p-3.5">
+                <span className="text-base font-bold">{o.sigla}</span>
+                <span className="line-clamp-2 text-[12px] leading-snug text-muted">{o.nome}</span>
+                <span className={`mt-1.5 text-[12px] font-medium ${qtd > 0 ? "text-accent-text" : r?.aberto ? "text-ok" : "text-muted"}`}>
+                  {qtd > 0 ? "Ver simulados →" : r?.aberto ? "Edital aberto" : "Sem edital"}
+                </span>
               </span>
             </Link>
           );
@@ -176,11 +225,7 @@ export function SimuladosDoOrgao({
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex items-center gap-4">
-          {carreira && (
-            <span className="flex h-14 w-14 flex-none items-center justify-center rounded-xl bg-accent-soft text-accent-text">
-              <ImagemCarreira id={carreira.id} className="h-8 w-8" />
-            </span>
-          )}
+          <Bandeira uf={orgao.uf} tamanho={80} className="h-14 w-20 flex-none rounded-lg border border-line" />
           <div className="flex flex-col gap-0.5">
             <h1 className="text-[28px] font-bold tracking-tight">{orgao.sigla}</h1>
             <p className="text-muted">{orgao.nome}</p>
