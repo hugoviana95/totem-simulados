@@ -41,7 +41,7 @@ O login usa o Supabase. Sem as chaves no `.env.local`, o site abre em modo prév
 | `/admin` | Administração: contas criadas (só para admin) |
 | `/painel` | Área do aluno: nota, ranking, evolução, desempenho por matéria, meus simulados |
 | `/comprar` | Compra de um simulado com Pix (`?simulado=pcpe-2026-agente-2`) |
-| `/simulados` | Em dois passos: escolher o edital e a vaga (cargo), com o menu de carreiras e a grade de órgãos no topo; depois, com `?cargo=<id>`, os simulados disponíveis da vaga. A última vaga escolhida fica no navegador |
+| `/simulados` | Três níveis: uma barra por carreira (com imagem própria, sem brasões); `?carreira=<id>` mostra os blocos dos órgãos (um por estado); `?orgao=<id>` mostra os simulados do órgão por edital e vaga. `?cargo=<id>` abre uma vaga só. O último órgão aberto fica no navegador (atalho no topo) |
 | `/simulados/[id]` | Antes de abrir a tentativa, tela de avisos (papel e caneta, sem interrupções, aba visível) com o botão "iniciar" (`?iniciar=1`). Sair, fechar ou recarregar a prova descarta a tentativa (fechar/recarregar avisa via `sendBeacon` para `/simulados/[id]/descartar`; tentativa aberta que sobrar é descartada ao voltar aos avisos). Tela de prova: cronômetro, cartão-resposta, marcar para revisar, grifar texto, riscar alternativas, caneta em toda a tela, inclusive nas laterais (anotações só no navegador), botão Abandonar (descarta a tentativa), entrega |
 | `/simulados/[id]/resultado` | Nota, acertos por matéria e gabarito comentado |
 
