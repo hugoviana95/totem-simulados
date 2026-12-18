@@ -88,6 +88,8 @@ Simulados da PC PE 2026 (Cebraspe, 60 questões cada):
 
 O acesso vem do campo `simulado.status` (`gratis` = grátis; outro valor = pago, preço em `simulados.preco_centavos`).
 
+A etiqueta **pré-edital / pós-edital** vem do campo `simulado.fase`: `pre-edital` (feito antes do edital sair, com base no anterior) ou `pos-edital` (feito sobre o edital publicado). Vai para `simulados.fase`; sem o campo, um simulado novo entra como pós-edital e a reimportação mantém o valor que já estava. A etiqueta aparece na lista de simulados, no painel, na página inicial e na tela de avisos.
+
 Para levar um simulado novo (ou uma correção) para o banco:
 
 ```bash

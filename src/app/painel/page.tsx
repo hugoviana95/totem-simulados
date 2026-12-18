@@ -3,11 +3,11 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AppHeader } from "@/components/app-header";
 import { GraficoEvolucao } from "@/components/grafico-evolucao";
-import { BotaoLink, Cartao, Container, Etiqueta } from "@/components/ui";
+import { BotaoLink, Cartao, Container, Etiqueta, EtiquetaFase } from "@/components/ui";
 import { exigirUsuario } from "@/lib/auth";
 import { cliente, simuladosDoBanco } from "@/lib/banco";
 import { catalogo } from "@/lib/catalogo";
-import { ALUNO_EXEMPLO, SIMULADOS, formatarPreco, getSimulado } from "@/lib/dados";
+import { ALUNO_EXEMPLO, SIMULADOS, formatarPreco, getSimulado, type Simulado } from "@/lib/dados";
 
 export const metadata: Metadata = { title: "Área do aluno" };
 
@@ -28,7 +28,7 @@ type GrupoDisponivel = {
   titulo: string;
   detalhe: string;
   aberto: boolean;
-  simulados: { chave: string; nome: string; meta: string; acao: string; href: string; gratis: boolean }[];
+  simulados: { chave: string; nome: string; meta: string; acao: string; href: string; gratis: boolean; fase?: Simulado["fase"] }[];
 };
 
 type DadosPainel = {
@@ -161,6 +161,7 @@ async function dadosDoBanco(): Promise<DadosPainel | null> {
             acao: s.status === "gratis" ? "Começar" : "Comprar",
             href: `/simulados/${s.id}`,
             gratis: s.status === "gratis",
+            fase: s.fase,
           })),
       }))
       // Some quem já começou todos os simulados do cargo (eles estão em "Meus simulados").
@@ -310,8 +311,8 @@ async function Conteudo() {
                   <ul className="flex flex-col gap-2">
                     {g.simulados.map((s) => (
                       <li key={s.chave} className="flex items-center justify-between gap-3 border-t border-line pt-3">
-                        <span className="text-[15px]">
-                          {s.nome} <span className="font-mono text-[13px] text-muted">· {s.meta}</span>
+                        <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px]">
+                          {s.nome} <EtiquetaFase fase={s.fase} /> <span className="font-mono text-[13px] text-muted">· {s.meta}</span>
                         </span>
                         <BotaoLink href={s.href} variante={s.gratis ? "primario" : "secundario"}>{s.acao}</BotaoLink>
                       </li>

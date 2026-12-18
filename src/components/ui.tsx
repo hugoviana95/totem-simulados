@@ -82,6 +82,22 @@ export function Etiqueta({
   );
 }
 
+const FASES = {
+  "pre-edital": { rotulo: "PRÉ-EDITAL", dica: "Feito antes do edital sair, com base no edital anterior." },
+  "pos-edital": { rotulo: "PÓS-EDITAL", dica: "Feito sobre o edital publicado." },
+} as const;
+
+/** Etiqueta que diz se o simulado foi feito antes (pré-edital) ou depois (pós-edital) do edital. */
+export function EtiquetaFase({ fase }: { fase?: "pre-edital" | "pos-edital" }) {
+  if (!fase) return null;
+  const f = FASES[fase];
+  return (
+    <span title={f.dica} className="inline-flex">
+      <Etiqueta tom={fase === "pre-edital" ? "warn" : "neutro"}>{f.rotulo}</Etiqueta>
+    </span>
+  );
+}
+
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto w-full max-w-[1120px] px-6 ${className}`}>{children}</div>;
 }

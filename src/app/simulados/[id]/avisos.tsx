@@ -1,5 +1,6 @@
 import { AppHeader } from "@/components/app-header";
-import { BotaoLink, Cartao, Container } from "@/components/ui";
+import { BotaoLink, Cartao, Container, EtiquetaFase } from "@/components/ui";
+import type { FaseEdital } from "@/lib/dados";
 
 function formatarDuracao(min: number) {
   const h = Math.floor(min / 60);
@@ -14,11 +15,13 @@ export function Avisos({
   titulo,
   questoes,
   duracaoMin,
+  fase,
 }: {
   simuladoId: string;
   titulo: string;
   questoes: number;
   duracaoMin: number;
+  fase?: FaseEdital;
 }) {
   const duracao = formatarDuracao(duracaoMin);
   const avisos: { titulo: string; texto: string }[] = [
@@ -52,6 +55,11 @@ export function Avisos({
               <p className="text-[15px] text-muted tabular-nums">
                 {questoes} questões · {duracao} de prova
               </p>
+              {fase && (
+                <div>
+                  <EtiquetaFase fase={fase} />
+                </div>
+              )}
             </div>
 
             <ol className="flex flex-col gap-4">

@@ -28,7 +28,11 @@ export type Simulado = {
   participantes: number;
   /** Notas de corte de provas anteriores do mesmo cargo, para comparar enquanto não há ranking. */
   cortes?: CorteHistorico[];
+  /** Feito antes do edital sair (com base no edital anterior) ou depois, sobre o edital publicado. */
+  fase?: FaseEdital;
 };
+
+export type FaseEdital = "pre-edital" | "pos-edital";
 
 /** O ranking só aparece quando o simulado tem pelo menos este número de participantes. */
 export const RANKING_MINIMO = 30;
@@ -100,6 +104,7 @@ export const SIMULADOS: Simulado[] = [
     duracaoMin: 240,
     materias: pcpe2026Agente1.simulado.materias,
     status: "gratis",
+    fase: "pos-edital",
     participantes: 7, // exemplo
     cortes: CORTES_PCPE_AGENTE,
   },
@@ -113,6 +118,7 @@ export const SIMULADOS: Simulado[] = [
     duracaoMin: 180,
     materias: MATERIAS_GM_CAMPINAS,
     status: "gratis",
+    fase: "pos-edital",
     participantes: 310, // exemplo
   },
   {
@@ -125,6 +131,7 @@ export const SIMULADOS: Simulado[] = [
     duracaoMin: 180,
     materias: MATERIAS_GM_CAMPINAS,
     status: "pago",
+    fase: "pre-edital",
     preco: 9.99,
     lancamento: "[DATA]",
     participantes: 0,
