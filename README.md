@@ -35,12 +35,12 @@ O login usa o Supabase. Sem as chaves no `.env.local`, o site abre em modo prév
 
 | Rota | O que é |
 | --- | --- |
-| `/` | Página inicial: chamada, como funciona, lista de simulados, preços |
+| `/` | Página inicial: chamada, como funciona, lista de simulados, preço por simulado |
 | `/entrar` | Entrar / criar conta / esqueci a senha (`?cadastro=1` abre direto no cadastro) |
 | `/redefinir-senha` | Criar senha nova (chega aqui pelo link do e-mail) |
 | `/admin` | Administração: contas criadas (só para admin) |
 | `/painel` | Área do aluno: nota, ranking, evolução, desempenho por matéria, meus simulados |
-| `/comprar` | Compra de créditos com Pix (`?pacote=pacote-5`) |
+| `/comprar` | Compra de um simulado com Pix (`?simulado=pcpe-2026-agente-2`) |
 | `/simulados/[id]` | Tela de prova: cronômetro, cartão-resposta, marcar para revisar, grifar texto, riscar alternativas, caneta (anotações só no navegador), entrega |
 | `/simulados/[id]/resultado` | Nota, acertos por matéria e gabarito comentado |
 
@@ -48,7 +48,8 @@ O login usa o Supabase. Sem as chaves no `.env.local`, o site abre em modo prév
 
 - **Cores e tema:** `src/app/globals.css` (variáveis para claro e escuro).
 - **Logo (pião):** `src/components/logo.tsx`.
-- **Simulados, preços e pacotes:** `src/lib/dados.ts`. Os valores `[PREÇO]` dos pacotes de 5 e 10 créditos ainda não estão definidos.
+- **Preço de cada simulado:** coluna `simulados.preco_centavos` no banco (padrão 999 = R$ 9,99). Não há créditos nem pacotes: o aluno compra o acesso a cada simulado.
+- **Dados de exemplo (prévia sem banco):** `src/lib/dados.ts`.
 
 ## Simulados prontos
 
@@ -93,10 +94,12 @@ Migração principal: `supabase/migrations/20261217000003_conteudo_vendas_desemp
 | Grupo | Tabelas |
 | --- | --- |
 | Conteúdo | `bancas`, `concursos` (o edital), `cargos` (cada cargo do edital; simulados e notas de corte apontam para o cargo), `notas_corte`, `disciplinas`, `assuntos` (itens do edital), `simulados`, `textos_base`, `questoes`, `alternativas` |
-| Vendas e acesso | `pacotes`, `pedidos` (Pix/Mercado Pago), `creditos_extrato` (saldo = soma), `acessos` (quem liberou qual simulado) |
+| Vendas e acesso | `pedidos` (um simulado por pedido, Pix/Mercado Pago), `acessos` (quem tem qual simulado; origem `gratis`, `compra` ou `cortesia`). Preço em `simulados.preco_centavos` |
 | Desempenho | `tentativas` (início, entrega, `duracao_seg`, nota), `respostas` (letra, revisar, `tempo_seg` por questão, se acertou) |
 
-Visões: `saldos_creditos` e `desempenho_disciplinas` (acertos e tempo médio por matéria). Ambas respeitam a RLS de quem consulta.
+Visão: `desempenho_disciplinas` (acertos e tempo médio por matéria), respeitando a RLS de quem consulta.
+
+O modelo de créditos foi retirado em 18/12/2026 (`20261218000000_compra_por_simulado.sql` e a limpeza `20261218000001_remover_creditos.sql`). `liberar_simulado` só libera simulado grátis; o pago é liberado quando o pagamento do pedido for confirmado (webhook).
 
 Segurança:
 
@@ -109,12 +112,12 @@ Segurança:
 
 ## O que ainda é de mentira (prévia)
 
-- Com o Supabase configurado, prova, entrega, resultado, painel e saldo de créditos já usam o banco (`src/lib/banco.ts`).
+- Com o Supabase configurado, prova, entrega, resultado, painel e compras já usam o banco (`src/lib/banco.ts`).
   Simulados que só existem em `src/lib/dados.ts` (GM Campinas, PM SP) continuam como prévia, com questões de exemplo e respostas no navegador.
-- A página inicial mostra só o que está no banco (`src/lib/catalogo.ts`, cache de 1 minuto): concursos, simulados publicados e pacotes.
+- A página inicial mostra só o que está no banco (`src/lib/catalogo.ts`, cache de 1 minuto): concursos e simulados publicados, com o preço de cada um.
   A lista é por cargo (ex.: PC PE Agente e PC PE Escrivão). Entra o cargo que tem simulado publicado, ou cujo concurso e cargo estão com `visivel = true` (aparece com a etiqueta "Simulado em breve").
   Para anunciar um concurso novo, cadastre o edital em `concursos` e cada cargo em `cargos`; para tirar, `visivel = false` no concurso (todos os cargos) ou só no cargo.
   Sem Supabase configurado, a página inicial fica sem concursos (não há mais dados de exemplo nela).
-- A tela de compra (`/comprar`) lê os pacotes e preços da tabela `pacotes` (pacote sem preço aparece como "em breve" e não pode ser escolhido).
+- A tela de compra (`/comprar?simulado=<id>`) mostra o simulado e o preço do banco; simulado grátis ou já comprado vai direto para a prova.
 - A posição no ranking ainda é de exemplo (o ranking só abre com 30 participantes; a contagem já vem do banco).
-- O Pix mostra um QR de exemplo e um botão "Simular pagamento confirmado"; no produto real, a confirmação vem pelo webhook do Mercado Pago.
+- O Pix mostra um QR de exemplo e um botão "Simular pagamento confirmado"; no produto real, a confirmação vem pelo webhook do Mercado Pago, que cria o acesso (`acessos.origem = compra`).

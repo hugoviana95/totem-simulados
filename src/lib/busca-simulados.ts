@@ -17,7 +17,7 @@ export type ItemBusca = {
   uf: string;
   situacao: "aberto" | "previsto" | "encerrado";
   dataProva: string;
-  simulados: { id: string; titulo: string; estado: EstadoSimulado; nota?: number }[];
+  simulados: { id: string; titulo: string; estado: EstadoSimulado; nota?: number; preco?: number }[];
 };
 
 /**
@@ -66,7 +66,7 @@ export async function buscaDeSimulados(): Promise<{ itens: ItemBusca[]; exemplo:
                 : s.status === "gratis"
                   ? "gratis"
                   : "pago";
-          return { id: s.id, titulo: s.titulo, estado, nota: ultimaNota.get(s.id) };
+          return { id: s.id, titulo: s.titulo, estado, nota: ultimaNota.get(s.id), preco: s.preco };
         }),
     })),
   };
@@ -97,7 +97,7 @@ function exemplo(): ItemBusca[] {
       dataProva: "21/03/2027",
       simulados: [
         { id: s(1).id, titulo: s(1).titulo, estado: "gratis" },
-        { id: s(2).id, titulo: s(2).titulo, estado: "pago" },
+        { id: s(2).id, titulo: s(2).titulo, estado: "pago", preco: s(2).preco },
       ],
     },
     {
