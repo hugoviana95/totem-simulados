@@ -26,8 +26,8 @@ export function FormularioRedefinir() {
       {estado?.erro && (
         <p role="alert" className="rounded-lg bg-warn-soft px-3.5 py-2.5 text-sm text-warn">{estado.erro}</p>
       )}
-      <Botao type="submit" tamanho="lg" disabled={enviando} className="mt-1">
-        {enviando ? "Aguarde..." : "Salvar senha"}
+      <Botao type="submit" tamanho="lg" carregando={enviando} className="mt-1">
+        Salvar senha
       </Botao>
     </form>
   );

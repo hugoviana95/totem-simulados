@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AppHeader } from "@/components/app-header";
-import { Botao, BotaoLink, Cartao, Container } from "@/components/ui";
+import { BotaoEnviar } from "@/components/botao-enviar";
+import { BotaoLink, Cartao, Container } from "@/components/ui";
 import { exigirUsuario } from "@/lib/auth";
 import {
   cliente,
@@ -97,9 +98,9 @@ function Liberar({ simuladoId, titulo, preco, saldo }: { simuladoId: string; tit
             ) : (
               <form action={liberarComCredito}>
                 <input type="hidden" name="simulado" value={simuladoId} />
-                <Botao type="submit" className="w-full">
+                <BotaoEnviar className="w-full">
                   Usar {preco} {preco === 1 ? "crédito" : "créditos"} e começar
-                </Botao>
+                </BotaoEnviar>
               </form>
             )}
           </Cartao>

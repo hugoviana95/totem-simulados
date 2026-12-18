@@ -1,10 +1,14 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
+import { ConteudoBotao } from "./carregando";
+import { ConteudoLink } from "./conteudo-link";
+
+export { ConteudoBotao, Girando } from "./carregando";
 
 type Variante = "primario" | "secundario" | "fantasma";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer";
+  "relative inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer";
 const variantes: Record<Variante, string> = {
   primario: "bg-accent text-ink font-semibold hover:brightness-110",
   secundario: "border border-line bg-transparent text-fg hover:bg-surface",
@@ -23,18 +27,35 @@ export function BotaoLink({
   variante = "primario",
   tamanho = "md",
   className = "",
+  children,
   ...props
 }: ComponentProps<typeof Link> & { variante?: Variante; tamanho?: keyof typeof tamanhos }) {
-  return <Link {...props} className={`${botaoClasses(variante, tamanho)} ${className}`} />;
+  return (
+    <Link {...props} className={`${botaoClasses(variante, tamanho)} ${className}`}>
+      <ConteudoLink>{children}</ConteudoLink>
+    </Link>
+  );
 }
 
 export function Botao({
   variante = "primario",
   tamanho = "md",
   className = "",
+  carregando,
+  disabled,
+  children,
   ...props
-}: ComponentProps<"button"> & { variante?: Variante; tamanho?: keyof typeof tamanhos }) {
-  return <button {...props} className={`${botaoClasses(variante, tamanho)} ${className}`} />;
+}: ComponentProps<"button"> & { variante?: Variante; tamanho?: keyof typeof tamanhos; carregando?: boolean }) {
+  return (
+    <button
+      {...props}
+      disabled={disabled || carregando}
+      aria-busy={carregando || undefined}
+      className={`${botaoClasses(variante, tamanho)} ${carregando ? "disabled:cursor-wait disabled:opacity-100" : ""} ${className}`}
+    >
+      <ConteudoBotao carregando={carregando}>{children}</ConteudoBotao>
+    </button>
+  );
 }
 
 export function Cartao({ children, className = "" }: { children: ReactNode; className?: string }) {
