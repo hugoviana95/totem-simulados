@@ -177,6 +177,19 @@ export function paraTentativa(t: LinhaTentativa, questoes: Pick<Questao, "id" | 
   return tentativa;
 }
 
+/** O aluno já tem uma tentativa aberta (não entregue) neste simulado? */
+export async function temTentativaAberta(db: Db, usuarioId: string, simuladoId: string) {
+  const { data } = await db
+    .from("tentativas")
+    .select("id")
+    .eq("usuario_id", usuarioId)
+    .eq("simulado_id", simuladoId)
+    .is("entregue_em", null)
+    .limit(1)
+    .maybeSingle();
+  return Boolean(data);
+}
+
 /** Abre (ou retoma) a tentativa em andamento do aluno. */
 export async function iniciarTentativa(db: Db, simuladoId: string) {
   const { data, error } = await db.rpc("iniciar_tentativa", { p_simulado: simuladoId });
