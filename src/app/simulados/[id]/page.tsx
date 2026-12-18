@@ -34,6 +34,7 @@ function ProvaPrevia({ id, iniciar }: { id: string; iniciar: boolean }) {
         titulo={`${simulado.concursoCurto} · ${simulado.titulo}`}
         questoes={getQuestoes(simulado).length}
         duracaoMin={simulado.duracaoMin}
+        fase={simulado.fase}
       />
     );
   }
@@ -87,6 +88,7 @@ async function Conteudo({
         titulo={`${simulado.concursoCurto} · ${simulado.titulo}`}
         questoes={questoes.length}
         duracaoMin={simulado.duracaoMin}
+        fase={simulado.fase}
       />
     );
   }

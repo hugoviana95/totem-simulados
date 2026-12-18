@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BotaoLink, Cartao, Etiqueta } from "@/components/ui";
+import { BotaoLink, Cartao, Etiqueta, EtiquetaFase } from "@/components/ui";
 import type { EstadoSimulado, ItemBusca } from "@/lib/busca-simulados";
 
 const ACAO: Record<EstadoSimulado, { meta: (nota?: number, preco?: number) => string; acao: string; primario: boolean; resultado?: boolean }> = {
@@ -45,7 +45,10 @@ export function SimuladosDaVaga({ vaga }: { vaga: ItemBusca }) {
                 return (
                   <li key={s.id} className={`flex flex-wrap items-center justify-between gap-3 px-5 py-4 ${i > 0 ? "border-t border-line" : ""}`}>
                     <span className="flex flex-col gap-0.5">
-                      <span className="text-[15px] font-medium">{s.titulo}</span>
+                      <span className="flex flex-wrap items-center gap-2">
+                        <span className="text-[15px] font-medium">{s.titulo}</span>
+                        <EtiquetaFase fase={s.fase} />
+                      </span>
                       <span className="text-[13px] text-muted tabular-nums">{a.meta(s.nota, s.preco)}</span>
                     </span>
                     <BotaoLink

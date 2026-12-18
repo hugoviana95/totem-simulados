@@ -2,7 +2,7 @@ import "server-only";
 import { exigirUsuario } from "./auth";
 import { cliente } from "./banco";
 import { catalogo } from "./catalogo";
-import { SIMULADOS } from "./dados";
+import { SIMULADOS, type Simulado } from "./dados";
 
 /** Situação de um simulado para o aluno logado. */
 export type EstadoSimulado = "feito" | "liberado" | "gratis" | "pago";
@@ -17,7 +17,7 @@ export type ItemBusca = {
   uf: string;
   situacao: "aberto" | "previsto" | "encerrado";
   dataProva: string;
-  simulados: { id: string; titulo: string; estado: EstadoSimulado; nota?: number; preco?: number }[];
+  simulados: { id: string; titulo: string; estado: EstadoSimulado; nota?: number; preco?: number; fase?: Simulado["fase"] }[];
 };
 
 /**
@@ -64,7 +64,7 @@ export async function buscaDeSimulados(): Promise<{ itens: ItemBusca[]; exemplo:
               : s.status === "gratis"
                 ? "gratis"
                 : "pago";
-          return { id: s.id, titulo: s.titulo, estado, nota: ultimaNota.get(s.id), preco: s.preco };
+          return { id: s.id, titulo: s.titulo, estado, nota: ultimaNota.get(s.id), preco: s.preco, fase: s.fase };
         }),
     })),
   };
@@ -82,7 +82,7 @@ function exemplo(): ItemBusca[] {
       uf: "PE",
       situacao: "aberto",
       dataProva: "a definir",
-      simulados: [{ id: s(0).id, titulo: s(0).titulo, estado: "feito", nota: 68 }],
+      simulados: [{ id: s(0).id, titulo: s(0).titulo, fase: s(0).fase, estado: "feito", nota: 68 }],
     },
     {
       id: "gm-campinas",
@@ -94,8 +94,8 @@ function exemplo(): ItemBusca[] {
       situacao: "aberto",
       dataProva: "21/03/2027",
       simulados: [
-        { id: s(1).id, titulo: s(1).titulo, estado: "gratis" },
-        { id: s(2).id, titulo: s(2).titulo, estado: "pago", preco: s(2).preco },
+        { id: s(1).id, titulo: s(1).titulo, fase: s(1).fase, estado: "gratis" },
+        { id: s(2).id, titulo: s(2).titulo, fase: s(2).fase, estado: "pago", preco: s(2).preco },
       ],
     },
     {

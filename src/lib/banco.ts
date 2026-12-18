@@ -1,7 +1,7 @@
 import "server-only";
 import { supabaseConfigurado } from "./supabase/config";
 import { criarClienteServidor } from "./supabase/servidor";
-import type { CorteHistorico, Letra, Materia, Questao, Simulado } from "./dados";
+import type { CorteHistorico, FaseEdital, Letra, Materia, Questao, Simulado } from "./dados";
 import type { Tentativa } from "./tentativa";
 
 /**
@@ -18,6 +18,7 @@ export type LinhaSimulado = {
   gratis: boolean;
   preco_centavos: number;
   lancamento: string | null;
+  fase: FaseEdital;
   detalhes: { materias?: { id: string; nome: string; questoes: number }[] } | null;
   cargos: {
     nome: string;
@@ -36,7 +37,7 @@ export type LinhaSimulado = {
   } | null;
 };
 
-export const COLUNAS_SIMULADO = `id, titulo, duracao_min, gratis, preco_centavos, lancamento, detalhes,
+export const COLUNAS_SIMULADO = `id, titulo, duracao_min, gratis, preco_centavos, lancamento, fase, detalhes,
   cargos ( nome, data_prova, concursos ( orgao, orgao_curto, bancas ( nome ) ),
     notas_corte ( ano, cargo, nota, maximo, desconto_por_erro, criterio, fonte_nome, fonte_url ) )`;
 
@@ -75,6 +76,7 @@ export function paraSimulado(l: LinhaSimulado, participantes: number): Simulado 
     lancamento: l.lancamento ? dataBr(l.lancamento) : undefined,
     participantes,
     cortes: cortes.length ? cortes : undefined,
+    fase: l.fase,
   };
 }
 
