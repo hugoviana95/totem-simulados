@@ -12,7 +12,6 @@ function normalizar(t: string) {
 }
 
 const ACAO: Record<EstadoSimulado, { meta: (nota?: number, preco?: number) => string; acao: string; primario: boolean; resultado?: boolean }> = {
-  andamento: { meta: () => "em andamento", acao: "Continuar", primario: true },
   feito: { meta: (n) => (n != null ? `${n}% de acertos` : "feito"), acao: "Ver resultado", primario: false, resultado: true },
   liberado: { meta: () => "liberado", acao: "Começar", primario: true },
   gratis: { meta: () => "grátis", acao: "Começar", primario: true },

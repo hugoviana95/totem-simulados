@@ -11,7 +11,7 @@ import {
   questoesDoBanco,
   simuladoDoBanco,
   temAcesso,
-  temTentativaAberta,
+  descartarTentativasAbertas,
 } from "@/lib/banco";
 import { formatarPreco, getQuestoes, getSimulado } from "@/lib/dados";
 import { Avisos } from "./avisos";
@@ -77,8 +77,10 @@ async function Conteudo({
 
   const questoes = await questoesDoBanco(db, id);
   if (questoes.length === 0) notFound();
-  // Quem está retomando uma prova em andamento vai direto para ela.
-  if (!iniciar && !(await temTentativaAberta(db, usuario.id, id))) {
+  // Sem ?iniciar=1: tela de avisos. Uma tentativa aberta aqui foi abandonada e é descartada.
+  // A prova tira o ?iniciar=1 do endereço ao abrir, então recarregar a página também cai aqui.
+  if (!iniciar) {
+    await descartarTentativasAbertas(db, usuario.id, id);
     return (
       <Avisos
         simuladoId={id}

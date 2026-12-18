@@ -28,7 +28,7 @@ export function Avisos({
     },
     {
       titulo: `Reserve ${duracao} sem interrupções`,
-      texto: "Faça a prova de uma vez só. O cronômetro começa quando você clicar em iniciar e não pausa, mesmo se você fechar a página.",
+      texto: "Faça a prova de uma vez só. O cronômetro começa quando você clicar em iniciar e não pausa. Se sair, fechar ou recarregar a página, a tentativa é descartada e o simulado recomeça do zero.",
     },
     {
       titulo: "Afaste as distrações",

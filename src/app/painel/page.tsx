@@ -97,7 +97,6 @@ async function dadosDoBanco(): Promise<DadosPainel | null> {
     return s ? `${s.concursoCurto} · ${s.titulo}` : id;
   };
   const entregues = (tentativas ?? []).filter((t) => t.entregue_em) as { simulado_id: string; nota: number; entregue_em: string }[];
-  const emAndamento = new Set((tentativas ?? []).filter((t) => !t.entregue_em).map((t) => t.simulado_id as string));
   const ultima = entregues.at(-1);
   const penultima = entregues.at(-2);
   const origem = new Map((acessos ?? []).map((a) => [a.simulado_id as string, a.origem as string]));
@@ -108,8 +107,6 @@ async function dadosDoBanco(): Promise<DadosPainel | null> {
   const meus: ItemMeu[] = simulados.filter((s) => comecados.has(s.id)).map((s) => {
     const nome = `${s.titulo} · ${s.concursoCurto}`;
     const ultimaDoSimulado = [...entregues].reverse().find((t) => t.simulado_id === s.id);
-    if (emAndamento.has(s.id))
-      return { chave: s.id, nome, meta: "em andamento", acao: "Continuar", href: `/simulados/${s.id}`, primario: true };
     if (ultimaDoSimulado)
       return {
         chave: s.id,
