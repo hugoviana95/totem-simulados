@@ -64,7 +64,7 @@ export function conferirArquivo(json: unknown): ConferenciaArquivo {
   if (!Number.isInteger(duracao) || duracao <= 0) erros.push("simulado.duracaoMin precisa ser um número inteiro de minutos.");
   if (s.fase != null && s.fase !== "pre-edital" && s.fase !== "pos-edital") erros.push('simulado.fase precisa ser "pre-edital" ou "pos-edital".');
   if (s.fase == null) avisos.push('Sem simulado.fase: vai entrar como "pós-edital".');
-  if (!texto(s.orgaoId)) avisos.push("Sem simulado.orgaoId: o concurso não aparece no menu de carreiras (a não ser que já tenha órgão no banco).");
+  if (!texto(s.orgaoId) && s.exemplo !== true) avisos.push("Sem simulado.orgaoId: o concurso não aparece no menu de carreiras (a não ser que já tenha órgão no banco).");
   if (s.exemplo != null && typeof s.exemplo !== "boolean") erros.push("simulado.exemplo precisa ser true ou false.");
   if (s.exemplo === true && s.status !== "gratis") avisos.push('Simulado de exemplo sem status "gratis": ninguém vai conseguir fazer de graça.');
   if (s.ano != null && !Number.isInteger(Number(s.ano))) erros.push("simulado.ano precisa ser um número.");

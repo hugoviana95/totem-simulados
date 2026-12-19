@@ -1,0 +1,1327 @@
+{
+  "formato": "totem-simulado@2",
+  "dicionario": {
+    "dificuldade": {
+      "facil": "fácil",
+      "media": "média",
+      "dificil": "difícil",
+      "_obs": "estimativa do autor; recalibrar pelo % de acerto real dos alunos"
+    },
+    "habilidade": {
+      "conhecimento": "lembrar texto legal ou conceito",
+      "compreensao": "entender sentido, texto ou conceito",
+      "aplicacao": "aplicar regra a caso ou cálculo",
+      "analise": "comparar, deduzir, reescrever"
+    },
+    "formato": {
+      "assertiva_unica": "uma opção correta entre afirmações diretas",
+      "julgamento_itens": "julgar itens I, II, III... e escolher a combinação"
+    },
+    "contexto": {
+      "texto_base": "depende de texto de leitura",
+      "situacao_hipotetica": "caso prático ou situação hipotética",
+      "sem_contexto": "pergunta direta"
+    },
+    "assunto.id": "sigla da disciplina + número do item no conteúdo programático do edital (ex.: DPE-5 = Direito Penal, item 5)"
+  },
+  "simulado": {
+    "id": "totem-exemplo-policial",
+    "concurso": "Simulado de exemplo",
+    "concursoCurto": "Totem",
+    "cargo": "Carreiras policiais",
+    "banca": "Totem",
+    "titulo": "Simulado de exemplo",
+    "edital": "conteúdo comum aos concursos de carreiras policiais (sem edital específico)",
+    "duracaoMin": 60,
+    "observacaoDuracao": "Simulado curto para conhecer a plataforma: 20 questões em cerca de 1 hora.",
+    "formato": "Múltipla escolha, 5 opções (A a E), uma correta; 1 ponto por acerto, sem desconto por erro.",
+    "notaMinima": "Sem nota mínima: o objetivo é conhecer a plataforma e ver o seu desempenho por matéria.",
+    "provas": [
+      {
+        "codigo": "P1",
+        "nome": "Conhecimentos Gerais",
+        "questoes": 10
+      },
+      {
+        "codigo": "P2",
+        "nome": "Noções de Direito",
+        "questoes": 10
+      }
+    ],
+    "materias": [
+      {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa",
+        "questoes": 6
+      },
+      {
+        "id": "raciocinio-logico",
+        "nome": "Raciocínio Lógico",
+        "questoes": 2
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "questoes": 2
+      },
+      {
+        "id": "direito-constitucional",
+        "nome": "Direito Constitucional",
+        "questoes": 3
+      },
+      {
+        "id": "direito-administrativo",
+        "nome": "Direito Administrativo",
+        "questoes": 3
+      },
+      {
+        "id": "direito-penal",
+        "nome": "Direito Penal",
+        "questoes": 2
+      },
+      {
+        "id": "direito-processual-penal",
+        "nome": "Direito Processual Penal",
+        "questoes": 2
+      }
+    ],
+    "status": "gratis",
+    "exemplo": true,
+    "versao": "2026-12-19",
+    "concursoId": "totem-exemplo",
+    "orgao": "Simulado de exemplo",
+    "cargoId": "carreiras-policiais",
+    "bancaId": "totem",
+    "ano": 2026,
+    "fase": "pre-edital"
+  },
+  "textosBase": [
+    {
+      "id": "totem-exemplo-policial-1A1-I",
+      "codigo": "1A1-I",
+      "titulo": "Texto 1A1-I",
+      "conteudo": "Durante muito tempo, a eficiência policial foi medida quase exclusivamente pelo número de prisões e apreensões. Esses indicadores continuam importantes, mas, sozinhos, dizem pouco sobre a sensação de segurança de quem vive em determinado lugar.\n\nO chamado policiamento de proximidade parte de outra premissa: a de que a polícia trabalha melhor quando conhece o território e é conhecida por ele. Agentes que circulam sempre pelas mesmas ruas aprendem a identificar rotinas, percebem mudanças sutis e conquistam a confiança dos moradores, que passam a compartilhar informações antes guardadas por medo.\n\nExistem bairros em que a simples presença regular de uma equipe reduziu conflitos que antes terminavam em violência. No entanto, a proximidade não substitui a investigação nem o planejamento: ela os alimenta. A informação obtida na conversa com um comerciante pode ser, por exemplo, a peça que faltava para esclarecer um crime.\n\nConstruir essa relação exige tempo e constância. Uma visita isolada não gera confiança; é a repetição do contato, aliada ao respeito à população, que transforma a polícia em parte da comunidade que ela protege.",
+      "fonte": "Texto elaborado para este simulado."
+    }
+  ],
+  "questoes": [
+    {
+      "id": "totem-exemplo-policial-q01",
+      "numero": 1,
+      "prova": "P1",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-1",
+        "itemEdital": "1",
+        "nome": "Compreensão e interpretação de textos"
+      },
+      "topico": "Ideia central do texto",
+      "dificuldade": "facil",
+      "habilidade": "compreensao",
+      "formato": "assertiva_unica",
+      "contexto": "texto_base",
+      "referencias": [],
+      "textoBase": "totem-exemplo-policial-1A1-I",
+      "enunciado": "O texto 1A1-I defende, principalmente, a ideia de que",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "o número de prisões e apreensões deixou de ter importância na avaliação do trabalho policial."
+        },
+        {
+          "letra": "B",
+          "texto": "uma única visita da polícia a um bairro é suficiente para conquistar a confiança dos moradores."
+        },
+        {
+          "letra": "C",
+          "texto": "a presença policial regular dispensa o planejamento das ações de segurança."
+        },
+        {
+          "letra": "D",
+          "texto": "o policiamento de proximidade, construído com constância, complementa os indicadores tradicionais e fortalece a investigação."
+        },
+        {
+          "letra": "E",
+          "texto": "os moradores devem guardar informações por medo de represálias."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "A tese aparece no 2º parágrafo e é retomada no 3º ('ela os alimenta') e no 4º ('exige tempo e constância').",
+      "justificativas": {
+        "A": "INCORRETA. O texto diz que esses indicadores 'continuam importantes'.",
+        "B": "INCORRETA. 'Uma visita isolada não gera confiança'.",
+        "C": "INCORRETA. A proximidade 'não substitui a investigação nem o planejamento'.",
+        "D": "CORRETA. Síntese da tese e da conclusão do texto.",
+        "E": "INCORRETA. O texto relata que, com a proximidade, os moradores passam a compartilhar o que antes guardavam por medo."
+      },
+      "origem": {
+        "concurso": "totem-exemplo",
+        "cargo": "carreiras-policiais",
+        "banca": "totem",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "totem-exemplo-policial-q02",
+      "numero": 2,
+      "prova": "P1",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-1",
+        "itemEdital": "1",
+        "nome": "Compreensão e interpretação de textos"
+      },
+      "topico": "Inferência",
+      "dificuldade": "media",
+      "habilidade": "compreensao",
+      "formato": "assertiva_unica",
+      "contexto": "texto_base",
+      "referencias": [],
+      "textoBase": "totem-exemplo-policial-1A1-I",
+      "enunciado": "Infere-se do segundo parágrafo do texto 1A1-I que",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "a confiança conquistada pelos agentes favorece a obtenção de informações úteis à segurança."
+        },
+        {
+          "letra": "B",
+          "texto": "os moradores dos bairros policiados não têm interesse em colaborar com a polícia."
+        },
+        {
+          "letra": "C",
+          "texto": "os agentes que mudam de região com frequência conhecem melhor o território."
+        },
+        {
+          "letra": "D",
+          "texto": "as mudanças sutis na rotina de um bairro são irrelevantes para o trabalho policial."
+        },
+        {
+          "letra": "E",
+          "texto": "o medo dos moradores aumenta quando a polícia está presente."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "Os moradores 'passam a compartilhar informações antes guardadas por medo' depois que a confiança é conquistada.",
+      "justificativas": {
+        "A": "CORRETA. Inferência autorizada pelo trecho citado.",
+        "B": "INCORRETA. O texto mostra o contrário: com confiança, eles colaboram.",
+        "C": "INCORRETA. O texto valoriza os agentes que circulam 'sempre pelas mesmas ruas'.",
+        "D": "INCORRETA. Perceber essas mudanças é apresentado como vantagem.",
+        "E": "INCORRETA. O texto associa a presença regular à redução de conflitos."
+      },
+      "origem": {
+        "concurso": "totem-exemplo",
+        "cargo": "carreiras-policiais",
+        "banca": "totem",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "totem-exemplo-policial-q03",
+      "numero": 3,
+      "prova": "P1",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-2",
+        "itemEdital": "2",
+        "nome": "Coesão textual: referenciação e conectores"
+      },
+      "topico": "Referenciação pronominal",
+      "dificuldade": "media",
+      "habilidade": "analise",
+      "formato": "assertiva_unica",
+      "contexto": "texto_base",
+      "referencias": [],
+      "textoBase": "totem-exemplo-policial-1A1-I",
+      "enunciado": "No trecho 'ela os alimenta' (terceiro parágrafo), os pronomes 'ela' e 'os' retomam, respectivamente,",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "'a polícia' e 'os moradores'."
+        },
+        {
+          "letra": "B",
+          "texto": "'a peça' e 'os conflitos'."
+        },
+        {
+          "letra": "C",
+          "texto": "'uma equipe' e 'os agentes'."
+        },
+        {
+          "letra": "D",
+          "texto": "'a informação' e 'os bairros'."
+        },
+        {
+          "letra": "E",
+          "texto": "'a proximidade' e 'a investigação nem o planejamento'."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "A proximidade alimenta a investigação e o planejamento.",
+      "justificativas": {
+        "A": "INCORRETA. Não há referência a 'polícia' nem a 'moradores' nesse período.",
+        "B": "INCORRETA. 'A peça' aparece depois, no período seguinte.",
+        "C": "INCORRETA. Os termos não estão no período em análise.",
+        "D": "INCORRETA. 'A informação' aparece no período seguinte; 'bairros' não é retomado.",
+        "E": "CORRETA. Referentes corretos."
+      },
+      "origem": {
+        "concurso": "totem-exemplo",
+        "cargo": "carreiras-policiais",
+        "banca": "totem",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "totem-exemplo-policial-q04",
+      "numero": 4,
+      "prova": "P1",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-3",
+        "itemEdital": "3",
+        "nome": "Emprego do sinal indicativo de crase"
+      },
+      "topico": "Crase por regência nominal",
+      "dificuldade": "media",
+      "habilidade": "analise",
+      "formato": "assertiva_unica",
+      "contexto": "texto_base",
+      "referencias": [],
+      "textoBase": "totem-exemplo-policial-1A1-I",
+      "enunciado": "No último parágrafo do texto 1A1-I, o emprego do sinal indicativo de crase em 'respeito à população' justifica-se porque",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "a palavra 'população' é feminina, o que torna a crase obrigatória em qualquer contexto."
+        },
+        {
+          "letra": "B",
+          "texto": "a expressão é uma locução adverbial de tempo."
+        },
+        {
+          "letra": "C",
+          "texto": "o substantivo 'respeito' exige a preposição a, que se une ao artigo definido feminino que antecede 'população'."
+        },
+        {
+          "letra": "D",
+          "texto": "o termo 'população' exerce a função de sujeito da oração."
+        },
+        {
+          "letra": "E",
+          "texto": "a crase é facultativa antes de substantivos femininos."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "Respeito a + a população = respeito à população.",
+      "justificativas": {
+        "A": "INCORRETA. Não basta ser feminina: é preciso haver preposição exigida pelo termo anterior.",
+        "B": "INCORRETA. Não há locução adverbial de tempo.",
+        "C": "CORRETA. Justificativa correta (regência nominal).",
+        "D": "INCORRETA. O termo é complemento nominal de 'respeito', não sujeito.",
+        "E": "INCORRETA. A crase é facultativa só em casos específicos, como antes de pronome possessivo feminino."
+      },
+      "origem": {
+        "concurso": "totem-exemplo",
+        "cargo": "carreiras-policiais",
+        "banca": "totem",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "totem-exemplo-policial-q05",
+      "numero": 5,
+      "prova": "P1",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-4",
+        "itemEdital": "4",
+        "nome": "Concordância verbal"
+      },
+      "topico": "Concordância com 'existir' e 'haver'",
+      "dificuldade": "dificil",
+      "habilidade": "analise",
+      "formato": "assertiva_unica",
+      "contexto": "texto_base",
+      "referencias": [],
+      "textoBase": "totem-exemplo-policial-1A1-I",
+      "enunciado": "Mantém-se a correção gramatical do texto 1A1-I caso a forma verbal 'Existem', no início do terceiro parágrafo, seja substituída por",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Existe."
+        },
+        {
+          "letra": "B",
+          "texto": "Hão."
+        },
+        {
+          "letra": "C",
+          "texto": "Haviam."
+        },
+        {
+          "letra": "D",
+          "texto": "Houveram."
+        },
+        {
+          "letra": "E",
+          "texto": "Há."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "No sentido de existir, 'haver' é impessoal e fica na 3ª pessoa do singular.",
+      "justificativas": {
+        "A": "INCORRETA. 'Existir' concorda com o sujeito 'bairros': deve ficar no plural.",
+        "B": "INCORRETA. 'Haver' no sentido de existir é impessoal; não vai para o plural.",
+        "C": "INCORRETA. Além do plural indevido, altera o tempo verbal.",
+        "D": "INCORRETA. 'Haver' impessoal não se flexiona no plural, e o tempo verbal mudaria.",
+        "E": "CORRETA. Substituição correta."
+      },
+      "origem": {
+        "concurso": "totem-exemplo",
+        "cargo": "carreiras-policiais",
+        "banca": "totem",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "totem-exemplo-policial-q06",
+      "numero": 6,
+      "prova": "P1",
+      "disciplina": {
+        "id": "lingua-portuguesa",
+        "nome": "Língua Portuguesa"
+      },
+      "assunto": {
+        "id": "LP-2",
+        "itemEdital": "2",
+        "nome": "Coesão textual: referenciação e conectores"
+      },
+      "topico": "Conectores: valor adversativo",
+      "dificuldade": "facil",
+      "habilidade": "analise",
+      "formato": "assertiva_unica",
+      "contexto": "texto_base",
+      "referencias": [],
+      "textoBase": "totem-exemplo-policial-1A1-I",
+      "enunciado": "No terceiro parágrafo do texto 1A1-I, a expressão 'No entanto' poderia ser substituída, sem prejuízo do sentido e da correção, por",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Contudo."
+        },
+        {
+          "letra": "B",
+          "texto": "Porque."
+        },
+        {
+          "letra": "C",
+          "texto": "Assim."
+        },
+        {
+          "letra": "D",
+          "texto": "Por exemplo."
+        },
+        {
+          "letra": "E",
+          "texto": "Portanto."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "'No entanto' e 'contudo' têm valor adversativo.",
+      "justificativas": {
+        "A": "CORRETA. Ambos são adversativos.",
+        "B": "INCORRETA. 'Porque' é explicativo ou causal.",
+        "C": "INCORRETA. 'Assim' indica conclusão ou modo.",
+        "D": "INCORRETA. 'Por exemplo' introduz exemplificação.",
+        "E": "INCORRETA. 'Portanto' é conclusivo."
+      },
+      "origem": {
+        "concurso": "totem-exemplo",
+        "cargo": "carreiras-policiais",
+        "banca": "totem",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "totem-exemplo-policial-q07",
+      "numero": 7,
+      "prova": "P1",
+      "disciplina": {
+        "id": "raciocinio-logico",
+        "nome": "Raciocínio Lógico"
+      },
+      "assunto": {
+        "id": "RL-1",
+        "itemEdital": "1",
+        "nome": "Lógica proposicional e quantificadores"
+      },
+      "topico": "Negação de proposição universal",
+      "dificuldade": "facil",
+      "habilidade": "analise",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "A negação da proposição 'Todos os agentes da equipe chegaram no horário' é",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Nenhum agente da equipe chegou no horário."
+        },
+        {
+          "letra": "B",
+          "texto": "Todos os agentes da equipe chegaram fora do horário."
+        },
+        {
+          "letra": "C",
+          "texto": "Algum agente da equipe não chegou no horário."
+        },
+        {
+          "letra": "D",
+          "texto": "Algum agente da equipe chegou no horário."
+        },
+        {
+          "letra": "E",
+          "texto": "Se um agente é da equipe, então ele chegou no horário."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "A negação de 'todo A é B' é 'algum A não é B'.",
+      "justificativas": {
+        "A": "INCORRETA. É a contrária, não a negação: basta um agente atrasado para negar a original.",
+        "B": "INCORRETA. Também é contrária, não negação.",
+        "C": "CORRETA. Negação correta.",
+        "D": "INCORRETA. É compatível com a original; não a nega.",
+        "E": "INCORRETA. É equivalente à proposição original."
+      },
+      "origem": {
+        "concurso": "totem-exemplo",
+        "cargo": "carreiras-policiais",
+        "banca": "totem",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "totem-exemplo-policial-q08",
+      "numero": 8,
+      "prova": "P1",
+      "disciplina": {
+        "id": "raciocinio-logico",
+        "nome": "Raciocínio Lógico"
+      },
+      "assunto": {
+        "id": "RL-2",
+        "itemEdital": "2",
+        "nome": "Porcentagem"
+      },
+      "topico": "Variação percentual",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Em um bairro, o número mensal de ocorrências de furto caiu de 80 para 60 após a implantação de um programa de policiamento. A redução percentual foi de",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "20%."
+        },
+        {
+          "letra": "B",
+          "texto": "25%."
+        },
+        {
+          "letra": "C",
+          "texto": "33,3%."
+        },
+        {
+          "letra": "D",
+          "texto": "60%."
+        },
+        {
+          "letra": "E",
+          "texto": "75%."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "(80 − 60) / 80 = 20/80 = 25%.",
+      "justificativas": {
+        "A": "INCORRETA. 20 é a redução absoluta, não a percentual.",
+        "B": "CORRETA. Cálculo correto.",
+        "C": "INCORRETA. Seria a variação calculada sobre 60 (base errada).",
+        "D": "INCORRETA. 60 é o novo valor, não a redução.",
+        "E": "INCORRETA. 75% é a razão entre o valor final e o inicial."
+      },
+      "origem": {
+        "concurso": "totem-exemplo",
+        "cargo": "carreiras-policiais",
+        "banca": "totem",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "totem-exemplo-policial-q09",
+      "numero": 9,
+      "prova": "P1",
+      "disciplina": {
+        "id": "informatica",
+        "nome": "Informática"
+      },
+      "assunto": {
+        "id": "INF-1",
+        "itemEdital": "1",
+        "nome": "Segurança da informação"
+      },
+      "topico": "Phishing",
+      "dificuldade": "facil",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Um servidor recebeu mensagem que imitava o visual de seu banco, informava um suposto bloqueio da conta e pedia que ele clicasse em um link para 'atualizar seus dados' em até duas horas. A situação descreve",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "phishing, e a conduta adequada é não clicar no link e verificar a situação pelos canais oficiais do banco."
+        },
+        {
+          "letra": "B",
+          "texto": "ransomware, e o servidor deve pagar o resgate para liberar a conta."
+        },
+        {
+          "letra": "C",
+          "texto": "worm, que se propaga sozinho pela rede sem interação do usuário."
+        },
+        {
+          "letra": "D",
+          "texto": "spam legítimo, que pode ser respondido com segurança."
+        },
+        {
+          "letra": "E",
+          "texto": "firewall, que bloqueia o acesso à conta bancária."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "Phishing usa mensagens falsas e senso de urgência para roubar dados.",
+      "justificativas": {
+        "A": "CORRETA. Identificação e conduta corretas.",
+        "B": "INCORRETA. Ransomware sequestra dados por criptografia; não é o caso.",
+        "C": "INCORRETA. O golpe depende da ação do usuário (clicar), o que não caracteriza worm.",
+        "D": "INCORRETA. A mensagem é fraudulenta.",
+        "E": "INCORRETA. Firewall é ferramenta de proteção, não golpe."
+      },
+      "origem": {
+        "concurso": "totem-exemplo",
+        "cargo": "carreiras-policiais",
+        "banca": "totem",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "totem-exemplo-policial-q10",
+      "numero": 10,
+      "prova": "P1",
+      "disciplina": {
+        "id": "informatica",
+        "nome": "Informática"
+      },
+      "assunto": {
+        "id": "INF-2",
+        "itemEdital": "2",
+        "nome": "Internet e navegadores"
+      },
+      "topico": "HTTPS e cadeado no navegador",
+      "dificuldade": "media",
+      "habilidade": "compreensao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Ao acessar um site, um usuário observou o cadeado e o endereço iniciado por https na barra do navegador. Isso indica que",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "o site é, com certeza, legítimo e confiável."
+        },
+        {
+          "letra": "B",
+          "texto": "a navegação não deixa nenhum registro no computador."
+        },
+        {
+          "letra": "C",
+          "texto": "a comunicação entre o navegador e o servidor é criptografada, o que não garante, por si só, que o site seja legítimo."
+        },
+        {
+          "letra": "D",
+          "texto": "o provedor de Internet não consegue saber qual site foi acessado."
+        },
+        {
+          "letra": "E",
+          "texto": "o site está livre de vírus e de qualquer conteúdo malicioso."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "O HTTPS protege o tráfego; sites falsos também podem usar certificado.",
+      "justificativas": {
+        "A": "INCORRETA. Golpistas também obtêm certificados para sites falsos.",
+        "B": "INCORRETA. Histórico, cache e cookies podem ser gravados normalmente.",
+        "C": "CORRETA. Interpretação correta.",
+        "D": "INCORRETA. O provedor ainda pode ver o domínio acessado.",
+        "E": "INCORRETA. Criptografia do tráfego não impede conteúdo malicioso."
+      },
+      "origem": {
+        "concurso": "totem-exemplo",
+        "cargo": "carreiras-policiais",
+        "banca": "totem",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "totem-exemplo-policial-q11",
+      "numero": 11,
+      "prova": "P2",
+      "disciplina": {
+        "id": "direito-constitucional",
+        "nome": "Direito Constitucional"
+      },
+      "assunto": {
+        "id": "DC-1",
+        "itemEdital": "1",
+        "nome": "Direitos e garantias fundamentais"
+      },
+      "topico": "Inviolabilidade do domicílio",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CF, art. 5º, XI"
+      ],
+      "textoBase": null,
+      "enunciado": "De acordo com a Constituição Federal de 1988, a casa é asilo inviolável do indivíduo, ninguém nela podendo penetrar sem consentimento do morador,",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "salvo por determinação judicial, a qualquer hora do dia ou da noite."
+        },
+        {
+          "letra": "B",
+          "texto": "salvo por ordem escrita da autoridade policial, durante o dia."
+        },
+        {
+          "letra": "C",
+          "texto": "salvo em caso de flagrante delito, mas somente durante o dia."
+        },
+        {
+          "letra": "D",
+          "texto": "sem nenhuma exceção, nem mesmo em caso de flagrante delito."
+        },
+        {
+          "letra": "E",
+          "texto": "salvo em caso de flagrante delito ou desastre, ou para prestar socorro, ou, durante o dia, por determinação judicial."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "Art. 5º, XI, da CF.",
+      "justificativas": {
+        "A": "INCORRETA. A ordem judicial só autoriza o ingresso durante o dia.",
+        "B": "INCORRETA. A Constituição não prevê ordem de autoridade policial para isso.",
+        "C": "INCORRETA. No flagrante, o ingresso é permitido a qualquer hora.",
+        "D": "INCORRETA. O próprio inciso XI traz exceções.",
+        "E": "CORRETA. Reproduz o art. 5º, XI."
+      },
+      "origem": {
+        "concurso": "totem-exemplo",
+        "cargo": "carreiras-policiais",
+        "banca": "totem",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "totem-exemplo-policial-q12",
+      "numero": 12,
+      "prova": "P2",
+      "disciplina": {
+        "id": "direito-constitucional",
+        "nome": "Direito Constitucional"
+      },
+      "assunto": {
+        "id": "DC-2",
+        "itemEdital": "2",
+        "nome": "Segurança pública (CF, art. 144)"
+      },
+      "topico": "Atribuições dos órgãos de segurança pública",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CF, art. 144"
+      ],
+      "textoBase": null,
+      "enunciado": "Conforme o art. 144 da Constituição Federal, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Às polícias militares cabe a apuração das infrações penais comuns."
+        },
+        {
+          "letra": "B",
+          "texto": "Os municípios são proibidos de constituir guardas municipais."
+        },
+        {
+          "letra": "C",
+          "texto": "A Polícia Rodoviária Federal exerce as funções de polícia judiciária da União."
+        },
+        {
+          "letra": "D",
+          "texto": "Às polícias civis, dirigidas por delegados de polícia de carreira, incumbem, ressalvada a competência da União, as funções de polícia judiciária e a apuração de infrações penais, exceto as militares."
+        },
+        {
+          "letra": "E",
+          "texto": "As polícias penais não integram o rol dos órgãos de segurança pública."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "Art. 144, § 4º, da CF.",
+      "justificativas": {
+        "A": "INCORRETA. Às polícias militares cabem a polícia ostensiva e a preservação da ordem pública (§ 5º).",
+        "B": "INCORRETA. O § 8º permite aos municípios constituir guardas municipais.",
+        "C": "INCORRETA. A polícia judiciária da União é exercida pela Polícia Federal (§ 1º, IV).",
+        "D": "CORRETA. Reproduz o art. 144, § 4º.",
+        "E": "INCORRETA. As polícias penais foram incluídas no art. 144 pela EC 104/2019."
+      },
+      "origem": {
+        "concurso": "totem-exemplo",
+        "cargo": "carreiras-policiais",
+        "banca": "totem",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "totem-exemplo-policial-q13",
+      "numero": 13,
+      "prova": "P2",
+      "disciplina": {
+        "id": "direito-constitucional",
+        "nome": "Direito Constitucional"
+      },
+      "assunto": {
+        "id": "DC-1",
+        "itemEdital": "1",
+        "nome": "Direitos e garantias fundamentais"
+      },
+      "topico": "Habeas corpus",
+      "dificuldade": "facil",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CF, art. 5º, LXVIII, LXIX, LXXII e LXXVII"
+      ],
+      "textoBase": null,
+      "enunciado": "Acerca do habeas corpus, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Protege o direito de acesso a informações pessoais constantes de bancos de dados públicos."
+        },
+        {
+          "letra": "B",
+          "texto": "Só pode ser impetrado por advogado."
+        },
+        {
+          "letra": "C",
+          "texto": "Destina-se a proteger direito líquido e certo não amparado por outros remédios."
+        },
+        {
+          "letra": "D",
+          "texto": "Exige o pagamento de custas processuais."
+        },
+        {
+          "letra": "E",
+          "texto": "Pode ser concedido também de forma preventiva, quando alguém se achar ameaçado de sofrer violência ou coação em sua liberdade de locomoção."
+        }
+      ],
+      "gabarito": "E",
+      "comentario": "Art. 5º, LXVIII, da CF.",
+      "justificativas": {
+        "A": "INCORRETA. Isso é o habeas data (art. 5º, LXXII).",
+        "B": "INCORRETA. Qualquer pessoa pode impetrar habeas corpus, sem advogado.",
+        "C": "INCORRETA. Essa é a função do mandado de segurança (art. 5º, LXIX).",
+        "D": "INCORRETA. As ações de habeas corpus são gratuitas (art. 5º, LXXVII).",
+        "E": "CORRETA. Reproduz o art. 5º, LXVIII ('sofrer ou se achar ameaçado de sofrer')."
+      },
+      "origem": {
+        "concurso": "totem-exemplo",
+        "cargo": "carreiras-policiais",
+        "banca": "totem",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "totem-exemplo-policial-q14",
+      "numero": 14,
+      "prova": "P2",
+      "disciplina": {
+        "id": "direito-administrativo",
+        "nome": "Direito Administrativo"
+      },
+      "assunto": {
+        "id": "DA-1",
+        "itemEdital": "1",
+        "nome": "Princípios da administração pública"
+      },
+      "topico": "Princípio da legalidade",
+      "dificuldade": "facil",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CF, art. 37, caput"
+      ],
+      "textoBase": null,
+      "enunciado": "O princípio segundo o qual o administrador público só pode agir quando e como a lei autoriza é o princípio da",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "publicidade."
+        },
+        {
+          "letra": "B",
+          "texto": "legalidade."
+        },
+        {
+          "letra": "C",
+          "texto": "eficiência."
+        },
+        {
+          "letra": "D",
+          "texto": "impessoalidade."
+        },
+        {
+          "letra": "E",
+          "texto": "autotutela."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "Legalidade administrativa (CF, art. 37, caput).",
+      "justificativas": {
+        "A": "INCORRETA. Publicidade exige a divulgação dos atos.",
+        "B": "CORRETA. Definição correta.",
+        "C": "INCORRETA. Eficiência busca resultados com bom uso dos recursos.",
+        "D": "INCORRETA. Impessoalidade veda favorecimentos e promoção pessoal.",
+        "E": "INCORRETA. Autotutela é o poder de rever os próprios atos."
+      },
+      "origem": {
+        "concurso": "totem-exemplo",
+        "cargo": "carreiras-policiais",
+        "banca": "totem",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "totem-exemplo-policial-q15",
+      "numero": 15,
+      "prova": "P2",
+      "disciplina": {
+        "id": "direito-administrativo",
+        "nome": "Direito Administrativo"
+      },
+      "assunto": {
+        "id": "DA-2",
+        "itemEdital": "2",
+        "nome": "Atos administrativos"
+      },
+      "topico": "Atributo da autoexecutoriedade",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Durante fiscalização, a autoridade administrativa competente interditou, sem prévia ordem judicial, um estabelecimento que funcionava em condições de risco iminente à saúde pública. Esse ato evidencia o atributo da",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "tipicidade."
+        },
+        {
+          "letra": "B",
+          "texto": "presunção de veracidade."
+        },
+        {
+          "letra": "C",
+          "texto": "autoexecutoriedade."
+        },
+        {
+          "letra": "D",
+          "texto": "discricionariedade."
+        },
+        {
+          "letra": "E",
+          "texto": "motivação."
+        }
+      ],
+      "gabarito": "C",
+      "comentario": "A administração executa suas decisões diretamente, sem recorrer ao Judiciário.",
+      "justificativas": {
+        "A": "INCORRETA. Tipicidade é a correspondência do ato a figuras definidas em lei.",
+        "B": "INCORRETA. Presunção de veracidade refere-se aos fatos alegados pela administração.",
+        "C": "CORRETA. Atributo correto.",
+        "D": "INCORRETA. Discricionariedade é margem de escolha, não atributo do ato.",
+        "E": "INCORRETA. Motivação é a exposição dos motivos, não um atributo do ato."
+      },
+      "origem": {
+        "concurso": "totem-exemplo",
+        "cargo": "carreiras-policiais",
+        "banca": "totem",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "totem-exemplo-policial-q16",
+      "numero": 16,
+      "prova": "P2",
+      "disciplina": {
+        "id": "direito-administrativo",
+        "nome": "Direito Administrativo"
+      },
+      "assunto": {
+        "id": "DA-3",
+        "itemEdital": "3",
+        "nome": "Poderes administrativos"
+      },
+      "topico": "Poder disciplinar",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [],
+      "textoBase": null,
+      "enunciado": "Após processo administrativo com ampla defesa, um servidor foi punido com suspensão por descumprir deveres funcionais. Ao aplicar essa penalidade, a administração exerceu o poder",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "disciplinar."
+        },
+        {
+          "letra": "B",
+          "texto": "de polícia."
+        },
+        {
+          "letra": "C",
+          "texto": "regulamentar."
+        },
+        {
+          "letra": "D",
+          "texto": "hierárquico."
+        },
+        {
+          "letra": "E",
+          "texto": "normativo."
+        }
+      ],
+      "gabarito": "A",
+      "comentario": "O poder disciplinar permite apurar infrações e punir servidores e demais sujeitos à disciplina administrativa.",
+      "justificativas": {
+        "A": "CORRETA. Poder correto.",
+        "B": "INCORRETA. O poder de polícia limita direitos de particulares em favor da coletividade.",
+        "C": "INCORRETA. O poder regulamentar serve para editar normas que permitem executar as leis.",
+        "D": "INCORRETA. O hierárquico serve para ordenar, coordenar e rever atos; a punição vem do disciplinar.",
+        "E": "INCORRETA. O normativo equivale ao regulamentar."
+      },
+      "origem": {
+        "concurso": "totem-exemplo",
+        "cargo": "carreiras-policiais",
+        "banca": "totem",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "totem-exemplo-policial-q17",
+      "numero": 17,
+      "prova": "P2",
+      "disciplina": {
+        "id": "direito-penal",
+        "nome": "Direito Penal"
+      },
+      "assunto": {
+        "id": "DPE-2",
+        "itemEdital": "2",
+        "nome": "Crimes contra o patrimônio"
+      },
+      "topico": "Roubo majorado pelo emprego de arma branca",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [
+        "CP, art. 157, § 2º, VII"
+      ],
+      "textoBase": null,
+      "enunciado": "Um homem abordou uma pessoa em via pública e, mediante grave ameaça exercida com uma faca, subtraiu-lhe a carteira. Nessa situação, o agente praticou",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "furto qualificado."
+        },
+        {
+          "letra": "B",
+          "texto": "roubo com aumento de pena pelo emprego de arma branca."
+        },
+        {
+          "letra": "C",
+          "texto": "estelionato."
+        },
+        {
+          "letra": "D",
+          "texto": "extorsão."
+        },
+        {
+          "letra": "E",
+          "texto": "apropriação indébita."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "Art. 157, § 2º, VII, do CP (incluído pela Lei 13.964/2019).",
+      "justificativas": {
+        "A": "INCORRETA. No furto não há violência ou grave ameaça.",
+        "B": "CORRETA. Tipificação correta.",
+        "C": "INCORRETA. No estelionato, a vantagem é obtida por fraude.",
+        "D": "INCORRETA. Na extorsão, a vítima é constrangida a fazer algo; aqui houve subtração direta.",
+        "E": "INCORRETA. Na apropriação indébita, o agente já tem a posse do bem."
+      },
+      "origem": {
+        "concurso": "totem-exemplo",
+        "cargo": "carreiras-policiais",
+        "banca": "totem",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "totem-exemplo-policial-q18",
+      "numero": 18,
+      "prova": "P2",
+      "disciplina": {
+        "id": "direito-penal",
+        "nome": "Direito Penal"
+      },
+      "assunto": {
+        "id": "DPE-1",
+        "itemEdital": "1",
+        "nome": "Excludentes de ilicitude"
+      },
+      "topico": "Legítima defesa",
+      "dificuldade": "facil",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CP, arts. 23 a 25"
+      ],
+      "textoBase": null,
+      "enunciado": "Segundo o Código Penal, entende-se em legítima defesa quem,",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "para salvar de perigo atual direito próprio, sacrifica bem alheio."
+        },
+        {
+          "letra": "B",
+          "texto": "usando de quaisquer meios, repele agressão futura a direito seu."
+        },
+        {
+          "letra": "C",
+          "texto": "age em estrito cumprimento de dever legal."
+        },
+        {
+          "letra": "D",
+          "texto": "usando moderadamente dos meios necessários, repele injusta agressão, atual ou iminente, a direito seu ou de outrem."
+        },
+        {
+          "letra": "E",
+          "texto": "repele agressão injusta apenas a direito próprio, nunca de terceiros."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "Art. 25 do CP.",
+      "justificativas": {
+        "A": "INCORRETA. Essa é a ideia de estado de necessidade (art. 24).",
+        "B": "INCORRETA. A agressão deve ser atual ou iminente, e os meios, moderados.",
+        "C": "INCORRETA. É outra excludente de ilicitude (art. 23, III).",
+        "D": "CORRETA. Reproduz o art. 25.",
+        "E": "INCORRETA. A legítima defesa pode proteger direito de outrem."
+      },
+      "origem": {
+        "concurso": "totem-exemplo",
+        "cargo": "carreiras-policiais",
+        "banca": "totem",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "totem-exemplo-policial-q19",
+      "numero": 19,
+      "prova": "P2",
+      "disciplina": {
+        "id": "direito-processual-penal",
+        "nome": "Direito Processual Penal"
+      },
+      "assunto": {
+        "id": "DPP-1",
+        "itemEdital": "1",
+        "nome": "Prisão em flagrante"
+      },
+      "topico": "Espécies de flagrante",
+      "dificuldade": "media",
+      "habilidade": "aplicacao",
+      "formato": "assertiva_unica",
+      "contexto": "situacao_hipotetica",
+      "referencias": [
+        "CPP, art. 302",
+        "STF, Súmula 145"
+      ],
+      "textoBase": null,
+      "enunciado": "Logo depois de um roubo, policiais encontraram um suspeito portando a bolsa da vítima e a arma usada no crime, o que fez presumir ser ele o autor. Nessa situação, conforme o CPP, trata-se de flagrante",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "próprio, pois o agente foi surpreendido cometendo a infração."
+        },
+        {
+          "letra": "B",
+          "texto": "presumido, pois o agente foi encontrado logo depois com objetos que fazem presumir ser ele o autor."
+        },
+        {
+          "letra": "C",
+          "texto": "impróprio, pois houve perseguição logo após o crime."
+        },
+        {
+          "letra": "D",
+          "texto": "esperado, pois a polícia aguardava a prática do crime."
+        },
+        {
+          "letra": "E",
+          "texto": "preparado, que é sempre válido."
+        }
+      ],
+      "gabarito": "B",
+      "comentario": "Art. 302, IV, do CPP (flagrante presumido ou ficto).",
+      "justificativas": {
+        "A": "INCORRETA. O agente não foi surpreendido cometendo o crime (art. 302, I).",
+        "B": "CORRETA. Classificação correta.",
+        "C": "INCORRETA. Não houve perseguição (art. 302, III).",
+        "D": "INCORRETA. Não houve monitoramento prévio da ação.",
+        "E": "INCORRETA. Flagrante preparado pode configurar crime impossível (Súmula 145 do STF)."
+      },
+      "origem": {
+        "concurso": "totem-exemplo",
+        "cargo": "carreiras-policiais",
+        "banca": "totem",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    },
+    {
+      "id": "totem-exemplo-policial-q20",
+      "numero": 20,
+      "prova": "P2",
+      "disciplina": {
+        "id": "direito-processual-penal",
+        "nome": "Direito Processual Penal"
+      },
+      "assunto": {
+        "id": "DPP-2",
+        "itemEdital": "2",
+        "nome": "Inquérito policial"
+      },
+      "topico": "Características do inquérito policial",
+      "dificuldade": "media",
+      "habilidade": "conhecimento",
+      "formato": "assertiva_unica",
+      "contexto": "sem_contexto",
+      "referencias": [
+        "CPP, arts. 12, 17 e 39, § 5º",
+        "STF, Súmula Vinculante 14"
+      ],
+      "textoBase": null,
+      "enunciado": "Acerca do inquérito policial, assinale a opção correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A autoridade policial pode mandar arquivar os autos do inquérito."
+        },
+        {
+          "letra": "B",
+          "texto": "Eventual vício no inquérito anula automaticamente a ação penal."
+        },
+        {
+          "letra": "C",
+          "texto": "O inquérito policial é obrigatoriamente submetido ao contraditório e à ampla defesa."
+        },
+        {
+          "letra": "D",
+          "texto": "O inquérito é dispensável quando o titular da ação penal já dispõe de elementos suficientes para oferecer a denúncia."
+        },
+        {
+          "letra": "E",
+          "texto": "O defensor não tem acesso aos elementos de prova já documentados no inquérito."
+        }
+      ],
+      "gabarito": "D",
+      "comentario": "O inquérito é peça informativa e dispensável (CPP, arts. 12 e 39, § 5º).",
+      "justificativas": {
+        "A": "INCORRETA. A autoridade policial não pode arquivar o inquérito (art. 17 do CPP).",
+        "B": "INCORRETA. Vícios no inquérito, em regra, não contaminam a ação penal.",
+        "C": "INCORRETA. O inquérito tem natureza inquisitiva.",
+        "D": "CORRETA. Característica correta: dispensabilidade.",
+        "E": "INCORRETA. A Súmula Vinculante 14 garante esse acesso ao defensor."
+      },
+      "origem": {
+        "concurso": "totem-exemplo",
+        "cargo": "carreiras-policiais",
+        "banca": "totem",
+        "autoria": "inedita",
+        "versao": 1
+      }
+    }
+  ]
+}
