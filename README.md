@@ -39,7 +39,7 @@ O login usa o Supabase. Sem as chaves no `.env.local`, o site abre em modo prév
 | `/entrar` | Entrar / criar conta / esqueci a senha (`?cadastro=1` abre direto no cadastro) |
 | `/redefinir-senha` | Criar senha nova (chega aqui pelo link do e-mail) |
 | `/admin` | Administração: contas criadas (só para admin) |
-| `/painel` | Área do aluno: nota, ranking, evolução, desempenho por matéria, meus simulados |
+| `/painel` | Área do aluno: nota, evolução, desempenho por matéria, meus simulados e link para /simulados |
 | `/comprar` | Compra de um simulado com Pix (`?simulado=pcpe-2026-agente-2`) |
 | `/simulados` | Três níveis: uma barra por carreira (com imagem própria, sem brasões); `?carreira=<id>` mostra os blocos dos órgãos (um por estado); `?orgao=<id>` mostra os simulados do órgão por edital e vaga. `?cargo=<id>` abre uma vaga só. O último órgão aberto fica no navegador (atalho no topo) |
 | `/simulados/[id]` | Antes de abrir a tentativa, tela de avisos (papel e caneta, sem interrupções, aba visível) com o botão "iniciar" (`?iniciar=1`). Sair, fechar ou recarregar a prova descarta a tentativa (fechar/recarregar avisa via `sendBeacon` para `/simulados/[id]/descartar`; tentativa aberta que sobrar é descartada ao voltar aos avisos). Tela de prova: cronômetro, cartão-resposta, marcar para revisar, grifar texto, riscar alternativas, caneta em toda a tela, inclusive nas laterais (anotações só no navegador), botão Abandonar (descarta a tentativa), entrega |
@@ -90,7 +90,7 @@ O acesso vem do campo `simulado.status` (`gratis` = grátis; outro valor = pago,
 
 O órgão do concurso vem do campo opcional `simulado.orgaoId` (id em `orgaos`, ex.: `pcpe`); sem ele, a reimportação mantém o órgão já ligado.
 
-A etiqueta **pré-edital / pós-edital** vem do campo `simulado.fase`: `pre-edital` (feito antes do edital sair, com base no anterior) ou `pos-edital` (feito sobre o edital publicado). Vai para `simulados.fase`; sem o campo, um simulado novo entra como pós-edital e a reimportação mantém o valor que já estava. A etiqueta aparece na lista de simulados, no painel, na página inicial e na tela de avisos.
+A etiqueta **pré-edital / pós-edital** vem do campo `simulado.fase`: `pre-edital` (feito antes do edital sair, com base no anterior) ou `pos-edital` (feito sobre o edital publicado). Vai para `simulados.fase`; sem o campo, um simulado novo entra como pós-edital e a reimportação mantém o valor que já estava. A etiqueta aparece na lista de simulados, na página inicial e na tela de avisos.
 
 Para levar um simulado novo (ou uma correção) para o banco:
 
