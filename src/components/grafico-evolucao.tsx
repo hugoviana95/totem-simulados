@@ -32,7 +32,7 @@ export function GraficoEvolucao({ pontos }: { pontos: Ponto[] }) {
             <polyline
               points={pontos.map((p, i) => `${x(i)},${y(p.nota)}`).join(" ")}
               fill="none"
-              stroke="var(--accent)"
+              stroke="var(--grafico)"
               strokeWidth="3"
               strokeLinejoin="round"
               vectorEffect="non-scaling-stroke"
@@ -46,7 +46,7 @@ export function GraficoEvolucao({ pontos }: { pontos: Ponto[] }) {
                 className="absolute -translate-x-1/2 -translate-y-1/2"
                 style={{ left: `${x(i)}%`, top: `${y(p.nota)}%` }}
               >
-                <span className={`block rounded-full bg-accent ${ultimo ? "h-3 w-3" : "h-2.5 w-2.5"}`} />
+                <span className={`block rounded-full bg-grafico ${ultimo ? "h-3 w-3" : "h-2.5 w-2.5"}`} />
                 {ultimo && (
                   <span className="absolute bottom-full left-1/2 mb-1.5 -translate-x-1/2 text-xs font-semibold text-fg tabular-nums">
                     {p.nota}%

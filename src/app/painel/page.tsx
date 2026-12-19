@@ -198,7 +198,7 @@ async function Conteudo() {
                   <span className="font-mono">{m.pct}%</span>
                 </div>
                 <div className="h-1.5 rounded-md bg-line">
-                  <div className="h-1.5 rounded-md bg-accent" style={{ width: `${m.pct}%` }} />
+                  <div className="h-1.5 rounded-md bg-grafico" style={{ width: `${m.pct}%` }} />
                 </div>
               </div>
             ))}
@@ -215,7 +215,7 @@ async function Conteudo() {
                   <span className="font-mono">{tempoCurto(m.seg)}</span>
                 </div>
                 <div className="h-1.5 rounded-md bg-line">
-                  <div className="h-1.5 rounded-md bg-accent" style={{ width: `${(m.seg / maiorTempo) * 100}%` }} />
+                  <div className="h-1.5 rounded-md bg-grafico" style={{ width: `${(m.seg / maiorTempo) * 100}%` }} />
                 </div>
               </div>
             ))}
@@ -243,11 +243,11 @@ async function Conteudo() {
         )}
         <ul>
           {d.meus.map((e) => (
-            <li key={e.chave} className="flex flex-wrap items-center gap-4 border-t border-line px-6 py-4">
+            <li key={e.chave} className="flex flex-wrap items-center gap-3 border-t border-line px-6 py-3 transition-colors hover:bg-accent-soft">
               <span className="flex-[1_1_260px] text-[15px]">{e.nome}</span>
               <span className="font-mono text-[13px] text-muted">{e.meta}</span>
-              {e.extra && <BotaoLink href={e.extra.href} variante="fantasma">{e.extra.acao}</BotaoLink>}
-              <BotaoLink href={e.href} variante={e.primario ? "primario" : "secundario"}>{e.acao}</BotaoLink>
+              {e.extra && <BotaoLink href={e.extra.href} variante="fantasma" tamanho="sm">{e.extra.acao}</BotaoLink>}
+              <BotaoLink href={e.href} tamanho="sm" variante={e.primario ? "primario" : "secundario"}>{e.acao}</BotaoLink>
             </li>
           ))}
         </ul>

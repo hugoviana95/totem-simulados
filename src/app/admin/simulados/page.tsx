@@ -39,22 +39,22 @@ async function ListaSimulados() {
       <table className="w-full text-left text-sm">
         <thead className="border-b border-line text-muted">
           <tr>
-            <th className="px-5 py-3 font-medium">Simulado</th>
-            <th className="px-5 py-3 font-medium">Situação</th>
-            <th className="px-5 py-3 font-medium">Atualizado em</th>
-            <th className="px-5 py-3 font-medium">Ações</th>
+            <th className="px-4 py-2 font-medium">Simulado</th>
+            <th className="px-4 py-2 font-medium">Situação</th>
+            <th className="px-4 py-2 font-medium">Atualizado em</th>
+            <th className="px-4 py-2 font-medium">Ações</th>
           </tr>
         </thead>
         <tbody>
           {lista.map((s) => (
-            <tr key={s.id} className="border-b border-line last:border-0">
-              <td className="px-5 py-3">
+            <tr key={s.id} className="border-b border-line transition-colors last:border-0 hover:bg-accent-soft">
+              <td className="px-4 py-2">
                 <span className="block">
                   {s.concursos?.orgao_curto} · {s.cargos?.nome} · {s.titulo}
                 </span>
                 <span className="text-xs text-muted">{s.id}</span>
               </td>
-              <td className="px-5 py-3">
+              <td className="px-4 py-2">
                 <span className="flex flex-wrap gap-1.5">
                   <Etiqueta tom={s.publicado ? "ok" : "warn"}>{s.publicado ? "PUBLICADO" : "RASCUNHO"}</Etiqueta>
                   <Etiqueta>{s.gratis ? "GRÁTIS" : "PAGO"}</Etiqueta>
@@ -62,8 +62,8 @@ async function ListaSimulados() {
                   {s.exemplo && <Etiqueta tom="accent">EXEMPLO</Etiqueta>}
                 </span>
               </td>
-              <td className="px-5 py-3 text-muted tabular-nums">{s.atualizado_em ? data.format(new Date(s.atualizado_em)) : "—"}</td>
-              <td className="px-5 py-3">
+              <td className="px-4 py-2 text-muted tabular-nums">{s.atualizado_em ? data.format(new Date(s.atualizado_em)) : "—"}</td>
+              <td className="px-4 py-2">
                 <span className="flex items-center gap-3 whitespace-nowrap">
                   <form action={alternarPublicacao}>
                     <input type="hidden" name="id" value={s.id} />

@@ -52,24 +52,24 @@ async function Conteudo({ searchParams }: { searchParams: Promise<{ id?: string 
           <table className="w-full text-left text-sm">
             <thead className="border-b border-line text-muted">
               <tr>
-                <th className="px-5 py-3 font-medium">Aluno</th>
-                <th className="px-5 py-3 font-medium">Como</th>
-                <th className="px-5 py-3 font-medium">Desde</th>
-                <th className="px-5 py-3" />
+                <th className="px-4 py-2 font-medium">Aluno</th>
+                <th className="px-4 py-2 font-medium">Como</th>
+                <th className="px-4 py-2 font-medium">Desde</th>
+                <th className="px-4 py-2" />
               </tr>
             </thead>
             <tbody>
               {acessos.map((a) => (
-                <tr key={a.usuario_id} className="border-b border-line last:border-0">
-                  <td className="px-5 py-3">
+                <tr key={a.usuario_id} className="border-b border-line transition-colors last:border-0 hover:bg-accent-soft">
+                  <td className="px-4 py-2">
                     <span className="block">{a.perfis?.nome ?? "—"}</span>
                     <span className="text-xs text-muted">{a.perfis?.email}</span>
                   </td>
-                  <td className="px-5 py-3">
+                  <td className="px-4 py-2">
                     <Etiqueta tom={a.origem === "cortesia" ? "accent" : undefined}>{ORIGEM[a.origem] ?? a.origem}</Etiqueta>
                   </td>
-                  <td className="px-5 py-3 text-muted tabular-nums">{data.format(new Date(a.criado_em))}</td>
-                  <td className="px-5 py-3 text-right">
+                  <td className="px-4 py-2 text-muted tabular-nums">{data.format(new Date(a.criado_em))}</td>
+                  <td className="px-4 py-2 text-right">
                     <form action={revogarAcesso}>
                       <input type="hidden" name="usuario" value={a.usuario_id} />
                       <input type="hidden" name="simulado" value={s.id} />

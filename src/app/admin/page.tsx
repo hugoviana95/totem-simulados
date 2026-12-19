@@ -46,19 +46,19 @@ async function Conteudo() {
         <table className="w-full text-left text-sm">
           <thead className="border-b border-line text-muted">
             <tr>
-              <th className="px-5 py-3 font-medium">Nome</th>
-              <th className="px-5 py-3 font-medium">E-mail</th>
-              <th className="px-5 py-3 font-medium">Papel</th>
-              <th className="px-5 py-3 font-medium">Criada em</th>
+              <th className="px-4 py-2 font-medium">Nome</th>
+              <th className="px-4 py-2 font-medium">E-mail</th>
+              <th className="px-4 py-2 font-medium">Papel</th>
+              <th className="px-4 py-2 font-medium">Criada em</th>
             </tr>
           </thead>
           <tbody>
             {lista.map((p) => (
-              <tr key={p.id} className="border-b border-line last:border-0">
-                <td className="px-5 py-3">{p.nome || "—"}</td>
-                <td className="px-5 py-3 text-muted">{p.email}</td>
-                <td className="px-5 py-3">{p.papel === "admin" ? "Admin" : "Aluno"}</td>
-                <td className="px-5 py-3 text-muted tabular-nums">{data.format(new Date(p.criado_em))}</td>
+              <tr key={p.id} className="border-b border-line transition-colors last:border-0 hover:bg-accent-soft">
+                <td className="px-4 py-2">{p.nome || "—"}</td>
+                <td className="px-4 py-2 text-muted">{p.email}</td>
+                <td className="px-4 py-2">{p.papel === "admin" ? "Admin" : "Aluno"}</td>
+                <td className="px-4 py-2 text-muted tabular-nums">{data.format(new Date(p.criado_em))}</td>
               </tr>
             ))}
           </tbody>
