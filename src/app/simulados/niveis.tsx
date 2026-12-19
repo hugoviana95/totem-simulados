@@ -111,6 +111,7 @@ const BANNERS: Record<string, string> = {
   pc: "/carreiras/pc.png",
   penal: "/carreiras/penal.png",
   pf: "/carreiras/pf.png",
+  prf: "/carreiras/prf.png",
 };
 
 const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
