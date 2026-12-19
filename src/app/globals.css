@@ -13,6 +13,7 @@
   --accent-text: #f5f4ef;
   --accent-soft: #f5f4ef14;
   --ink: #141413; /* texto sobre botões e etiquetas cheias */
+  --grafico: #094280; /* azul dos gráficos (pedido do Hugo) */
   --tag: #8b5cf6; /* roxo: só etiquetas e destaques pequenos */
   --tag-soft: #8b5cf626;
   --tag-text: #c4b5fd;
@@ -36,6 +37,7 @@
   --accent-text: #141413;
   --accent-soft: #1414130d;
   --ink: #faf9f5;
+  --grafico: #094280;
   --tag: #7c3aed;
   --tag-soft: #7c3aed1a;
   --tag-text: #6d28d9;
@@ -67,6 +69,7 @@
   --color-danger: var(--danger);
   --color-ink: var(--ink); /* texto sobre botões e etiquetas cheias */
   --color-tag: var(--tag);
+  --color-grafico: var(--grafico);
   --color-tag-soft: var(--tag-soft);
   --color-tag-text: var(--tag-text);
   --font-sans: var(--font-inter);
