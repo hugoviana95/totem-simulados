@@ -1,6 +1,6 @@
 "use server";
 
-import { updateTag } from "next/cache";
+import { refresh, updateTag } from "next/cache";
 import { exigirAdmin } from "@/lib/auth";
 import { conferirArquivo, lerJson, type ConferenciaArquivo } from "@/lib/simulado-arquivo";
 import { criarClienteAdmin } from "@/lib/supabase/admin";
@@ -107,4 +107,56 @@ export async function importarSimulado(conteudo: string, publicar: boolean): Pro
   // Página inicial e /simulados leem o catálogo em cache: atualiza já.
   updateTag("catalogo");
   return { ok: true, id: data as string, publicado: publicar || Boolean(conferencia.banco?.publicado) };
+}
+
+/** Publica ou tira do ar (rascunho). Rascunho some para todos os alunos (RLS); acessos e tentativas ficam guardados. */
+export async function alternarPublicacao(formData: FormData) {
+  await exigirAdmin();
+  const db = criarClienteAdmin();
+  const id = String(formData.get("id") ?? "");
+  if (!db || !id) return;
+  await db
+    .from("simulados")
+    .update({ publicado: formData.get("publicar") === "1", atualizado_em: new Date().toISOString() })
+    .eq("id", id);
+  updateTag("catalogo");
+  refresh();
+}
+
+export type ResultadoLiberacao = { ok: boolean; mensagem: string } | null;
+
+/** Dá acesso de cortesia (Pix manual, brinde) a um aluno pelo e-mail da conta. */
+export async function liberarAcesso(_anterior: ResultadoLiberacao, formData: FormData): Promise<ResultadoLiberacao> {
+  await exigirAdmin();
+  const db = criarClienteAdmin();
+  if (!db) return { ok: false, mensagem: SEM_CHAVE };
+  const simulado = String(formData.get("simulado") ?? "");
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  if (!email.includes("@")) return { ok: false, mensagem: "Digite o e-mail da conta do aluno." };
+
+  const { data: perfil } = await db.from("perfis").select("id, nome, email").ilike("email", email).maybeSingle();
+  if (!perfil) return { ok: false, mensagem: `Nenhuma conta com o e-mail ${email}. O aluno precisa se cadastrar antes.` };
+  const { data: existente } = await db
+    .from("acessos")
+    .select("origem")
+    .eq("usuario_id", perfil.id)
+    .eq("simulado_id", simulado)
+    .maybeSingle();
+  if (existente) return { ok: false, mensagem: `${perfil.email} já tem acesso a este simulado.` };
+
+  const { error } = await db.from("acessos").insert({ usuario_id: perfil.id, simulado_id: simulado, origem: "cortesia" });
+  if (error) return { ok: false, mensagem: `O banco recusou: ${error.message}` };
+  refresh();
+  return { ok: true, mensagem: `Acesso liberado para ${perfil.nome ?? perfil.email}.` };
+}
+
+/** Tira o acesso. As tentativas já feitas continuam guardadas. */
+export async function revogarAcesso(formData: FormData) {
+  await exigirAdmin();
+  const db = criarClienteAdmin();
+  const usuario = String(formData.get("usuario") ?? "");
+  const simulado = String(formData.get("simulado") ?? "");
+  if (!db || !usuario || !simulado) return;
+  await db.from("acessos").delete().eq("usuario_id", usuario).eq("simulado_id", simulado);
+  refresh();
 }
