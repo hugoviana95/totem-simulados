@@ -86,6 +86,7 @@ Simulados da PC PE 2026 (Cebraspe, 60 questões cada):
 | `pcpe-2026-agente-2` | Agente de Polícia | pago | importado e publicado |
 | `pcpe-2026-agente-3` | Agente de Polícia | pago | importado e publicado |
 | `pcpe-2026-escrivao-1` | Escrivão de Polícia (P2 com Arquivologia no lugar de Contabilidade) | pago (grátis até 19/12) | importado e publicado |
+| `totem-exemplo-policial` | Simulado de exemplo (carreiras policiais, 20 questões) | grátis (`exemplo: true`) | a importar |
 
 O acesso vem do campo `simulado.status` (`gratis` = grátis; outro valor = pago, preço em `simulados.preco_centavos`).
 
