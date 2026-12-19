@@ -18,6 +18,11 @@ async function Formulario({ searchParams }: Pick<PageProps<"/entrar">, "searchPa
           Esse link expirou ou já foi usado. Entre com sua senha ou peça um link novo.
         </p>
       )}
+      {erro === "google" && (
+        <p role="alert" className="rounded-lg bg-warn-soft px-3.5 py-2.5 text-sm text-warn">
+          Não foi possível entrar com o Google. Tente de novo ou use seu e-mail.
+        </p>
+      )}
       <FormularioEntrar
         modoInicial={cadastro ? "cadastro" : "entrar"}
         proximo={typeof proximo === "string" ? proximo : "/painel"}
