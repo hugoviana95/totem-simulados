@@ -147,7 +147,7 @@ export function BarrasCarreiras({ carreiras, resumo }: { carreiras: Carreira[]; 
                     id={c.id}
                     className="pointer-events-none absolute -right-6 -bottom-10 h-44 w-44 text-accent opacity-[0.07] transition-transform group-hover:-rotate-6"
                   />
-                  <span className="relative flex h-20 w-20 flex-none items-center justify-center rounded-xl bg-linear-to-br from-accent to-[#4c1d95] text-white shadow-md shadow-accent/30 sm:h-24 sm:w-24">
+                  <span className="relative flex h-20 w-20 flex-none items-center justify-center rounded-xl border border-line bg-bg text-fg sm:h-24 sm:w-24">
                     <ImagemCarreira id={c.id} className="h-10 w-10 sm:h-12 sm:w-12" />
                   </span>
                 </>
@@ -187,7 +187,7 @@ export function BlocosOrgaos({ carreira, resumo }: { carreira: Carreira; resumo:
   return (
     <div className="flex flex-col gap-5">
       <div className="flex items-center gap-4">
-        <span className="flex h-14 w-14 flex-none items-center justify-center rounded-xl bg-linear-to-br from-accent to-[#4c1d95] text-white shadow-md shadow-accent/30">
+        <span className="flex h-14 w-14 flex-none items-center justify-center rounded-xl border border-line bg-bg text-fg">
           <ImagemCarreira id={carreira.id} className="h-8 w-8" />
         </span>
         <div className="flex flex-col gap-0.5">
