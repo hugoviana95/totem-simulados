@@ -1,41 +1,70 @@
 type Ponto = { rotulo: string; nota: number };
 
-/** Linha simples da nota por simulado (0–100%). */
+/**
+ * Linha da nota por simulado (0–100%). Ocupa toda a altura do bloco: a linha é um SVG esticado
+ * (traço sem distorção) e os rótulos e pontos são HTML posicionados em %, para não deformar.
+ */
 export function GraficoEvolucao({ pontos }: { pontos: Ponto[] }) {
-  const L = 48, R = 460, T = 20, B = 160;
-  const x = (i: number) => (pontos.length === 1 ? (L + R) / 2 : L + 32 + (i * (R - L - 64)) / (pontos.length - 1));
-  const y = (v: number) => B - (v / 100) * (B - T);
-  const ultimo = pontos[pontos.length - 1];
+  // Posição horizontal de cada ponto, em % da área do gráfico (com folga nas pontas).
+  const x = (i: number) => (pontos.length === 1 ? 50 : 6 + (i * 88) / (pontos.length - 1));
+  const y = (v: number) => 100 - v; // % a partir do topo
   const resumo = pontos.map((p) => `${p.rotulo}: ${p.nota}%`).join(", ");
 
   return (
-    <svg role="img" aria-label={`Evolução da nota. ${resumo}`} viewBox="0 0 480 200" className="h-auto w-full">
-      {[100, 50, 0].map((v) => (
-        <g key={v}>
-          <line x1={L} y1={y(v)} x2={R} y2={y(v)} stroke="var(--line)" />
-          <text x={L - 8} y={y(v) + 4} fontSize="11" fill="var(--muted)" textAnchor="end" className="font-mono">
-            {v}%
-          </text>
-        </g>
-      ))}
-      <polyline
-        points={pontos.map((p, i) => `${x(i)},${y(p.nota)}`).join(" ")}
-        fill="none"
-        stroke="var(--accent)"
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
-      {pontos.map((p, i) => (
-        <g key={p.rotulo}>
-          <circle cx={x(i)} cy={y(p.nota)} r={i === pontos.length - 1 ? 6 : 5} fill="var(--accent)" />
-          <text x={x(i)} y="188" fontSize="11" fill="var(--muted)" textAnchor="middle" className="font-mono">
-            {p.rotulo}
-          </text>
-        </g>
-      ))}
-      <text x={x(pontos.length - 1)} y={y(ultimo.nota) - 14} fontSize="12" fontWeight="600" fill="var(--fg)" textAnchor="middle">
-        {ultimo.nota}%
-      </text>
-    </svg>
+    <div role="img" aria-label={`Evolução da nota. ${resumo}`} className="flex min-h-52 flex-1 gap-2">
+      {/* Eixo Y */}
+      <div aria-hidden="true" className="relative w-9 flex-none pt-2 pb-6 font-mono text-[11px] text-muted">
+        <div className="relative h-full">
+          {[100, 50, 0].map((v) => (
+            <span key={v} className="absolute right-0 -translate-y-1/2" style={{ top: `${y(v)}%` }}>
+              {v}%
+            </span>
+          ))}
+        </div>
+      </div>
+      <div aria-hidden="true" className="flex min-w-0 flex-1 flex-col">
+        {/* Área do gráfico: estica para ocupar a altura disponível */}
+        <div className="relative my-2 flex-1">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible">
+            {[100, 50, 0].map((v) => (
+              <line key={v} x1="0" y1={y(v)} x2="100" y2={y(v)} stroke="var(--line)" vectorEffect="non-scaling-stroke" />
+            ))}
+            <polyline
+              points={pontos.map((p, i) => `${x(i)},${y(p.nota)}`).join(" ")}
+              fill="none"
+              stroke="var(--accent)"
+              strokeWidth="3"
+              strokeLinejoin="round"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+          {pontos.map((p, i) => {
+            const ultimo = i === pontos.length - 1;
+            return (
+              <span
+                key={p.rotulo}
+                className="absolute -translate-x-1/2 -translate-y-1/2"
+                style={{ left: `${x(i)}%`, top: `${y(p.nota)}%` }}
+              >
+                <span className={`block rounded-full bg-accent ${ultimo ? "h-3 w-3" : "h-2.5 w-2.5"}`} />
+                {ultimo && (
+                  <span className="absolute bottom-full left-1/2 mb-1.5 -translate-x-1/2 text-xs font-semibold text-fg tabular-nums">
+                    {p.nota}%
+                  </span>
+                )}
+              </span>
+            );
+          })}
+        </div>
+        {/* Eixo X */}
+        <div className="relative h-4 font-mono text-[11px] text-muted">
+          {pontos.map((p, i) => (
+            <span key={p.rotulo} className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${x(i)}%` }}>
+              {p.rotulo}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }
