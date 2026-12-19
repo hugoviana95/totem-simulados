@@ -34,13 +34,22 @@ async function CheckoutDoSimulado({ searchParams }: Pick<PageProps<"/comprar">, 
     );
   }
   if (simulado.status === "gratis") redirect(`/simulados/${simulado.id}`);
+  let link: string | null = null;
   if (db) {
     const usuario = await exigirUsuario(`/comprar?simulado=${simulado.id}`);
     if (await temAcesso(db, usuario.id, simulado.id)) redirect(`/simulados/${simulado.id}`);
+    const { data } = await db.from("simulados").select("hotmart_checkout").eq("id", simulado.id).maybeSingle();
+    if (data?.hotmart_checkout) {
+      const url = new URL(data.hotmart_checkout);
+      url.searchParams.set("email", usuario.email);
+      url.searchParams.set("sck", simulado.id);
+      link = url.toString();
+    }
   }
 
   return (
     <Checkout
+      link={link}
       simulado={{
         id: simulado.id,
         nome: `${simulado.concursoCurto} · ${simulado.titulo}`,
