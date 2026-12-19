@@ -7,6 +7,7 @@ import { exigirUsuario } from "@/lib/auth";
 import { cliente, resultadoDoBanco, simuladoDoBanco } from "@/lib/banco";
 import { getQuestoes, getSimulado } from "@/lib/dados";
 import { Resultado } from "./resultado";
+import { SiteFooter } from "@/components/site-header";
 
 export const metadata: Metadata = { title: "Resultado" };
 
@@ -22,6 +23,7 @@ async function Conteudo({ params }: { params: PageProps<"/simulados/[id]/resulta
       <>
         <AppHeader caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: `${simulado.concursoCurto} · ${simulado.titulo}` }, { rotulo: "Resultado" }]} />
         <Resultado simulado={simulado} questoes={getQuestoes(simulado)} />
+        <SiteFooter />
       </>
     );
   }
@@ -34,6 +36,7 @@ async function Conteudo({ params }: { params: PageProps<"/simulados/[id]/resulta
     <>
       <AppHeader caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: `${simulado.concursoCurto} · ${simulado.titulo}` }, { rotulo: "Resultado" }]} />
       <Resultado simulado={simulado} questoes={resultado?.questoes ?? []} inicial={resultado?.tentativa ?? null} />
+      <SiteFooter />
     </>
   );
 }

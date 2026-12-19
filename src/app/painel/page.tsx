@@ -7,6 +7,7 @@ import { BotaoLink, Cartao, Container } from "@/components/ui";
 import { exigirUsuario } from "@/lib/auth";
 import { cliente, simuladosDoBanco } from "@/lib/banco";
 import { ALUNO_EXEMPLO, formatarPreco, getSimulado } from "@/lib/dados";
+import { SiteFooter } from "@/components/site-header";
 
 export const metadata: Metadata = { title: "Área do aluno" };
 
@@ -260,6 +261,7 @@ export default function PainelPage() {
           </Suspense>
         </Container>
       </main>
+      <SiteFooter />
     </>
   );
 }
