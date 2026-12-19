@@ -36,10 +36,13 @@ export async function conferirSimulado(conteudo: string): Promise<Conferencia> {
     orgaoId ? db.from("orgaos").select("nome").eq("id", orgaoId).maybeSingle() : Promise.resolve({ data: null }),
   ]);
   const erros = [...conferencia.erros];
+  const avisos = [...conferencia.avisos];
+  await conferirMaterias(db, json, erros, avisos);
   if (orgaoId && !orgao) erros.push(`simulado.orgaoId "${orgaoId}" não existe na tabela de órgãos (use a sigla em minúsculas, ex.: pcpe, pmesp).`);
   return {
     ...conferencia,
     erros,
+    avisos,
     banco: {
       existe: Boolean(simulado),
       publicado: Boolean(simulado?.publicado),
@@ -48,6 +51,45 @@ export async function conferirSimulado(conteudo: string): Promise<Conferencia> {
       orgaoNome: (orgao?.nome as string | undefined) ?? null,
     },
   };
+}
+
+type Disciplina = { id?: unknown; nome?: unknown };
+
+/**
+ * Matérias só da lista oficial (tabela disciplinas). Id ou nome/apelido conhecido vira o id oficial
+ * (avisa a troca); o que não bate com nada é erro, para não nascer "Português" ao lado de "Língua Portuguesa".
+ */
+async function conferirMaterias(
+  db: NonNullable<ReturnType<typeof criarClienteAdmin>>,
+  json: unknown,
+  erros: string[],
+  avisos: string[],
+) {
+  const questoes = (json as { questoes?: { disciplina?: Disciplina }[] })?.questoes;
+  if (!Array.isArray(questoes)) return;
+  const pares = new Map<string, { id: string | null; nome: string | null }>();
+  for (const q of questoes) {
+    const id = typeof q?.disciplina?.id === "string" ? q.disciplina.id : null;
+    const nome = typeof q?.disciplina?.nome === "string" ? q.disciplina.nome : null;
+    pares.set(`${id}\u0000${nome}`, { id, nome });
+  }
+  const { data: oficiais } = await db.from("disciplinas").select("id, nome").order("nome");
+  const nomeOficial = new Map((oficiais ?? []).map((d) => [d.id as string, d.nome as string]));
+  const fora: string[] = [];
+  for (const { id, nome } of pares.values()) {
+    const { data: oficial } = await db.rpc("resolver_disciplina", { p_id: id, p_nome: nome });
+    if (!oficial) {
+      fora.push(nome ?? id ?? "(sem matéria)");
+    } else if (oficial !== id || nomeOficial.get(oficial) !== nome) {
+      avisos.push(`Matéria "${nome ?? id}" (id ${id ?? "vazio"}) será gravada como ${nomeOficial.get(oficial)} (${oficial}).`);
+    }
+  }
+  if (fora.length > 0) {
+    erros.push(
+      `Matéria fora da lista oficial: ${fora.join(", ")}. Use um destes ids: ${[...nomeOficial.keys()].join(", ")}. ` +
+        "Se a matéria for nova mesmo, peça para cadastrá-la.",
+    );
+  }
 }
 
 export type ResultadoImportacao = { ok: true; id: string; publicado: boolean } | { ok: false; erro: string };
