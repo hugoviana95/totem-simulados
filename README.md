@@ -40,9 +40,10 @@ O login usa o Supabase. Sem as chaves no `.env.local`, o site abre em modo prév
 | `/redefinir-senha` | Criar senha nova (chega aqui pelo link do e-mail) |
 | `/admin` | Administração: contas criadas (só para admin) |
 | `/admin/simulados` | Gerenciar simulados: envia o JSON, mostra a prévia (questões por matéria, gabarito, avisos) e publica ou salva como rascunho; na lista, Publicar/Despublicar com um clique (só para admin) |
-| `/admin/simulados/acessos?id=` | Libera um simulado para um aluno pelo e-mail (acesso `cortesia`, ex.: Pix manual), lista quem tem acesso e permite revogar (só para admin) |
+| `/admin/simulados/acessos?id=` | Liga o simulado ao produto da Hotmart (id do produto e link do checkout), libera um simulado para um aluno pelo e-mail (acesso `cortesia`), lista quem tem acesso e permite revogar (só para admin) |
 | `/painel` | Área do aluno: nota, evolução, desempenho por matéria, meus simulados e link para /simulados |
-| `/comprar` | Compra de um simulado com Pix (`?simulado=pcpe-2026-agente-2`) |
+| `/comprar` | Resumo da compra e botão para o checkout da Hotmart (`?simulado=pcpe-2026-agente-2`) |
+| `/api/hotmart` | Webhook da Hotmart (confere `HOTMART_HOTTOK`; libera ou revoga o acesso) |
 | `/simulados` | Três níveis: uma barra por carreira (com imagem própria, sem brasões); `?carreira=<id>` mostra os blocos dos órgãos (um por estado); `?orgao=<id>` mostra os simulados do órgão por edital e vaga. `?cargo=<id>` abre uma vaga só. O último órgão aberto fica no navegador (atalho no topo) |
 | `/simulados/[id]` | Antes de abrir a tentativa, tela de avisos (papel e caneta, sem interrupções, aba visível) com o botão "iniciar" (`?iniciar=1`). Sair, fechar ou recarregar a prova descarta a tentativa (fechar/recarregar avisa via `sendBeacon` para `/simulados/[id]/descartar`; tentativa aberta que sobrar é descartada ao voltar aos avisos). Tela de prova: cronômetro, cartão-resposta, marcar para revisar, grifar texto, riscar alternativas, caneta em toda a tela, inclusive nas laterais (anotações só no navegador), botão Abandonar (descarta a tentativa), entrega |
 | `/simulados/[id]/resultado` | Nota, acertos por matéria e gabarito comentado |
@@ -113,7 +114,7 @@ Migração principal: `supabase/migrations/20261217000003_conteudo_vendas_desemp
 | Grupo | Tabelas |
 | --- | --- |
 | Conteúdo | `carreiras` (PM, Bombeiros, PC, Polícia Penal, PF, PRF) e `orgaos` (todos os órgãos de cada carreira, ex.: `pcpe`, `pmesp`; `concursos.orgao_id` liga o edital ao órgão), `bancas`, `concursos` (o edital), `cargos` (cada cargo do edital; simulados e notas de corte apontam para o cargo), `notas_corte`, `disciplinas` (lista oficial de matérias, com `apelidos`; nomes únicos), `assuntos` (itens do edital), `simulados`, `textos_base`, `questoes`, `alternativas` |
-| Vendas e acesso | `pedidos` (um simulado por pedido, Pix/Mercado Pago), `acessos` (quem tem qual simulado; origem `gratis`, `compra` ou `cortesia`). Preço em `simulados.preco_centavos` |
+| Vendas e acesso | `compras_hotmart` (cada transação da Hotmart; compra sem conta fica pendente e é liberada quando o perfil com o mesmo e-mail é criado), `pedidos` (antigo, sem uso), `acessos` (quem tem qual simulado; origem `gratis`, `compra` ou `cortesia`). Preço em `simulados.preco_centavos` |
 | Desempenho | `tentativas` (início, entrega, `duracao_seg`, nota), `respostas` (letra, revisar, `tempo_seg` por questão, se acertou) |
 
 Visão: `desempenho_disciplinas` (acertos e tempo médio por matéria), respeitando a RLS de quem consulta.
@@ -139,4 +140,4 @@ Segurança:
   Sem Supabase configurado, a página inicial fica sem concursos (não há mais dados de exemplo nela).
 - A tela de compra (`/comprar?simulado=<id>`) mostra o simulado e o preço do banco; simulado grátis ou já comprado vai direto para a prova.
 - A posição no ranking ainda é de exemplo (o ranking só abre com 30 participantes; a contagem já vem do banco).
-- O Pix mostra um QR de exemplo e um botão "Simular pagamento confirmado"; no produto real, a confirmação vem pelo webhook do Mercado Pago, que cria o acesso (`acessos.origem = compra`).
+- O pagamento é na Hotmart (`simulados.hotmart_checkout`, com o e-mail da conta no link). O webhook `/api/hotmart` chama `hotmart_processar`: compra aprovada cria o acesso (`acessos.origem = compra`); reembolso, chargeback ou cancelamento o revoga.

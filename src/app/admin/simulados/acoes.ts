@@ -160,3 +160,19 @@ export async function revogarAcesso(formData: FormData) {
   await db.from("acessos").delete().eq("usuario_id", usuario).eq("simulado_id", simulado);
   refresh();
 }
+
+/** Liga o simulado ao produto da Hotmart (id do produto e link do checkout). */
+export async function salvarHotmart(formData: FormData) {
+  await exigirAdmin();
+  const db = criarClienteAdmin();
+  const simulado = String(formData.get("simulado") ?? "");
+  const produto = String(formData.get("produto") ?? "").trim();
+  let checkout = String(formData.get("checkout") ?? "").trim();
+  if (!db || !simulado) return;
+  if (checkout && !/^https:\/\/[^\s]+$/.test(checkout)) checkout = "";
+  await db
+    .from("simulados")
+    .update({ hotmart_produto_id: produto || null, hotmart_checkout: checkout || null })
+    .eq("id", simulado);
+  refresh();
+}
