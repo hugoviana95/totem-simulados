@@ -28,7 +28,7 @@ async function Conteudo() {
           <span className="text-xs font-medium tracking-[0.08em] text-muted uppercase">Administração</span>
           <h1 className="text-[32px] font-bold tracking-tight">Olá, {admin.nome || admin.email}</h1>
         </div>
-        <BotaoLink href="/admin/simulados">Subir simulado</BotaoLink>
+        <BotaoLink href="/admin/simulados">Gerenciar simulados</BotaoLink>
       </div>
 
       <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
