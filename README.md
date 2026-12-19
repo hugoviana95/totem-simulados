@@ -82,16 +82,19 @@ Simulados da PC PE 2026 (Cebraspe, 60 questões cada):
 
 | Arquivo | Cargo | Acesso | No Supabase |
 | --- | --- | --- | --- |
-| `pcpe-2026-agente-1` | Agente de Polícia | grátis | importado e publicado |
-| `pcpe-2026-agente-2` | Agente de Polícia | pago | a importar |
-| `pcpe-2026-agente-3` | Agente de Polícia | pago | a importar |
-| `pcpe-2026-escrivao-1` | Escrivão de Polícia (P2 com Arquivologia no lugar de Contabilidade) | grátis | a importar |
+| `pcpe-2026-agente-1` | Agente de Polícia | pago (grátis até 19/12) | importado e publicado |
+| `pcpe-2026-agente-2` | Agente de Polícia | pago | importado e publicado |
+| `pcpe-2026-agente-3` | Agente de Polícia | pago | importado e publicado |
+| `pcpe-2026-escrivao-1` | Escrivão de Polícia (P2 com Arquivologia no lugar de Contabilidade) | pago (grátis até 19/12) | importado e publicado |
+| `totem-exemplo-policial` | Simulado de exemplo (carreiras policiais, 20 questões) | grátis (`exemplo: true`) | a importar |
 
 O acesso vem do campo `simulado.status` (`gratis` = grátis; outro valor = pago, preço em `simulados.preco_centavos`).
 
 O órgão do concurso vem do campo opcional `simulado.orgaoId` (id em `orgaos`, ex.: `pcpe`); sem ele, a reimportação mantém o órgão já ligado.
 
 A etiqueta **pré-edital / pós-edital** vem do campo `simulado.fase`: `pre-edital` (feito antes do edital sair, com base no anterior) ou `pos-edital` (feito sobre o edital publicado). Vai para `simulados.fase`; sem o campo, um simulado novo entra como pós-edital e a reimportação mantém o valor que já estava. A etiqueta aparece na lista de simulados, na página inicial e na tela de avisos.
+
+**Simulado de exemplo:** o grátis do site é um só, genérico, para quem quer testar a plataforma. O JSON dele leva `simulado.exemplo: true` e `status: "gratis"` (vai para `simulados.exemplo`). Ele fica fora do catálogo de concursos e aparece em destaque na página inicial, em /simulados e no painel de quem ainda não o começou. Os simulados de concurso são pagos.
 
 Para levar um simulado novo (ou uma correção) para o banco, o jeito mais simples é a página **/admin/simulados** (logado como admin): escolha o arquivo, confira a prévia e clique em Publicar. A página confere o arquivo (`src/lib/simulado-arquivo.ts`), avisa se o simulado já existe e chama `importar_simulado` no servidor com a chave secreta (`src/lib/supabase/admin.ts`). Pelo terminal:
 

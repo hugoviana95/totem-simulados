@@ -27,12 +27,18 @@ export type ItemBusca = {
  * de cada simulado para o aluno (feito, liberado, grátis ou pago).
  * Sem banco (prévia): dados de exemplo.
  */
-export async function buscaDeSimulados(): Promise<{ itens: ItemBusca[]; carreiras: Carreira[]; exemplo: boolean }> {
+export async function buscaDeSimulados(): Promise<{
+  itens: ItemBusca[];
+  carreiras: Carreira[];
+  exemplo: boolean;
+  /** Simulado de exemplo grátis (fora dos concursos) e se o aluno já o fez. */
+  simuladoExemplo: { simulado: Simulado; feito: boolean } | null;
+}> {
   const db = await cliente();
-  if (!db) return { itens: exemplo(), carreiras: CARREIRAS_EXEMPLO, exemplo: true };
+  if (!db) return { itens: exemplo(), carreiras: CARREIRAS_EXEMPLO, exemplo: true, simuladoExemplo: null };
   const usuario = await exigirUsuario("/simulados");
 
-  const [{ editais, simulados, carreiras }, { data: tentativas }, { data: acessos }] = await Promise.all([
+  const [{ editais, simulados, carreiras, exemplo: doExemplo }, { data: tentativas }, { data: acessos }] = await Promise.all([
     catalogo(),
     db.from("tentativas").select("simulado_id, entregue_em, nota").eq("usuario_id", usuario.id).order("iniciada_em"),
     db.from("acessos").select("simulado_id").eq("usuario_id", usuario.id),
@@ -45,6 +51,7 @@ export async function buscaDeSimulados(): Promise<{ itens: ItemBusca[]; carreira
 
   return {
     exemplo: false,
+    simuladoExemplo: doExemplo ? { simulado: doExemplo, feito: ultimaNota.has(doExemplo.id) } : null,
     carreiras,
     itens: editais.map((e) => ({
       id: e.id,

@@ -19,11 +19,13 @@ export type Catalogo = {
   /** Carreiras do menu, cada uma com todos os seus órgãos (tabelas carreiras e orgaos). */
   carreiras: Carreira[];
   simulados: Simulado[];
+  /** Simulado de exemplo grátis (simulados.exemplo), fora da lista de concursos; null se não há. */
+  exemplo: Simulado | null;
   /** Menor preço de um simulado no site (para "R$ X por simulado"); null se não há simulado. */
   precoAvulso: number | null;
 };
 
-const VAZIO: Catalogo = { editais: [], carreiras: [], simulados: [], precoAvulso: null };
+const VAZIO: Catalogo = { editais: [], carreiras: [], simulados: [], exemplo: null, precoAvulso: null };
 
 type LinhaCargo = {
   id: string;
@@ -87,14 +89,18 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
       p.participantes,
     ]),
   );
-  const linhas = simulados.data as unknown as (LinhaSimulado & { cargo_id: string })[];
+  const todas = simulados.data as unknown as (LinhaSimulado & { cargo_id: string })[];
+  // O simulado de exemplo não pertence a nenhum concurso da lista: sai daqui e vai para `exemplo`.
+  const linhaExemplo = todas.find((l) => l.exemplo) ?? null;
+  const linhas = todas.filter((l) => !l.exemplo);
+  const cargosDeExemplo = new Set(todas.filter((l) => l.exemplo).map((l) => l.cargo_id));
 
   const porCargo = new Map<string, string[]>();
   linhas.forEach((l) => porCargo.set(l.cargo_id, [...(porCargo.get(l.cargo_id) ?? []), l.id]));
 
   // Primeiro os cargos com simulado; depois os "em breve", pelo prazo de inscrição mais próximo.
   const editais = (cargos.data as unknown as LinhaCargo[])
-    .filter((g) => porCargo.has(g.id) || (g.visivel && g.concursos.visivel))
+    .filter((g) => !cargosDeExemplo.has(g.id) && (porCargo.has(g.id) || (g.visivel && g.concursos.visivel)))
     .sort(
       (a, b) =>
         Number(porCargo.has(b.id)) - Number(porCargo.has(a.id)) ||
@@ -137,6 +143,7 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
       const s = paraSimulado(l, qtd.get(l.id) ?? 0);
       return s.dataProva === "[DATA]" ? { ...s, dataProva: "a definir" } : s;
     }),
+    exemplo: linhaExemplo ? paraSimulado(linhaExemplo, qtd.get(linhaExemplo.id) ?? 0) : null,
     precoAvulso: precos.length ? Math.min(...precos) / 100 : null,
   };
 }
