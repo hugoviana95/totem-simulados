@@ -96,8 +96,8 @@ export function EscolhaEdital({
       </p>
     );
   const simulados = edital.simulados.map((id) => todos.find((s) => s.id === id)).filter((s) => s !== undefined);
-  const gratis = simulados.find((s) => s.status === "gratis");
-  const cortes = gratis?.cortes ?? simulados.find((s) => s.cortes)?.cortes ?? [];
+  // O grátis do site é só o simulado de exemplo (fora desta lista): aqui todos aparecem como pagos.
+  const cortes = simulados.find((s) => s.cortes)?.cortes ?? [];
 
   return (
     <div className="flex flex-col gap-6">
@@ -229,12 +229,11 @@ export function EscolhaEdital({
 
         {simulados.length > 0 ? (
           <div className="flex flex-col gap-3">
-            <BotaoLink href={`/entrar?cadastro=1&proximo=/simulados/${simulados[0].id}`} tamanho="lg">
-              {gratis ? `Fazer o simulado grátis de ${edital.orgaoCurto}` : `Ver simulados de ${edital.orgaoCurto}`}
+            <BotaoLink href={`/entrar?cadastro=1&proximo=${encodeURIComponent(`/simulados?cargo=${edital.id}`)}`} tamanho="lg">
+              {`Ver simulados de ${edital.orgaoCurto}`}
             </BotaoLink>
             <p className="font-mono text-xs text-muted">
-              {gratis ? "1º simulado grátis · " : ""}
-              {precoAvulso != null && `depois ${formatarPreco(precoAvulso)} cada · `}ranking a partir de{" "}
+              {precoAvulso != null && `${formatarPreco(precoAvulso)} cada · `}ranking a partir de{" "}
               {RANKING_MINIMO} participantes
             </p>
           </div>
