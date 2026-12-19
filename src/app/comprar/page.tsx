@@ -45,7 +45,7 @@ async function CheckoutDoSimulado({ searchParams }: Pick<PageProps<"/comprar">, 
       url.searchParams.set("email", usuario.email);
       url.searchParams.set("sck", simulado.id);
       url.searchParams.set("xcod", simulado.id);
-      link = url.toString();
+      redirect(url.toString()); // vai direto ao checkout da Hotmart
     }
   }
 
