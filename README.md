@@ -66,7 +66,7 @@ Cada simulado pronto é um JSON em `src/data/simulados/` no formato `totem-simul
 | --- | --- |
 | `id` | id estável da questão (ex.: `pcpe-2026-agente-1-q12`), para guardar respostas e comparar desempenho |
 | `prova` | P1, P2... (nota por prova e corte do edital) |
-| `disciplina` | `{id, nome}` (desempenho por matéria) |
+| `disciplina` | `{id, nome}` (desempenho por matéria). Só matérias da lista oficial (tabela `disciplinas`): use o id oficial; um nome ou apelido conhecido (ex.: "Português") é trocado por ele, e matéria desconhecida faz a importação ser recusada. Matéria nova entra por migração. |
 | `assunto` | `{id, itemEdital, nome}`: item do conteúdo programático do edital (ex.: `DPE-5`, Crimes contra o patrimônio) |
 | `topico` | recorte mais fino dentro do assunto |
 | `dificuldade` | `facil`, `media`, `dificil` (estimativa; recalibrar pelo % de acerto real) |
@@ -111,7 +111,7 @@ Migração principal: `supabase/migrations/20261217000003_conteudo_vendas_desemp
 
 | Grupo | Tabelas |
 | --- | --- |
-| Conteúdo | `carreiras` (PM, Bombeiros, PC, Polícia Penal, PF, PRF) e `orgaos` (todos os órgãos de cada carreira, ex.: `pcpe`, `pmesp`; `concursos.orgao_id` liga o edital ao órgão), `bancas`, `concursos` (o edital), `cargos` (cada cargo do edital; simulados e notas de corte apontam para o cargo), `notas_corte`, `disciplinas`, `assuntos` (itens do edital), `simulados`, `textos_base`, `questoes`, `alternativas` |
+| Conteúdo | `carreiras` (PM, Bombeiros, PC, Polícia Penal, PF, PRF) e `orgaos` (todos os órgãos de cada carreira, ex.: `pcpe`, `pmesp`; `concursos.orgao_id` liga o edital ao órgão), `bancas`, `concursos` (o edital), `cargos` (cada cargo do edital; simulados e notas de corte apontam para o cargo), `notas_corte`, `disciplinas` (lista oficial de matérias, com `apelidos`; nomes únicos), `assuntos` (itens do edital), `simulados`, `textos_base`, `questoes`, `alternativas` |
 | Vendas e acesso | `pedidos` (um simulado por pedido, Pix/Mercado Pago), `acessos` (quem tem qual simulado; origem `gratis`, `compra` ou `cortesia`). Preço em `simulados.preco_centavos` |
 | Desempenho | `tentativas` (início, entrega, `duracao_seg`, nota), `respostas` (letra, revisar, `tempo_seg` por questão, se acertou) |
 
