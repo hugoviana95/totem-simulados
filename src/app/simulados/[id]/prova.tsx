@@ -12,6 +12,10 @@ import { apagarTentativa, lerTentativa, salvarTentativa, type Tentativa } from "
 import { BarraFerramentas, CamadaCaneta, TextoGrifavel, trechosDaSelecao, type Ferramenta } from "./anotacoes";
 import { descartarTentativa, entregarTentativa, salvarRespostas, type RespostaParaSalvar } from "./acoes";
 
+const TAMANHOS = [0.85, 1, 1.15, 1.3, 1.5];
+const TAMANHO_PADRAO = 1;
+const CHAVE_TAMANHO = "totem:tamanho-texto";
+
 type QuestaoProva = Pick<Questao, "id" | "numero" | "materia" | "enunciado" | "alternativas" | "textoBase">;
 
 /** Com banco: a tentativa vem do servidor e as respostas são salvas no Supabase. */
@@ -66,6 +70,19 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
   const ultimoRegistro = useRef<number | null>(null);
   // Anotações (grifos, alternativas riscadas e caneta): só no navegador, por tentativa.
   const [ferramenta, setFerramenta] = useState<Ferramenta>(null);
+  // Tamanho do texto da questão (texto-base, enunciado e alternativas), lembrado neste navegador.
+  const [tamanho, setTamanho] = useState(TAMANHO_PADRAO);
+  useEffect(() => {
+    const salvo = Number(localStorage.getItem(CHAVE_TAMANHO));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- preferência só existe no navegador
+    if (Number.isInteger(salvo) && salvo >= 0 && salvo < TAMANHOS.length) setTamanho(salvo);
+  }, []);
+  const mudarTamanho = (passo: number) =>
+    setTamanho((t) => {
+      const novo = Math.min(TAMANHOS.length - 1, Math.max(0, t + passo));
+      localStorage.setItem(CHAVE_TAMANHO, String(novo));
+      return novo;
+    });
   const [anotacoes, setAnotacoes] = useState<Anotacoes>(anotacoesVazias);
   const chaveAnotacoes = useRef<string | null>(null);
   const areaQuestao = useRef<HTMLDivElement>(null);
@@ -427,14 +444,45 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
             </span>
             <span>{q.materia}</span>
           </div>
-          <BarraFerramentas
-            ferramenta={ferramenta}
-            aoEscolher={setFerramenta}
-            aoGrifarSelecao={grifarSelecao}
-            aoLimpar={limparAnotacoes}
-            temAnotacoes={temAnotacoes}
-          />
-          <div ref={areaQuestao} className={`flex flex-col gap-5 ${ferramenta === "grifar" ? "modo-grifar" : ""}`}>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <BarraFerramentas
+              ferramenta={ferramenta}
+              aoEscolher={setFerramenta}
+              aoGrifarSelecao={grifarSelecao}
+              aoLimpar={limparAnotacoes}
+              temAnotacoes={temAnotacoes}
+            />
+            <div role="group" aria-label="Tamanho do texto" className="flex items-center rounded-lg border border-line">
+              <button
+                type="button"
+                onClick={() => mudarTamanho(-1)}
+                disabled={tamanho === 0}
+                aria-label="Diminuir texto"
+                title="Diminuir texto"
+                className="px-3 py-2 text-[13px] font-semibold text-fg transition hover:text-accent-text disabled:opacity-40"
+              >
+                A−
+              </button>
+              <span className="w-12 border-x border-line text-center text-[12px] text-muted tabular-nums" aria-live="polite">
+                {Math.round(TAMANHOS[tamanho] * 100)}%
+              </span>
+              <button
+                type="button"
+                onClick={() => mudarTamanho(1)}
+                disabled={tamanho === TAMANHOS.length - 1}
+                aria-label="Aumentar texto"
+                title="Aumentar texto"
+                className="px-3 py-2 text-[17px] font-semibold text-fg transition hover:text-accent-text disabled:opacity-40"
+              >
+                A+
+              </button>
+            </div>
+          </div>
+          <div
+            ref={areaQuestao}
+            style={{ zoom: TAMANHOS[tamanho] }}
+            className={`flex flex-col gap-5 ${ferramenta === "grifar" ? "modo-grifar" : ""}`}
+          >
           {q.textoBase && (
             <details open className="rounded-xl border border-line bg-surface">
               <summary className="cursor-pointer px-5 py-3 text-[15px] font-semibold">{q.textoBase.titulo}</summary>
