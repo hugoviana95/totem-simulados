@@ -35,13 +35,16 @@ O login usa o Supabase. Sem as chaves no `.env.local`, o site abre em modo prév
 
 | Rota | O que é |
 | --- | --- |
-| `/` | Página inicial: chamada, como funciona, lista de simulados, preço por simulado |
+| `/` | Página inicial: chamada, menu de carreiras com a grade de órgãos, escolha do edital, como funciona, lista de simulados, preço por simulado |
 | `/entrar` | Entrar / criar conta / esqueci a senha (`?cadastro=1` abre direto no cadastro) |
 | `/redefinir-senha` | Criar senha nova (chega aqui pelo link do e-mail) |
 | `/admin` | Administração: contas criadas (só para admin) |
-| `/painel` | Área do aluno: nota, ranking, evolução, desempenho por matéria, meus simulados |
+| `/admin/simulados` | Gerenciar simulados: envia o JSON, mostra a prévia (questões por matéria, gabarito, avisos) e publica ou salva como rascunho; na lista, Publicar/Despublicar com um clique (só para admin) |
+| `/admin/simulados/acessos?id=` | Libera um simulado para um aluno pelo e-mail (acesso `cortesia`, ex.: Pix manual), lista quem tem acesso e permite revogar (só para admin) |
+| `/painel` | Área do aluno: nota, evolução, desempenho por matéria, meus simulados e link para /simulados |
 | `/comprar` | Compra de um simulado com Pix (`?simulado=pcpe-2026-agente-2`) |
-| `/simulados/[id]` | Tela de prova: cronômetro, cartão-resposta, marcar para revisar, grifar texto, riscar alternativas, caneta (anotações só no navegador), entrega |
+| `/simulados` | Três níveis: uma barra por carreira (com imagem própria, sem brasões); `?carreira=<id>` mostra os blocos dos órgãos (um por estado); `?orgao=<id>` mostra os simulados do órgão por edital e vaga. `?cargo=<id>` abre uma vaga só. O último órgão aberto fica no navegador (atalho no topo) |
+| `/simulados/[id]` | Antes de abrir a tentativa, tela de avisos (papel e caneta, sem interrupções, aba visível) com o botão "iniciar" (`?iniciar=1`). Sair, fechar ou recarregar a prova descarta a tentativa (fechar/recarregar avisa via `sendBeacon` para `/simulados/[id]/descartar`; tentativa aberta que sobrar é descartada ao voltar aos avisos). Tela de prova: cronômetro, cartão-resposta, marcar para revisar, grifar texto, riscar alternativas, caneta em toda a tela, inclusive nas laterais (anotações só no navegador), botão Abandonar (descarta a tentativa), entrega |
 | `/simulados/[id]/resultado` | Nota, acertos por matéria e gabarito comentado |
 
 ## Onde mexer
@@ -64,7 +67,7 @@ Cada simulado pronto é um JSON em `src/data/simulados/` no formato `totem-simul
 | --- | --- |
 | `id` | id estável da questão (ex.: `pcpe-2026-agente-1-q12`), para guardar respostas e comparar desempenho |
 | `prova` | P1, P2... (nota por prova e corte do edital) |
-| `disciplina` | `{id, nome}` (desempenho por matéria) |
+| `disciplina` | `{id, nome}` (desempenho por matéria). Só matérias da lista oficial (tabela `disciplinas`): use o id oficial; um nome ou apelido conhecido (ex.: "Português") é trocado por ele, e matéria desconhecida faz a importação ser recusada. Matéria nova entra por migração. |
 | `assunto` | `{id, itemEdital, nome}`: item do conteúdo programático do edital (ex.: `DPE-5`, Crimes contra o patrimônio) |
 | `topico` | recorte mais fino dentro do assunto |
 | `dificuldade` | `facil`, `media`, `dificil` (estimativa; recalibrar pelo % de acerto real) |
@@ -76,9 +79,25 @@ Cada simulado pronto é um JSON em `src/data/simulados/` no formato `totem-simul
 
 Além disso: `textoBase` (id), `enunciado`, `alternativas` A–E, `gabarito`, `comentario` e `justificativas` de cada alternativa.
 
-Hoje há o `pcpe-2026-agente-1` (PC PE 2026, Agente, Cebraspe, 60 questões), já importado e publicado no Supabase.
+Simulados da PC PE 2026 (Cebraspe, 60 questões cada):
 
-Para levar um simulado novo (ou uma correção) para o banco:
+| Arquivo | Cargo | Acesso | No Supabase |
+| --- | --- | --- | --- |
+| `pcpe-2026-agente-1` | Agente de Polícia | pago (grátis até 19/12) | importado e publicado |
+| `pcpe-2026-agente-2` | Agente de Polícia | pago | importado e publicado |
+| `pcpe-2026-agente-3` | Agente de Polícia | pago | importado e publicado |
+| `pcpe-2026-escrivao-1` | Escrivão de Polícia (P2 com Arquivologia no lugar de Contabilidade) | pago (grátis até 19/12) | importado e publicado |
+| `totem-exemplo-policial` | Simulado de exemplo (carreiras policiais, 20 questões) | grátis (`exemplo: true`) | a importar |
+
+O acesso vem do campo `simulado.status` (`gratis` = grátis; outro valor = pago, preço em `simulados.preco_centavos`).
+
+O órgão do concurso vem do campo opcional `simulado.orgaoId` (id em `orgaos`, ex.: `pcpe`); sem ele, a reimportação mantém o órgão já ligado.
+
+A etiqueta **pré-edital / pós-edital** vem do campo `simulado.fase`: `pre-edital` (feito antes do edital sair, com base no anterior) ou `pos-edital` (feito sobre o edital publicado). Vai para `simulados.fase`; sem o campo, um simulado novo entra como pós-edital e a reimportação mantém o valor que já estava. A etiqueta aparece na lista de simulados, na página inicial e na tela de avisos.
+
+**Simulado de exemplo:** o grátis do site é um só, genérico, para quem quer testar a plataforma. O JSON dele leva `simulado.exemplo: true` e `status: "gratis"` (vai para `simulados.exemplo`). Ele fica fora do catálogo de concursos e aparece em destaque na página inicial, em /simulados e no painel de quem ainda não o começou. Os simulados de concurso são pagos.
+
+Para levar um simulado novo (ou uma correção) para o banco, o jeito mais simples é a página **/admin/simulados** (logado como admin): escolha o arquivo, confira a prévia e clique em Publicar. A página confere o arquivo (`src/lib/simulado-arquivo.ts`), avisa se o simulado já existe e chama `importar_simulado` no servidor com a chave secreta (`src/lib/supabase/admin.ts`). Pelo terminal:
 
 ```bash
 npm run importar-simulado -- src/data/simulados/arquivo.json --publicar
@@ -93,7 +112,7 @@ Migração principal: `supabase/migrations/20261217000003_conteudo_vendas_desemp
 
 | Grupo | Tabelas |
 | --- | --- |
-| Conteúdo | `bancas`, `concursos` (o edital), `cargos` (cada cargo do edital; simulados e notas de corte apontam para o cargo), `notas_corte`, `disciplinas`, `assuntos` (itens do edital), `simulados`, `textos_base`, `questoes`, `alternativas` |
+| Conteúdo | `carreiras` (PM, Bombeiros, PC, Polícia Penal, PF, PRF) e `orgaos` (todos os órgãos de cada carreira, ex.: `pcpe`, `pmesp`; `concursos.orgao_id` liga o edital ao órgão), `bancas`, `concursos` (o edital), `cargos` (cada cargo do edital; simulados e notas de corte apontam para o cargo), `notas_corte`, `disciplinas` (lista oficial de matérias, com `apelidos`; nomes únicos), `assuntos` (itens do edital), `simulados`, `textos_base`, `questoes`, `alternativas` |
 | Vendas e acesso | `pedidos` (um simulado por pedido, Pix/Mercado Pago), `acessos` (quem tem qual simulado; origem `gratis`, `compra` ou `cortesia`). Preço em `simulados.preco_centavos` |
 | Desempenho | `tentativas` (início, entrega, `duracao_seg`, nota), `respostas` (letra, revisar, `tempo_seg` por questão, se acertou) |
 

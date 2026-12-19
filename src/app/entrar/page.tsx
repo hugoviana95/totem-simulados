@@ -5,6 +5,7 @@ import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { supabaseConfigurado } from "@/lib/supabase/config";
 import { FormularioEntrar } from "./formulario";
+import { SiteFooter } from "@/components/site-header";
 
 export const metadata: Metadata = { title: "Entrar" };
 
@@ -39,6 +40,7 @@ export default function EntrarPage({ searchParams }: PageProps<"/entrar">) {
           <Formulario searchParams={searchParams} />
         </Suspense>
       </main>
+      <SiteFooter />
     </div>
   );
 }

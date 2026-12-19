@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { SincronizarSessao } from "@/components/sincronizar-sessao";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: "Totem Simulados · Simulados para concursos policiais", template: "%s · Totem Simulados" },
+  title: { default: "Totem Simulados · Simulados para concursos", template: "%s · Totem Simulados" },
   description:
     "Simulados no estilo da banca, com correção na hora, comparação com a nota de corte das últimas provas e a evolução da sua nota.",
 };
@@ -24,7 +25,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        {children}
+        <SincronizarSessao />
+      </body>
     </html>
   );
 }

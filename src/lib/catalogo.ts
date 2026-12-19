@@ -2,7 +2,7 @@ import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { cacheLife, cacheTag } from "next/cache";
 import { COLUNAS_SIMULADO, paraSimulado, type LinhaSimulado } from "./banco";
-import type { Edital, Simulado } from "./dados";
+import type { Carreira, Edital, Simulado } from "./dados";
 import { SUPABASE_CHAVE_PUBLICA, SUPABASE_URL, supabaseConfigurado } from "./supabase/config";
 
 /**
@@ -16,12 +16,16 @@ import { SUPABASE_CHAVE_PUBLICA, SUPABASE_URL, supabaseConfigurado } from "./sup
  */
 export type Catalogo = {
   editais: Edital[];
+  /** Carreiras do menu, cada uma com todos os seus órgãos (tabelas carreiras e orgaos). */
+  carreiras: Carreira[];
   simulados: Simulado[];
+  /** Simulado de exemplo grátis (simulados.exemplo), fora da lista de concursos; null se não há. */
+  exemplo: Simulado | null;
   /** Menor preço de um simulado no site (para "R$ X por simulado"); null se não há simulado. */
   precoAvulso: number | null;
 };
 
-const VAZIO: Catalogo = { editais: [], simulados: [], precoAvulso: null };
+const VAZIO: Catalogo = { editais: [], carreiras: [], simulados: [], exemplo: null, precoAvulso: null };
 
 type LinhaCargo = {
   id: string;
@@ -36,6 +40,7 @@ type LinhaCargo = {
     situacao: Edital["situacao"];
     inscricoes_ate: string | null;
     visivel: boolean;
+    orgao_id: string | null;
     bancas: { nome: string } | null;
   };
 };
@@ -61,14 +66,16 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const [cargos, simulados, participantes] = await Promise.all([
+  const [cargos, simulados, participantes, carreiras, orgaos] = await Promise.all([
     db
       .from("cargos")
       .select(
-        "id, nome, data_prova, formato, visivel, concursos!inner ( orgao, orgao_curto, uf, situacao, inscricoes_ate, visivel, bancas ( nome ) )",
+        "id, nome, data_prova, formato, visivel, concursos!inner ( orgao, orgao_curto, uf, situacao, inscricoes_ate, visivel, orgao_id, bancas ( nome ) )",
       ),
     db.from("simulados").select(`cargo_id, ${COLUNAS_SIMULADO}`).order("criado_em"),
     db.rpc("participantes_simulados"),
+    db.from("carreiras").select("id, nome").order("ordem"),
+    db.from("orgaos").select("id, sigla, nome, uf, carreira_id").order("uf", { nullsFirst: true }).order("sigla"),
   ]);
   const erro = cargos.error ?? simulados.error;
   if (erro) {
@@ -82,14 +89,18 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
       p.participantes,
     ]),
   );
-  const linhas = simulados.data as unknown as (LinhaSimulado & { cargo_id: string })[];
+  const todas = simulados.data as unknown as (LinhaSimulado & { cargo_id: string })[];
+  // O simulado de exemplo não pertence a nenhum concurso da lista: sai daqui e vai para `exemplo`.
+  const linhaExemplo = todas.find((l) => l.exemplo) ?? null;
+  const linhas = todas.filter((l) => !l.exemplo);
+  const cargosDeExemplo = new Set(todas.filter((l) => l.exemplo).map((l) => l.cargo_id));
 
   const porCargo = new Map<string, string[]>();
   linhas.forEach((l) => porCargo.set(l.cargo_id, [...(porCargo.get(l.cargo_id) ?? []), l.id]));
 
   // Primeiro os cargos com simulado; depois os "em breve", pelo prazo de inscrição mais próximo.
   const editais = (cargos.data as unknown as LinhaCargo[])
-    .filter((g) => porCargo.has(g.id) || (g.visivel && g.concursos.visivel))
+    .filter((g) => !cargosDeExemplo.has(g.id) && (porCargo.has(g.id) || (g.visivel && g.concursos.visivel)))
     .sort(
       (a, b) =>
         Number(porCargo.has(b.id)) - Number(porCargo.has(a.id)) ||
@@ -110,16 +121,29 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
         inscricoesAte: g.concursos.inscricoes_ate ? data(g.concursos.inscricoes_ate) : undefined,
         formato: g.formato ?? "a definir",
         simulados: porCargo.get(g.id) ?? [],
+        orgaoId: g.concursos.orgao_id ?? undefined,
       }),
     );
+
+  // Sem as tabelas de carreiras (ou com erro), o menu some e o resto da página continua.
+  const listaOrgaos = (orgaos.data ?? []) as { id: string; sigla: string; nome: string; uf: string | null; carreira_id: string }[];
+  const menu: Carreira[] = ((carreiras.data ?? []) as { id: string; nome: string }[]).map((c) => ({
+    id: c.id,
+    nome: c.nome,
+    orgaos: listaOrgaos
+      .filter((o) => o.carreira_id === c.id)
+      .map((o) => ({ id: o.id, sigla: o.sigla, nome: o.nome, uf: o.uf ?? "" })),
+  }));
 
   const precos = linhas.map((l) => l.preco_centavos);
   return {
     editais,
+    carreiras: menu,
     simulados: linhas.map((l) => {
       const s = paraSimulado(l, qtd.get(l.id) ?? 0);
       return s.dataProva === "[DATA]" ? { ...s, dataProva: "a definir" } : s;
     }),
+    exemplo: linhaExemplo ? paraSimulado(linhaExemplo, qtd.get(linhaExemplo.id) ?? 0) : null,
     precoAvulso: precos.length ? Math.min(...precos) / 100 : null,
   };
 }

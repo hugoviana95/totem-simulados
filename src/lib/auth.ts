@@ -1,6 +1,7 @@
 import "server-only";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { cache } from "react";
 import { supabaseConfigurado } from "./supabase/config";
 import { criarClienteServidor } from "./supabase/servidor";
 
@@ -13,28 +14,32 @@ export type Usuario = {
   papel: Papel;
 };
 
-/** Usuário logado (validado no servidor do Supabase) ou null. */
-export async function getUsuario(): Promise<Usuario | null> {
+/**
+ * Usuário logado ou null. O token é conferido pela assinatura (getClaims) e o
+ * resultado vale para a requisição inteira (cache do React): cabeçalho e página
+ * não repetem as idas ao Supabase.
+ */
+export const getUsuario = cache(async (): Promise<Usuario | null> => {
   await cookies(); // sempre por requisição, mesmo sem Supabase configurado
   if (!supabaseConfigurado) return null;
   const supabase = await criarClienteServidor();
-  const { data } = await supabase.auth.getUser();
-  const user = data.user;
-  if (!user) return null;
+  const { data } = await supabase.auth.getClaims();
+  const claims = data?.claims;
+  if (!claims?.sub) return null;
 
   const { data: perfil } = await supabase
     .from("perfis")
     .select("nome, papel")
-    .eq("id", user.id)
+    .eq("id", claims.sub)
     .maybeSingle();
 
   return {
-    id: user.id,
-    email: user.email ?? "",
-    nome: perfil?.nome || (user.user_metadata?.nome as string | undefined) || "",
+    id: claims.sub,
+    email: claims.email ?? "",
+    nome: perfil?.nome || (claims.user_metadata?.nome as string | undefined) || "",
     papel: perfil?.papel === "admin" ? "admin" : "aluno",
   };
-}
+});
 
 /** Exige login; sem sessão, manda para /entrar. */
 export async function exigirUsuario(voltarPara = "/painel"): Promise<Usuario> {

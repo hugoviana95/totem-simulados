@@ -3,11 +3,12 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AppHeader } from "@/components/app-header";
 import { GraficoEvolucao } from "@/components/grafico-evolucao";
-import { BotaoLink, Cartao, Container, Etiqueta } from "@/components/ui";
+import { BotaoLink, Cartao, Container } from "@/components/ui";
 import { exigirUsuario } from "@/lib/auth";
 import { cliente, simuladosDoBanco } from "@/lib/banco";
-import { catalogo } from "@/lib/catalogo";
-import { ALUNO_EXEMPLO, SIMULADOS, formatarPreco, getSimulado } from "@/lib/dados";
+import { ALUNO_EXEMPLO, formatarPreco, getSimulado, type Simulado } from "@/lib/dados";
+import { DestaqueExemplo } from "@/components/destaque-exemplo";
+import { SiteFooter } from "@/components/site-header";
 
 export const metadata: Metadata = { title: "Área do aluno" };
 
@@ -22,15 +23,6 @@ type ItemMeu = {
   extra?: { acao: string; href: string };
 };
 
-/** Concurso/cargo com simulados que o aluno ainda não começou (ou com simulado em breve). */
-type GrupoDisponivel = {
-  chave: string;
-  titulo: string;
-  detalhe: string;
-  aberto: boolean;
-  simulados: { chave: string; nome: string; meta: string; acao: string; href: string; gratis: boolean }[];
-};
-
 type DadosPainel = {
   nome: string;
   exemplo: boolean;
@@ -39,7 +31,8 @@ type DadosPainel = {
   evolucao: { rotulo: string; nota: number }[];
   porMateria: { nome: string; pct: number; tempoMedioSeg: number | null }[];
   meus: ItemMeu[];
-  disponiveis: GrupoDisponivel[];
+  /** Simulado de exemplo grátis, só enquanto o aluno ainda não o começou. */
+  simuladoExemplo: Simulado | null;
 };
 
 function dadosDeExemplo(): DadosPainel {
@@ -55,18 +48,7 @@ function dadosDeExemplo(): DadosPainel {
     meus: [
       { chave: "1", nome: `${ultimo.titulo} · ${ultimo.concursoCurto}`, meta: `${aluno.ultimaNota}% de acertos`, acao: "Ver resultado", href: `/simulados/${ultimo.id}/resultado`, primario: false },
     ],
-    disponiveis: [
-      {
-        chave: "gm",
-        titulo: "GM Campinas · Guarda Municipal",
-        detalhe: "Vunesp · prova em 21/03/2027",
-        aberto: true,
-        simulados: [
-          { chave: "g2", nome: "Simulado 2", meta: formatarPreco(SIMULADOS[2].preco ?? null), acao: "Comprar", href: `/simulados/${SIMULADOS[2].id}`, gratis: false },
-        ],
-      },
-      { chave: "pm", titulo: "PM SP · Soldado", detalhe: "Vunesp · prova em 28/02/2027", aberto: true, simulados: [] },
-    ],
+    simuladoExemplo: null,
   };
 }
 
@@ -89,7 +71,6 @@ async function dadosDoBanco(): Promise<DadosPainel | null> {
       .order("pct_acertos", { ascending: false }),
     simuladosDoBanco(db),
   ]);
-  const { editais } = await catalogo();
 
   const porId = new Map(simulados.map((s) => [s.id, s]));
   const rotulo = (id: string) => {
@@ -97,19 +78,16 @@ async function dadosDoBanco(): Promise<DadosPainel | null> {
     return s ? `${s.concursoCurto} · ${s.titulo}` : id;
   };
   const entregues = (tentativas ?? []).filter((t) => t.entregue_em) as { simulado_id: string; nota: number; entregue_em: string }[];
-  const emAndamento = new Set((tentativas ?? []).filter((t) => !t.entregue_em).map((t) => t.simulado_id as string));
   const ultima = entregues.at(-1);
   const penultima = entregues.at(-2);
   const origem = new Map((acessos ?? []).map((a) => [a.simulado_id as string, a.origem as string]));
   const feitosIds = new Set(entregues.map((t) => t.simulado_id));
 
-  // "Meus simulados" = os que o aluno já liberou, começou ou fez. O resto vai para "Simulados disponíveis".
+  // "Meus simulados" = os que o aluno já liberou, começou ou fez. O resto o aluno acha em /simulados.
   const comecados = new Set([...origem.keys(), ...(tentativas ?? []).map((t) => t.simulado_id as string)]);
   const meus: ItemMeu[] = simulados.filter((s) => comecados.has(s.id)).map((s) => {
     const nome = `${s.titulo} · ${s.concursoCurto}`;
     const ultimaDoSimulado = [...entregues].reverse().find((t) => t.simulado_id === s.id);
-    if (emAndamento.has(s.id))
-      return { chave: s.id, nome, meta: "em andamento", acao: "Continuar", href: `/simulados/${s.id}`, primario: true };
     if (ultimaDoSimulado)
       return {
         chave: s.id,
@@ -147,27 +125,7 @@ async function dadosDoBanco(): Promise<DadosPainel | null> {
       tempoMedioSeg: m.tempo_medio_seg == null ? null : Number(m.tempo_medio_seg),
     })),
     meus,
-    disponiveis: editais
-      .map((e): GrupoDisponivel => ({
-        chave: e.id,
-        titulo: `${e.orgaoCurto} · ${e.cargo}`,
-        detalhe: [e.banca, e.dataProva !== "a definir" ? `prova em ${e.dataProva}` : null].filter(Boolean).join(" · "),
-        aberto: e.situacao === "aberto",
-        simulados: e.simulados
-          .filter((id) => !comecados.has(id))
-          .map((id) => porId.get(id))
-          .filter((s) => s != null)
-          .map((s) => ({
-            chave: s.id,
-            nome: s.titulo,
-            meta: s.status === "gratis" ? "grátis" : formatarPreco(s.preco ?? null),
-            acao: s.status === "gratis" ? "Começar" : "Comprar",
-            href: `/simulados/${s.id}`,
-            gratis: s.status === "gratis",
-          })),
-      }))
-      // Some quem já começou todos os simulados do cargo (eles estão em "Meus simulados").
-      .filter((g, i) => g.simulados.length > 0 || editais[i].simulados.length === 0),
+    simuladoExemplo: simulados.find((s) => s.exemplo && !comecados.has(s.id)) ?? null,
   };
 }
 
@@ -265,11 +223,22 @@ async function Conteudo() {
         </Cartao>
       </div>
 
+      {d.simuladoExemplo && <DestaqueExemplo simulado={d.simuladoExemplo} />}
+
       <section className="overflow-hidden rounded-xl border border-line">
-        <h2 className="bg-surface px-6 py-4 text-base font-semibold">Meus simulados</h2>
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-surface px-6 py-4">
+          <h2 className="text-base font-semibold">Meus simulados</h2>
+          <Link href="/simulados" className="text-sm font-medium text-accent-text hover:underline">
+            Buscar todos os simulados →
+          </Link>
+        </div>
         {d.meus.length === 0 && (
           <p className="border-t border-line px-6 py-4 text-sm text-muted">
-            Você ainda não começou nenhum simulado. Escolha um em &quot;Simulados disponíveis&quot;.
+            Você ainda não começou nenhum simulado.{" "}
+            <Link href="/simulados" className="font-medium text-accent-text hover:underline">
+              Escolha um simulado
+            </Link>
+            .
           </p>
         )}
         <ul>
@@ -284,50 +253,6 @@ async function Conteudo() {
         </ul>
       </section>
 
-      {d.disponiveis.length > 0 && (
-        <section className="flex flex-col gap-4" aria-labelledby="disponiveis">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div className="flex flex-col gap-1">
-              <h2 id="disponiveis" className="text-xl font-semibold">Simulados disponíveis</h2>
-              <p className="text-sm text-muted">Outros concursos e simulados que você pode fazer.</p>
-            </div>
-            <Link href="/simulados" className="text-sm font-medium text-accent-text hover:underline">
-              Buscar todos os simulados →
-            </Link>
-          </div>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-4">
-            {d.disponiveis.map((g) => (
-              <Cartao key={g.chave} className="flex flex-col gap-4 p-5">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex flex-col gap-1">
-                    <h3 className="text-base font-semibold">{g.titulo}</h3>
-                    <span className="font-mono text-[13px] text-muted">{g.detalhe}</span>
-                  </div>
-                  {g.aberto && (
-                    <span className="flex-none whitespace-nowrap">
-                      <Etiqueta tom="ok">EDITAL ABERTO</Etiqueta>
-                    </span>
-                  )}
-                </div>
-                {g.simulados.length > 0 ? (
-                  <ul className="flex flex-col gap-2">
-                    {g.simulados.map((s) => (
-                      <li key={s.chave} className="flex items-center justify-between gap-3 border-t border-line pt-3">
-                        <span className="text-[15px]">
-                          {s.nome} <span className="font-mono text-[13px] text-muted">· {s.meta}</span>
-                        </span>
-                        <BotaoLink href={s.href} variante={s.gratis ? "primario" : "secundario"}>{s.acao}</BotaoLink>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="border-t border-line pt-3 text-sm text-muted">Simulado em breve.</p>
-                )}
-              </Cartao>
-            ))}
-          </div>
-        </section>
-      )}
     </>
   );
 }
@@ -343,6 +268,7 @@ export default function PainelPage() {
           </Suspense>
         </Container>
       </main>
+      <SiteFooter />
     </>
   );
 }

@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { Botao } from "@/components/ui";
 import { cadastrar, entrar, esqueciSenha, type EstadoForm } from "./acoes";
+import { EMAIL_CONTATO } from "@/lib/contato";
 
 type Modo = "entrar" | "cadastro" | "esqueci";
 
@@ -34,7 +35,7 @@ export function FormularioEntrar({
         </h1>
         <p className="text-sm text-muted">
           {modo === "cadastro"
-            ? "O primeiro simulado é grátis. Sem cartão, sem assinatura."
+            ? "Faça o simulado de exemplo grátis. Sem cartão, sem assinatura."
             : modo === "esqueci"
               ? "Mandamos um link para você criar uma senha nova."
               : "Continue de onde parou."}
@@ -121,6 +122,13 @@ export function FormularioEntrar({
           {modo === "esqueci" ? "Voltar para o login" : "Esqueci minha senha"}
         </button>
       )}
+      <p className="text-center text-xs text-muted">
+        Problemas para entrar? Escreva para{" "}
+        <a href={`mailto:${EMAIL_CONTATO}`} className="text-accent-text hover:underline">
+          {EMAIL_CONTATO}
+        </a>
+        .
+      </p>
       {!configurado && (
         <p className="text-center text-xs text-muted">Prévia: o login ainda não está ligado ao banco.</p>
       )}

@@ -2,35 +2,43 @@ import "server-only";
 import { exigirUsuario } from "./auth";
 import { cliente } from "./banco";
 import { catalogo } from "./catalogo";
-import { SIMULADOS } from "./dados";
+import { SIMULADOS, type Carreira, type Simulado } from "./dados";
 
 /** Situação de um simulado para o aluno logado. */
-export type EstadoSimulado = "andamento" | "feito" | "liberado" | "gratis" | "pago";
+export type EstadoSimulado = "feito" | "liberado" | "gratis" | "pago";
 
 export type ItemBusca = {
   /** id do cargo (concurso + cargo) */
   id: string;
   orgao: string;
   orgaoCurto: string;
+  /** Órgão do edital (menu de carreiras). */
+  orgaoId?: string;
   cargo: string;
   banca: string;
   uf: string;
   situacao: "aberto" | "previsto" | "encerrado";
   dataProva: string;
-  simulados: { id: string; titulo: string; estado: EstadoSimulado; nota?: number; preco?: number }[];
+  simulados: { id: string; titulo: string; estado: EstadoSimulado; nota?: number; preco?: number; fase?: Simulado["fase"] }[];
 };
 
 /**
  * Todos os concursos/cargos do catálogo, com os simulados de cada um e a situação
- * de cada simulado para o aluno (em andamento, feito, liberado, grátis ou pago).
+ * de cada simulado para o aluno (feito, liberado, grátis ou pago).
  * Sem banco (prévia): dados de exemplo.
  */
-export async function buscaDeSimulados(): Promise<{ itens: ItemBusca[]; exemplo: boolean }> {
+export async function buscaDeSimulados(): Promise<{
+  itens: ItemBusca[];
+  carreiras: Carreira[];
+  exemplo: boolean;
+  /** Simulado de exemplo grátis (fora dos concursos) e se o aluno já o fez. */
+  simuladoExemplo: { simulado: Simulado; feito: boolean } | null;
+}> {
   const db = await cliente();
-  if (!db) return { itens: exemplo(), exemplo: true };
+  if (!db) return { itens: exemplo(), carreiras: CARREIRAS_EXEMPLO, exemplo: true, simuladoExemplo: null };
   const usuario = await exigirUsuario("/simulados");
 
-  const [{ editais, simulados }, { data: tentativas }, { data: acessos }] = await Promise.all([
+  const [{ editais, simulados, carreiras, exemplo: doExemplo }, { data: tentativas }, { data: acessos }] = await Promise.all([
     catalogo(),
     db.from("tentativas").select("simulado_id, entregue_em, nota").eq("usuario_id", usuario.id).order("iniciada_em"),
     db.from("acessos").select("simulado_id").eq("usuario_id", usuario.id),
@@ -38,16 +46,18 @@ export async function buscaDeSimulados(): Promise<{ itens: ItemBusca[]; exemplo:
 
   const porId = new Map(simulados.map((s) => [s.id, s]));
   const liberados = new Set((acessos ?? []).map((a) => a.simulado_id as string));
-  const andamento = new Set((tentativas ?? []).filter((t) => !t.entregue_em).map((t) => t.simulado_id as string));
   const ultimaNota = new Map<string, number>();
   (tentativas ?? []).filter((t) => t.entregue_em).forEach((t) => ultimaNota.set(t.simulado_id as string, Math.round(Number(t.nota))));
 
   return {
     exemplo: false,
+    simuladoExemplo: doExemplo ? { simulado: doExemplo, feito: ultimaNota.has(doExemplo.id) } : null,
+    carreiras,
     itens: editais.map((e) => ({
       id: e.id,
       orgao: e.orgao,
       orgaoCurto: e.orgaoCurto,
+      orgaoId: e.orgaoId,
       cargo: e.cargo,
       banca: e.banca,
       uf: e.uf,
@@ -57,16 +67,15 @@ export async function buscaDeSimulados(): Promise<{ itens: ItemBusca[]; exemplo:
         .map((id) => porId.get(id))
         .filter((s) => s != null)
         .map((s) => {
-          const estado: EstadoSimulado = andamento.has(s.id)
-            ? "andamento"
-            : ultimaNota.has(s.id)
-              ? "feito"
-              : liberados.has(s.id)
-                ? "liberado"
-                : s.status === "gratis"
-                  ? "gratis"
-                  : "pago";
-          return { id: s.id, titulo: s.titulo, estado, nota: ultimaNota.get(s.id), preco: s.preco };
+          // Tentativa aberta não conta: sair da prova no meio descarta a tentativa.
+          const estado: EstadoSimulado = ultimaNota.has(s.id)
+            ? "feito"
+            : liberados.has(s.id)
+              ? "liberado"
+              : s.status === "gratis"
+                ? "gratis"
+                : "pago";
+          return { id: s.id, titulo: s.titulo, estado, nota: ultimaNota.get(s.id), preco: s.preco, fase: s.fase };
         }),
     })),
   };
@@ -79,12 +88,13 @@ function exemplo(): ItemBusca[] {
       id: "pcpe-2026-agente",
       orgao: "Polícia Civil de Pernambuco",
       orgaoCurto: "PC PE",
+      orgaoId: "pcpe",
       cargo: "Agente de Polícia",
       banca: "Cebraspe",
       uf: "PE",
       situacao: "aberto",
       dataProva: "a definir",
-      simulados: [{ id: s(0).id, titulo: s(0).titulo, estado: "feito", nota: 68 }],
+      simulados: [{ id: s(0).id, titulo: s(0).titulo, fase: s(0).fase, estado: "feito", nota: 68 }],
     },
     {
       id: "gm-campinas",
@@ -96,14 +106,15 @@ function exemplo(): ItemBusca[] {
       situacao: "aberto",
       dataProva: "21/03/2027",
       simulados: [
-        { id: s(1).id, titulo: s(1).titulo, estado: "gratis" },
-        { id: s(2).id, titulo: s(2).titulo, estado: "pago", preco: s(2).preco },
+        { id: s(1).id, titulo: s(1).titulo, fase: s(1).fase, estado: "gratis" },
+        { id: s(2).id, titulo: s(2).titulo, fase: s(2).fase, estado: "pago", preco: s(2).preco },
       ],
     },
     {
       id: "pm-sp",
       orgao: "Polícia Militar de SP",
       orgaoCurto: "PM SP",
+      orgaoId: "pmesp",
       cargo: "Soldado",
       banca: "Vunesp",
       uf: "SP",
@@ -113,3 +124,26 @@ function exemplo(): ItemBusca[] {
     },
   ];
 }
+
+const CARREIRAS_EXEMPLO: Carreira[] = [
+  {
+    id: "pm",
+    nome: "Polícia Militar",
+    orgaos: [
+      { id: "pmba", sigla: "PMBA", nome: "Polícia Militar da Bahia", uf: "BA" },
+      { id: "pmerj", sigla: "PMERJ", nome: "Polícia Militar do Estado do Rio de Janeiro", uf: "RJ" },
+      { id: "pmesp", sigla: "PMESP", nome: "Polícia Militar do Estado de São Paulo", uf: "SP" },
+    ],
+  },
+  {
+    id: "pc",
+    nome: "Polícia Civil",
+    orgaos: [
+      { id: "pcba", sigla: "PCBA", nome: "Polícia Civil da Bahia", uf: "BA" },
+      { id: "pcpa", sigla: "PCPA", nome: "Polícia Civil do Pará", uf: "PA" },
+      { id: "pcpe", sigla: "PCPE", nome: "Polícia Civil de Pernambuco", uf: "PE" },
+      { id: "pcsp", sigla: "PCSP", nome: "Polícia Civil do Estado de São Paulo", uf: "SP" },
+    ],
+  },
+  { id: "pf", nome: "Polícia Federal", orgaos: [{ id: "pf", sigla: "PF", nome: "Polícia Federal", uf: "" }] },
+];

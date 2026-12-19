@@ -1,16 +1,21 @@
 @import "tailwindcss";
 
-/* Tokens do visual aprovado (monocromático escuro + acentos). */
+/* Visual sóbrio em tons de preto (referência: site da Claude). Cores fortes ficam para as etiquetas
+   (--tag) e para os estados (acerto, atenção, erro). */
 :root,
 [data-theme="dark"] {
-  --bg: #09090b;
-  --surface: #18181b;
-  --line: #27272a;
-  --fg: #fafafa;
-  --muted: #a1a1aa;
-  --accent: #8b5cf6; /* roxo: marca e ações */
-  --accent-text: #a78bfa; /* roxo para texto sobre fundo escuro */
-  --accent-soft: #8b5cf61f;
+  --bg: #141413;
+  --surface: #1f1e1d;
+  --line: #31302e;
+  --fg: #f5f4ef;
+  --muted: #a6a39b;
+  --accent: #f5f4ef; /* ações: botão claro sobre fundo escuro */
+  --accent-text: #f5f4ef;
+  --accent-soft: #f5f4ef14;
+  --ink: #141413; /* texto sobre botões e etiquetas cheias */
+  --tag: #8b5cf6; /* roxo: só etiquetas e destaques pequenos */
+  --tag-soft: #8b5cf626;
+  --tag-text: #c4b5fd;
   --ok: #a3e635; /* lima: positivo */
   --ok-fill: #a3e635;
   --ok-soft: #a3e6351f;
@@ -22,20 +27,24 @@
 }
 
 [data-theme="light"] {
-  --bg: #fafafa;
+  --bg: #faf9f5;
   --surface: #ffffff;
-  --line: #e4e4e7;
-  --fg: #09090b;
-  --muted: #52525b;
-  --accent: #f59e0b; /* âmbar: marca e ações no modo claro */
-  --accent-text: #b45309; /* âmbar escuro para texto sobre fundo claro */
-  --accent-soft: #f59e0b26;
+  --line: #e6e4dc;
+  --fg: #141413;
+  --muted: #5e5d59;
+  --accent: #141413; /* ações: botão preto sobre fundo claro */
+  --accent-text: #141413;
+  --accent-soft: #1414130d;
+  --ink: #faf9f5;
+  --tag: #7c3aed;
+  --tag-soft: #7c3aed1a;
+  --tag-text: #6d28d9;
   --ok: #3f6212;
   --ok-fill: #a3e635;
   --ok-soft: #a3e63533;
-  --warn: #be123c; /* rosa: atenção no modo claro (o âmbar virou a cor principal) */
-  --warn-fill: #f43f5e;
-  --warn-soft: #f43f5e1f;
+  --warn: #b45309;
+  --warn-fill: #f59e0b;
+  --warn-soft: #f59e0b26;
   --danger: #b91c1c;
   color-scheme: light;
 }
@@ -56,7 +65,10 @@
   --color-warn-fill: var(--warn-fill);
   --color-warn-soft: var(--warn-soft);
   --color-danger: var(--danger);
-  --color-ink: #09090b; /* texto sobre botões coloridos */
+  --color-ink: var(--ink); /* texto sobre botões e etiquetas cheias */
+  --color-tag: var(--tag);
+  --color-tag-soft: var(--tag-soft);
+  --color-tag-text: var(--tag-text);
   --font-sans: var(--font-inter);
   /* Sem fonte monoespaçada: os textos "mono" usam a Inter com números de largura fixa. */
   --font-mono: var(--font-inter);

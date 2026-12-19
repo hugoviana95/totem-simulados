@@ -1,7 +1,7 @@
 import "server-only";
 import { supabaseConfigurado } from "./supabase/config";
 import { criarClienteServidor } from "./supabase/servidor";
-import type { CorteHistorico, Letra, Materia, Questao, Simulado } from "./dados";
+import type { CorteHistorico, FaseEdital, Letra, Materia, Questao, Simulado } from "./dados";
 import type { Tentativa } from "./tentativa";
 
 /**
@@ -18,6 +18,8 @@ export type LinhaSimulado = {
   gratis: boolean;
   preco_centavos: number;
   lancamento: string | null;
+  fase: FaseEdital;
+  exemplo: boolean;
   detalhes: { materias?: { id: string; nome: string; questoes: number }[] } | null;
   cargos: {
     nome: string;
@@ -36,7 +38,7 @@ export type LinhaSimulado = {
   } | null;
 };
 
-export const COLUNAS_SIMULADO = `id, titulo, duracao_min, gratis, preco_centavos, lancamento, detalhes,
+export const COLUNAS_SIMULADO = `id, titulo, duracao_min, gratis, preco_centavos, lancamento, fase, exemplo, detalhes,
   cargos ( nome, data_prova, concursos ( orgao, orgao_curto, bancas ( nome ) ),
     notas_corte ( ano, cargo, nota, maximo, desconto_por_erro, criterio, fonte_nome, fonte_url ) )`;
 
@@ -75,6 +77,8 @@ export function paraSimulado(l: LinhaSimulado, participantes: number): Simulado 
     lancamento: l.lancamento ? dataBr(l.lancamento) : undefined,
     participantes,
     cortes: cortes.length ? cortes : undefined,
+    fase: l.fase,
+    exemplo: l.exemplo || undefined,
   };
 }
 
@@ -175,6 +179,24 @@ export function paraTentativa(t: LinhaTentativa, questoes: Pick<Questao, "id" | 
     if (r.tempo_seg) tentativa.tempos![n] = r.tempo_seg * 1000;
   }
   return tentativa;
+}
+
+/**
+ * Descarta as tentativas abertas (não entregues) do aluno neste simulado.
+ * Sair da prova no meio perde tudo: uma tentativa aberta aqui foi abandonada
+ * (aba fechada ou recarregada sem o descarte chegar ao servidor).
+ */
+export async function descartarTentativasAbertas(db: Db, usuarioId: string, simuladoId: string) {
+  const { data } = await db
+    .from("tentativas")
+    .select("id")
+    .eq("usuario_id", usuarioId)
+    .eq("simulado_id", simuladoId)
+    .is("entregue_em", null);
+  for (const t of data ?? []) {
+    const { error } = await db.rpc("descartar_tentativa", { p_tentativa: t.id });
+    if (error) throw error;
+  }
 }
 
 /** Abre (ou retoma) a tentativa em andamento do aluno. */

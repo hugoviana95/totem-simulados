@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { EMAIL_CONTATO } from "@/lib/contato";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { Container } from "./ui";
@@ -26,7 +27,15 @@ export function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-line">
       <Container className="flex flex-wrap justify-between gap-4 py-8 text-[13px] text-muted">
-        <span>Totem Simulados · simulados para concursos policiais</span>
+        <span className="flex flex-col gap-1">
+          <span>Totem Simulados · simulados para concursos</span>
+          <span>
+            Dúvidas, sugestões ou problemas:{" "}
+            <a href={`mailto:${EMAIL_CONTATO}`} className="font-medium text-accent-text hover:underline">
+              {EMAIL_CONTATO}
+            </a>
+          </span>
+        </span>
         <span className="font-mono">Não afiliado às bancas nem aos órgãos dos concursos.</span>
       </Container>
     </footer>

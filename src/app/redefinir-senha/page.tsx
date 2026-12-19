@@ -3,6 +3,7 @@ import { Caminho } from "@/components/caminho";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { FormularioRedefinir } from "./formulario";
+import { SiteFooter } from "@/components/site-header";
 
 export const metadata: Metadata = { title: "Criar senha nova" };
 
@@ -17,6 +18,7 @@ export default function RedefinirSenhaPage() {
       <main className="flex flex-1 items-center justify-center px-6 py-10">
         <FormularioRedefinir />
       </main>
+      <SiteFooter />
     </div>
   );
 }

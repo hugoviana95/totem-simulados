@@ -12,6 +12,10 @@ import { apagarTentativa, lerTentativa, salvarTentativa, type Tentativa } from "
 import { BarraFerramentas, CamadaCaneta, TextoGrifavel, trechosDaSelecao, type Ferramenta } from "./anotacoes";
 import { descartarTentativa, entregarTentativa, salvarRespostas, type RespostaParaSalvar } from "./acoes";
 
+const TAMANHOS = [0.85, 1, 1.15, 1.3, 1.5];
+const TAMANHO_PADRAO = 1;
+const CHAVE_TAMANHO = "totem:tamanho-texto";
+
 type QuestaoProva = Pick<Questao, "id" | "numero" | "materia" | "enunciado" | "alternativas" | "textoBase">;
 
 /** Com banco: a tentativa vem do servidor e as respostas são salvas no Supabase. */
@@ -58,11 +62,27 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
   // Tentativa descartada ao sair: nada mais é salvo (nem no navegador, nem no banco).
   const descartada = useRef(false);
   const enunciadoRef = useRef<HTMLHeadingElement>(null);
+  // Para o descarte ao fechar a página (o efeito do bloqueio roda uma vez só).
+  const idSimulado = useRef(simulado.id);
+  const tentativaBanco = useRef(banco?.tentativaId ?? null);
   // Cronometragem por questão: soma o tempo da questão na tela enquanto a aba está visível.
   const questaoNaTela = useRef(questoes[0].numero);
   const ultimoRegistro = useRef<number | null>(null);
   // Anotações (grifos, alternativas riscadas e caneta): só no navegador, por tentativa.
   const [ferramenta, setFerramenta] = useState<Ferramenta>(null);
+  // Tamanho do texto da questão (texto-base, enunciado e alternativas), lembrado neste navegador.
+  const [tamanho, setTamanho] = useState(TAMANHO_PADRAO);
+  useEffect(() => {
+    const salvo = Number(localStorage.getItem(CHAVE_TAMANHO));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- preferência só existe no navegador
+    if (Number.isInteger(salvo) && salvo >= 0 && salvo < TAMANHOS.length) setTamanho(salvo);
+  }, []);
+  const mudarTamanho = (passo: number) =>
+    setTamanho((t) => {
+      const novo = Math.min(TAMANHOS.length - 1, Math.max(0, t + passo));
+      localStorage.setItem(CHAVE_TAMANHO, String(novo));
+      return novo;
+    });
   const [anotacoes, setAnotacoes] = useState<Anotacoes>(anotacoesVazias);
   const chaveAnotacoes = useRef<string | null>(null);
   const areaQuestao = useRef<HTMLDivElement>(null);
@@ -146,6 +166,12 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
 
   // Bloqueio contra sair sem querer: o botão Voltar abre a confirmação e fechar/recarregar a aba pede confirmação do navegador.
   useEffect(() => {
+    // Tira o ?iniciar=1 do endereço: recarregar a página volta para os avisos (e a tentativa é descartada).
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("iniciar")) {
+      url.searchParams.delete("iniciar");
+      window.history.replaceState(window.history.state, "", url);
+    }
     // Entrada extra no histórico: o Voltar consome ela e fica na prova.
     window.history.pushState(null, "", window.location.href);
     const aoVoltar = () => {
@@ -158,11 +184,22 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
       if (saidaLiberada.current) return;
       e.preventDefault();
     };
+    // Página fechada ou recarregada (depois do aviso do navegador): descarta a tentativa, como o botão Sair.
+    const aoFecharPagina = () => {
+      if (saidaLiberada.current) return;
+      saidaLiberada.current = true;
+      descartada.current = true;
+      apagarAnotacoes(idSimulado.current);
+      apagarTentativa(idSimulado.current);
+      if (tentativaBanco.current) navigator.sendBeacon(`/simulados/${idSimulado.current}/descartar`, tentativaBanco.current);
+    };
     window.addEventListener("popstate", aoVoltar);
     window.addEventListener("beforeunload", aoFecharAba);
+    window.addEventListener("pagehide", aoFecharPagina);
     return () => {
       window.removeEventListener("popstate", aoVoltar);
       window.removeEventListener("beforeunload", aoFecharAba);
+      window.removeEventListener("pagehide", aoFecharPagina);
     };
   }, []);
 
@@ -367,6 +404,22 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
               {formatarTempo(decorrido)}
             </span>
             <ThemeToggle />
+            <Botao
+              variante="secundario"
+              title="Abandonar esta tentativa: respostas e tempo são apagados"
+              aria-label="Abandonar"
+              className="px-3 sm:px-4"
+              onClick={() => {
+                destinoSaida.current = "/painel";
+                dialogoSair.current?.showModal();
+              }}
+            >
+              {/* No celular, só o ícone (porta de saída), para caber ao lado do cronômetro e do Entregar. */}
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 sm:hidden" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+              </svg>
+              <span className="hidden sm:inline">Abandonar</span>
+            </Botao>
             <Botao onClick={() => dialogo.current?.showModal()}>Entregar</Botao>
           </div>
         </div>
@@ -375,6 +428,14 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
         </div>
       </header>
 
+      {/* A caneta cobre a página toda abaixo do cabeçalho, inclusive as laterais. */}
+      <div className="relative flex-1">
+      <CamadaCaneta
+        tracos={anotacoes.tracos[q.numero] ?? []}
+        ferramenta={ferramenta}
+        aoDesenhar={(t) => anotar((a) => ({ ...a, tracos: { ...a.tracos, [q.numero]: [...(a.tracos[q.numero] ?? []), t] } }))}
+        aoApagar={(i) => anotar((a) => ({ ...a, tracos: { ...a.tracos, [q.numero]: (a.tracos[q.numero] ?? []).filter((_, j) => j !== i) } }))}
+      />
       <main className="mx-auto flex w-full max-w-[1120px] flex-wrap items-start gap-8 px-6 pt-10 pb-16">
         <section className="flex min-w-0 flex-[999_1_560px] flex-col gap-5" aria-labelledby="enunciado">
           <div className="flex justify-between font-mono text-[13px] text-muted">
@@ -383,20 +444,45 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
             </span>
             <span>{q.materia}</span>
           </div>
-          <BarraFerramentas
-            ferramenta={ferramenta}
-            aoEscolher={setFerramenta}
-            aoGrifarSelecao={grifarSelecao}
-            aoLimpar={limparAnotacoes}
-            temAnotacoes={temAnotacoes}
-          />
-          <div ref={areaQuestao} className={`relative flex flex-col gap-5 ${ferramenta === "grifar" ? "modo-grifar" : ""}`}>
-          <CamadaCaneta
-            tracos={anotacoes.tracos[q.numero] ?? []}
-            ferramenta={ferramenta}
-            aoDesenhar={(t) => anotar((a) => ({ ...a, tracos: { ...a.tracos, [q.numero]: [...(a.tracos[q.numero] ?? []), t] } }))}
-            aoApagar={(i) => anotar((a) => ({ ...a, tracos: { ...a.tracos, [q.numero]: (a.tracos[q.numero] ?? []).filter((_, j) => j !== i) } }))}
-          />
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <BarraFerramentas
+              ferramenta={ferramenta}
+              aoEscolher={setFerramenta}
+              aoGrifarSelecao={grifarSelecao}
+              aoLimpar={limparAnotacoes}
+              temAnotacoes={temAnotacoes}
+            />
+            <div role="group" aria-label="Tamanho do texto" className="flex items-center rounded-lg border border-line">
+              <button
+                type="button"
+                onClick={() => mudarTamanho(-1)}
+                disabled={tamanho === 0}
+                aria-label="Diminuir texto"
+                title="Diminuir texto"
+                className="px-3 py-2 text-[13px] font-semibold text-fg transition hover:text-accent-text disabled:opacity-40"
+              >
+                A−
+              </button>
+              <span className="w-12 border-x border-line text-center text-[12px] text-muted tabular-nums" aria-live="polite">
+                {Math.round(TAMANHOS[tamanho] * 100)}%
+              </span>
+              <button
+                type="button"
+                onClick={() => mudarTamanho(1)}
+                disabled={tamanho === TAMANHOS.length - 1}
+                aria-label="Aumentar texto"
+                title="Aumentar texto"
+                className="px-3 py-2 text-[17px] font-semibold text-fg transition hover:text-accent-text disabled:opacity-40"
+              >
+                A+
+              </button>
+            </div>
+          </div>
+          <div
+            ref={areaQuestao}
+            style={{ zoom: TAMANHOS[tamanho] }}
+            className={`flex flex-col gap-5 ${ferramenta === "grifar" ? "modo-grifar" : ""}`}
+          >
           {q.textoBase && (
             <details open className="rounded-xl border border-line bg-surface">
               <summary className="cursor-pointer px-5 py-3 text-[15px] font-semibold">{q.textoBase.titulo}</summary>
@@ -466,7 +552,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
           </div>
           </div>
 
-          <div className="grid grid-cols-2 items-center gap-3 sm:flex sm:justify-between">
+          <div className="relative z-[2] grid grid-cols-2 items-center gap-3 sm:flex sm:justify-between">
             <Botao variante="secundario" onClick={() => irPara(atual - 1)} disabled={atual === 0} className="py-[13px] text-[15px]">
               ← Anterior
             </Botao>
@@ -490,7 +576,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
           </div>
         </section>
 
-        <aside className="flex min-w-0 flex-[1_1_280px] flex-col gap-3.5 rounded-xl border border-line bg-surface p-5 lg:sticky lg:top-24" aria-label="Cartão-resposta">
+        <aside className="relative z-[2] flex min-w-0 flex-[1_1_280px] flex-col gap-3.5 rounded-xl border border-line bg-surface p-5 lg:sticky lg:top-24" aria-label="Cartão-resposta">
           <div className="flex justify-between text-sm">
             <strong>Cartão-resposta</strong>
             <span className="font-mono text-muted">
@@ -530,6 +616,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
           </div>
         </aside>
       </main>
+      </div>
 
       <dialog
         ref={dialogo}
@@ -566,13 +653,13 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
         className="m-auto w-[min(440px,calc(100vw-48px))] rounded-[14px] border border-line bg-surface p-0 text-fg backdrop:bg-black/60"
       >
         <div className="flex flex-col gap-4 p-6">
-          <h2 id="titulo-sair" className="text-xl font-bold">Sair da prova?</h2>
+          <h2 id="titulo-sair" className="text-xl font-bold">Abandonar a prova?</h2>
           <p className="text-[15px] leading-relaxed text-muted">
-            Se você sair agora, <strong className="text-fg">tudo será perdido</strong>: as respostas e o tempo desta
+            Se você abandonar agora, <strong className="text-fg">tudo será perdido</strong>: as respostas e o tempo desta
             tentativa são apagados e o simulado recomeça do zero na próxima vez.
           </p>
           <div className="flex flex-wrap justify-end gap-2.5">
-            <Botao variante="secundario" onClick={() => void confirmarSaida()} carregando={saindo}>Sair e perder tudo</Botao>
+            <Botao variante="secundario" onClick={() => void confirmarSaida()} carregando={saindo}>Abandonar e perder tudo</Botao>
             <Botao onClick={() => dialogoSair.current?.close()} disabled={saindo} autoFocus>Continuar a prova</Botao>
           </div>
         </div>

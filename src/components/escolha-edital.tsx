@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { MenuCarreiras, carreiraInicial, noFiltro, resumirOrgaos } from "./menu-carreiras";
 import { BotaoLink, Etiqueta } from "./ui";
-import { RANKING_MINIMO, formatarPreco, type Edital, type Simulado } from "@/lib/dados";
+import { RANKING_MINIMO, formatarPreco, type Carreira, type Edital, type Simulado } from "@/lib/dados";
 
 const CHAVE = "totem:edital";
 
@@ -19,23 +20,48 @@ const SITUACAO: Record<Edital["situacao"], string> = {
  */
 export function EscolhaEdital({
   editais,
+  carreiras = [],
   simulados: todos,
   precoAvulso,
 }: {
   editais: Edital[];
+  carreiras?: Carreira[];
   simulados: Simulado[];
   precoAvulso: number | null;
 }) {
   const [busca, setBusca] = useState("");
   const [escolhido, setEscolhido] = useState<string>(editais[0]?.id ?? "");
 
+  // Menu de carreiras: carreira aberta e órgão escolhido (null = todos os órgãos da carreira).
+  const resumo = useMemo(
+    () => resumirOrgaos(editais.map((e) => ({ orgaoId: e.orgaoId, simulados: e.simulados.length, aberto: e.situacao === "aberto" }))),
+    [editais],
+  );
+  const [carreiraId, setCarreiraId] = useState(() => carreiraInicial(carreiras, resumo, editais[0]?.orgaoId));
+  const [orgao, setOrgao] = useState<string | null>(null);
+  const carreira = carreiras.find((c) => c.id === carreiraId);
+  const orgaoEscolhido = carreira?.orgaos.find((o) => o.id === orgao);
+
   useEffect(() => {
     try {
       const salvo = localStorage.getItem(CHAVE);
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- preferência só existe no navegador
-      if (salvo && editais.some((e) => e.id === salvo)) setEscolhido(salvo);
+      const e = salvo ? editais.find((x) => x.id === salvo) : undefined;
+      if (e) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- preferência só existe no navegador
+        setEscolhido(e.id);
+        setCarreiraId(carreiraInicial(carreiras, resumo, e.orgaoId));
+      }
     } catch {}
-  }, [editais]);
+  }, [editais, carreiras, resumo]);
+
+  /** Troca a carreira ou o órgão e já escolhe o primeiro edital que ficou na lista. */
+  function filtrar(novaCarreira: string, novoOrgao: string | null) {
+    setCarreiraId(novaCarreira);
+    setOrgao(novoOrgao);
+    const c = carreiras.find((x) => x.id === novaCarreira);
+    const primeiro = editais.find((e) => noFiltro(e.orgaoId, c, novoOrgao));
+    if (primeiro) setEscolhido(primeiro.id);
+  }
 
   function escolher(id: string) {
     setEscolhido(id);
@@ -50,8 +76,9 @@ export function EscolhaEdital({
       .toLowerCase()
       .normalize("NFD")
       .replace(/\p{Diacritic}/gu, "");
-    if (!t) return editais;
-    return editais.filter((e) =>
+    const daCarreira = editais.filter((e) => noFiltro(e.orgaoId, carreira, orgao));
+    if (!t) return daCarreira;
+    return daCarreira.filter((e) =>
       [e.orgao, e.orgaoCurto, e.cargo, e.banca, e.uf]
         .join(" ")
         .toLowerCase()
@@ -59,7 +86,7 @@ export function EscolhaEdital({
         .replace(/\p{Diacritic}/gu, "")
         .includes(t),
     );
-  }, [busca, editais]);
+  }, [busca, editais, carreira, orgao]);
 
   const edital = editais.find((e) => e.id === escolhido) ?? editais[0];
   if (!edital)
@@ -69,10 +96,21 @@ export function EscolhaEdital({
       </p>
     );
   const simulados = edital.simulados.map((id) => todos.find((s) => s.id === id)).filter((s) => s !== undefined);
-  const gratis = simulados.find((s) => s.status === "gratis");
-  const cortes = gratis?.cortes ?? simulados.find((s) => s.cortes)?.cortes ?? [];
+  // O grátis do site é só o simulado de exemplo (fora desta lista): aqui todos aparecem como pagos.
+  const cortes = simulados.find((s) => s.cortes)?.cortes ?? [];
 
   return (
+    <div className="flex flex-col gap-6">
+      {carreiras.length > 0 && (
+        <MenuCarreiras
+          carreiras={carreiras}
+          resumo={resumo}
+          carreira={carreiraId}
+          orgao={orgao}
+          aoTrocarCarreira={(id) => filtrar(id, null)}
+          aoEscolherOrgao={(id) => filtrar(carreiraId, id)}
+        />
+      )}
     <div className="flex flex-wrap items-start gap-6">
       {/* Lista de editais */}
       <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-3">
@@ -125,7 +163,13 @@ export function EscolhaEdital({
           })}
           {lista.length === 0 && (
             <p className="rounded-xl border border-dashed border-line p-4 text-sm text-muted">
-              Ainda não temos esse concurso.{" "}
+              {orgaoEscolhido && !busca.trim() ? (
+                <>
+                  Ainda não temos edital da <strong className="text-fg">{orgaoEscolhido.sigla}</strong> ({orgaoEscolhido.nome}).{" "}
+                </>
+              ) : (
+                "Ainda não temos esse concurso. "
+              )}
               <a href="/entrar?cadastro=1" className="text-accent-text underline underline-offset-2">
                 Crie sua conta e peça o seu
               </a>{" "}
@@ -185,12 +229,11 @@ export function EscolhaEdital({
 
         {simulados.length > 0 ? (
           <div className="flex flex-col gap-3">
-            <BotaoLink href={`/entrar?cadastro=1&proximo=/simulados/${simulados[0].id}`} tamanho="lg">
-              {gratis ? `Fazer o simulado grátis de ${edital.orgaoCurto}` : `Ver simulados de ${edital.orgaoCurto}`}
+            <BotaoLink href={`/entrar?cadastro=1&proximo=${encodeURIComponent(`/simulados?cargo=${edital.id}`)}`} tamanho="lg">
+              {`Ver simulados de ${edital.orgaoCurto}`}
             </BotaoLink>
             <p className="font-mono text-xs text-muted">
-              {gratis ? "1º simulado grátis · " : ""}
-              {precoAvulso != null && `depois ${formatarPreco(precoAvulso)} cada · `}ranking a partir de{" "}
+              {precoAvulso != null && `${formatarPreco(precoAvulso)} cada · `}ranking a partir de{" "}
               {RANKING_MINIMO} participantes
             </p>
           </div>
@@ -203,6 +246,7 @@ export function EscolhaEdital({
           </div>
         )}
       </section>
+    </div>
     </div>
   );
 }
