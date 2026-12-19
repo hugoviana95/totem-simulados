@@ -8,7 +8,7 @@ import Link from "next/link";
 import { alternarPublicacao } from "./acoes";
 import { EnviarSimulado } from "./enviar";
 
-export const metadata: Metadata = { title: "Subir simulado · Administração" };
+export const metadata: Metadata = { title: "Gerenciar simulados · Administração" };
 
 type Linha = {
   id: string;
@@ -94,9 +94,9 @@ async function Conteudo() {
     <>
       <div className="flex flex-col gap-1.5">
         <span className="text-xs font-medium tracking-[0.08em] text-muted uppercase">Administração</span>
-        <h1 className="text-[32px] font-bold tracking-tight">Subir simulado</h1>
+        <h1 className="text-[32px] font-bold tracking-tight">Gerenciar simulados</h1>
         <p className="text-sm text-muted">
-          Envie o JSON do simulado, confira a prévia e publique. Se o simulado já existir, ele é atualizado (nada é apagado).
+          Suba um simulado novo (JSON), publique ou despublique os que já existem e libere acesso para alunos. Se o simulado já existir, ele é atualizado (nada é apagado).
         </p>
       </div>
       <EnviarSimulado />
@@ -116,7 +116,7 @@ export default function SubirSimuladoPage() {
         caminho={[
           { rotulo: "Meu painel", href: "/painel" },
           { rotulo: "Administração", href: "/admin" },
-          { rotulo: "Subir simulado" },
+          { rotulo: "Gerenciar simulados" },
         ]}
       />
       <main>

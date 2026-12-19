@@ -39,7 +39,7 @@ O login usa o Supabase. Sem as chaves no `.env.local`, o site abre em modo prév
 | `/entrar` | Entrar / criar conta / esqueci a senha (`?cadastro=1` abre direto no cadastro) |
 | `/redefinir-senha` | Criar senha nova (chega aqui pelo link do e-mail) |
 | `/admin` | Administração: contas criadas (só para admin) |
-| `/admin/simulados` | Subir simulado: envia o JSON, mostra a prévia (questões por matéria, gabarito, avisos) e publica ou salva como rascunho; na lista, Publicar/Despublicar com um clique (só para admin) |
+| `/admin/simulados` | Gerenciar simulados: envia o JSON, mostra a prévia (questões por matéria, gabarito, avisos) e publica ou salva como rascunho; na lista, Publicar/Despublicar com um clique (só para admin) |
 | `/admin/simulados/acessos?id=` | Libera um simulado para um aluno pelo e-mail (acesso `cortesia`, ex.: Pix manual), lista quem tem acesso e permite revogar (só para admin) |
 | `/painel` | Área do aluno: nota, evolução, desempenho por matéria, meus simulados e link para /simulados |
 | `/comprar` | Compra de um simulado com Pix (`?simulado=pcpe-2026-agente-2`) |
