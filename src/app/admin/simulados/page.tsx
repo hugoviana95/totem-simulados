@@ -1,0 +1,108 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { AppHeader } from "@/components/app-header";
+import { Cartao, Container, Etiqueta, EtiquetaFase } from "@/components/ui";
+import { exigirAdmin } from "@/lib/auth";
+import { criarClienteAdmin } from "@/lib/supabase/admin";
+import { EnviarSimulado } from "./enviar";
+
+export const metadata: Metadata = { title: "Subir simulado · Administração" };
+
+type Linha = {
+  id: string;
+  titulo: string;
+  publicado: boolean;
+  gratis: boolean;
+  fase: "pre-edital" | "pos-edital";
+  atualizado_em: string | null;
+  cargos: { nome: string } | null;
+  concursos: { orgao_curto: string | null } | null;
+};
+
+const data = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo" });
+
+async function ListaSimulados() {
+  await exigirAdmin();
+  const db = criarClienteAdmin();
+  if (!db) return <p className="text-sm text-muted">Falta a SUPABASE_SECRET_KEY no servidor.</p>;
+  const { data: linhas } = await db
+    .from("simulados")
+    .select("id, titulo, publicado, gratis, fase, atualizado_em, cargos(nome), concursos(orgao_curto)")
+    .order("atualizado_em", { ascending: false, nullsFirst: false });
+  const lista = (linhas ?? []) as unknown as Linha[];
+
+  return (
+    <Cartao className="overflow-x-auto">
+      <table className="w-full text-left text-sm">
+        <thead className="border-b border-line text-muted">
+          <tr>
+            <th className="px-5 py-3 font-medium">Simulado</th>
+            <th className="px-5 py-3 font-medium">Situação</th>
+            <th className="px-5 py-3 font-medium">Atualizado em</th>
+          </tr>
+        </thead>
+        <tbody>
+          {lista.map((s) => (
+            <tr key={s.id} className="border-b border-line last:border-0">
+              <td className="px-5 py-3">
+                <span className="block">
+                  {s.concursos?.orgao_curto} · {s.cargos?.nome} · {s.titulo}
+                </span>
+                <span className="text-xs text-muted">{s.id}</span>
+              </td>
+              <td className="px-5 py-3">
+                <span className="flex flex-wrap gap-1.5">
+                  <Etiqueta tom={s.publicado ? "ok" : "warn"}>{s.publicado ? "PUBLICADO" : "RASCUNHO"}</Etiqueta>
+                  <Etiqueta>{s.gratis ? "GRÁTIS" : "PAGO"}</Etiqueta>
+                  <EtiquetaFase fase={s.fase} />
+                </span>
+              </td>
+              <td className="px-5 py-3 text-muted tabular-nums">{s.atualizado_em ? data.format(new Date(s.atualizado_em)) : "—"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Cartao>
+  );
+}
+
+async function Conteudo() {
+  await exigirAdmin();
+  return (
+    <>
+      <div className="flex flex-col gap-1.5">
+        <span className="text-xs font-medium tracking-[0.08em] text-muted uppercase">Administração</span>
+        <h1 className="text-[32px] font-bold tracking-tight">Subir simulado</h1>
+        <p className="text-sm text-muted">
+          Envie o JSON do simulado, confira a prévia e publique. Se o simulado já existir, ele é atualizado (nada é apagado).
+        </p>
+      </div>
+      <EnviarSimulado />
+      <h2 className="mt-4 text-xl font-semibold">Simulados no banco</h2>
+      <Suspense fallback={<p className="text-sm text-muted">Carregando...</p>}>
+        <ListaSimulados />
+      </Suspense>
+    </>
+  );
+}
+
+export default function SubirSimuladoPage() {
+  return (
+    <>
+      <AppHeader
+        caminho={[
+          { rotulo: "Meu painel", href: "/painel" },
+          { rotulo: "Administração", href: "/admin" },
+          { rotulo: "Subir simulado" },
+        ]}
+      />
+      <main>
+        <Container className="flex flex-col gap-6 pt-10 pb-16">
+          <Suspense fallback={<p className="text-sm text-muted">Carregando...</p>}>
+            <Conteudo />
+          </Suspense>
+        </Container>
+      </main>
+    </>
+  );
+}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AppHeader } from "@/components/app-header";
-import { Cartao, Container } from "@/components/ui";
+import { BotaoLink, Cartao, Container } from "@/components/ui";
 import { exigirAdmin } from "@/lib/auth";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 
@@ -23,9 +23,12 @@ async function Conteudo() {
 
   return (
     <>
-      <div className="flex flex-col gap-1.5">
-        <span className="text-xs font-medium tracking-[0.08em] text-muted uppercase">Administração</span>
-        <h1 className="text-[32px] font-bold tracking-tight">Olá, {admin.nome || admin.email}</h1>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="flex flex-col gap-1.5">
+          <span className="text-xs font-medium tracking-[0.08em] text-muted uppercase">Administração</span>
+          <h1 className="text-[32px] font-bold tracking-tight">Olá, {admin.nome || admin.email}</h1>
+        </div>
+        <BotaoLink href="/admin/simulados">Subir simulado</BotaoLink>
       </div>
 
       <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
