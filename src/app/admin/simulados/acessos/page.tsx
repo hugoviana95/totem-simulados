@@ -50,7 +50,7 @@ async function Conteudo({ searchParams }: { searchParams: Promise<{ id?: string 
             <input type="hidden" name="simulado" value={s.id} />
             <h2 className="text-base font-semibold">Venda na Hotmart</h2>
             <p className="text-sm text-muted">
-              Com os dois campos preenchidos, o botão Comprar leva ao checkout e a compra aprovada libera o acesso sozinha.
+              Opcional: só para este simulado usar um produto próprio. Vazio, ele usa o produto geral de Gerenciar simulados.
             </p>
             <label className="flex flex-col gap-1 text-sm">
               ID do produto

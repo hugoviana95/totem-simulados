@@ -1,0 +1,163 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { Cartao, Etiqueta, EtiquetaFase } from "@/components/ui";
+import { alternarPublicacao } from "./acoes";
+
+export type Linha = {
+  id: string;
+  titulo: string;
+  publicado: boolean;
+  gratis: boolean;
+  fase: "pre-edital" | "pos-edital";
+  exemplo: boolean;
+  atualizado_em: string | null;
+  cargos: { nome: string } | null;
+  concursos: { orgao_curto: string | null } | null;
+};
+
+const data = new Intl.DateTimeFormat("pt-BR", {
+  dateStyle: "short",
+  timeStyle: "short",
+  timeZone: "America/Sao_Paulo",
+});
+
+const sem = (t: string) =>
+  t
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+const seletor = "rounded-lg border border-line bg-bg px-3 py-2 text-sm";
+
+/** Lista de simulados do admin, com busca e filtros. */
+export function TabelaSimulados({ lista }: { lista: Linha[] }) {
+  const [busca, setBusca] = useState("");
+  const [situacao, setSituacao] = useState("");
+  const [tipo, setTipo] = useState("");
+  const [fase, setFase] = useState("");
+  const termo = sem(busca.trim());
+  const filtrada = lista.filter(
+    (s) =>
+      (!termo ||
+        sem(
+          `${s.concursos?.orgao_curto ?? ""} ${s.cargos?.nome ?? ""} ${s.titulo} ${s.id}`,
+        ).includes(termo)) &&
+      (!situacao || (situacao === "publicado") === s.publicado) &&
+      (!tipo || (tipo === "gratis") === s.gratis) &&
+      (!fase || s.fase === fase),
+  );
+  return (
+    <>
+      <div className="flex flex-wrap gap-2">
+        <input
+          type="search"
+          value={busca}
+          onChange={(e) => setBusca(e.target.value)}
+          placeholder="Buscar por órgão, cargo, título ou código"
+          aria-label="Buscar simulado"
+          className={`${seletor} flex-[1_1_240px]`}
+        />
+        <select
+          value={situacao}
+          onChange={(e) => setSituacao(e.target.value)}
+          aria-label="Situação"
+          className={seletor}
+        >
+          <option value="">Publicados e rascunhos</option>
+          <option value="publicado">Publicados</option>
+          <option value="rascunho">Rascunhos</option>
+        </select>
+        <select
+          value={tipo}
+          onChange={(e) => setTipo(e.target.value)}
+          aria-label="Preço"
+          className={seletor}
+        >
+          <option value="">Grátis e pagos</option>
+          <option value="pago">Pagos</option>
+          <option value="gratis">Grátis</option>
+        </select>
+        <select
+          value={fase}
+          onChange={(e) => setFase(e.target.value)}
+          aria-label="Fase"
+          className={seletor}
+        >
+          <option value="">Pré e pós-edital</option>
+          <option value="pre-edital">Pré-edital</option>
+          <option value="pos-edital">Pós-edital</option>
+        </select>
+      </div>
+      <p className="-mt-3 text-sm text-muted tabular-nums">
+        {filtrada.length} de {lista.length} simulados
+      </p>
+      <Cartao className="overflow-x-auto">
+        <table className="w-full text-left text-sm">
+          <thead className="border-b border-line text-muted">
+            <tr>
+              <th className="px-4 py-2 font-medium">Simulado</th>
+              <th className="px-4 py-2 font-medium">Situação</th>
+              <th className="px-4 py-2 font-medium">Atualizado em</th>
+              <th className="px-4 py-2 font-medium">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filtrada.map((s) => (
+              <tr
+                key={s.id}
+                className="border-b border-line transition-colors last:border-0 hover:bg-accent-soft"
+              >
+                <td className="px-4 py-2">
+                  <span className="block">
+                    {s.concursos?.orgao_curto} · {s.cargos?.nome} · {s.titulo}
+                  </span>
+                  <span className="text-xs text-muted">{s.id}</span>
+                </td>
+                <td className="px-4 py-2">
+                  <span className="flex flex-wrap gap-1.5">
+                    <Etiqueta tom={s.publicado ? "ok" : "warn"}>
+                      {s.publicado ? "PUBLICADO" : "RASCUNHO"}
+                    </Etiqueta>
+                    <Etiqueta>{s.gratis ? "GRÁTIS" : "PAGO"}</Etiqueta>
+                    <EtiquetaFase fase={s.fase} />
+                    {s.exemplo && <Etiqueta tom="accent">EXEMPLO</Etiqueta>}
+                  </span>
+                </td>
+                <td className="px-4 py-2 text-muted tabular-nums">
+                  {s.atualizado_em
+                    ? data.format(new Date(s.atualizado_em))
+                    : "—"}
+                </td>
+                <td className="px-4 py-2">
+                  <span className="flex items-center gap-3 whitespace-nowrap">
+                    <form action={alternarPublicacao}>
+                      <input type="hidden" name="id" value={s.id} />
+                      <input
+                        type="hidden"
+                        name="publicar"
+                        value={s.publicado ? "0" : "1"}
+                      />
+                      <button
+                        type="submit"
+                        className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${s.publicado ? "border-line text-muted hover:border-warn hover:text-warn" : "border-accent text-accent-text hover:bg-accent hover:text-ink"}`}
+                      >
+                        {s.publicado ? "Despublicar" : "Publicar"}
+                      </button>
+                    </form>
+                    <Link
+                      href={`/admin/simulados/acessos?id=${encodeURIComponent(s.id)}`}
+                      className="text-xs font-medium text-accent-text hover:underline"
+                    >
+                      Liberar / acessos
+                    </Link>
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Cartao>
+    </>
+  );
+}
