@@ -19,6 +19,7 @@ export type LinhaSimulado = {
   preco_centavos: number;
   lancamento: string | null;
   fase: FaseEdital;
+  exemplo: boolean;
   detalhes: { materias?: { id: string; nome: string; questoes: number }[] } | null;
   cargos: {
     nome: string;
@@ -37,7 +38,7 @@ export type LinhaSimulado = {
   } | null;
 };
 
-export const COLUNAS_SIMULADO = `id, titulo, duracao_min, gratis, preco_centavos, lancamento, fase, detalhes,
+export const COLUNAS_SIMULADO = `id, titulo, duracao_min, gratis, preco_centavos, lancamento, fase, exemplo, detalhes,
   cargos ( nome, data_prova, concursos ( orgao, orgao_curto, bancas ( nome ) ),
     notas_corte ( ano, cargo, nota, maximo, desconto_por_erro, criterio, fonte_nome, fonte_url ) )`;
 
@@ -77,6 +78,7 @@ export function paraSimulado(l: LinhaSimulado, participantes: number): Simulado 
     participantes,
     cortes: cortes.length ? cortes : undefined,
     fase: l.fase,
+    exemplo: l.exemplo || undefined,
   };
 }
 

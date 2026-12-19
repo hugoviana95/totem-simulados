@@ -14,6 +14,7 @@ type Linha = {
   publicado: boolean;
   gratis: boolean;
   fase: "pre-edital" | "pos-edital";
+  exemplo: boolean;
   atualizado_em: string | null;
   cargos: { nome: string } | null;
   concursos: { orgao_curto: string | null } | null;
@@ -27,7 +28,7 @@ async function ListaSimulados() {
   if (!db) return <p className="text-sm text-muted">Falta a SUPABASE_SECRET_KEY no servidor.</p>;
   const { data: linhas } = await db
     .from("simulados")
-    .select("id, titulo, publicado, gratis, fase, atualizado_em, cargos(nome), concursos(orgao_curto)")
+    .select("id, titulo, publicado, gratis, fase, exemplo, atualizado_em, cargos(nome), concursos(orgao_curto)")
     .order("atualizado_em", { ascending: false, nullsFirst: false });
   const lista = (linhas ?? []) as unknown as Linha[];
 
@@ -55,6 +56,7 @@ async function ListaSimulados() {
                   <Etiqueta tom={s.publicado ? "ok" : "warn"}>{s.publicado ? "PUBLICADO" : "RASCUNHO"}</Etiqueta>
                   <Etiqueta>{s.gratis ? "GRÁTIS" : "PAGO"}</Etiqueta>
                   <EtiquetaFase fase={s.fase} />
+                  {s.exemplo && <Etiqueta tom="accent">EXEMPLO</Etiqueta>}
                 </span>
               </td>
               <td className="px-5 py-3 text-muted tabular-nums">{s.atualizado_em ? data.format(new Date(s.atualizado_em)) : "—"}</td>

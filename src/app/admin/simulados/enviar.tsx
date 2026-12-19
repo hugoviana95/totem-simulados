@@ -95,6 +95,7 @@ export function EnviarSimulado() {
                 </h2>
                 <EtiquetaFase fase={r.fase} />
                 <Etiqueta tom={r.gratis ? "ok" : "neutro"}>{r.gratis ? "GRÁTIS" : "PAGO"}</Etiqueta>
+                {r.exemplo && <Etiqueta tom="accent">EXEMPLO</Etiqueta>}
               </div>
               <p className="text-sm text-muted">
                 <span className="tabular-nums">{r.id}</span> · {r.banca}

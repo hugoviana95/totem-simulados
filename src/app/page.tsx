@@ -1,3 +1,4 @@
+import { DestaqueExemplo } from "@/components/destaque-exemplo";
 import { EscolhaEdital } from "@/components/escolha-edital";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
 import { BotaoLink, Container, Etiqueta, EtiquetaFase } from "@/components/ui";
@@ -5,14 +6,14 @@ import { catalogo } from "@/lib/catalogo";
 import { formatarPreco } from "@/lib/dados";
 
 const PASSOS = [
-  { n: "01", cor: "text-accent-text", titulo: "Crie sua conta", texto: "Cadastro rápido e o primeiro simulado sai de graça." },
+  { n: "01", cor: "text-accent-text", titulo: "Crie sua conta", texto: "Cadastro rápido e um simulado de exemplo grátis para conhecer a plataforma." },
   { n: "02", cor: "text-ok", titulo: "Faça no tempo da prova", texto: "Mesmo número de questões, mesmas matérias e cronômetro." },
   { n: "03", cor: "text-warn", titulo: "Veja onde você está", texto: "Gabarito comentado, desempenho por matéria e sua nota contra o corte das últimas provas." },
 ];
 
 export default async function Home() {
   // Tudo o que aparece aqui vem do banco (lib/catalogo).
-  const { editais, carreiras, simulados, precoAvulso } = await catalogo();
+  const { editais, carreiras, simulados, exemplo, precoAvulso } = await catalogo();
   return (
     <>
       <SiteHeader />
@@ -33,6 +34,7 @@ export default async function Home() {
               Sem assinatura{precoAvulso != null && ` · ${formatarPreco(precoAvulso)} por simulado`} · Pix
             </p>
           </div>
+          {exemplo && <DestaqueExemplo simulado={exemplo} />}
           <EscolhaEdital editais={editais} carreiras={carreiras} simulados={simulados} precoAvulso={precoAvulso} />
         </Container>
 

@@ -30,6 +30,8 @@ export type Simulado = {
   cortes?: CorteHistorico[];
   /** Feito antes do edital sair (com base no edital anterior) ou depois, sobre o edital publicado. */
   fase?: FaseEdital;
+  /** Simulado de exemplo grátis (genérico): fora do catálogo de concursos, em destaque para quem chega. */
+  exemplo?: boolean;
 };
 
 export type FaseEdital = "pre-edital" | "pos-edital";

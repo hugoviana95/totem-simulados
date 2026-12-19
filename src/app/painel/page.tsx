@@ -6,7 +6,8 @@ import { GraficoEvolucao } from "@/components/grafico-evolucao";
 import { BotaoLink, Cartao, Container } from "@/components/ui";
 import { exigirUsuario } from "@/lib/auth";
 import { cliente, simuladosDoBanco } from "@/lib/banco";
-import { ALUNO_EXEMPLO, formatarPreco, getSimulado } from "@/lib/dados";
+import { ALUNO_EXEMPLO, formatarPreco, getSimulado, type Simulado } from "@/lib/dados";
+import { DestaqueExemplo } from "@/components/destaque-exemplo";
 import { SiteFooter } from "@/components/site-header";
 
 export const metadata: Metadata = { title: "Área do aluno" };
@@ -30,6 +31,8 @@ type DadosPainel = {
   evolucao: { rotulo: string; nota: number }[];
   porMateria: { nome: string; pct: number; tempoMedioSeg: number | null }[];
   meus: ItemMeu[];
+  /** Simulado de exemplo grátis, só enquanto o aluno ainda não o começou. */
+  simuladoExemplo: Simulado | null;
 };
 
 function dadosDeExemplo(): DadosPainel {
@@ -45,6 +48,7 @@ function dadosDeExemplo(): DadosPainel {
     meus: [
       { chave: "1", nome: `${ultimo.titulo} · ${ultimo.concursoCurto}`, meta: `${aluno.ultimaNota}% de acertos`, acao: "Ver resultado", href: `/simulados/${ultimo.id}/resultado`, primario: false },
     ],
+    simuladoExemplo: null,
   };
 }
 
@@ -121,6 +125,7 @@ async function dadosDoBanco(): Promise<DadosPainel | null> {
       tempoMedioSeg: m.tempo_medio_seg == null ? null : Number(m.tempo_medio_seg),
     })),
     meus,
+    simuladoExemplo: simulados.find((s) => s.exemplo && !comecados.has(s.id)) ?? null,
   };
 }
 
@@ -217,6 +222,8 @@ async function Conteudo() {
           </div>
         </Cartao>
       </div>
+
+      {d.simuladoExemplo && <DestaqueExemplo simulado={d.simuladoExemplo} />}
 
       <section className="overflow-hidden rounded-xl border border-line">
         <div className="flex flex-wrap items-center justify-between gap-3 bg-surface px-6 py-4">
