@@ -35,7 +35,7 @@ async function CheckoutDoSimulado({ searchParams }: Pick<PageProps<"/comprar">, 
     );
   }
   if (simulado.status === "gratis") redirect(`/simulados/${simulado.id}`);
-  let link: string | null = null;
+  const link: string | null = null;
   if (db) {
     const usuario = await exigirUsuario(`/comprar?simulado=${simulado.id}`);
     if (await temAcesso(db, usuario.id, simulado.id)) redirect(`/simulados/${simulado.id}`);
