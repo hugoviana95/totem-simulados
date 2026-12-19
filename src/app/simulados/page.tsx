@@ -7,6 +7,7 @@ import { buscaDeSimulados } from "@/lib/busca-simulados";
 import { BarrasCarreiras, BlocosOrgaos, SimuladosDoOrgao, resumoPorOrgao } from "./niveis";
 import { AtalhoUltimoOrgao, LembrarOrgao } from "./ultimo-orgao";
 import { SimuladosDaVaga } from "./vaga";
+import { SiteFooter } from "@/components/site-header";
 
 export const metadata: Metadata = { title: "Simulados" };
 
@@ -87,6 +88,7 @@ function Pagina({ caminho, children }: { caminho: Passo[]; children: React.React
       <main>
         <Container className="flex flex-col gap-6 pt-10 pb-16">{children}</Container>
       </main>
+      <SiteFooter />
     </>
   );
 }

@@ -9,6 +9,8 @@ import { cliente, temAcesso } from "@/lib/banco";
 import { catalogo } from "@/lib/catalogo";
 import { getSimulado } from "@/lib/dados";
 import { Checkout } from "./checkout";
+import { SiteFooter } from "@/components/site-header";
+import { EMAIL_CONTATO } from "@/lib/contato";
 
 export const metadata: Metadata = { title: "Comprar simulado" };
 
@@ -58,12 +60,19 @@ export default function ComprarPage({ searchParams }: PageProps<"/comprar">) {
           <div className="flex flex-col gap-1.5">
             <h1 className="text-[32px] font-bold tracking-tight">Comprar simulado</h1>
             <p className="text-muted">Pague uma vez e o simulado fica na sua conta. Refaça quantas vezes quiser.</p>
+            <p className="text-sm text-muted">
+              Dúvidas sobre o pagamento?{" "}
+              <a href={`mailto:${EMAIL_CONTATO}`} className="text-accent-text hover:underline">
+                {EMAIL_CONTATO}
+              </a>
+            </p>
           </div>
           <Suspense fallback={<p className="text-muted">Carregando…</p>}>
             <CheckoutDoSimulado searchParams={searchParams} />
           </Suspense>
         </Container>
       </main>
+      <SiteFooter />
     </>
   );
 }
