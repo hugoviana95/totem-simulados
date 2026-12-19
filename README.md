@@ -39,6 +39,7 @@ O login usa o Supabase. Sem as chaves no `.env.local`, o site abre em modo prév
 | `/entrar` | Entrar / criar conta / esqueci a senha (`?cadastro=1` abre direto no cadastro) |
 | `/redefinir-senha` | Criar senha nova (chega aqui pelo link do e-mail) |
 | `/admin` | Administração: contas criadas (só para admin) |
+| `/admin/simulados` | Subir simulado: envia o JSON, mostra a prévia (questões por matéria, gabarito, avisos) e publica ou salva como rascunho (só para admin) |
 | `/painel` | Área do aluno: nota, evolução, desempenho por matéria, meus simulados e link para /simulados |
 | `/comprar` | Compra de um simulado com Pix (`?simulado=pcpe-2026-agente-2`) |
 | `/simulados` | Três níveis: uma barra por carreira (com imagem própria, sem brasões); `?carreira=<id>` mostra os blocos dos órgãos (um por estado); `?orgao=<id>` mostra os simulados do órgão por edital e vaga. `?cargo=<id>` abre uma vaga só. O último órgão aberto fica no navegador (atalho no topo) |
@@ -92,7 +93,7 @@ O órgão do concurso vem do campo opcional `simulado.orgaoId` (id em `orgaos`, 
 
 A etiqueta **pré-edital / pós-edital** vem do campo `simulado.fase`: `pre-edital` (feito antes do edital sair, com base no anterior) ou `pos-edital` (feito sobre o edital publicado). Vai para `simulados.fase`; sem o campo, um simulado novo entra como pós-edital e a reimportação mantém o valor que já estava. A etiqueta aparece na lista de simulados, na página inicial e na tela de avisos.
 
-Para levar um simulado novo (ou uma correção) para o banco:
+Para levar um simulado novo (ou uma correção) para o banco, o jeito mais simples é a página **/admin/simulados** (logado como admin): escolha o arquivo, confira a prévia e clique em Publicar. A página confere o arquivo (`src/lib/simulado-arquivo.ts`), avisa se o simulado já existe e chama `importar_simulado` no servidor com a chave secreta (`src/lib/supabase/admin.ts`). Pelo terminal:
 
 ```bash
 npm run importar-simulado -- src/data/simulados/arquivo.json --publicar
