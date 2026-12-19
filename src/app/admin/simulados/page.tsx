@@ -4,6 +4,8 @@ import { AppHeader } from "@/components/app-header";
 import { Cartao, Container, Etiqueta, EtiquetaFase } from "@/components/ui";
 import { exigirAdmin } from "@/lib/auth";
 import { criarClienteAdmin } from "@/lib/supabase/admin";
+import Link from "next/link";
+import { alternarPublicacao } from "./acoes";
 import { EnviarSimulado } from "./enviar";
 
 export const metadata: Metadata = { title: "Subir simulado · Administração" };
@@ -40,6 +42,7 @@ async function ListaSimulados() {
             <th className="px-5 py-3 font-medium">Simulado</th>
             <th className="px-5 py-3 font-medium">Situação</th>
             <th className="px-5 py-3 font-medium">Atualizado em</th>
+            <th className="px-5 py-3 font-medium">Ações</th>
           </tr>
         </thead>
         <tbody>
@@ -60,6 +63,23 @@ async function ListaSimulados() {
                 </span>
               </td>
               <td className="px-5 py-3 text-muted tabular-nums">{s.atualizado_em ? data.format(new Date(s.atualizado_em)) : "—"}</td>
+              <td className="px-5 py-3">
+                <span className="flex items-center gap-3 whitespace-nowrap">
+                  <form action={alternarPublicacao}>
+                    <input type="hidden" name="id" value={s.id} />
+                    <input type="hidden" name="publicar" value={s.publicado ? "0" : "1"} />
+                    <button
+                      type="submit"
+                      className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${s.publicado ? "border-line text-muted hover:border-warn hover:text-warn" : "border-accent text-accent-text hover:bg-accent hover:text-ink"}`}
+                    >
+                      {s.publicado ? "Despublicar" : "Publicar"}
+                    </button>
+                  </form>
+                  <Link href={`/admin/simulados/acessos?id=${encodeURIComponent(s.id)}`} className="text-xs font-medium text-accent-text hover:underline">
+                    Liberar / acessos
+                  </Link>
+                </span>
+              </td>
             </tr>
           ))}
         </tbody>
@@ -81,6 +101,7 @@ async function Conteudo() {
       </div>
       <EnviarSimulado />
       <h2 className="mt-4 text-xl font-semibold">Simulados no banco</h2>
+      <p className="-mt-3 text-sm text-muted">Despublicar tira o simulado do site para todos, inclusive para quem já tem acesso, até você publicar de novo. Os acessos e as notas ficam guardados.</p>
       <Suspense fallback={<p className="text-sm text-muted">Carregando...</p>}>
         <ListaSimulados />
       </Suspense>
