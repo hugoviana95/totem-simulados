@@ -104,6 +104,15 @@ function destaques(c: Carreira, resumo: Map<string, Resumo>) {
   return [...c.orgaos].sort((a, b) => peso(b.id) - peso(a.id)).slice(0, 9);
 }
 
+/** Banners das carreiras (enviados pelo Hugo, 1072×130). Carreira sem banner usa o ícone. */
+const BANNERS: Record<string, string> = {
+  pm: "/carreiras/pm.png",
+  bombeiros: "/carreiras/bombeiros.png",
+  pc: "/carreiras/pc.png",
+  penal: "/carreiras/penal.png",
+  pf: "/carreiras/pf.png",
+};
+
 const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
 
 /** Nível 1: uma barra por carreira, com a imagem dela. Leva à página da carreira. */
@@ -116,23 +125,35 @@ export function BarrasCarreiras({ carreiras, resumo }: { carreiras: Carreira[]; 
         const unico = c.orgaos.length === 1 ? c.orgaos[0] : null;
         // Carreira de um órgão só (PF, PRF): a barra vai direto para a página do órgão.
         const href = unico ? `/simulados?orgao=${unico.id}` : `/simulados?carreira=${c.id}`;
+        const banner = BANNERS[c.id];
         return (
           <li key={c.id}>
             <Link
               href={href}
-              className="group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-line bg-surface p-3.5 pr-5 transition hover:-translate-y-0.5 hover:border-accent hover:shadow-lg hover:shadow-accent/10 sm:gap-6 sm:p-4 sm:pr-6"
+              className="group relative isolate flex items-center gap-4 overflow-hidden rounded-2xl border border-line bg-surface p-3.5 pr-5 transition hover:-translate-y-0.5 hover:border-accent hover:shadow-lg hover:shadow-accent/10 sm:gap-6 sm:p-4 sm:pr-6"
             >
-              {/* Marca d'água com a mesma imagem, ao fundo */}
-              <ImagemCarreira
-                id={c.id}
-                className="pointer-events-none absolute -right-6 -bottom-10 h-44 w-44 text-accent opacity-[0.07] transition-transform group-hover:-rotate-6"
-              />
-              <span className="relative flex h-20 w-20 flex-none items-center justify-center rounded-xl bg-linear-to-br from-accent to-[#4c1d95] text-white shadow-md shadow-accent/30 sm:h-24 sm:w-24">
-                <ImagemCarreira id={c.id} className="h-10 w-10 sm:h-12 sm:w-12" />
-              </span>
-              <span className="relative flex min-w-0 flex-1 flex-col gap-1.5">
+              {banner ? (
+                <>
+                  <Image src={banner} alt="" fill sizes="(min-width: 1024px) 1000px, 100vw" className="object-cover object-left transition-transform duration-500 group-hover:scale-[1.03]" />
+                  <span aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-black/0 via-black/45 to-black/70" />
+                  {/* Espaço da foto, à esquerda */}
+                  <span aria-hidden="true" className="h-20 w-24 flex-none sm:h-24 sm:w-44" />
+                </>
+              ) : (
+                <>
+                  {/* Marca d'água com a mesma imagem, ao fundo */}
+                  <ImagemCarreira
+                    id={c.id}
+                    className="pointer-events-none absolute -right-6 -bottom-10 h-44 w-44 text-accent opacity-[0.07] transition-transform group-hover:-rotate-6"
+                  />
+                  <span className="relative flex h-20 w-20 flex-none items-center justify-center rounded-xl bg-linear-to-br from-accent to-[#4c1d95] text-white shadow-md shadow-accent/30 sm:h-24 sm:w-24">
+                    <ImagemCarreira id={c.id} className="h-10 w-10 sm:h-12 sm:w-12" />
+                  </span>
+                </>
+              )}
+              <span className={`relative flex min-w-0 flex-1 flex-col gap-1.5 ${banner ? "text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.6)]" : ""}`}>
                 <span className="text-lg font-bold tracking-tight sm:text-xl">{c.nome}</span>
-                <span className="text-[13px] text-muted tabular-nums">
+                <span className={`text-[13px] tabular-nums ${banner ? "text-white/80" : "text-muted"}`}>
                   {unico ? unico.nome : plural(c.orgaos.length, "órgão", "órgãos")}
                   {comSimulado > 0 && ` · ${comSimulado} com simulado`}
                   {abertos > 0 && ` · ${plural(abertos, "edital aberto", "editais abertos")}`}
