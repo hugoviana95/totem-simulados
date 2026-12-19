@@ -73,7 +73,7 @@ export function Etiqueta({
     neutro: "border border-line text-muted",
     ok: "bg-ok-soft text-ok",
     warn: "bg-warn-soft text-warn",
-    accent: "bg-accent text-ink",
+    accent: "bg-tag-soft text-tag-text",
   };
   return (
     <span className={`inline-flex items-center rounded-full px-2.5 py-1 font-mono text-xs font-semibold ${cores[tom]}`}>
