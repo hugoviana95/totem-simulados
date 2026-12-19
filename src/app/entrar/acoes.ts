@@ -112,3 +112,16 @@ export async function sair() {
   }
   redirect("/");
 }
+
+/** Entrar (ou criar conta) com o Google: manda para o Google e volta em /auth/confirmar. */
+export async function entrarComGoogle(form: FormData) {
+  if (!supabaseConfigurado) redirect("/entrar?erro=google");
+  const supabase = await criarClienteServidor();
+  const proximo = destinoSeguro(form.get("proximo"));
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: `${await origem()}/auth/confirmar?proximo=${encodeURIComponent(proximo)}` },
+  });
+  if (error || !data.url) redirect("/entrar?erro=google");
+  redirect(data.url);
+}
