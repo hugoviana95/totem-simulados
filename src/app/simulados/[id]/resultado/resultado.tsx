@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { BotaoLink, Cartao, Container } from "@/components/ui";
 import { CartaoRanking, ComparacaoCortes } from "@/components/desempenho";
-import { ALUNO_EXEMPLO, type Questao, type Simulado } from "@/lib/dados";
+import { ALUNO_EXEMPLO, RANKING_VISIVEL, type Questao, type Simulado } from "@/lib/dados";
 import { formatarSegundos, lerTentativa, type Tentativa } from "@/lib/tentativa";
 
 type Filtro = "todas" | "erradas" | "branco";
@@ -108,7 +108,7 @@ export function Resultado({
             <span className="text-4xl font-bold tracking-[-0.03em]">{calc.nota}%</span>
             <span className="font-mono text-[13px] text-muted">{calc.acertos} de {questoes.length} questões</span>
           </Cartao>
-          <CartaoRanking simulado={simulado} posicao={ALUNO_EXEMPLO.posicao} />
+          {RANKING_VISIVEL && <CartaoRanking simulado={simulado} posicao={ALUNO_EXEMPLO.posicao} />}
           <Cartao className="flex flex-col gap-1.5 p-5">
             <span className="text-[13px] text-muted">Respostas</span>
             <span className="font-mono text-[15px] leading-7">
