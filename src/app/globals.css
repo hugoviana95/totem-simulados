@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
-/* Visual sóbrio em tons de preto (referência: site da Claude). Cores fortes ficam para as etiquetas
-   (--tag) e para os estados (acerto, atenção, erro). */
+/* Visual zinco escuro com roxo (escuro) / âmbar (claro). Botões principais: azul no escuro, laranja no claro. */
 :root,
 [data-theme="dark"] {
-  --bg: #141413;
-  --surface: #1f1e1d;
-  --line: #31302e;
-  --fg: #f5f4ef;
-  --muted: #a6a39b;
-  --accent: #f5f4ef; /* ações: botão claro sobre fundo escuro */
-  --accent-text: #f5f4ef;
-  --accent-soft: #f5f4ef14;
-  --ink: #141413; /* texto sobre botões e etiquetas cheias */
+  --bg: #09090b;
+  --surface: #18181b;
+  --line: #27272a;
+  --fg: #fafafa;
+  --muted: #a1a1aa;
+  --accent: #8b5cf6;
+  --botao: #2c67c5; /* botões principais: azul (pedido do Hugo) */
+  --botao-text: #ffffff;
+  --accent-text: #a78bfa;
+  --accent-soft: #8b5cf61f;
+  --ink: #09090b; /* texto sobre botões e etiquetas cheias */
   --grafico: #094280; /* azul dos gráficos (pedido do Hugo) */
   --tag: #8b5cf6; /* roxo: só etiquetas e destaques pequenos */
   --tag-soft: #8b5cf626;
@@ -28,15 +29,17 @@
 }
 
 [data-theme="light"] {
-  --bg: #faf9f5;
+  --bg: #fafafa;
   --surface: #ffffff;
-  --line: #e6e4dc;
-  --fg: #141413;
-  --muted: #5e5d59;
-  --accent: #141413; /* ações: botão preto sobre fundo claro */
-  --accent-text: #141413;
-  --accent-soft: #1414130d;
-  --ink: #faf9f5;
+  --line: #e4e4e7;
+  --fg: #09090b;
+  --muted: #52525b;
+  --accent: #f59e0b;
+  --botao: #d97757; /* botões principais: laranja (pedido do Hugo) */
+  --botao-text: #ffffff;
+  --accent-text: #b45309;
+  --accent-soft: #f59e0b26;
+  --ink: #09090b;
   --grafico: #094280;
   --tag: #7c3aed;
   --tag-soft: #7c3aed1a;
@@ -44,9 +47,9 @@
   --ok: #3f6212;
   --ok-fill: #a3e635;
   --ok-soft: #a3e63533;
-  --warn: #b45309;
-  --warn-fill: #f59e0b;
-  --warn-soft: #f59e0b26;
+  --warn: #be123c;
+  --warn-fill: #f43f5e;
+  --warn-soft: #f43f5e1f;
   --danger: #b91c1c;
   color-scheme: light;
 }
@@ -69,6 +72,8 @@
   --color-danger: var(--danger);
   --color-ink: var(--ink); /* texto sobre botões e etiquetas cheias */
   --color-tag: var(--tag);
+  --color-botao: var(--botao);
+  --color-botao-text: var(--botao-text);
   --color-grafico: var(--grafico);
   --color-tag-soft: var(--tag-soft);
   --color-tag-text: var(--tag-text);
