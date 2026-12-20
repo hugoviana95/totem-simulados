@@ -9,7 +9,7 @@ import { cliente, temAcesso } from "@/lib/banco";
 import { catalogo } from "@/lib/catalogo";
 import { getSimulado } from "@/lib/dados";
 import { Checkout } from "./checkout";
-import { linkHotmart } from "@/lib/hotmart";
+import { mercadoPagoConfigurado } from "@/lib/mercadopago";
 import { SiteFooter } from "@/components/site-header";
 import { EMAIL_CONTATO } from "@/lib/contato";
 
@@ -35,23 +35,14 @@ async function CheckoutDoSimulado({ searchParams }: Pick<PageProps<"/comprar">, 
     );
   }
   if (simulado.status === "gratis") redirect(`/simulados/${simulado.id}`);
-  let link: string | null = null;
   if (db) {
     const usuario = await exigirUsuario(`/comprar?simulado=${simulado.id}`);
     if (await temAcesso(db, usuario.id, simulado.id)) redirect(`/simulados/${simulado.id}`);
-    const checkout = await linkHotmart(simulado.id);
-    if (checkout) {
-      const url = new URL(checkout);
-      url.searchParams.set("email", usuario.email);
-      url.searchParams.set("sck", simulado.id);
-      url.searchParams.set("xcod", simulado.id);
-      link = url.toString();
-    }
   }
 
   return (
     <Checkout
-      link={link}
+      disponivel={mercadoPagoConfigurado()}
       simulado={{
         id: simulado.id,
         nome: `${simulado.concursoCurto} · ${simulado.titulo}`,
