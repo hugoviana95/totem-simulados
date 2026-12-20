@@ -11,7 +11,7 @@ const base =
   "relative inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer";
 const variantes: Record<Variante, string> = {
   primario: "bg-transparent text-fg font-medium hover:bg-line",
-  secundario: "border border-line bg-transparent text-fg hover:bg-surface",
+  secundario: "border border-line bg-surface text-fg hover:bg-line",
   fantasma: "text-muted hover:text-fg",
 };
 const tamanhos = {

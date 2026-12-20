@@ -208,7 +208,7 @@ export function BarraFerramentas({
               }
               aoEscolher(on ? null : f);
             }}
-            className={`flex cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-2 text-[13px] font-medium transition-colors ${on ? "border-accent bg-accent-soft text-fg" : "border-line text-muted hover:text-fg"}`}
+            className={`flex cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-2 text-[13px] font-medium transition-colors ${on ? "border-accent bg-accent-soft text-fg" : "border-line bg-surface text-muted hover:text-fg"}`}
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
               {icones[f]}

@@ -333,11 +333,21 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
     if (!ferramenta) return;
     const html = document.documentElement;
     const antes = html.style.touchAction;
+    const antesOverflow = document.body.style.overflow;
     html.style.touchAction = "none";
+    document.body.style.overflow = "hidden";
     const travar = (e: TouchEvent) => {
       if (e.cancelable) e.preventDefault();
     };
-    document.addEventListener("touchmove", travar, { passive: false });
+    // Toque dentro da área de anotação: cancela o gesto nativo (rolagem e seleção do sistema),
+    // menos em botões e campos, que precisam receber o toque.
+    const travar2 = (e: TouchEvent) => {
+      const alvo = e.target as Element | null;
+      if (!alvo?.closest(".anotando") || alvo.closest("button, a, input, select, textarea, [role=radio], dialog, header")) return;
+      if (ferramenta !== "grifar" && e.cancelable) e.preventDefault();
+    };
+    document.addEventListener("touchmove", travar, { passive: false, capture: true });
+    document.addEventListener("touchstart", travar2, { passive: false, capture: true });
 
     let inicio: Range | null = null;
     const rangeNoPonto = (x: number, y: number): Range | null => {
@@ -376,7 +386,9 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
     document.addEventListener("pointercancel", aoSoltarDedo);
     return () => {
       html.style.touchAction = antes;
-      document.removeEventListener("touchmove", travar);
+      document.body.style.overflow = antesOverflow;
+      document.removeEventListener("touchmove", travar, { capture: true });
+      document.removeEventListener("touchstart", travar2, { capture: true });
       document.removeEventListener("pointerdown", aoTocar);
       document.removeEventListener("pointermove", aoArrastar);
       document.removeEventListener("pointerup", aoSoltarDedo);
@@ -430,7 +442,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
   }
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className={`flex min-h-screen flex-col ${ferramenta ? "anotando" : ""}`}>
       <header className="sticky top-0 z-10 border-b border-line bg-bg">
         <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-4 px-6 py-3.5">
           <div className="flex items-center gap-2.5">
@@ -453,7 +465,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
           </div>
           <div className="flex items-center gap-2.5">
             <span
-              className={`flex items-center gap-2 rounded-lg border px-3.5 py-2.5 font-mono text-[15px] ${passouDoTempo ? "border-warn-fill text-warn" : "border-line text-fg"}`}
+              className={`flex items-center gap-2 rounded-lg border px-3.5 py-2.5 font-mono text-[15px] ${passouDoTempo ? "border-warn-fill text-warn" : "border-line bg-surface text-fg"}`}
               aria-label={`Tempo de prova: ${formatarTempo(decorrido)}`}
               title={`Tempo da prova oficial: ${simulado.duracaoMin / 60}h`}
               role="timer"
@@ -510,7 +522,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
               aoLimpar={limparAnotacoes}
               temAnotacoes={temAnotacoes}
             />
-            <div role="group" aria-label="Tamanho do texto" className="flex items-center rounded-lg border border-line">
+            <div role="group" aria-label="Tamanho do texto" className="flex items-center rounded-lg border border-line bg-surface">
               <button
                 type="button"
                 onClick={() => mudarTamanho(-1)}
@@ -563,7 +575,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
               return (
                 <div
                   key={a.letra}
-                  className={`flex min-h-[52px] items-stretch rounded-[10px] border text-base text-fg ${on ? "border-accent bg-accent-soft" : "border-line hover:border-muted"}`}
+                  className={`flex min-h-[52px] items-stretch rounded-[10px] border text-base text-fg ${on ? "border-accent bg-accent-soft" : "border-line bg-surface hover:border-muted"}`}
                 >
                   {/* div em vez de botão: dentro de <button> o navegador não deixa selecionar texto para grifar. */}
                   <div
@@ -657,7 +669,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
                   onClick={() => irPara(i)}
                   aria-label={`Questão ${qq.numero}${feita ? `, respondida ${respostas[qq.numero]}` : ""}${rev ? ", para revisar" : ""}`}
                   aria-current={cur ? "step" : undefined}
-                  className={`relative h-9 cursor-pointer rounded-md border p-0 font-mono text-xs ${feita ? "border-accent bg-accent text-ink" : "text-muted"} ${cur ? "border-fg! ring-1 ring-fg" : feita ? "" : "border-line"}`}
+                  className={`relative h-9 cursor-pointer rounded-md border p-0 font-mono text-xs ${feita ? "border-accent bg-accent text-ink" : "bg-surface text-muted"} ${cur ? "border-fg! ring-1 ring-fg" : feita ? "" : "border-line"}`}
                 >
                   {qq.numero}
                   {rev && <span className="absolute top-0.5 right-0.5 h-1.5 w-1.5 rounded-full bg-warn-fill" aria-hidden="true" />}

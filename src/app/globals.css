@@ -167,3 +167,10 @@ body {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* Com uma ferramenta de anotação ligada, o dedo anota em vez de rolar a tela (celular). */
+.anotando,
+.anotando * {
+  touch-action: none;
+  overscroll-behavior: none;
+}
