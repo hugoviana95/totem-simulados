@@ -35,7 +35,7 @@ async function CheckoutDoSimulado({ searchParams }: Pick<PageProps<"/comprar">, 
     );
   }
   if (simulado.status === "gratis") redirect(`/simulados/${simulado.id}`);
-  const link: string | null = null;
+  let link: string | null = null;
   if (db) {
     const usuario = await exigirUsuario(`/comprar?simulado=${simulado.id}`);
     if (await temAcesso(db, usuario.id, simulado.id)) redirect(`/simulados/${simulado.id}`);
@@ -45,7 +45,7 @@ async function CheckoutDoSimulado({ searchParams }: Pick<PageProps<"/comprar">, 
       url.searchParams.set("email", usuario.email);
       url.searchParams.set("sck", simulado.id);
       url.searchParams.set("xcod", simulado.id);
-      redirect(url.toString()); // vai direto ao checkout da Hotmart
+      link = url.toString();
     }
   }
 

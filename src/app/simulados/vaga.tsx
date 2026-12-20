@@ -64,7 +64,7 @@ export function ListaSimulados({ simulados }: { simulados: ItemBusca["simulados"
               </span>
               <BotaoLink
                 tamanho="sm"
-                href={a.resultado ? `/simulados/${s.id}/resultado` : `/simulados/${s.id}`}
+                href={a.resultado ? `/simulados/${s.id}/resultado` : s.estado === "pago" ? `/comprar?simulado=${s.id}` : `/simulados/${s.id}`}
                 variante={a.primario ? "primario" : "secundario"}
                 className="flex-none whitespace-nowrap"
               >
