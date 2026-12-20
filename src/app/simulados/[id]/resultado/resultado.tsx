@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { BotaoLink, Cartao, Container } from "@/components/ui";
 import { CartaoRanking, ComparacaoCortes } from "@/components/desempenho";
 import { ALUNO_EXEMPLO, RANKING_VISIVEL, type Questao, type Simulado } from "@/lib/dados";
+import { AvaliarSimulado, ReportarErro, type AvaliacaoInicial } from "./avaliacao";
 import { formatarSegundos, lerTentativa, type Tentativa } from "@/lib/tentativa";
 
 type Filtro = "todas" | "erradas" | "branco";
@@ -19,12 +20,16 @@ export function Resultado({
   simulado,
   questoes,
   inicial,
+  avaliacao,
 }: {
   simulado: Simulado;
   questoes: Questao[];
   /** Tentativa corrigida vinda do banco (null = ainda não entregou). Sem ela, lê a prévia do navegador. */
   inicial?: Tentativa | null;
+  /** Só com banco: avaliação já feita (null = ainda não avaliou). Sem a prop, não mostra avaliação nem reporte. */
+  avaliacao?: AvaliacaoInicial;
 }) {
+  const comBanco = avaliacao !== undefined;
   const [tentativa, setTentativa] = useState<Tentativa | null | undefined>(inicial);
   const [filtro, setFiltro] = useState<Filtro>("todas");
 
@@ -130,6 +135,8 @@ export function Resultado({
 
         <ComparacaoCortes simulado={simulado} acertos={calc.acertos} erros={calc.erros} />
 
+        {comBanco && <AvaliarSimulado simuladoId={simulado.id} inicial={avaliacao ?? null} />}
+
         <Cartao className="flex flex-col gap-4 p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-base font-semibold">Por matéria</h2>
@@ -217,6 +224,7 @@ export function Resultado({
                           ))}
                         </ul>
                       )}
+                      {comBanco && q.id && <ReportarErro questaoId={q.id} />}
                     </div>
                   </details>
                 </li>

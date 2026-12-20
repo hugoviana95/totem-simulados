@@ -1,7 +1,7 @@
 import { DestaqueExemplo } from "@/components/destaque-exemplo";
 import { EscolhaEdital } from "@/components/escolha-edital";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
-import { BotaoLink, Container, Etiqueta, EtiquetaFase } from "@/components/ui";
+import { BotaoLink, Container, Etiqueta, EtiquetaFase, NotaEstrelas } from "@/components/ui";
 import { catalogo } from "@/lib/catalogo";
 import { formatarPreco } from "@/lib/dados";
 
@@ -69,6 +69,7 @@ export default async function Home() {
                       <span className="flex flex-wrap items-center gap-2">
                         <strong className="text-base">{`${s.concurso} — ${s.titulo}`}</strong>
                         <EtiquetaFase fase={s.fase} />
+                        <NotaEstrelas avaliacao={s.avaliacao} />
                       </span>
                       <span className="font-mono text-[13px] text-muted">
                         {s.banca} · {s.status === "gratis" ? `prova em ${s.dataProva}` : `lançamento ${s.lancamento ?? "a definir"}`}

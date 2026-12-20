@@ -66,7 +66,7 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const [cargos, simulados, participantes, carreiras, orgaos] = await Promise.all([
+  const [cargos, simulados, participantes, carreiras, orgaos, medias] = await Promise.all([
     db
       .from("cargos")
       .select(
@@ -76,6 +76,7 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
     db.rpc("participantes_simulados"),
     db.from("carreiras").select("id, nome").order("ordem"),
     db.from("orgaos").select("id, sigla, nome, uf, carreira_id").order("uf", { nullsFirst: true }).order("sigla"),
+    db.rpc("medias_avaliacoes"),
   ]);
   const erro = cargos.error ?? simulados.error;
   if (erro) {
@@ -135,13 +136,22 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
       .map((o) => ({ id: o.id, sigla: o.sigla, nome: o.nome, uf: o.uf ?? "" })),
   }));
 
+  // Média de estrelas (a função só devolve simulados com 5+ avaliações).
+  const notas = new Map(
+    ((medias.data ?? []) as { simulado_id: string; media: number; total: number }[]).map((m) => [
+      m.simulado_id,
+      { media: Number(m.media), total: m.total },
+    ]),
+  );
+  const comNota = (s: Simulado): Simulado => (notas.has(s.id) ? { ...s, avaliacao: notas.get(s.id) } : s);
+
   const precos = linhas.map((l) => l.preco_centavos);
   return {
     editais,
     carreiras: menu,
     simulados: linhas.map((l) => {
       const s = paraSimulado(l, qtd.get(l.id) ?? 0);
-      return s.dataProva === "[DATA]" ? { ...s, dataProva: "a definir" } : s;
+      return comNota(s.dataProva === "[DATA]" ? { ...s, dataProva: "a definir" } : s);
     }),
     exemplo: linhaExemplo ? paraSimulado(linhaExemplo, qtd.get(linhaExemplo.id) ?? 0) : null,
     precoAvulso: precos.length ? Math.min(...precos) / 100 : null,

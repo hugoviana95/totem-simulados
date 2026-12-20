@@ -31,11 +31,17 @@ async function Conteudo({ params }: { params: PageProps<"/simulados/[id]/resulta
   // Com banco: a correção já foi feita no servidor na entrega.
   const { simulado } = doBanco;
   const usuario = await exigirUsuario(`/simulados/${id}/resultado`);
-  const resultado = await resultadoDoBanco((await cliente())!, usuario.id, id);
+  const db = (await cliente())!;
+  const [resultado, { data: av }] = await Promise.all([
+    resultadoDoBanco(db, usuario.id, id),
+    db.from("avaliacoes").select("estrelas, comentario").eq("simulado_id", id).eq("usuario_id", usuario.id).maybeSingle(),
+  ]);
   return (
     <>
       <AppHeader caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: `${simulado.concursoCurto} · ${simulado.titulo}` }, { rotulo: "Resultado" }]} />
-      <Resultado simulado={simulado} questoes={resultado?.questoes ?? []} inicial={resultado?.tentativa ?? null} />
+      <Resultado simulado={simulado} questoes={resultado?.questoes ?? []} inicial={resultado?.tentativa ?? null}
+        avaliacao={av ? { estrelas: av.estrelas, comentario: av.comentario ?? "" } : null}
+      />
       <SiteFooter />
     </>
   );

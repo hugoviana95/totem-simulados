@@ -6,6 +6,7 @@ import { exigirAdmin } from "@/lib/auth";
 import { criarClienteAdmin } from "@/lib/supabase/admin";
 import { TabelaSimulados, type Linha } from "./tabela";
 import { EnviarSimulado } from "./enviar";
+import { catalogo } from "@/lib/catalogo";
 
 export const metadata: Metadata = { title: "Gerenciar simulados · Administração" };
 
@@ -15,13 +16,16 @@ async function ListaSimulados() {
   await exigirAdmin();
   const db = criarClienteAdmin();
   if (!db) return <p className="text-sm text-muted">Falta a SUPABASE_SECRET_KEY no servidor.</p>;
-  const { data: linhas } = await db
+  const [{ data: linhas }, { carreiras }] = await Promise.all([
+    db
     .from("simulados")
-    .select("id, titulo, publicado, gratis, fase, exemplo, atualizado_em, cargos(nome), concursos(orgao_curto)")
-    .order("atualizado_em", { ascending: false, nullsFirst: false });
+    .select("id, titulo, publicado, gratis, fase, exemplo, atualizado_em, cargos(nome), concursos(orgao_curto, orgao_id)")
+      .order("atualizado_em", { ascending: false, nullsFirst: false }),
+    catalogo(),
+  ]);
   const lista = (linhas ?? []) as unknown as Linha[];
 
-  return <TabelaSimulados lista={lista} />;
+  return <TabelaSimulados lista={lista} carreiras={carreiras} />;
 }
 
 async function Conteudo() {
