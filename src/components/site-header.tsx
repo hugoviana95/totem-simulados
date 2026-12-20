@@ -36,7 +36,13 @@ export function SiteFooter() {
             </a>
           </span>
         </span>
-        <span className="font-mono">Não afiliado às bancas nem aos órgãos dos concursos.</span>
+        <span className="flex flex-col gap-1 sm:items-end">
+          <span className="flex gap-3">
+            <a href="/termos" className="hover:text-fg hover:underline">Termos de uso</a>
+            <a href="/privacidade" className="hover:text-fg hover:underline">Política de privacidade</a>
+          </span>
+          <span>Não afiliado às bancas nem aos órgãos dos concursos.</span>
+        </span>
       </Container>
     </footer>
   );
