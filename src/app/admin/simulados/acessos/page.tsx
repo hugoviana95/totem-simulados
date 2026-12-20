@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { AppHeader } from "@/components/app-header";
-import { botaoClasses, Cartao, Container, Etiqueta } from "@/components/ui";
+import { Cartao, Container, Etiqueta } from "@/components/ui";
 import { exigirAdmin } from "@/lib/auth";
 import { criarClienteAdmin } from "@/lib/supabase/admin";
-import { revogarAcesso, salvarHotmart } from "../acoes";
+import { revogarAcesso } from "../acoes";
 import { LiberarAcesso } from "./liberar";
 
 export const metadata: Metadata = { title: "Acessos do simulado · Administração" };
@@ -21,11 +21,11 @@ async function Conteudo({ searchParams }: { searchParams: Promise<{ id?: string 
   const db = criarClienteAdmin();
   if (!db) return <p className="text-sm text-muted">Falta a SUPABASE_SECRET_KEY no servidor.</p>;
   const [{ data: simulado }, { data: linhas }] = await Promise.all([
-    db.from("simulados").select("id, titulo, gratis, hotmart_produto_id, hotmart_checkout, cargos(nome), concursos(orgao_curto)").eq("id", id).maybeSingle(),
+    db.from("simulados").select("id, titulo, gratis, cargos(nome), concursos(orgao_curto)").eq("id", id).maybeSingle(),
     db.from("acessos").select("usuario_id, origem, criado_em, perfis(nome, email)").eq("simulado_id", id).order("criado_em", { ascending: false }),
   ]);
   if (!simulado) return <p className="text-sm text-muted">Simulado não encontrado.</p>;
-  const s = simulado as unknown as { id: string; titulo: string; gratis: boolean; hotmart_produto_id: string | null; hotmart_checkout: string | null; cargos: { nome: string } | null; concursos: { orgao_curto: string | null } | null };
+  const s = simulado as unknown as { id: string; titulo: string; gratis: boolean; cargos: { nome: string } | null; concursos: { orgao_curto: string | null } | null };
   const acessos = (linhas ?? []) as unknown as Acesso[];
 
   return (
@@ -44,30 +44,6 @@ async function Conteudo({ searchParams }: { searchParams: Promise<{ id?: string 
       <Cartao className="p-5">
         <LiberarAcesso simulado={s.id} />
       </Cartao>
-      {!s.gratis && (
-        <Cartao className="p-5">
-          <form action={salvarHotmart} className="flex flex-col gap-3">
-            <input type="hidden" name="simulado" value={s.id} />
-            <h2 className="text-base font-semibold">Venda na Hotmart</h2>
-            <p className="text-sm text-muted">
-              Opcional: só para este simulado usar um produto próprio. Vazio, ele usa o produto geral de Gerenciar simulados.
-            </p>
-            <label className="flex flex-col gap-1 text-sm">
-              ID do produto
-              <input name="produto" defaultValue={s.hotmart_produto_id ?? ""} placeholder="1234567" className="rounded-lg border border-line bg-bg px-3 py-2 text-sm" />
-            </label>
-            <label className="flex flex-col gap-1 text-sm">
-              Link do checkout
-              <input name="checkout" type="url" defaultValue={s.hotmart_checkout ?? ""} placeholder="https://pay.hotmart.com/..." className="rounded-lg border border-line bg-bg px-3 py-2 text-sm" />
-            </label>
-            <div>
-              <button type="submit" className={botaoClasses()}>
-                Salvar
-              </button>
-            </div>
-          </form>
-        </Cartao>
-      )}
       <h2 className="mt-2 text-xl font-semibold">Quem tem acesso ({acessos.length})</h2>
       {acessos.length === 0 ? (
         <p className="text-sm text-muted">Ninguém ainda.</p>
