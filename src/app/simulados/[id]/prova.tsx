@@ -475,6 +475,21 @@ export function Prova({
       <header ref={cabecalho} className="sticky top-0 z-10 border-b border-line bg-bg">
         <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-4 px-6 py-3.5">
           <div className="flex items-center gap-2.5">
+            {usuario ? (
+              <MenuLateral
+                nome={usuario.nome}
+                email={usuario.email}
+                admin={usuario.admin}
+                contato={EMAIL_CONTATO}
+                tema={<ThemeToggle />}
+                aoNavegar={pedirSaida}
+                sair={
+                  <Botao variante="fantasma" className="px-3 py-2.5" onClick={(e) => pedirSaida(e, "sair")}>
+                    Sair
+                  </Botao>
+                }
+              />
+            ) : null}
             <Link href="/painel" aria-label="Meu painel" onClick={(e) => pedirSaida(e, "/painel")}>
               <LogoMark size={26} />
             </Link>
@@ -520,21 +535,6 @@ export function Prova({
               <span className="hidden sm:inline">Abandonar</span>
             </Botao>
             <Botao onClick={() => dialogo.current?.showModal()}>Entregar</Botao>
-            {usuario ? (
-              <MenuLateral
-                nome={usuario.nome}
-                email={usuario.email}
-                admin={usuario.admin}
-                contato={EMAIL_CONTATO}
-                tema={<ThemeToggle />}
-                aoNavegar={pedirSaida}
-                sair={
-                  <Botao variante="fantasma" className="px-3 py-2.5" onClick={(e) => pedirSaida(e, "sair")}>
-                    Sair
-                  </Botao>
-                }
-              />
-            ) : null}
           </div>
         </div>
         <div className="h-[3px] bg-line" aria-hidden="true">
