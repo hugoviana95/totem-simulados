@@ -21,3 +21,8 @@ export async function POST(req: Request) {
     return Response.json({ erro: "falha" }, { status: 500 }); // o Mercado Pago tenta de novo
   }
 }
+
+/** Diagnóstico: diz só se o token está configurado neste deploy (nunca o valor). */
+export function GET() {
+  return Response.json({ configurado: mercadoPagoConfigurado() });
+}
