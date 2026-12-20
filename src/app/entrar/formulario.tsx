@@ -118,6 +118,14 @@ export function FormularioEntrar({
               <input name="avisos" type="checkbox" defaultChecked className="mt-0.5 h-4 w-4 accent-[var(--accent)]" />
               Quero receber aviso quando sair simulado novo do meu concurso.
             </label>
+            <label className="flex items-start gap-2.5 text-sm text-muted">
+              <input name="termos" type="checkbox" required className="mt-0.5 h-4 w-4 accent-[var(--accent)]" />
+              <span>
+                Li e aceito os{" "}
+                <a href="/termos" target="_blank" className="text-accent-text hover:underline">Termos de uso</a> e a{" "}
+                <a href="/privacidade" target="_blank" className="text-accent-text hover:underline">Política de privacidade</a>.
+              </span>
+            </label>
           </>
         )}
         {estado?.erro && (
@@ -144,6 +152,11 @@ export function FormularioEntrar({
           {modo === "esqueci" ? "Voltar para o login" : "Esqueci minha senha"}
         </button>
       )}
+      <p className="text-center text-xs text-muted">
+        Ao entrar ou criar conta, inclusive com o Google, você aceita os{" "}
+        <a href="/termos" className="text-accent-text hover:underline">Termos de uso</a> e a{" "}
+        <a href="/privacidade" className="text-accent-text hover:underline">Política de privacidade</a>.
+      </p>
       <p className="text-center text-xs text-muted">
         Problemas para entrar? Escreva para{" "}
         <a href={`mailto:${EMAIL_CONTATO}`} className="text-accent-text hover:underline">

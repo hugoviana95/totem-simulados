@@ -1,0 +1,89 @@
+import type { Metadata } from "next";
+import { PaginaLegal } from "@/components/pagina-legal";
+import { EMAIL_CONTATO } from "@/lib/contato";
+
+export const metadata: Metadata = { title: "Política de privacidade" };
+
+export default function PrivacidadePage() {
+  const email = <a href={`mailto:${EMAIL_CONTATO}`}>{EMAIL_CONTATO}</a>;
+  return (
+    <PaginaLegal titulo="Política de privacidade" atualizado="20 de dezembro de 2026">
+      <p>
+        Esta política explica quais dados pessoais o Totem Simulados coleta, para que eles são usados e quais são os
+        seus direitos, de acordo com a Lei Geral de Proteção de Dados (Lei 13.709/2018, LGPD).
+      </p>
+
+      <h2>1. Controlador</h2>
+      <p>
+        O controlador dos dados é o responsável pelo Totem Simulados. O contato para qualquer assunto de privacidade,
+        inclusive com o encarregado (DPO), é {email}.
+      </p>
+
+      <h2>2. Dados que coletamos</h2>
+      <ul>
+        <li><strong>Cadastro:</strong> nome, e-mail, senha (guardada criptografada) e, se você informar, WhatsApp. No login com o Google, recebemos nome, e-mail e foto do perfil.</li>
+        <li><strong>Uso dos simulados:</strong> respostas, notas, tempo de prova e por questão, e simulados liberados na conta.</li>
+        <li><strong>Compras:</strong> simulado comprado, valor, data e a identificação do pagamento no Mercado Pago. Não recebemos nem guardamos dados bancários.</li>
+        <li><strong>Dados técnicos:</strong> cookies essenciais de sessão (para manter você logado e lembrar o tema claro ou escuro) e registros técnicos de acesso, como endereço IP e data, exigidos pelo Marco Civil da Internet.</li>
+      </ul>
+
+      <h2>3. Para que usamos e com que base legal</h2>
+      <ul>
+        <li>Criar e manter sua conta, liberar os simulados, corrigir provas e mostrar suas estatísticas: <em>execução de contrato</em>.</li>
+        <li>Processar pagamentos e cumprir obrigações fiscais e legais: <em>execução de contrato</em> e <em>obrigação legal</em>.</li>
+        <li>Avisar sobre simulados novos, quando você marca essa opção: <em>consentimento</em>, que pode ser retirado a qualquer momento.</li>
+        <li>Prevenir fraudes, manter a segurança e melhorar o site: <em>legítimo interesse</em>.</li>
+      </ul>
+
+      <h2>4. Com quem compartilhamos</h2>
+      <p>Não vendemos seus dados. Eles são compartilhados apenas com os serviços que fazem o site funcionar:</p>
+      <ul>
+        <li><strong>Supabase:</strong> banco de dados e login (servidores no Brasil).</li>
+        <li><strong>Vercel:</strong> hospedagem do site.</li>
+        <li><strong>Mercado Pago:</strong> processamento dos pagamentos por Pix.</li>
+        <li><strong>Google:</strong> quando você escolhe entrar com o Google.</li>
+        <li><strong>Resend:</strong> envio dos e-mails do site, como confirmação de cadastro e troca de senha.</li>
+      </ul>
+      <p>
+        Alguns desses serviços podem tratar dados fora do Brasil, com as garantias previstas na LGPD. Também podemos
+        compartilhar dados quando exigido por lei ou por ordem judicial.
+      </p>
+
+      <h2>5. Por quanto tempo guardamos</h2>
+      <ul>
+        <li>Dados da conta e do desempenho: enquanto a conta existir.</li>
+        <li>Registros de compras: pelo prazo exigido pela legislação fiscal e de consumo.</li>
+        <li>Registros de acesso: por 6 meses, como determina o Marco Civil da Internet.</li>
+      </ul>
+
+      <h2>6. Seus direitos</h2>
+      <p>Você pode, a qualquer momento, pedir:</p>
+      <ul>
+        <li>confirmação de que tratamos seus dados e acesso a eles;</li>
+        <li>correção de dados incompletos ou errados;</li>
+        <li>exclusão da conta e dos dados, salvo os que a lei manda guardar;</li>
+        <li>portabilidade, informação sobre compartilhamentos e revogação do consentimento.</li>
+      </ul>
+      <p>
+        Para isso, escreva para {email}, de preferência com o e-mail da sua conta. Respondemos em até 15 dias. Você
+        também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).
+      </p>
+
+      <h2>7. Segurança</h2>
+      <p>
+        Usamos conexão criptografada (HTTPS), senhas criptografadas e regras de acesso no banco de dados para que cada
+        aluno veja apenas os próprios dados. Nenhum sistema é totalmente imune a falhas; se houver um incidente que
+        possa causar risco, avisaremos os afetados e a ANPD.
+      </p>
+
+      <h2>8. Menores de idade</h2>
+      <p>O site é destinado a maiores de 18 anos ou a menores com autorização do responsável legal.</p>
+
+      <h2>9. Mudanças nesta política</h2>
+      <p>
+        Podemos atualizar esta política. A data da última atualização fica no topo da página, e mudanças importantes
+        serão avisadas no site ou por e-mail.
+      </p>
+    </PaginaLegal>
+  );
+}
