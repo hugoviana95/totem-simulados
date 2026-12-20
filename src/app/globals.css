@@ -8,22 +8,22 @@
   --line: #27272a;
   --fg: #fafafa;
   --muted: #a1a1aa;
-  --accent: #8b5cf6;
+  --accent: #2c67c5;
   --botao: #2c67c5; /* botões principais: azul (pedido do Hugo) */
   --botao-text: #ffffff;
-  --accent-text: #a78bfa;
-  --accent-soft: #8b5cf61f;
+  --accent-text: #6b9be6;
+  --accent-soft: #2c67c526;
   --ink: #09090b; /* texto sobre botões e etiquetas cheias */
-  --grafico: #094280; /* azul dos gráficos (pedido do Hugo) */
-  --tag: #8b5cf6; /* roxo: só etiquetas e destaques pequenos */
-  --tag-soft: #8b5cf626;
-  --tag-text: #c4b5fd;
+  --grafico: #2c67c5;
+  --tag: #2c67c5;
+  --tag-soft: #2c67c526;
+  --tag-text: #8fb4ee;
   --ok: #a3e635; /* lima: positivo */
   --ok-fill: #a3e635;
   --ok-soft: #a3e6351f;
-  --warn: #f59e0b; /* âmbar: atenção */
-  --warn-fill: #f59e0b;
-  --warn-soft: #f59e0b1f;
+  --warn: #d97757; /* âmbar: atenção */
+  --warn-fill: #d97757;
+  --warn-soft: #d977571f;
   --danger: #f87171;
   color-scheme: dark;
 }
@@ -34,16 +34,16 @@
   --line: #e4e4e7;
   --fg: #09090b;
   --muted: #52525b;
-  --accent: #f59e0b;
+  --accent: #d97757;
   --botao: #d97757; /* botões principais: laranja (pedido do Hugo) */
   --botao-text: #ffffff;
-  --accent-text: #b45309;
-  --accent-soft: #f59e0b26;
+  --accent-text: #b4532f;
+  --accent-soft: #d9775726;
   --ink: #09090b;
-  --grafico: #094280;
-  --tag: #7c3aed;
-  --tag-soft: #7c3aed1a;
-  --tag-text: #6d28d9;
+  --grafico: #d97757;
+  --tag: #d97757;
+  --tag-soft: #d977571f;
+  --tag-text: #b4532f;
   --ok: #3f6212;
   --ok-fill: #a3e635;
   --ok-soft: #a3e63533;
