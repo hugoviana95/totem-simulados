@@ -93,7 +93,7 @@ function LinhaCorte({ corte, nota, banca }: { corte: CorteHistorico; nota: numbe
   const pctCorte = (corte.nota / corte.maximo) * 100;
 
   return (
-    <li className="flex flex-col gap-3 rounded-lg border border-line p-4">
+    <li className="flex flex-col gap-3 rounded-lg border border-line bg-surface p-4">
       <div className="flex items-baseline justify-between gap-2">
         <span className="font-mono text-xs tracking-[0.06em] text-muted uppercase">
           {corte.cargo} · {banca} {corte.ano}
