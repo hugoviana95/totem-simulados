@@ -73,7 +73,10 @@ export async function gerarPix(simuladoId: string): Promise<Pix> {
   } catch (e) {
     console.error("gerarPix", e);
     await db.from("pedidos").update({ status: "cancelado" }).eq("id", pedido.id);
-    return { erro: "Não foi possível gerar o Pix agora. Tente de novo em instantes." };
+    const base = "Não foi possível gerar o Pix agora. Tente de novo em instantes.";
+    // Só o admin vê o motivo que o Mercado Pago devolveu (para configurar a conta).
+    const motivo = e instanceof Error ? e.message.slice(0, 300) : String(e);
+    return { erro: usuario.papel === "admin" ? `${base} (admin: ${motivo})` : base };
   }
 }
 
