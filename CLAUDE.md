@@ -31,7 +31,7 @@ Site de simulados para concursos públicos de qualquer área (não só carreiras
 
 - Supabase no servidor: use `criarClienteServidor()` (`src/lib/supabase/servidor.ts`). Ele faz `await io()` antes de criar o cliente; mantenha isso, senão o `cacheComponents` acusa erro de `Date.now`.
 - Rotas protegidas (`/painel`, `/comprar`, `/simulados/*`, `/admin`) ficam em `src/proxy.ts`.
-- Visual: cores em `src/app/globals.css`. Escuro: zinco (#09090B→#FAFAFA) com azul `--accent` #2C67C5; claro: laranja `--accent` #D97757 (atenção rosa); etiquetas e gráficos seguem o `--accent`. Botões principais usam `--botao`: azul #2C67C5 no escuro, laranja #D97757 no claro. estados lima (positivo) e âmbar/rosa (atenção). Fonte Inter (nada de fonte mono; números com `tabular-nums`).
+- Visual: cores em `src/app/globals.css`. Escuro: zinco (#09090B→#FAFAFA) com azul `--accent` #2C67C5; claro: laranja `--accent` #D97757 (atenção rosa); etiquetas e gráficos seguem o `--accent`. Botões principais usam `--botao`: azul #2C67C5 no escuro, laranja #D97757 no claro. estados lima (positivo) e laranja/rosa (atenção). Fonte Inter (nada de fonte mono; números com `tabular-nums`).
 
 ## Idioma
 

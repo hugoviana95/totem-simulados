@@ -21,9 +21,9 @@
   --ok: #a3e635; /* lima: positivo */
   --ok-fill: #a3e635;
   --ok-soft: #a3e6351f;
-  --warn: #f59e0b; /* âmbar: atenção */
-  --warn-fill: #f59e0b;
-  --warn-soft: #f59e0b1f;
+  --warn: #d97757; /* âmbar: atenção */
+  --warn-fill: #d97757;
+  --warn-soft: #d977571f;
   --danger: #f87171;
   color-scheme: dark;
 }
