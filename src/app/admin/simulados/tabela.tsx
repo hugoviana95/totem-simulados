@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { MenuCarreiras, carreiraInicial, noFiltro, resumirOrgaos } from "@/components/menu-carreiras";
+import type { Carreira } from "@/lib/dados";
 import { Cartao, Etiqueta, EtiquetaFase } from "@/components/ui";
 import { alternarPublicacao } from "./acoes";
 
@@ -14,7 +16,7 @@ export type Linha = {
   exemplo: boolean;
   atualizado_em: string | null;
   cargos: { nome: string } | null;
-  concursos: { orgao_curto: string | null } | null;
+  concursos: { orgao_curto: string | null; orgao_id: string | null } | null;
 };
 
 const data = new Intl.DateTimeFormat("pt-BR", {
@@ -31,7 +33,16 @@ const sem = (t: string) =>
 const seletor = "rounded-lg border border-line bg-bg px-3 py-2 text-sm";
 
 /** Lista de simulados do admin, com busca e filtros. */
-export function TabelaSimulados({ lista }: { lista: Linha[] }) {
+export function TabelaSimulados({ lista, carreiras = [] }: { lista: Linha[]; carreiras?: Carreira[] }) {
+  // Mesmo filtro da página inicial: carreira → órgão. Sem carreira escolhida, mostra todos.
+  const resumo = useMemo(
+    () => resumirOrgaos(lista.map((s) => ({ orgaoId: s.concursos?.orgao_id ?? undefined, simulados: 1, aberto: false }))),
+    [lista],
+  );
+  const [carreiraId, setCarreiraId] = useState(() => carreiraInicial(carreiras, resumo));
+  const [todas, setTodas] = useState(false);
+  const [orgao, setOrgao] = useState<string | null>(null);
+  const carreira = carreiras.find((c) => c.id === carreiraId);
   const [busca, setBusca] = useState("");
   const [situacao, setSituacao] = useState("");
   const [tipo, setTipo] = useState("");
@@ -45,10 +56,32 @@ export function TabelaSimulados({ lista }: { lista: Linha[] }) {
         ).includes(termo)) &&
       (!situacao || (situacao === "publicado") === s.publicado) &&
       (!tipo || (tipo === "gratis") === s.gratis) &&
-      (!fase || s.fase === fase),
+      (!fase || s.fase === fase) &&
+      (todas || !carreira || noFiltro(s.concursos?.orgao_id ?? undefined, carreira, orgao)),
   );
   return (
     <>
+      {carreiras.length > 0 && (
+        <div className="flex flex-col gap-3">
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" checked={todas} onChange={(e) => setTodas(e.target.checked)} className="h-4 w-4" />
+            Mostrar todas as carreiras
+          </label>
+          {!todas && (
+            <MenuCarreiras
+              carreiras={carreiras}
+              resumo={resumo}
+              carreira={carreiraId}
+              orgao={orgao}
+              aoTrocarCarreira={(id) => {
+                setCarreiraId(id);
+                setOrgao(null);
+              }}
+              aoEscolherOrgao={setOrgao}
+            />
+          )}
+        </div>
+      )}
       <div className="flex flex-wrap gap-2">
         <input
           type="search"
