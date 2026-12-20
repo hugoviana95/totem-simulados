@@ -94,7 +94,7 @@ export function EtiquetaFase({ fase }: { fase?: "pre-edital" | "pos-edital" }) {
   const f = FASES[fase];
   return (
     <span title={f.dica} className="inline-flex">
-      <Etiqueta tom={fase === "pre-edital" ? "warn" : "neutro"}>{f.rotulo}</Etiqueta>
+      <Etiqueta tom={fase === "pre-edital" ? "warn" : "ok"}>{f.rotulo}</Etiqueta>
     </span>
   );
 }
