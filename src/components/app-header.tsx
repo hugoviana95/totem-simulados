@@ -38,7 +38,12 @@ export function AppHeader({ caminho }: { caminho?: Passo[] }) {
     <>
       <header className="border-b border-line">
         <Container className="flex flex-wrap items-center justify-between gap-4 py-4">
-          <Logo href="/painel" />
+          <div className="flex items-center gap-2">
+            <Suspense fallback={<span className="h-11 w-11" />}>
+              <MenuUsuario />
+            </Suspense>
+            <Logo href="/painel" />
+          </div>
           <div className="flex items-center gap-1.5">
             <Link
               href="/simulados"
@@ -46,9 +51,6 @@ export function AppHeader({ caminho }: { caminho?: Passo[] }) {
             >
               Simulados
             </Link>
-            <Suspense fallback={null}>
-              <MenuUsuario />
-            </Suspense>
           </div>
         </Container>
       </header>
