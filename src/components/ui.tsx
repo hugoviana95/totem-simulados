@@ -102,3 +102,15 @@ export function EtiquetaFase({ fase }: { fase?: "pre-edital" | "pos-edital" }) {
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto w-full max-w-[1120px] px-6 ${className}`}>{children}</div>;
 }
+
+/** Média de estrelas do simulado (só aparece com 5+ avaliações). */
+export function NotaEstrelas({ avaliacao }: { avaliacao?: { media: number; total: number } }) {
+  if (!avaliacao) return null;
+  return (
+    <span className="inline-flex items-center gap-1 text-[13px] text-muted tabular-nums" title={`${avaliacao.total} avaliações`}>
+      <span aria-hidden="true" className="text-warn">★</span>
+      {avaliacao.media.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+      <span>({avaliacao.total})</span>
+    </span>
+  );
+}
