@@ -4,13 +4,11 @@ import { AppHeader } from "@/components/app-header";
 import type { Passo } from "@/components/caminho";
 import { Container } from "@/components/ui";
 import { buscaDeSimulados } from "@/lib/busca-simulados";
-import { BlocosOrgaos, SimuladosDoOrgao, resumoPorOrgao } from "./niveis";
+import { BarrasCarreiras, BlocosOrgaos, SimuladosDoOrgao, resumoPorOrgao } from "./niveis";
 import { AtalhoUltimoOrgao, LembrarOrgao } from "./ultimo-orgao";
 import { SimuladosDaVaga } from "./vaga";
 import { SiteFooter } from "@/components/site-header";
 import { DestaqueExemplo } from "@/components/destaque-exemplo";
-import { EscolhaEdital } from "@/components/escolha-edital";
-import { catalogo } from "@/lib/catalogo";
 
 export const metadata: Metadata = { title: "Simulados" };
 
@@ -24,7 +22,7 @@ const RAIZ: Passo[] = [{ rotulo: "Meu painel", href: "/painel" }, { rotulo: "Sim
  * /simulados?cargo=<id> (uma vaga só) continua funcionando.
  */
 async function Conteudo({ searchParams }: Pick<PageProps<"/simulados">, "searchParams">) {
-  const [params, { itens, carreiras, simuladoExemplo }, cat] = await Promise.all([searchParams, buscaDeSimulados(), catalogo()]);
+  const [params, { itens, carreiras, simuladoExemplo }] = await Promise.all([searchParams, buscaDeSimulados()]);
   const texto = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
   const todosOrgaos = carreiras.flatMap((c) => c.orgaos.map((o) => ({ ...o, carreira: c })));
   const resumo = resumoPorOrgao(itens);
@@ -72,11 +70,15 @@ async function Conteudo({ searchParams }: Pick<PageProps<"/simulados">, "searchP
     <Pagina caminho={[RAIZ[0], { rotulo: "Simulados" }]}>
       <div className="flex flex-col gap-1.5">
         <h1 className="text-[32px] font-bold tracking-tight">Simulados</h1>
-        <p className="text-muted">Filtre pela carreira e pelo órgão, ou busque o concurso.</p>
+        <p className="text-muted">Escolha a carreira.</p>
       </div>
       <AtalhoUltimoOrgao orgaos={todosOrgaos} />
       {simuladoExemplo && <DestaqueExemplo simulado={simuladoExemplo.simulado} feito={simuladoExemplo.feito} />}
-      <EscolhaEdital editais={cat.editais} carreiras={cat.carreiras} simulados={cat.simulados} precoAvulso={cat.precoAvulso} logado />
+      {carreiras.length > 0 ? (
+        <BarrasCarreiras carreiras={carreiras} resumo={resumo} />
+      ) : (
+        <p className="rounded-xl border border-dashed border-line p-5 text-sm text-muted">Estamos cadastrando as carreiras. Volte em breve.</p>
+      )}
     </Pagina>
   );
 }

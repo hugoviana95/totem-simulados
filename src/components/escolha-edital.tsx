@@ -23,14 +23,11 @@ export function EscolhaEdital({
   carreiras = [],
   simulados: todos,
   precoAvulso,
-  logado = false,
 }: {
   editais: Edital[];
   carreiras?: Carreira[];
   simulados: Simulado[];
   precoAvulso: number | null;
-  /** Na área logada (/simulados) os botões vão direto aos simulados, sem passar pelo cadastro. */
-  logado?: boolean;
 }) {
   const [busca, setBusca] = useState("");
   const [escolhido, setEscolhido] = useState<string>(editais[0]?.id ?? "");
@@ -173,16 +170,10 @@ export function EscolhaEdital({
               ) : (
                 "Ainda não temos esse concurso. "
               )}
-              {logado ? (
-                "Avisaremos quando sair."
-              ) : (
-                <>
-                  <a href="/entrar?cadastro=1" className="text-accent-text underline underline-offset-2">
-                    Crie sua conta e peça o seu
-                  </a>{" "}
-                  que a gente avisa quando sair.
-                </>
-              )}
+              <a href="/entrar?cadastro=1" className="text-accent-text underline underline-offset-2">
+                Crie sua conta e peça o seu
+              </a>{" "}
+              que a gente avisa quando sair.
             </p>
           )}
         </fieldset>
@@ -238,7 +229,7 @@ export function EscolhaEdital({
 
         {simulados.length > 0 ? (
           <div className="flex flex-col gap-3">
-            <BotaoLink href={logado ? `/simulados?cargo=${edital.id}` : `/entrar?cadastro=1&proximo=${encodeURIComponent(`/simulados?cargo=${edital.id}`)}`} tamanho="lg">
+            <BotaoLink href={`/entrar?cadastro=1&proximo=${encodeURIComponent(`/simulados?cargo=${edital.id}`)}`} tamanho="lg">
               {`Ver simulados de ${edital.orgaoCurto}`}
             </BotaoLink>
             <p className="font-mono text-xs text-muted">
@@ -248,16 +239,10 @@ export function EscolhaEdital({
           </div>
         ) : (
           <div className="flex flex-col gap-3">
-            {logado ? (
-              <p className="text-sm text-muted">Ainda não há simulado deste concurso. Avisaremos quando sair.</p>
-            ) : (
-              <>
-                <BotaoLink href="/entrar?cadastro=1" variante="secundario" tamanho="lg">
-                  Avise-me quando sair
-                </BotaoLink>
-                <p className="font-mono text-xs text-muted">Crie a conta agora e receba o aviso do 1º simulado.</p>
-              </>
-            )}
+            <BotaoLink href="/entrar?cadastro=1" variante="secundario" tamanho="lg">
+              Avise-me quando sair
+            </BotaoLink>
+            <p className="font-mono text-xs text-muted">Crie a conta agora e receba o aviso do 1º simulado.</p>
           </div>
         )}
       </section>
