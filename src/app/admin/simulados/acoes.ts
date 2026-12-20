@@ -160,3 +160,4 @@ export async function revogarAcesso(formData: FormData) {
   await db.from("acessos").delete().eq("usuario_id", usuario).eq("simulado_id", simulado);
   refresh();
 }
+

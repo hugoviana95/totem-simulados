@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
-import { AppHeader } from "@/components/app-header";
-import { BotaoLink, Cartao, Container } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { exigirUsuario } from "@/lib/auth";
 import {
   cliente,
@@ -13,7 +12,7 @@ import {
   temAcesso,
   descartarTentativasAbertas,
 } from "@/lib/banco";
-import { formatarPreco, getQuestoes, getSimulado } from "@/lib/dados";
+import { getQuestoes, getSimulado } from "@/lib/dados";
 import { Avisos } from "./avisos";
 import { Prova } from "./prova";
 
@@ -72,7 +71,7 @@ async function Conteudo({
       const { error } = await db.rpc("liberar_simulado", { p_simulado: id });
       if (error) throw error;
     } else {
-      return <Comprar simuladoId={id} titulo={`${simulado.concursoCurto} · ${simulado.titulo}`} preco={simulado.preco ?? null} />;
+      redirect(`/comprar?simulado=${id}`); // pago e não comprado: página Comprar simulado
     }
   }
 
@@ -108,27 +107,6 @@ async function Conteudo({
       }))}
       banco={{ tentativaId: linha.id, tentativa }}
     />
-  );
-}
-
-/** Simulado pago que o aluno ainda não comprou. */
-function Comprar({ simuladoId, titulo, preco }: { simuladoId: string; titulo: string; preco: number | null }) {
-  return (
-    <>
-      <AppHeader caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: titulo }]} />
-      <main>
-        <Container className="flex justify-center pt-16 pb-16">
-          <Cartao className="flex w-full max-w-[440px] flex-col gap-4 p-6">
-            <h1 className="text-xl font-bold">{titulo}</h1>
-            <p className="text-[15px] leading-relaxed text-muted">
-              Este simulado custa <strong className="text-fg tabular-nums">{formatarPreco(preco)}</strong>. Depois da
-              compra, ele fica na sua conta e você pode refazer quantas vezes quiser.
-            </p>
-            <BotaoLink href={`/comprar?simulado=${simuladoId}`}>Comprar com Pix</BotaoLink>
-          </Cartao>
-        </Container>
-      </main>
-    </>
   );
 }
 

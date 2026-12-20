@@ -54,7 +54,7 @@ export function ListaSimulados({ simulados }: { simulados: ItemBusca["simulados"
         {simulados.map((s, i) => {
           const a = ACAO[s.estado];
           return (
-            <li key={s.id} className={`flex flex-wrap items-center justify-between gap-3 px-5 py-4 ${i > 0 ? "border-t border-line" : ""}`}>
+            <li key={s.id} className={`flex flex-wrap items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-accent-soft ${i > 0 ? "border-t border-line" : ""}`}>
               <span className="flex flex-col gap-0.5">
                 <span className="flex flex-wrap items-center gap-2">
                   <span className="text-[15px] font-medium">{s.titulo}</span>
@@ -63,7 +63,8 @@ export function ListaSimulados({ simulados }: { simulados: ItemBusca["simulados"
                 <span className="text-[13px] text-muted tabular-nums">{a.meta(s.nota, s.preco)}</span>
               </span>
               <BotaoLink
-                href={a.resultado ? `/simulados/${s.id}/resultado` : `/simulados/${s.id}`}
+                tamanho="sm"
+                href={a.resultado ? `/simulados/${s.id}/resultado` : s.estado === "pago" ? `/comprar?simulado=${s.id}` : `/simulados/${s.id}`}
                 variante={a.primario ? "primario" : "secundario"}
                 className="flex-none whitespace-nowrap"
               >

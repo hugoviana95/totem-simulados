@@ -9,6 +9,7 @@ import { cliente, temAcesso } from "@/lib/banco";
 import { catalogo } from "@/lib/catalogo";
 import { getSimulado } from "@/lib/dados";
 import { Checkout } from "./checkout";
+import { mercadoPagoConfigurado } from "@/lib/mercadopago";
 import { SiteFooter } from "@/components/site-header";
 import { EMAIL_CONTATO } from "@/lib/contato";
 
@@ -41,6 +42,7 @@ async function CheckoutDoSimulado({ searchParams }: Pick<PageProps<"/comprar">, 
 
   return (
     <Checkout
+      disponivel={mercadoPagoConfigurado()}
       simulado={{
         id: simulado.id,
         nome: `${simulado.concursoCurto} · ${simulado.titulo}`,

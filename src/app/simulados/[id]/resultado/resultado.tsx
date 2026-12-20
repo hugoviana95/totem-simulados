@@ -147,7 +147,7 @@ export function Resultado({
                 <span className="font-mono text-xs text-muted">⏱ {m.mediaMs != null ? `${formatarSegundos(m.mediaMs)} por questão` : "nenhuma questão aberta"}</span>
                 <div className="h-1.5 rounded-md bg-line">
                   <div
-                    className={`h-1.5 rounded-md ${m.pct >= 65 ? "bg-ok-fill" : m.pct < 50 ? "bg-warn-fill" : "bg-accent"}`}
+                    className={`h-1.5 rounded-md ${m.pct >= 65 ? "bg-ok-fill" : m.pct < 50 ? "bg-warn-fill" : "bg-grafico"}`}
                     style={{ width: `${m.pct}%` }}
                   />
                 </div>

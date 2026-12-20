@@ -15,8 +15,9 @@ const variantes: Record<Variante, string> = {
   fantasma: "text-muted hover:text-fg",
 };
 const tamanhos = {
-  md: "px-4 py-[11px] text-sm",
-  lg: "px-[22px] py-[15px] text-base",
+  sm: "h-8 px-3 text-[13px]",
+  md: "h-9 px-3.5 text-sm",
+  lg: "h-11 px-5 text-[15px]",
 };
 
 export function botaoClasses(variante: Variante = "primario", tamanho: keyof typeof tamanhos = "md") {
