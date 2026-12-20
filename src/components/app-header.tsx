@@ -17,7 +17,7 @@ async function MenuUsuario() {
       {usuario.papel === "admin" && (
         <Link
           href="/admin"
-          className="rounded-lg border border-line px-3 py-2.5 text-[13px] font-medium text-accent-text hover:bg-surface"
+          className="rounded-lg border border-line px-3 py-2.5 text-[13px] font-medium text-botao hover:bg-surface"
         >
           Admin
         </Link>
@@ -42,7 +42,7 @@ export function AppHeader({ caminho }: { caminho?: Passo[] }) {
             </Suspense>
             <Link
               href="/simulados"
-              className="rounded-lg bg-accent px-4 py-[11px] text-sm font-semibold text-ink hover:brightness-110"
+              className="rounded-lg bg-botao px-4 py-[11px] text-sm font-semibold text-botao-text hover:brightness-110"
             >
               Simulados
             </Link>

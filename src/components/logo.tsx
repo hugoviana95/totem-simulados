@@ -8,7 +8,7 @@ const PIAO =
 export function LogoMark({ size = 30 }: { size?: number }) {
   return (
     <svg aria-hidden="true" width={size} height={size} viewBox={VIEWBOX}>
-      <path d={PIAO} fill="var(--accent)" fillRule="evenodd" />
+      <path d={PIAO} fill="var(--botao)" fillRule="evenodd" />
     </svg>
   );
 }
