@@ -61,7 +61,7 @@ export default function PrivacidadePage() {
       <ul>
         <li>confirmação de que tratamos seus dados e acesso a eles;</li>
         <li>correção de dados incompletos ou errados;</li>
-        <li>exclusão da conta e dos dados, salvo os que a lei manda guardar;</li>
+        <li>exclusão da conta e dos dados, salvo os que a lei manda guardar (você mesmo pode excluir a conta em Minha conta);</li>
         <li>portabilidade, informação sobre compartilhamentos e revogação do consentimento.</li>
       </ul>
       <p>

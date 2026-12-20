@@ -5,32 +5,30 @@ import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { BotaoEnviar } from "./botao-enviar";
 import { Container } from "./ui";
+import { MenuLateral } from "./menu-lateral";
 import { getUsuario } from "@/lib/auth";
+import { EMAIL_CONTATO } from "@/lib/contato";
 import { sair } from "@/app/entrar/acoes";
 
-/** Nome do usuário logado e atalho para a administração (lê a sessão). */
+/** Menu lateral com as opções do usuário logado (lê a sessão). */
 async function MenuUsuario() {
   const usuario = await getUsuario();
   if (!usuario) return null;
   return (
-    <>
-      {usuario.papel === "admin" && (
-        <Link
-          href="/admin"
-          className="rounded-lg border border-line px-3 py-2.5 text-[13px] font-medium text-accent-text hover:bg-surface"
-        >
-          Admin
-        </Link>
-      )}
-      <Link
-        href="/conta"
-        title="Minha conta"
-        className="rounded-lg px-3 py-2.5 text-sm text-muted hover:bg-line hover:text-fg"
-      >
-        <span className="hidden sm:inline">{usuario.nome || usuario.email}</span>
-        <span className="sm:hidden">Conta</span>
-      </Link>
-    </>
+    <MenuLateral
+      nome={usuario.nome}
+      email={usuario.email}
+      admin={usuario.papel === "admin"}
+      contato={EMAIL_CONTATO}
+      tema={<ThemeToggle />}
+      sair={
+        <form action={sair}>
+          <BotaoEnviar variante="fantasma" className="px-3 py-2.5">
+            Sair
+          </BotaoEnviar>
+        </form>
+      }
+    />
   );
 }
 
@@ -41,22 +39,16 @@ export function AppHeader({ caminho }: { caminho?: Passo[] }) {
       <header className="border-b border-line">
         <Container className="flex flex-wrap items-center justify-between gap-4 py-4">
           <Logo href="/painel" />
-          <div className="flex flex-wrap items-center gap-2.5">
-            <Suspense fallback={null}>
-              <MenuUsuario />
-            </Suspense>
+          <div className="flex items-center gap-1.5">
             <Link
               href="/simulados"
-              className="rounded-lg px-4 py-[11px] text-sm font-medium text-fg hover:bg-line"
+              className="hidden rounded-lg px-4 py-[11px] text-sm font-medium text-fg hover:bg-line sm:block"
             >
               Simulados
             </Link>
-            <ThemeToggle />
-            <form action={sair}>
-              <BotaoEnviar variante="fantasma" className="px-2 py-2.5">
-                Sair
-              </BotaoEnviar>
-            </form>
+            <Suspense fallback={null}>
+              <MenuUsuario />
+            </Suspense>
           </div>
         </Container>
       </header>

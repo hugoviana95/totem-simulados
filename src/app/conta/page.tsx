@@ -5,10 +5,9 @@ import { AppHeader } from "@/components/app-header";
 import { SiteFooter } from "@/components/site-header";
 import { Cartao, Container } from "@/components/ui";
 import { exigirUsuario } from "@/lib/auth";
-import { EMAIL_CONTATO } from "@/lib/contato";
 import { formatarPreco } from "@/lib/dados";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
-import { FormDados, FormEmail, FormSenha } from "./formularios";
+import { FormDados, FormEmail, FormExcluir, FormSenha } from "./formularios";
 
 export const metadata: Metadata = { title: "Minha conta" };
 
@@ -92,17 +91,16 @@ async function Conteudo() {
       </Secao>
 
       <Secao titulo="Excluir conta">
-        <p className="text-sm text-muted">
-          Para excluir sua conta e seus dados, escreva para{" "}
-          <a href={`mailto:${EMAIL_CONTATO}?subject=Excluir%20minha%20conta`} className="font-medium text-fg underline">
-            {EMAIL_CONTATO}
-          </a>{" "}
-          a partir do e-mail cadastrado. Respondemos em até 15 dias, como diz a{" "}
+        <p className="mb-4 text-sm text-muted">
+          A exclusão é imediata e não pode ser desfeita. Apagamos seu cadastro, suas provas, seu desempenho e o acesso
+          aos simulados comprados. Guardamos só o registro das compras (data, simulado e valor, sem seu nome), porque a
+          lei fiscal exige. Veja a{" "}
           <Link href="/privacidade" className="underline">
             Política de privacidade
           </Link>
           .
         </p>
+        <FormExcluir />
       </Secao>
     </div>
   );
