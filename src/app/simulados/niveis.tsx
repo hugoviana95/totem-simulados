@@ -187,9 +187,6 @@ export function BlocosOrgaos({ carreira, resumo }: { carreira: Carreira; resumo:
   return (
     <div className="flex flex-col gap-5">
       <div className="flex items-center gap-4">
-        <span className="flex h-14 w-14 flex-none items-center justify-center rounded-xl border border-line bg-bg text-fg">
-          <ImagemCarreira id={carreira.id} className="h-8 w-8" />
-        </span>
         <div className="flex flex-col gap-0.5">
           <h1 className="text-[28px] font-bold tracking-tight">{carreira.nome}</h1>
           <p className="text-muted">Escolha o órgão.</p>
