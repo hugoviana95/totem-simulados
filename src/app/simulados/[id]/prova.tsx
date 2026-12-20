@@ -333,11 +333,21 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
     if (!ferramenta) return;
     const html = document.documentElement;
     const antes = html.style.touchAction;
+    const antesOverflow = document.body.style.overflow;
     html.style.touchAction = "none";
+    document.body.style.overflow = "hidden";
     const travar = (e: TouchEvent) => {
       if (e.cancelable) e.preventDefault();
     };
-    document.addEventListener("touchmove", travar, { passive: false });
+    // Toque dentro da área de anotação: cancela o gesto nativo (rolagem e seleção do sistema),
+    // menos em botões e campos, que precisam receber o toque.
+    const travar2 = (e: TouchEvent) => {
+      const alvo = e.target as Element | null;
+      if (!alvo?.closest(".anotando") || alvo.closest("button, a, input, select, textarea, [role=radio], dialog, header")) return;
+      if (ferramenta !== "grifar" && e.cancelable) e.preventDefault();
+    };
+    document.addEventListener("touchmove", travar, { passive: false, capture: true });
+    document.addEventListener("touchstart", travar2, { passive: false, capture: true });
 
     let inicio: Range | null = null;
     const rangeNoPonto = (x: number, y: number): Range | null => {
@@ -376,7 +386,9 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
     document.addEventListener("pointercancel", aoSoltarDedo);
     return () => {
       html.style.touchAction = antes;
-      document.removeEventListener("touchmove", travar);
+      document.body.style.overflow = antesOverflow;
+      document.removeEventListener("touchmove", travar, { capture: true });
+      document.removeEventListener("touchstart", travar2, { capture: true });
       document.removeEventListener("pointerdown", aoTocar);
       document.removeEventListener("pointermove", aoArrastar);
       document.removeEventListener("pointerup", aoSoltarDedo);
@@ -430,7 +442,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
   }
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className={`flex min-h-screen flex-col ${ferramenta ? "anotando" : ""}`}>
       <header className="sticky top-0 z-10 border-b border-line bg-bg">
         <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-4 px-6 py-3.5">
           <div className="flex items-center gap-2.5">
