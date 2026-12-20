@@ -43,6 +43,7 @@ O login usa o Supabase. Sem as chaves no `.env.local`, o site abre em modo prév
 | `/admin/avaliacoes` | Avaliações dos alunos (estrelas e comentários, média por simulado) e erros reportados por questão, com Marcar resolvido (só para admin). Tabelas `avaliacoes` e `erros_reportados`; RPCs `avaliar_simulado`, `reportar_erro`, `resolver_erro`; média pública por `medias_avaliacoes()` só com 5+ avaliações |
 | `/admin/simulados/acessos?id=` | Libera um simulado para um aluno pelo e-mail (acesso `cortesia`), lista quem tem acesso e permite revogar (só para admin) |
 | `/painel` | Área do aluno: nota, evolução, desempenho por matéria, meus simulados e link para /simulados |
+| `/concursos`, `/concursos/<cargo>` | Públicas (SEO): lista de concursos e página de cada cargo com simulados, preço, matérias e nota de corte; entram no sitemap |
 | `/conta` | Minha conta: nome, WhatsApp e avisos; troca de e-mail (com confirmação) e de senha; compras pagas; excluir a conta (apaga o usuário; pedidos ficam com usuario_id nulo) |
 | `/termos` e `/privacidade` | Termos de uso e Política de privacidade (LGPD). Links no rodapé; o cadastro exige marcar o aceite. O responsável aparece de forma genérica (sem nome/CPF) até haver CNPJ |
 | `/comprar` | Página "Comprar simulado": resumo e Pix do Mercado Pago (QR Code e copia e cola), que libera o simulado sozinho quando o pagamento cai. Simulado pago não comprado em `/simulados/<id>` cai direto aqui (`?simulado=pcpe-2026-agente-2`) |
