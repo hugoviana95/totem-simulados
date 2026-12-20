@@ -155,6 +155,7 @@ body {
 .modo-grifar,
 .modo-grifar [role="radio"] {
   cursor: text;
+  -webkit-touch-callout: none;
 }
 .modo-grifar ::selection {
   background: var(--grifo);

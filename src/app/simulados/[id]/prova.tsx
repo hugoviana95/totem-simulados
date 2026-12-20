@@ -326,6 +326,64 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
     };
   }, [ferramenta, grifarSelecao]);
 
+  // No celular, arrastar o dedo rolava a tela em vez de grifar/desenhar. Com uma ferramenta ligada,
+  // a rolagem por toque fica travada (desligue a ferramenta para rolar) e o marca-texto passa a
+  // selecionar o texto seguindo o dedo.
+  useEffect(() => {
+    if (!ferramenta) return;
+    const html = document.documentElement;
+    const antes = html.style.touchAction;
+    html.style.touchAction = "none";
+    const travar = (e: TouchEvent) => {
+      if (e.cancelable) e.preventDefault();
+    };
+    document.addEventListener("touchmove", travar, { passive: false });
+
+    let inicio: Range | null = null;
+    const rangeNoPonto = (x: number, y: number): Range | null => {
+      const d = document as Document & {
+        caretPositionFromPoint?: (x: number, y: number) => { offsetNode: Node; offset: number } | null;
+        caretRangeFromPoint?: (x: number, y: number) => Range | null;
+      };
+      if (d.caretPositionFromPoint) {
+        const p = d.caretPositionFromPoint(x, y);
+        if (!p) return null;
+        const r = document.createRange();
+        r.setStart(p.offsetNode, p.offset);
+        return r;
+      }
+      return d.caretRangeFromPoint?.(x, y) ?? null;
+    };
+    const aoTocar = (e: PointerEvent) => {
+      if (ferramenta !== "grifar" || e.pointerType === "mouse") return;
+      if (!areaQuestao.current?.contains(e.target as Node)) return;
+      inicio = rangeNoPonto(e.clientX, e.clientY);
+    };
+    const aoArrastar = (e: PointerEvent) => {
+      if (!inicio || e.pointerType === "mouse") return;
+      const fim = rangeNoPonto(e.clientX, e.clientY);
+      const sel = window.getSelection();
+      if (!fim || !sel) return;
+      sel.removeAllRanges();
+      sel.setBaseAndExtent(inicio.startContainer, inicio.startOffset, fim.startContainer, fim.startOffset);
+    };
+    const aoSoltarDedo = () => {
+      inicio = null;
+    };
+    document.addEventListener("pointerdown", aoTocar);
+    document.addEventListener("pointermove", aoArrastar);
+    document.addEventListener("pointerup", aoSoltarDedo);
+    document.addEventListener("pointercancel", aoSoltarDedo);
+    return () => {
+      html.style.touchAction = antes;
+      document.removeEventListener("touchmove", travar);
+      document.removeEventListener("pointerdown", aoTocar);
+      document.removeEventListener("pointermove", aoArrastar);
+      document.removeEventListener("pointerup", aoSoltarDedo);
+      document.removeEventListener("pointercancel", aoSoltarDedo);
+    };
+  }, [ferramenta]);
+
   const removerGrifo = (bloco: string) => (indice: number) =>
     anotar((a) => ({ ...a, grifos: { ...a.grifos, [bloco]: (a.grifos[bloco] ?? []).filter((_, i) => i !== indice) } }));
   const grifoRemovivel = ferramenta === "grifar" || ferramenta === "borracha";
