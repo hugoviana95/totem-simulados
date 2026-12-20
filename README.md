@@ -140,5 +140,5 @@ Segurança:
   Para anunciar um concurso novo, cadastre o edital em `concursos` e cada cargo em `cargos`; para tirar, `visivel = false` no concurso (todos os cargos) ou só no cargo.
   Sem Supabase configurado, a página inicial fica sem concursos (não há mais dados de exemplo nela).
 - A tela de compra (`/comprar?simulado=<id>`) mostra o simulado e o preço do banco; simulado grátis ou já comprado vai direto para a prova.
-- A posição no ranking ainda é de exemplo (o ranking só abre com 30 participantes; a contagem já vem do banco).
+- O ranking está escondido por enquanto (`RANKING_VISIVEL = false` em `src/lib/dados.ts`); quando voltar, abre com 30 participantes e a posição ainda é de exemplo.
 - O pagamento é por Pix do Mercado Pago (`src/lib/mercadopago.ts`, `src/app/comprar/acoes.ts`); a tela consulta o pedido a cada 5 s e abre a prova quando ele é pago.
