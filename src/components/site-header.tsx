@@ -18,23 +18,28 @@ function BotaoEntrar() {
   );
 }
 
-/** Logado: menu lateral (o tema fica dentro dele). Sem login: tema + Entrar. */
-async function EntrarOuMenu() {
+/** Sem login: tema + Entrar à direita. Logado: nada aqui (o menu fica à esquerda da logo). */
+async function EntrarOuNada() {
   const usuario = await getUsuario();
-  return usuario ? <MenuUsuario /> : <BotaoEntrar />;
+  return usuario ? null : <BotaoEntrar />;
 }
 
 export function SiteHeader() {
   return (
     <header className="border-b border-line">
       <Container className="flex flex-wrap items-center justify-between gap-4 py-4">
-        <Logo />
+        <div className="flex items-center gap-2">
+          <Suspense fallback={null}>
+            <MenuUsuario />
+          </Suspense>
+          <Logo />
+        </div>
         <nav aria-label="Principal" className="flex flex-wrap items-center gap-2 text-sm">
           <Link href="/#como" className="hidden px-3 py-2.5 text-muted hover:text-fg sm:inline">Como funciona</Link>
           <Link href="/#simulados" className="hidden px-3 py-2.5 text-muted hover:text-fg sm:inline">Simulados</Link>
           <Link href="/#precos" className="hidden px-3 py-2.5 text-muted hover:text-fg sm:inline">Preços</Link>
           <Suspense fallback={<BotaoEntrar />}>
-            <EntrarOuMenu />
+            <EntrarOuNada />
           </Suspense>
         </nav>
       </Container>

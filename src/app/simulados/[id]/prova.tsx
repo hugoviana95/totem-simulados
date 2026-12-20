@@ -475,6 +475,21 @@ export function Prova({
       <header ref={cabecalho} className="sticky top-0 z-10 border-b border-line bg-bg">
         <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-4 px-6 py-3.5">
           <div className="flex items-center gap-2.5">
+            {usuario ? (
+              <MenuLateral
+                nome={usuario.nome}
+                email={usuario.email}
+                admin={usuario.admin}
+                contato={EMAIL_CONTATO}
+                tema={<ThemeToggle />}
+                aoNavegar={pedirSaida}
+                sair={
+                  <Botao variante="fantasma" className="px-3 py-2.5" onClick={(e) => pedirSaida(e, "sair")}>
+                    Sair
+                  </Botao>
+                }
+              />
+            ) : null}
             <Link href="/painel" aria-label="Meu painel" onClick={(e) => pedirSaida(e, "/painel")}>
               <LogoMark size={26} />
             </Link>
@@ -520,21 +535,6 @@ export function Prova({
               <span className="hidden sm:inline">Abandonar</span>
             </Botao>
             <Botao onClick={() => dialogo.current?.showModal()}>Entregar</Botao>
-            {usuario ? (
-              <MenuLateral
-                nome={usuario.nome}
-                email={usuario.email}
-                admin={usuario.admin}
-                contato={EMAIL_CONTATO}
-                tema={<ThemeToggle />}
-                aoNavegar={pedirSaida}
-                sair={
-                  <Botao variante="fantasma" className="px-3 py-2.5" onClick={(e) => pedirSaida(e, "sair")}>
-                    Sair
-                  </Botao>
-                }
-              />
-            ) : null}
           </div>
         </div>
         <div className="h-[3px] bg-line" aria-hidden="true">
@@ -563,7 +563,7 @@ export function Prova({
             className="sticky z-[5] -mx-2 flex flex-col gap-2 bg-bg px-2 py-2"
             style={{ top: alturaCabecalho }}
           >
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-nowrap items-center justify-between gap-2">
             <BarraFerramentas
               ferramenta={ferramenta}
               aoEscolher={setFerramenta}
@@ -597,11 +597,15 @@ export function Prova({
               </button>
             </div>
           </div>
-          {ferramenta && (
-            <p role="status" className="hidden rounded-lg border border-warn-fill/40 bg-warn-soft px-3 py-2 text-[13px] text-warn pointer-coarse:block">
-              A rolagem da tela fica travada enquanto {ferramenta === "grifar" ? "o marca-texto" : ferramenta === "caneta" ? "a caneta" : "a borracha"} estiver ligad{ferramenta === "grifar" ? "o" : "a"}. Para riscar mais abaixo, desligue no botão, role a tela e ligue de novo.
-            </p>
-          )}
+          {/* Só em tela de toque. Sempre ocupa a mesma linha (fica invisível com a ferramenta desligada):
+              assim o texto da questão não muda de lugar e os traços não saem do ponto. */}
+          <p
+            role="status"
+            aria-hidden={!ferramenta}
+            className={`hidden truncate rounded-lg border border-warn-fill/40 bg-warn-soft px-3 py-1.5 text-[13px] text-warn pointer-coarse:block ${ferramenta ? "" : "invisible"}`}
+          >
+            Rolagem travada. Desligue a ferramenta para rolar a tela.
+          </p>
           </div>
           <div
             ref={areaQuestao}

@@ -16,7 +16,7 @@ const AJUDA: Item[] = [
   { href: "/privacidade", rotulo: "Política de privacidade" },
 ];
 
-/** Menu lateral da área logada: abre pelo botão de três linhas e desliza da direita. */
+/** Menu lateral da área logada: abre pelo botão de três linhas e desliza da esquerda. */
 export function MenuLateral({
   nome,
   email,
@@ -76,7 +76,7 @@ export function MenuLateral({
         aria-label="Menu"
         aria-hidden={!aberto}
         inert={!aberto}
-        className={`fixed inset-y-0 right-0 z-50 flex w-[300px] max-w-[85vw] flex-col border-l border-line bg-surface transition-transform ${aberto ? "translate-x-0" : "translate-x-full"}`}
+        className={`fixed inset-y-0 left-0 z-50 flex w-[300px] max-w-[85vw] flex-col border-r border-line bg-surface transition-transform ${aberto ? "translate-x-0" : "-translate-x-full"}`}
       >
         <div className="flex items-start justify-between gap-3 border-b border-line p-5">
           <div className="min-w-0">
