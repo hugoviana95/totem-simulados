@@ -597,11 +597,15 @@ export function Prova({
               </button>
             </div>
           </div>
-          {ferramenta && (
-            <p role="status" className="absolute inset-x-2 top-full mt-1 hidden rounded-lg border border-warn-fill/40 bg-bg px-3 py-2 text-[13px] text-warn shadow-sm pointer-coarse:block">
-              A rolagem da tela fica travada enquanto {ferramenta === "grifar" ? "o marca-texto" : ferramenta === "caneta" ? "a caneta" : "a borracha"} estiver ligad{ferramenta === "grifar" ? "o" : "a"}. Para riscar mais abaixo, desligue no botão, role a tela e ligue de novo.
-            </p>
-          )}
+          {/* Só em tela de toque. Sempre ocupa a mesma linha (fica invisível com a ferramenta desligada):
+              assim o texto da questão não muda de lugar e os traços não saem do ponto. */}
+          <p
+            role="status"
+            aria-hidden={!ferramenta}
+            className={`hidden truncate rounded-lg border border-warn-fill/40 bg-warn-soft px-3 py-1.5 text-[13px] text-warn pointer-coarse:block ${ferramenta ? "" : "invisible"}`}
+          >
+            Rolagem travada. Desligue a ferramenta para rolar a tela.
+          </p>
           </div>
           <div
             ref={areaQuestao}
