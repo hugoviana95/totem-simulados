@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 
 type Item = { href: string; rotulo: string };
 
@@ -24,6 +24,7 @@ export function MenuLateral({
   contato,
   tema,
   sair,
+  aoNavegar,
 }: {
   nome: string;
   email: string;
@@ -31,6 +32,8 @@ export function MenuLateral({
   contato: string;
   tema: ReactNode;
   sair: ReactNode;
+  /** Na prova, sair da página descarta a tentativa: a prova confirma antes de navegar. */
+  aoNavegar?: (e: MouseEvent, href: string) => void;
 }) {
   const [aberto, setAberto] = useState(false);
   const caminho = usePathname();
@@ -98,7 +101,10 @@ export function MenuLateral({
               key={i.href}
               href={i.href}
               aria-current={ativo(i.href) ? "page" : undefined}
-              onClick={() => setAberto(false)}
+              onClick={(e) => {
+                setAberto(false);
+                aoNavegar?.(e, i.href);
+              }}
               className={`rounded-lg px-3 py-2.5 text-[15px] hover:bg-line ${ativo(i.href) ? "bg-line font-medium text-fg" : "text-fg"}`}
             >
               {i.rotulo}
@@ -110,7 +116,10 @@ export function MenuLateral({
             Fale com a gente
           </a>
           {AJUDA.map((i) => (
-            <Link key={i.href} href={i.href} onClick={() => setAberto(false)} className="rounded-lg px-3 py-2.5 text-sm text-muted hover:bg-line hover:text-fg">
+            <Link key={i.href} href={i.href} onClick={(e) => {
+                setAberto(false);
+                aoNavegar?.(e, i.href);
+              }} className="rounded-lg px-3 py-2.5 text-sm text-muted hover:bg-line hover:text-fg">
               {i.rotulo}
             </Link>
           ))}

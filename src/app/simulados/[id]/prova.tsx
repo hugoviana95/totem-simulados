@@ -4,7 +4,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LogoMark } from "@/components/logo";
+import { MenuLateral } from "@/components/menu-lateral";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { sair } from "@/app/entrar/acoes";
+import { EMAIL_CONTATO } from "@/lib/contato";
 import { Botao } from "@/components/ui";
 import type { Letra, Questao, Simulado } from "@/lib/dados";
 import { anotacoesVazias, apagarAnotacoes, juntarTrecho, lerAnotacoes, salvarAnotacoes, type Anotacoes } from "@/lib/anotacoes";
@@ -31,7 +34,19 @@ function formatarTempo(seg: number) {
   return [h, m, s].map((v) => String(v).padStart(2, "0")).join(":");
 }
 
-export function Prova({ simulado, questoes, banco }: { simulado: Simulado; questoes: QuestaoProva[]; banco?: ProvaBanco }) {
+export type UsuarioMenu = { nome: string; email: string; admin: boolean };
+
+export function Prova({
+  simulado,
+  questoes,
+  banco,
+  usuario,
+}: {
+  simulado: Simulado;
+  questoes: QuestaoProva[];
+  banco?: ProvaBanco;
+  usuario?: UsuarioMenu;
+}) {
   const router = useRouter();
   const total = questoes.length;
 
@@ -55,6 +70,16 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
   const [atual, setAtual] = useState(0);
   const [agora, setAgora] = useState<number | null>(null);
   const dialogo = useRef<HTMLDialogElement>(null);
+  // Altura do cabeçalho fixo, para a barra de anotações grudar logo abaixo dele.
+  const cabecalho = useRef<HTMLElement>(null);
+  const [alturaCabecalho, setAlturaCabecalho] = useState(0);
+  useEffect(() => {
+    const el = cabecalho.current;
+    if (!el) return;
+    const obs = new ResizeObserver(() => setAlturaCabecalho(el.offsetHeight));
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
   // Confirmação de saída: voltar do navegador ou links para fora no meio da prova.
   const dialogoSair = useRef<HTMLDialogElement>(null);
   const destinoSaida = useRef<"voltar" | string>("voltar");
@@ -229,6 +254,10 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
     // Navegação completa (não pelo roteador do Next): a prova não fica guardada oculta na memória
     // e nenhuma atualização pendente da ação no servidor segura o aluno na página.
     // "Voltar" leva ao painel; replace tira a prova do histórico.
+    if (destinoSaida.current === "sair") {
+      await sair();
+      return;
+    }
     window.location.replace(destinoSaida.current === "voltar" ? "/painel" : destinoSaida.current);
   }
 
@@ -443,7 +472,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
 
   return (
     <div className={`flex min-h-screen flex-col ${ferramenta ? "anotando" : ""}`}>
-      <header className="sticky top-0 z-10 border-b border-line bg-bg">
+      <header ref={cabecalho} className="sticky top-0 z-10 border-b border-line bg-bg">
         <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-4 px-6 py-3.5">
           <div className="flex items-center gap-2.5">
             <Link href="/painel" aria-label="Meu painel" onClick={(e) => pedirSaida(e, "/painel")}>
@@ -473,7 +502,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
               <span aria-hidden="true" className="text-[13px] text-muted">⏱</span>
               {formatarTempo(decorrido)}
             </span>
-            <ThemeToggle />
+            {!usuario && <ThemeToggle />}
             <Botao
               variante="secundario"
               title="Abandonar esta tentativa: respostas e tempo são apagados"
@@ -491,6 +520,21 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
               <span className="hidden sm:inline">Abandonar</span>
             </Botao>
             <Botao onClick={() => dialogo.current?.showModal()}>Entregar</Botao>
+            {usuario ? (
+              <MenuLateral
+                nome={usuario.nome}
+                email={usuario.email}
+                admin={usuario.admin}
+                contato={EMAIL_CONTATO}
+                tema={<ThemeToggle />}
+                aoNavegar={pedirSaida}
+                sair={
+                  <Botao variante="fantasma" className="px-3 py-2.5" onClick={(e) => pedirSaida(e, "sair")}>
+                    Sair
+                  </Botao>
+                }
+              />
+            ) : null}
           </div>
         </div>
         <div className="h-[3px] bg-line" aria-hidden="true">
@@ -514,6 +558,11 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
             </span>
             <span>{q.materia}</span>
           </div>
+          {/* Barra de anotações presa logo abaixo do cabeçalho: dá para ligar e desligar em qualquer ponto da questão. */}
+          <div
+            className="sticky z-[5] -mx-2 flex flex-col gap-2 bg-bg px-2 py-2"
+            style={{ top: alturaCabecalho }}
+          >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <BarraFerramentas
               ferramenta={ferramenta}
@@ -550,9 +599,10 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
           </div>
           {ferramenta && (
             <p role="status" className="hidden rounded-lg border border-warn-fill/40 bg-warn-soft px-3 py-2 text-[13px] text-warn pointer-coarse:block">
-              A rolagem da tela fica travada enquanto {ferramenta === "grifar" ? "o marca-texto" : ferramenta === "caneta" ? "a caneta" : "a borracha"} estiver ligad{ferramenta === "grifar" ? "o" : "a"}. Toque de novo no botão para desligar e voltar a rolar.
+              A rolagem da tela fica travada enquanto {ferramenta === "grifar" ? "o marca-texto" : ferramenta === "caneta" ? "a caneta" : "a borracha"} estiver ligad{ferramenta === "grifar" ? "o" : "a"}. Para riscar mais abaixo, desligue no botão, role a tela e ligue de novo.
             </p>
           )}
+          </div>
           <div
             ref={areaQuestao}
             style={{ zoom: TAMANHOS[tamanho] }}

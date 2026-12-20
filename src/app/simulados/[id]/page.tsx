@@ -106,6 +106,7 @@ async function Conteudo({
         textoBase,
       }))}
       banco={{ tentativaId: linha.id, tentativa }}
+      usuario={{ nome: usuario.nome, email: usuario.email, admin: usuario.papel === "admin" }}
     />
   );
 }
