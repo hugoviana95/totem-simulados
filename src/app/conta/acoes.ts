@@ -1,7 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { exigirUsuario } from "@/lib/auth";
+import { criarClienteAdmin } from "@/lib/supabase/admin";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 
 export type EstadoConta = { ok?: string; erro?: string } | undefined;
@@ -64,4 +66,27 @@ export async function trocarSenha(_: EstadoConta, form: FormData): Promise<Estad
     };
   }
   return { ok: "Senha alterada." };
+}
+
+/**
+ * Exclui a conta. Apaga o usuário no Supabase Auth: o perfil, as tentativas, as respostas e os acessos
+ * somem em cascata; os pedidos ficam (usuario_id vira nulo), porque o registro da venda é obrigação fiscal.
+ */
+export async function excluirConta(_: EstadoConta, form: FormData): Promise<EstadoConta> {
+  const usuario = await exigirUsuario("/conta");
+  if (String(form.get("confirmacao") ?? "").trim().toUpperCase() !== "EXCLUIR") {
+    return { erro: "Digite EXCLUIR para confirmar." };
+  }
+  const admin = criarClienteAdmin();
+  if (!admin) return { erro: "Não deu para excluir agora. Tente de novo em instantes." };
+
+  // Pix ainda não pago não deve liberar nada depois.
+  await admin.from("pedidos").update({ status: "cancelado" }).eq("usuario_id", usuario.id).eq("status", "pendente");
+  const { error } = await admin.auth.admin.deleteUser(usuario.id);
+  if (error) return { erro: "Não deu para excluir agora. Tente de novo em instantes." };
+
+  const supabase = await criarClienteServidor();
+  await supabase.auth.signOut();
+  revalidatePath("/", "layout");
+  redirect("/?conta=excluida");
 }
