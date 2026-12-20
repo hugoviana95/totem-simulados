@@ -184,19 +184,13 @@ export function BarrasCarreiras({ carreiras, resumo }: { carreiras: Carreira[]; 
 
 /** Nível 2: blocos com os órgãos da carreira (um por estado). Cada bloco leva aos simulados do órgão. */
 export function BlocosOrgaos({ carreira, resumo }: { carreira: Carreira; resumo: Map<string, Resumo> }) {
-  return (
-    <div className="flex flex-col gap-5">
-      <div className="flex items-center gap-4">
-        <span className="flex h-14 w-14 flex-none items-center justify-center rounded-xl border border-line bg-bg text-fg">
-          <ImagemCarreira id={carreira.id} className="h-8 w-8" />
-        </span>
-        <div className="flex flex-col gap-0.5">
-          <h1 className="text-[28px] font-bold tracking-tight">{carreira.nome}</h1>
-          <p className="text-muted">Escolha o órgão.</p>
-        </div>
-      </div>
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-4">
-        {carreira.orgaos.map((o) => {
+  const ativo = (id: string) => {
+    const r = resumo.get(id);
+    return (r?.simulados ?? 0) > 0 || !!r?.aberto;
+  };
+  const ativos = carreira.orgaos.filter((o) => ativo(o.id));
+  const outros = carreira.orgaos.filter((o) => !ativo(o.id));
+  const cartao = (o: Carreira["orgaos"][number]) => {
           const r = resumo.get(o.id);
           const qtd = r?.simulados ?? 0;
           return (
@@ -204,7 +198,7 @@ export function BlocosOrgaos({ carreira, resumo }: { carreira: Carreira; resumo:
               key={o.id}
               href={`/simulados?orgao=${o.id}`}
               title={o.nome}
-              className={`group flex flex-col overflow-hidden rounded-xl border bg-surface transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 ${qtd > 0 ? "border-accent/60 hover:border-accent" : "border-line hover:border-muted"}`}
+              className={`group flex flex-col overflow-hidden rounded-xl border bg-surface transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 border-line hover:border-muted`}
             >
               <span className="relative block aspect-[10/7] w-full overflow-hidden border-b border-line bg-line">
                 <Bandeira
@@ -227,8 +221,29 @@ export function BlocosOrgaos({ carreira, resumo }: { carreira: Carreira; resumo:
               </span>
             </Link>
           );
-        })}
+  };
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="flex items-center gap-4">
+        <div className="flex flex-col gap-0.5">
+          <h1 className="text-[28px] font-bold tracking-tight">{carreira.nome}</h1>
+          <p className="text-muted">Escolha o órgão.</p>
+        </div>
       </div>
+      {ativos.length > 0 ? (
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-4">{ativos.map(cartao)}</div>
+      ) : (
+        <p className="text-muted">Ainda não há simulados nem editais abertos nesta carreira.</p>
+      )}
+      {outros.length > 0 && (
+        <details className="group/todos flex flex-col gap-4">
+          <summary className="w-fit cursor-pointer list-none rounded-lg px-3 py-2 text-sm font-medium text-muted hover:bg-line hover:text-fg">
+            <span className="group-open/todos:hidden">Ver todos os órgãos ({outros.length} sem edital)</span>
+            <span className="hidden group-open/todos:inline">Esconder órgãos sem edital</span>
+          </summary>
+          <div className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-4">{outros.map(cartao)}</div>
+        </details>
+      )}
     </div>
   );
 }

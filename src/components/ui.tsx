@@ -10,8 +10,8 @@ type Variante = "primario" | "secundario" | "fantasma";
 const base =
   "relative inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer";
 const variantes: Record<Variante, string> = {
-  primario: "bg-accent text-ink font-semibold hover:brightness-110",
-  secundario: "border border-line bg-transparent text-fg hover:bg-surface",
+  primario: "bg-transparent text-fg font-medium hover:bg-line",
+  secundario: "border border-line bg-surface text-fg hover:bg-line",
   fantasma: "text-muted hover:text-fg",
 };
 const tamanhos = {
@@ -94,7 +94,7 @@ export function EtiquetaFase({ fase }: { fase?: "pre-edital" | "pos-edital" }) {
   const f = FASES[fase];
   return (
     <span title={f.dica} className="inline-flex">
-      <Etiqueta tom={fase === "pre-edital" ? "warn" : "neutro"}>{f.rotulo}</Etiqueta>
+      <Etiqueta tom={fase === "pre-edital" ? "warn" : "ok"}>{f.rotulo}</Etiqueta>
     </span>
   );
 }

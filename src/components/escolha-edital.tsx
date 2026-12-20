@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { MenuCarreiras, carreiraInicial, noFiltro, resumirOrgaos } from "./menu-carreiras";
 import { BotaoLink, Etiqueta } from "./ui";
-import { RANKING_MINIMO, formatarPreco, type Carreira, type Edital, type Simulado } from "@/lib/dados";
+import { RANKING_MINIMO, RANKING_VISIVEL, formatarPreco, type Carreira, type Edital, type Simulado } from "@/lib/dados";
 
 const CHAVE = "totem:edital";
 
@@ -233,8 +233,8 @@ export function EscolhaEdital({
               {`Ver simulados de ${edital.orgaoCurto}`}
             </BotaoLink>
             <p className="font-mono text-xs text-muted">
-              {precoAvulso != null && `${formatarPreco(precoAvulso)} cada · `}ranking a partir de{" "}
-              {RANKING_MINIMO} participantes
+              {precoAvulso != null && `${formatarPreco(precoAvulso)} cada`}
+              {RANKING_VISIVEL && ` · ranking a partir de ${RANKING_MINIMO} participantes`}
             </p>
           </div>
         ) : (

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import type { Carreira } from "@/lib/dados";
 
 /** O que o menu precisa saber de cada edital/vaga para marcar os órgãos. */
@@ -58,6 +59,13 @@ export function MenuCarreiras({
   aoEscolherOrgao: (id: string | null) => void;
 }) {
   const atual = carreiras.find((c) => c.id === carreira) ?? carreiras[0];
+  const [verTodos, setVerTodos] = useState(false);
+  const ativo = (id: string) => {
+    const r = resumo.get(id);
+    return (r?.simulados ?? 0) > 0 || !!r?.aberto || id === orgao;
+  };
+  const visiveis = verTodos ? atual.orgaos : atual.orgaos.filter((o) => ativo(o.id));
+  const escondidos = atual.orgaos.filter((o) => !ativo(o.id)).length;
   if (!atual) return null;
   return (
     <div className="flex flex-col gap-4">
@@ -72,7 +80,7 @@ export function MenuCarreiras({
               role="tab"
               aria-selected={on}
               onClick={() => aoTrocarCarreira(c.id)}
-              className={`flex flex-none cursor-pointer items-center gap-2 rounded-lg border px-3.5 py-2 text-sm whitespace-nowrap ${on ? "border-accent bg-accent-soft font-semibold text-fg" : "border-line text-muted hover:text-fg"}`}
+              className={`flex flex-none cursor-pointer items-center gap-2 rounded-lg border px-3.5 py-2 text-sm whitespace-nowrap ${on ? "border-fg bg-surface font-semibold text-fg ring-1 ring-fg" : "border-line bg-surface text-muted hover:text-fg"}`}
             >
               {c.nome}
               {comSimulado > 0 && (
@@ -84,17 +92,15 @@ export function MenuCarreiras({
       </div>
 
       <div role="tabpanel" aria-label={atual.nome} className="grid grid-cols-[repeat(auto-fill,minmax(104px,1fr))] gap-2">
-        {atual.orgaos.map((o) => {
+        {visiveis.map((o) => {
           const r = resumo.get(o.id);
           const qtd = r?.simulados ?? 0;
           const on = orgao === o.id;
           const estilo = on
-            ? "border-accent bg-accent-soft"
-            : qtd > 0
-              ? "border-accent/60 bg-surface hover:border-accent"
-              : r?.aberto
-                ? "border-line bg-surface hover:border-muted"
-                : "border-line/60 opacity-60 hover:opacity-100";
+            ? "border-fg bg-surface ring-1 ring-fg"
+            : qtd > 0 || r?.aberto
+              ? "border-line bg-surface hover:border-muted"
+              : "border-line bg-surface opacity-60 hover:opacity-100";
           return (
             <button
               key={o.id}
@@ -112,6 +118,15 @@ export function MenuCarreiras({
           );
         })}
       </div>
+      {escondidos > 0 && (
+        <button
+          type="button"
+          onClick={() => setVerTodos((v) => !v)}
+          className="w-fit cursor-pointer rounded-lg px-3 py-2 text-sm font-medium text-muted hover:bg-line hover:text-fg"
+        >
+          {verTodos ? "Esconder órgãos sem edital" : `Ver todos os órgãos (${escondidos} sem edital)`}
+        </button>
+      )}
     </div>
   );
 }

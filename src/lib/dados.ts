@@ -38,6 +38,8 @@ export type FaseEdital = "pre-edital" | "pos-edital";
 
 /** O ranking só aparece quando o simulado tem pelo menos este número de participantes. */
 export const RANKING_MINIMO = 30;
+/** Ranking escondido por enquanto (Hugo, 20/12: poucos usuários). Mude para true para mostrar de novo. */
+export const RANKING_VISIVEL = false;
 
 export type CorteHistorico = {
   ano: number;
