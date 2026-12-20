@@ -59,7 +59,7 @@ export default async function Home() {
           <section id="simulados" className="scroll-mt-4 border-t border-line">
             <Container className="flex flex-col gap-6 py-18">
               <h2 className="text-[32px] font-bold tracking-tight">Simulados</h2>
-              <ul className="overflow-hidden rounded-xl border border-line">
+              <ul className="overflow-hidden rounded-xl border border-line bg-surface">
                 {simulados.map((s, i) => (
                   <li
                     key={s.id}

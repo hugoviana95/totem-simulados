@@ -225,7 +225,7 @@ async function Conteudo() {
 
       {d.simuladoExemplo && <DestaqueExemplo simulado={d.simuladoExemplo} />}
 
-      <section className="overflow-hidden rounded-xl border border-line">
+      <section className="overflow-hidden rounded-xl border border-line bg-surface">
         <div className="flex flex-wrap items-center justify-between gap-3 bg-surface px-6 py-4">
           <h2 className="text-base font-semibold">Meus simulados</h2>
           <Link href="/simulados" className="text-sm font-medium text-accent-text hover:underline">

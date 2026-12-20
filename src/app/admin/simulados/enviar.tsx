@@ -183,7 +183,7 @@ export function EnviarSimulado() {
 
 function Bloco({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-1.5 rounded-lg border border-line p-4">
+    <div className="flex flex-col gap-1.5 rounded-lg border border-line bg-surface p-4">
       <span className="mb-1 text-sm font-semibold">{titulo}</span>
       {children}
     </div>

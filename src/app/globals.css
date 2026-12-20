@@ -5,7 +5,7 @@
 :root,
 [data-theme="dark"] {
   --bg: #141413;
-  --surface: #1f1e1d;
+  --surface: #262624;
   --line: #31302e;
   --fg: #f5f4ef;
   --muted: #a6a39b;
@@ -28,7 +28,7 @@
 }
 
 [data-theme="light"] {
-  --bg: #faf9f5;
+  --bg: #f0eee6;
   --surface: #ffffff;
   --line: #e6e4dc;
   --fg: #141413;
