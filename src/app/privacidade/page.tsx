@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PaginaLegal } from "@/components/pagina-legal";
 import { EMAIL_CONTATO } from "@/lib/contato";
 
-export const metadata: Metadata = { title: "Política de privacidade" };
+export const metadata: Metadata = { alternates: { canonical: "/privacidade" }, title: "Política de privacidade" };
 
 export default function PrivacidadePage() {
   const email = <a href={`mailto:${EMAIL_CONTATO}`}>{EMAIL_CONTATO}</a>;

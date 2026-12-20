@@ -2,13 +2,37 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { SincronizarSessao } from "@/components/sincronizar-sessao";
 import "./globals.css";
+import { SITE_DESCRICAO, SITE_NOME, SITE_URL } from "@/lib/site";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: "Totem Simulados · Simulados para concursos", template: "%s · Totem Simulados" },
-  description:
-    "Simulados no estilo da banca, com correção na hora, comparação com a nota de corte das últimas provas e a evolução da sua nota.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: "Totem Simulados · Simulados para concursos públicos", template: "%s · Totem Simulados" },
+  description: SITE_DESCRICAO,
+  applicationName: SITE_NOME,
+  keywords: [
+    "simulados para concursos",
+    "simulado online",
+    "simulado concurso público",
+    "questões de concurso",
+    "gabarito comentado",
+    "simulado polícia civil",
+    "simulado polícia militar",
+    "simulado Cebraspe",
+    "simulado Vunesp",
+    "simulado FGV",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: SITE_URL,
+    siteName: SITE_NOME,
+    title: "Totem Simulados · Simulados para concursos públicos",
+    description: SITE_DESCRICAO,
+  },
+  twitter: { card: "summary_large_image", title: SITE_NOME, description: SITE_DESCRICAO },
+  robots: { index: true, follow: true },
 };
 
 // Lê o tema salvo antes da primeira pintura (padrão: escuro).

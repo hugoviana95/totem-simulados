@@ -5,7 +5,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { FormularioRedefinir } from "./formulario";
 import { SiteFooter } from "@/components/site-header";
 
-export const metadata: Metadata = { title: "Criar senha nova" };
+export const metadata: Metadata = { title: "Criar senha nova", robots: { index: false } };
 
 export default function RedefinirSenhaPage() {
   return (
