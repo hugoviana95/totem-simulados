@@ -71,7 +71,7 @@ async function Conteudo({
       const { error } = await db.rpc("liberar_simulado", { p_simulado: id });
       if (error) throw error;
     } else {
-      redirect(`/comprar?simulado=${id}`); // /comprar leva direto ao checkout da Hotmart
+      redirect(`/comprar?simulado=${id}`); // pago e não comprado: página Comprar simulado
     }
   }
 

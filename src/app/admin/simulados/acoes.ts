@@ -161,33 +161,3 @@ export async function revogarAcesso(formData: FormData) {
   refresh();
 }
 
-/** Liga o simulado ao produto da Hotmart (id do produto e link do checkout). */
-export async function salvarHotmart(formData: FormData) {
-  await exigirAdmin();
-  const db = criarClienteAdmin();
-  const simulado = String(formData.get("simulado") ?? "");
-  const produto = String(formData.get("produto") ?? "").trim();
-  let checkout = String(formData.get("checkout") ?? "").trim();
-  if (!db || !simulado) return;
-  if (checkout && !/^https:\/\/[^\s]+$/.test(checkout)) checkout = "";
-  await db
-    .from("simulados")
-    .update({ hotmart_produto_id: produto || null, hotmart_checkout: checkout || null })
-    .eq("id", simulado);
-  refresh();
-}
-
-/** Produto geral da Hotmart, usado por todo simulado pago sem produto próprio. */
-export async function salvarHotmartGeral(formData: FormData) {
-  await exigirAdmin();
-  const db = criarClienteAdmin();
-  if (!db) return;
-  const produto = String(formData.get("produto") ?? "").trim();
-  let checkout = String(formData.get("checkout") ?? "").trim();
-  if (checkout && !/^https:\/\/[^\s]+$/.test(checkout)) checkout = "";
-  await db.from("configuracoes").upsert([
-    { chave: "hotmart_produto", valor: produto || null },
-    { chave: "hotmart_checkout", valor: checkout || null },
-  ]);
-  refresh();
-}
