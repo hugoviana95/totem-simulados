@@ -548,6 +548,11 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
               </button>
             </div>
           </div>
+          {ferramenta && (
+            <p role="status" className="hidden rounded-lg border border-warn-fill/40 bg-warn-soft px-3 py-2 text-[13px] text-warn pointer-coarse:block">
+              A rolagem da tela fica travada enquanto {ferramenta === "grifar" ? "o marca-texto" : ferramenta === "caneta" ? "a caneta" : "a borracha"} estiver ligad{ferramenta === "grifar" ? "o" : "a"}. Toque de novo no botão para desligar e voltar a rolar.
+            </p>
+          )}
           <div
             ref={areaQuestao}
             style={{ zoom: TAMANHOS[tamanho] }}

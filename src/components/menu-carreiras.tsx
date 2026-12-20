@@ -72,7 +72,7 @@ export function MenuCarreiras({
               role="tab"
               aria-selected={on}
               onClick={() => aoTrocarCarreira(c.id)}
-              className={`flex flex-none cursor-pointer items-center gap-2 rounded-lg border px-3.5 py-2 text-sm whitespace-nowrap ${on ? "border-accent bg-accent-soft font-semibold text-fg" : "border-line text-muted hover:text-fg"}`}
+              className={`flex flex-none cursor-pointer items-center gap-2 rounded-lg border px-3.5 py-2 text-sm whitespace-nowrap ${on ? "border-fg bg-surface font-semibold text-fg ring-1 ring-fg" : "border-line bg-surface text-muted hover:text-fg"}`}
             >
               {c.nome}
               {comSimulado > 0 && (
@@ -89,12 +89,10 @@ export function MenuCarreiras({
           const qtd = r?.simulados ?? 0;
           const on = orgao === o.id;
           const estilo = on
-            ? "border-accent bg-accent-soft"
-            : qtd > 0
-              ? "border-accent/60 bg-surface hover:border-accent"
-              : r?.aberto
-                ? "border-line bg-surface hover:border-muted"
-                : "border-line/60 opacity-60 hover:opacity-100";
+            ? "border-fg bg-surface ring-1 ring-fg"
+            : qtd > 0 || r?.aberto
+              ? "border-line bg-surface hover:border-muted"
+              : "border-line bg-surface opacity-60 hover:opacity-100";
           return (
             <button
               key={o.id}
