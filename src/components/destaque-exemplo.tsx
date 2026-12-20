@@ -11,7 +11,7 @@ export function DestaqueExemplo({ simulado, feito = false }: { simulado: Simulad
     .filter(Boolean)
     .join(" · ");
   return (
-    <div className="relative flex flex-wrap items-center justify-between gap-5 overflow-hidden rounded-xl border border-accent/50 bg-linear-to-br from-accent/15 via-surface to-surface p-6">
+    <div className="relative flex flex-wrap items-center justify-between gap-5 overflow-hidden rounded-xl border border-line bg-linear-to-br from-tag-soft via-surface to-surface p-6">
       <div className="flex max-w-[560px] flex-col gap-2">
         <span className="flex flex-wrap items-center gap-2">
           <Etiqueta tom="ok">GRÁTIS</Etiqueta>

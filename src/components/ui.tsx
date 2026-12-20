@@ -10,7 +10,7 @@ type Variante = "primario" | "secundario" | "fantasma";
 const base =
   "relative inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer";
 const variantes: Record<Variante, string> = {
-  primario: "bg-botao text-botao-text font-semibold hover:brightness-110",
+  primario: "bg-transparent text-fg font-medium hover:bg-line",
   secundario: "border border-line bg-transparent text-fg hover:bg-surface",
   fantasma: "text-muted hover:text-fg",
 };
@@ -74,7 +74,7 @@ export function Etiqueta({
     neutro: "border border-line text-muted",
     ok: "bg-ok-soft text-ok",
     warn: "bg-warn-soft text-warn",
-    accent: "bg-accent text-ink",
+    accent: "bg-tag-soft text-tag-text",
   };
   return (
     <span className={`inline-flex items-center rounded-full px-2.5 py-1 font-mono text-xs font-semibold ${cores[tom]}`}>
