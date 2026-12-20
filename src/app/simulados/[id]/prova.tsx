@@ -563,7 +563,7 @@ export function Prova({
             className="sticky z-[5] -mx-2 flex flex-col gap-2 bg-bg px-2 py-2"
             style={{ top: alturaCabecalho }}
           >
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-nowrap items-center justify-between gap-2">
             <BarraFerramentas
               ferramenta={ferramenta}
               aoEscolher={setFerramenta}
@@ -598,7 +598,7 @@ export function Prova({
             </div>
           </div>
           {ferramenta && (
-            <p role="status" className="hidden rounded-lg border border-warn-fill/40 bg-warn-soft px-3 py-2 text-[13px] text-warn pointer-coarse:block">
+            <p role="status" className="absolute inset-x-2 top-full mt-1 hidden rounded-lg border border-warn-fill/40 bg-bg px-3 py-2 text-[13px] text-warn shadow-sm pointer-coarse:block">
               A rolagem da tela fica travada enquanto {ferramenta === "grifar" ? "o marca-texto" : ferramenta === "caneta" ? "a caneta" : "a borracha"} estiver ligad{ferramenta === "grifar" ? "o" : "a"}. Para riscar mais abaixo, desligue no botão, role a tela e ligue de novo.
             </p>
           )}
