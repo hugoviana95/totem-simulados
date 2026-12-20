@@ -159,7 +159,7 @@ export function Resultado({
         <section className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-xl font-semibold">Gabarito comentado</h2>
-            <div role="group" aria-label="Filtrar questões" className="flex gap-1 rounded-lg border border-line p-1 text-sm">
+            <div role="group" aria-label="Filtrar questões" className="flex gap-1 rounded-lg border border-line bg-surface p-1 text-sm">
               {(
                 [
                   ["todas", "Todas"],
