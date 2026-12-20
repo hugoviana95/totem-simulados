@@ -100,7 +100,7 @@ async function dadosDoBanco(): Promise<DadosPainel | null> {
       };
     if (origem.has(s.id) || s.status === "gratis")
       return { chave: s.id, nome, meta: s.status === "gratis" ? "grátis" : "liberado", acao: "Começar", href: `/simulados/${s.id}`, primario: true };
-    return { chave: s.id, nome, meta: formatarPreco(s.preco ?? null), acao: "Comprar", href: `/simulados/${s.id}`, primario: false };
+    return { chave: s.id, nome, meta: formatarPreco(s.preco ?? null), acao: "Comprar", href: `/comprar?simulado=${s.id}`, primario: false };
   });
 
   return {
