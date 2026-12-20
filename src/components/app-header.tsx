@@ -11,7 +11,7 @@ import { EMAIL_CONTATO } from "@/lib/contato";
 import { sair } from "@/app/entrar/acoes";
 
 /** Menu lateral com as opções do usuário logado (lê a sessão). */
-async function MenuUsuario() {
+export async function MenuUsuario() {
   const usuario = await getUsuario();
   if (!usuario) return null;
   return (

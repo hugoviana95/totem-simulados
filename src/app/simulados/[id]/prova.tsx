@@ -4,7 +4,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LogoMark } from "@/components/logo";
+import { MenuLateral } from "@/components/menu-lateral";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { sair } from "@/app/entrar/acoes";
+import { EMAIL_CONTATO } from "@/lib/contato";
 import { Botao } from "@/components/ui";
 import type { Letra, Questao, Simulado } from "@/lib/dados";
 import { anotacoesVazias, apagarAnotacoes, juntarTrecho, lerAnotacoes, salvarAnotacoes, type Anotacoes } from "@/lib/anotacoes";
@@ -31,7 +34,19 @@ function formatarTempo(seg: number) {
   return [h, m, s].map((v) => String(v).padStart(2, "0")).join(":");
 }
 
-export function Prova({ simulado, questoes, banco }: { simulado: Simulado; questoes: QuestaoProva[]; banco?: ProvaBanco }) {
+export type UsuarioMenu = { nome: string; email: string; admin: boolean };
+
+export function Prova({
+  simulado,
+  questoes,
+  banco,
+  usuario,
+}: {
+  simulado: Simulado;
+  questoes: QuestaoProva[];
+  banco?: ProvaBanco;
+  usuario?: UsuarioMenu;
+}) {
   const router = useRouter();
   const total = questoes.length;
 
@@ -239,6 +254,10 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
     // Navegação completa (não pelo roteador do Next): a prova não fica guardada oculta na memória
     // e nenhuma atualização pendente da ação no servidor segura o aluno na página.
     // "Voltar" leva ao painel; replace tira a prova do histórico.
+    if (destinoSaida.current === "sair") {
+      await sair();
+      return;
+    }
     window.location.replace(destinoSaida.current === "voltar" ? "/painel" : destinoSaida.current);
   }
 
@@ -483,7 +502,7 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
               <span aria-hidden="true" className="text-[13px] text-muted">⏱</span>
               {formatarTempo(decorrido)}
             </span>
-            <ThemeToggle />
+            {!usuario && <ThemeToggle />}
             <Botao
               variante="secundario"
               title="Abandonar esta tentativa: respostas e tempo são apagados"
@@ -501,6 +520,21 @@ export function Prova({ simulado, questoes, banco }: { simulado: Simulado; quest
               <span className="hidden sm:inline">Abandonar</span>
             </Botao>
             <Botao onClick={() => dialogo.current?.showModal()}>Entregar</Botao>
+            {usuario ? (
+              <MenuLateral
+                nome={usuario.nome}
+                email={usuario.email}
+                admin={usuario.admin}
+                contato={EMAIL_CONTATO}
+                tema={<ThemeToggle />}
+                aoNavegar={pedirSaida}
+                sair={
+                  <Botao variante="fantasma" className="px-3 py-2.5" onClick={(e) => pedirSaida(e, "sair")}>
+                    Sair
+                  </Botao>
+                }
+              />
+            ) : null}
           </div>
         </div>
         <div className="h-[3px] bg-line" aria-hidden="true">
