@@ -62,6 +62,7 @@ export function SiteFooter() {
         </span>
         <span className="flex flex-col gap-1 sm:items-end">
           <span className="flex gap-3">
+            <Link href="/concursos" className="hover:text-fg hover:underline">Concursos</Link>
             <a href="/termos" className="hover:text-fg hover:underline">Termos de uso</a>
             <a href="/privacidade" className="hover:text-fg hover:underline">Política de privacidade</a>
           </span>

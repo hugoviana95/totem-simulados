@@ -232,6 +232,9 @@ export function EscolhaEdital({
             <BotaoLink href={`/entrar?cadastro=1&proximo=${encodeURIComponent(`/simulados?cargo=${edital.id}`)}`} tamanho="lg">
               {`Ver simulados de ${edital.orgaoCurto}`}
             </BotaoLink>
+            <a href={`/concursos/${edital.id}`} className="text-sm text-muted underline hover:text-fg">
+              Ver matérias e nota de corte deste concurso
+            </a>
             <p className="font-mono text-xs text-muted">
               {precoAvulso != null && `${formatarPreco(precoAvulso)} cada`}
               {RANKING_VISIVEL && ` · ranking a partir de ${RANKING_MINIMO} participantes`}
