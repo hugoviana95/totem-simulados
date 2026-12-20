@@ -22,9 +22,14 @@ async function MenuUsuario() {
           Admin
         </Link>
       )}
-      <span className="hidden px-1 text-sm text-muted sm:inline">
-        {usuario.nome || usuario.email}
-      </span>
+      <Link
+        href="/conta"
+        title="Minha conta"
+        className="rounded-lg px-3 py-2.5 text-sm text-muted hover:bg-line hover:text-fg"
+      >
+        <span className="hidden sm:inline">{usuario.nome || usuario.email}</span>
+        <span className="sm:hidden">Conta</span>
+      </Link>
     </>
   );
 }

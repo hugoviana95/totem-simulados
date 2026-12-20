@@ -1,0 +1,77 @@
+"use client";
+
+import { useActionState } from "react";
+import { Botao } from "@/components/ui";
+import { salvarDados, trocarEmail, trocarSenha, type EstadoConta } from "./acoes";
+
+const campo =
+  "w-full rounded-lg border border-line bg-bg px-3.5 py-3 text-[15px] text-fg placeholder:text-muted/70 focus:border-accent focus:outline-none";
+
+function Aviso({ estado }: { estado: EstadoConta }) {
+  if (estado?.erro) return <p role="alert" className="rounded-lg bg-warn-soft px-3.5 py-2.5 text-sm text-warn">{estado.erro}</p>;
+  if (estado?.ok) return <p role="status" className="rounded-lg bg-ok-soft px-3.5 py-2.5 text-sm text-ok">{estado.ok}</p>;
+  return null;
+}
+
+export function FormDados({ nome, whatsapp, avisos }: { nome: string; whatsapp: string; avisos: boolean }) {
+  const [estado, acao, enviando] = useActionState(salvarDados, undefined);
+  return (
+    <form action={acao} className="flex flex-col gap-4">
+      <label className="flex flex-col gap-1.5 text-sm font-medium">
+        Nome
+        <input name="nome" defaultValue={nome} required minLength={2} maxLength={80} autoComplete="name" className={campo} />
+      </label>
+      <label className="flex flex-col gap-1.5 text-sm font-medium">
+        WhatsApp <span className="font-normal text-muted">(opcional)</span>
+        <input name="whatsapp" defaultValue={whatsapp} inputMode="tel" autoComplete="tel" placeholder="(81) 90000-0000" className={campo} />
+      </label>
+      <label className="flex items-center gap-2.5 text-sm">
+        <input name="avisos" type="checkbox" defaultChecked={avisos} className="h-4 w-4" />
+        Quero receber avisos de simulados novos e editais
+      </label>
+      <Aviso estado={estado} />
+      <Botao type="submit" variante="secundario" carregando={enviando} className="w-fit">
+        Salvar dados
+      </Botao>
+    </form>
+  );
+}
+
+export function FormEmail({ email }: { email: string }) {
+  const [estado, acao, enviando] = useActionState(trocarEmail, undefined);
+  return (
+    <form action={acao} className="flex flex-col gap-4">
+      <p className="text-sm text-muted">
+        E-mail atual: <span className="text-fg">{email}</span>
+      </p>
+      <label className="flex flex-col gap-1.5 text-sm font-medium">
+        E-mail novo
+        <input name="email" type="email" required autoComplete="email" className={campo} />
+      </label>
+      <Aviso estado={estado} />
+      <Botao type="submit" variante="secundario" carregando={enviando} className="w-fit">
+        Trocar e-mail
+      </Botao>
+    </form>
+  );
+}
+
+export function FormSenha() {
+  const [estado, acao, enviando] = useActionState(trocarSenha, undefined);
+  return (
+    <form action={acao} className="flex flex-col gap-4">
+      <label className="flex flex-col gap-1.5 text-sm font-medium">
+        Senha nova
+        <input name="senha" type="password" required minLength={8} autoComplete="new-password" className={campo} />
+      </label>
+      <label className="flex flex-col gap-1.5 text-sm font-medium">
+        Repita a senha
+        <input name="confirmar" type="password" required minLength={8} autoComplete="new-password" className={campo} />
+      </label>
+      <Aviso estado={estado} />
+      <Botao type="submit" variante="secundario" carregando={enviando} className="w-fit">
+        Trocar senha
+      </Botao>
+    </form>
+  );
+}

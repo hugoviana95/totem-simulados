@@ -28,7 +28,7 @@ O login usa o Supabase. Sem as chaves no `.env.local`, o site abre em modo prév
    ela é criada com uma senha provisória mostrada uma única vez no terminal; troque-a em “Esqueci minha senha”.
 
 - Quem é admin fica na coluna `papel` da tabela `perfis`. O aluno não consegue mudar o próprio papel (RLS + permissão por coluna).
-- Áreas que exigem login: `/painel`, `/comprar`, `/simulados/*` e `/admin` (só admin). A regra fica em `src/proxy.ts`.
+- Áreas que exigem login: `/painel`, `/comprar`, `/simulados/*`, `/conta` e `/admin` (só admin). A regra fica em `src/proxy.ts`.
 - Para rodar um Supabase local (precisa de Docker): `npx supabase start`, e use a URL e as chaves que ele mostrar.
 
 ## Telas
@@ -42,6 +42,7 @@ O login usa o Supabase. Sem as chaves no `.env.local`, o site abre em modo prév
 | `/admin/simulados` | Gerenciar simulados: envia o JSON, mostra a prévia (questões por matéria, gabarito, avisos) e publica ou salva como rascunho; na lista, Publicar/Despublicar com um clique (só para admin) |
 | `/admin/simulados/acessos?id=` | Libera um simulado para um aluno pelo e-mail (acesso `cortesia`), lista quem tem acesso e permite revogar (só para admin) |
 | `/painel` | Área do aluno: nota, evolução, desempenho por matéria, meus simulados e link para /simulados |
+| `/conta` | Minha conta: nome, WhatsApp e avisos; troca de e-mail (com confirmação) e de senha; compras pagas; como pedir exclusão da conta |
 | `/termos` e `/privacidade` | Termos de uso e Política de privacidade (LGPD). Links no rodapé; o cadastro exige marcar o aceite. O responsável aparece de forma genérica (sem nome/CPF) até haver CNPJ |
 | `/comprar` | Página "Comprar simulado": resumo e Pix do Mercado Pago (QR Code e copia e cola), que libera o simulado sozinho quando o pagamento cai. Simulado pago não comprado em `/simulados/<id>` cai direto aqui (`?simulado=pcpe-2026-agente-2`) |
 | `/api/mercadopago` | Webhook do Mercado Pago: confere o pagamento na API (com `MERCADOPAGO_ACCESS_TOKEN`) e, se aprovado, marca o pedido como pago e libera o acesso |
