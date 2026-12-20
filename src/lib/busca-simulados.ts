@@ -19,7 +19,7 @@ export type ItemBusca = {
   uf: string;
   situacao: "aberto" | "previsto" | "encerrado";
   dataProva: string;
-  simulados: { id: string; titulo: string; estado: EstadoSimulado; nota?: number; preco?: number; fase?: Simulado["fase"] }[];
+  simulados: { id: string; titulo: string; estado: EstadoSimulado; nota?: number; preco?: number; fase?: Simulado["fase"]; avaliacao?: Simulado["avaliacao"] }[];
 };
 
 /**
@@ -75,7 +75,7 @@ export async function buscaDeSimulados(): Promise<{
               : s.status === "gratis"
                 ? "gratis"
                 : "pago";
-          return { id: s.id, titulo: s.titulo, estado, nota: ultimaNota.get(s.id), preco: s.preco, fase: s.fase };
+          return { id: s.id, titulo: s.titulo, estado, nota: ultimaNota.get(s.id), preco: s.preco, fase: s.fase, avaliacao: s.avaliacao };
         }),
     })),
   };

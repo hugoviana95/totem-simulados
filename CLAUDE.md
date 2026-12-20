@@ -11,7 +11,7 @@ Site de simulados para concursos públicos de qualquer área (não só carreiras
 
 ## Segurança do banco
 
-- Tudo tem RLS. O navegador **não escreve direto** em nenhuma tabela: escritas só por RPC (`liberar_simulado`, `iniciar_tentativa`, `salvar_respostas`, `entregar_tentativa`, `descartar_tentativa`), que conferem o usuário logado.
+- Tudo tem RLS. O navegador **não escreve direto** em nenhuma tabela: escritas só por RPC (`liberar_simulado`, `iniciar_tentativa`, `salvar_respostas`, `entregar_tentativa`, `descartar_tentativa`, `avaliar_simulado`, `reportar_erro`), que conferem o usuário logado.
 - `gabarito`, `comentario` e `justificativa` nunca saem pela API antes da entrega; só por `correcao_tentativa`.
 - Nota e duração da prova são calculadas no servidor (relógio do banco), nunca confiando no navegador.
 - `SUPABASE_SECRET_KEY` só em scripts/servidor (`server-only`), nunca em código do cliente nem com prefixo `NEXT_PUBLIC_`.

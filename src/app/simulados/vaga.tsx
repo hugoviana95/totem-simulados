@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BotaoLink, Cartao, Etiqueta, EtiquetaFase } from "@/components/ui";
+import { BotaoLink, Cartao, Etiqueta, EtiquetaFase, NotaEstrelas } from "@/components/ui";
 import type { EstadoSimulado, ItemBusca } from "@/lib/busca-simulados";
 
 const ACAO: Record<EstadoSimulado, { meta: (nota?: number, preco?: number) => string; acao: string; primario: boolean; resultado?: boolean }> = {
@@ -59,6 +59,7 @@ export function ListaSimulados({ simulados }: { simulados: ItemBusca["simulados"
                 <span className="flex flex-wrap items-center gap-2">
                   <span className="text-[15px] font-medium">{s.titulo}</span>
                   <EtiquetaFase fase={s.fase} />
+                  <NotaEstrelas avaliacao={s.avaliacao} />
                 </span>
                 <span className="text-[13px] text-muted tabular-nums">{a.meta(s.nota, s.preco)}</span>
               </span>

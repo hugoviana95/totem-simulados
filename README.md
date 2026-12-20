@@ -40,6 +40,7 @@ O login usa o Supabase. Sem as chaves no `.env.local`, o site abre em modo prév
 | `/redefinir-senha` | Criar senha nova (chega aqui pelo link do e-mail) |
 | `/admin` | Administração: contas criadas (só para admin) |
 | `/admin/simulados` | Gerenciar simulados: envia o JSON, mostra a prévia (questões por matéria, gabarito, avisos) e publica ou salva como rascunho; na lista, Publicar/Despublicar com um clique (só para admin) |
+| `/admin/avaliacoes` | Avaliações dos alunos (estrelas e comentários, média por simulado) e erros reportados por questão, com Marcar resolvido (só para admin). Tabelas `avaliacoes` e `erros_reportados`; RPCs `avaliar_simulado`, `reportar_erro`, `resolver_erro`; média pública por `medias_avaliacoes()` só com 5+ avaliações |
 | `/admin/simulados/acessos?id=` | Libera um simulado para um aluno pelo e-mail (acesso `cortesia`), lista quem tem acesso e permite revogar (só para admin) |
 | `/painel` | Área do aluno: nota, evolução, desempenho por matéria, meus simulados e link para /simulados |
 | `/conta` | Minha conta: nome, WhatsApp e avisos; troca de e-mail (com confirmação) e de senha; compras pagas; excluir a conta (apaga o usuário; pedidos ficam com usuario_id nulo) |

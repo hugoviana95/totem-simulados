@@ -32,6 +32,8 @@ export type Simulado = {
   fase?: FaseEdital;
   /** Simulado de exemplo grátis (genérico): fora do catálogo de concursos, em destaque para quem chega. */
   exemplo?: boolean;
+  /** Média das estrelas dos alunos; só vem com 5 avaliações ou mais. */
+  avaliacao?: { media: number; total: number };
 };
 
 export type FaseEdital = "pre-edital" | "pos-edital";
