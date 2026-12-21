@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { MetaPixel } from "@/components/meta-pixel";
-import { PIXEL_ID, PIXEL_SCRIPT } from "@/lib/pixel";
+import Script from "next/script";
+import { PIXEL_ID, PIXEL_LIB, PIXEL_SCRIPT } from "@/lib/pixel";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { SincronizarSessao } from "@/components/sincronizar-sessao";
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col font-sans">
         {children}
         <SincronizarSessao />
+        <Script src={PIXEL_LIB} strategy="afterInteractive" />
         <Suspense fallback={null}>
           <MetaPixel />
         </Suspense>
