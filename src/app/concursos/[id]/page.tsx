@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
-import { BotaoLink, Cartao, Container } from "@/components/ui";
+import { BotaoLink, botaoClasses, Cartao, Container } from "@/components/ui";
 import { catalogo } from "@/lib/catalogo";
 import { type Edital, type Simulado } from "@/lib/dados";
 import { SITE_NOME, SITE_URL } from "@/lib/site";
@@ -90,6 +90,25 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
               Concurso {e.orgao}: {e.cargo}
             </h1>
           </div>
+
+          {g && (
+            <p className="w-fit rounded-lg border border-line px-3 py-2 text-sm">
+              <span className="text-muted">Informações do </span>
+              {g.edital.url ? (
+                <a href={g.edital.url} target="_blank" rel="noopener noreferrer" className="font-medium underline hover:text-fg">
+                  {g.edital.nome}
+                </a>
+              ) : (
+                <span className="font-medium">{g.edital.nome}</span>
+              )}
+              <span className="text-muted">, publicado em {g.edital.data}.</span>
+            </p>
+          )}
+          {g?.edital.pdf && (
+            <a href={g.edital.pdf} download className={`${botaoClasses("secundario", "sm")} w-fit`}>
+              Baixar edital (PDF)
+            </a>
+          )}
 
           {g && <p className="max-w-[720px]">{g.resumo}</p>}
 
@@ -185,13 +204,9 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
             </section>
           )}
 
-          {g?.edital && (
+          {g && (
             <p className="text-sm text-muted">
-              Fonte:{" "}
-              <a href={g.edital.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">
-                {g.edital.nome}
-              </a>
-              . Confira sempre o edital oficial e as retificações.
+              Fonte: {g.edital.nome}, de {g.edital.data}. Se sair um edital novo deste órgão, as informações podem mudar: confira sempre o edital oficial e as retificações.
             </p>
           )}
 
