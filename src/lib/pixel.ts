@@ -10,7 +10,11 @@ type Fbq = (acao: string, ...args: unknown[]) => void;
 /** Dispara um evento no pixel. Tenta de novo por alguns segundos enquanto o pixel carrega. */
 export function rastrear(evento: string, dados?: Record<string, unknown>, personalizado = false, tentativa = 0) {
   const fbq = (window as unknown as { fbq?: Fbq }).fbq;
-  if (fbq) return fbq(personalizado ? "trackCustom" : "track", evento, dados);
+  if (fbq) {
+    const acao = personalizado ? "trackCustom" : "track";
+    // Sem dados, chama só com o nome do evento (o fbevents não espera null).
+    return dados ? fbq(acao, evento, dados) : fbq(acao, evento);
+  }
   // O pixel carrega depois da página: espera um pouco e tenta de novo.
   if (tentativa < 5) setTimeout(() => rastrear(evento, dados, personalizado, tentativa + 1), 1000);
 }
