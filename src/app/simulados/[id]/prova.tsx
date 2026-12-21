@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { rastrear } from "@/lib/pixel";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LogoMark } from "@/components/logo";
 import { MenuLateral } from "@/components/menu-lateral";
@@ -49,6 +50,13 @@ export function Prova({
 }) {
   const router = useRouter();
   const total = questoes.length;
+
+  // Pixel: início do simulado grátis (o de exemplo), para medir os anúncios.
+  useEffect(() => {
+    if (simulado.exemplo || simulado.status === "gratis")
+      rastrear("ViewContent", { content_ids: [simulado.id], content_name: simulado.titulo, content_type: "simulado_gratis" });
+    if (simulado.exemplo || simulado.status === "gratis") rastrear("IniciouSimuladoGratis", { simulado: simulado.id }, true);
+  }, [simulado.exemplo, simulado.status, simulado.id, simulado.titulo]);
 
   // Blocos de matérias na ordem da prova, para dividir o cartão-resposta.
   const materias = useMemo(() => {

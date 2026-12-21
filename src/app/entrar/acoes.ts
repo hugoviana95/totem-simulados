@@ -1,6 +1,7 @@
 "use server";
 
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { COOKIE_EVENTO } from "@/lib/pixel";
 import { redirect } from "next/navigation";
 import { supabaseConfigurado } from "@/lib/supabase/config";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
@@ -86,6 +87,7 @@ export async function cadastrar(_: EstadoForm, form: FormData): Promise<EstadoFo
       campos: camposDigitados(form),
     };
   }
+  (await cookies()).set(COOKIE_EVENTO, "cadastro", { path: "/", maxAge: 600 });
   redirect(destinoSeguro(form.get("proximo")));
 }
 
