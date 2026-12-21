@@ -127,3 +127,20 @@ export async function entrarComGoogle(form: FormData) {
   if (error || !data.url) redirect("/entrar?erro=google");
   redirect(data.url);
 }
+
+/**
+ * Entrar com o Google pelo botão do próprio Google na página (Google Identity Services).
+ * O navegador recebe o token de ID do Google e o servidor troca por uma sessão no Supabase.
+ * Assim a tela do Google mostra o nosso domínio, e não o do Supabase.
+ */
+export async function entrarComTokenGoogle(token: string, nonce: string, proximo: string) {
+  if (!supabaseConfigurado) return { erro: NAO_CONFIGURADO };
+  const supabase = await criarClienteServidor();
+  const { data, error } = await supabase.auth.signInWithIdToken({ provider: "google", token, nonce });
+  if (error || !data.user) return { erro: "Não foi possível entrar com o Google. Tente de novo." };
+  const criada = data.user.created_at ? Date.parse(data.user.created_at) : 0;
+  if (Date.now() - criada < 15 * 60 * 1000) {
+    (await cookies()).set(COOKIE_EVENTO, "cadastro", { path: "/", maxAge: 600 });
+  }
+  redirect(destinoSeguro(proximo));
+}
