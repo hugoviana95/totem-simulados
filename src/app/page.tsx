@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { SITE_DESCRICAO, SITE_NOME, SITE_URL } from "@/lib/site";
 import { DestaqueExemplo } from "@/components/destaque-exemplo";
 import { EscolhaEdital } from "@/components/escolha-edital";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
@@ -11,11 +13,39 @@ const PASSOS = [
   { n: "03", cor: "text-warn", titulo: "Veja onde você está", texto: "Gabarito comentado, desempenho por matéria e sua nota contra o corte das últimas provas." },
 ];
 
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+/** Dados estruturados para o Google entender o site (organização + site). */
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organizacao`,
+      name: SITE_NOME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/icon.svg`,
+      email: "contato@totemsimulados.com.br",
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#site`,
+      name: SITE_NOME,
+      url: SITE_URL,
+      description: SITE_DESCRICAO,
+      inLanguage: "pt-BR",
+      publisher: { "@id": `${SITE_URL}/#organizacao` },
+    },
+  ],
+};
+
 export default async function Home() {
   // Tudo o que aparece aqui vem do banco (lib/catalogo).
   const { editais, carreiras, simulados, exemplo, precoAvulso } = await catalogo();
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       <SiteHeader />
       <main>
         {/* Hero: o aluno escolhe o edital que está estudando */}

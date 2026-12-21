@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PaginaLegal } from "@/components/pagina-legal";
 import { EMAIL_CONTATO } from "@/lib/contato";
 
-export const metadata: Metadata = { title: "Termos de uso" };
+export const metadata: Metadata = { alternates: { canonical: "/termos" }, title: "Termos de uso" };
 
 // Responsável: preencher nome/razão social e CPF/CNPJ quando houver (ver README).
 export default function TermosPage() {
