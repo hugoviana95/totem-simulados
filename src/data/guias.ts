@@ -14,6 +14,43 @@ export type Guia = {
 };
 
 export const GUIAS: Record<string, Guia> = {
+  "pcpe-2026-agente-de-policia": {
+    resumo:
+      "Concurso da Polícia Civil de Pernambuco para Agente de Polícia, organizado pelo Cebraspe. O mesmo edital tem 1.315 vagas para Agente, Escrivão e Delegado.",
+    vagas: "1.200",
+    salario: "R$ 5.667,92",
+    escolaridade: "Nível superior em qualquer área",
+    taxa: "R$ 250,00",
+    requisitos: ["Diploma de curso superior reconhecido pelo MEC", "CNH categoria B ou superior", "Ter 18 anos completos na posse", "Nacionalidade brasileira ou portuguesa"],
+    etapas: [
+      "Provas objetivas e discursiva",
+      "Exames médicos",
+      "Prova de capacidade física",
+      "Avaliação psicológica",
+      "Investigação social",
+      "Curso de formação profissional",
+    ],
+    edital: { nome: "Edital nº 1 – PC PE 2026 (Cebraspe)", url: "https://cdn.cebraspe.org.br/concursos/PC_PE_26/arquivos/19E649EFD47D414D072E0EBB585FDBE3E315F1A3D8F6C94626FB29E70ECB66FB.pdf" },
+  },
+  "pcpe-2026-escrivao-de-policia": {
+    resumo:
+      "Concurso da Polícia Civil de Pernambuco para Escrivão de Polícia, organizado pelo Cebraspe. O mesmo edital tem 1.315 vagas para Agente, Escrivão e Delegado.",
+    vagas: "70",
+    salario: "R$ 5.667,92",
+    escolaridade: "Nível superior em qualquer área",
+    taxa: "R$ 250,00",
+    requisitos: ["Diploma de curso superior reconhecido pelo MEC", "CNH categoria B ou superior", "Ter 18 anos completos na posse", "Nacionalidade brasileira ou portuguesa"],
+    etapas: [
+      "Provas objetivas e discursiva",
+      "Exames médicos",
+      "Prova de capacidade física",
+      "Prova prática de digitação",
+      "Avaliação psicológica",
+      "Investigação social",
+      "Curso de formação profissional",
+    ],
+    edital: { nome: "Edital nº 1 – PC PE 2026 (Cebraspe)", url: "https://cdn.cebraspe.org.br/concursos/PC_PE_26/arquivos/19E649EFD47D414D072E0EBB585FDBE3E315F1A3D8F6C94626FB29E70ECB66FB.pdf" },
+  },
   "pm-sp-2027-aluno-soldado": {
     resumo:
       "Concurso da Polícia Militar do Estado de São Paulo para Aluno-Soldado PM, organizado pela Vunesp. O Corpo de Bombeiros de SP faz parte da PM, então o mesmo concurso vale para quem quer ser bombeiro.",
