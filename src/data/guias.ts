@@ -14,6 +14,31 @@ export type Guia = {
 };
 
 export const GUIAS: Record<string, Guia> = {
+  "pmerj-cfo-2027-oficial-cfo": {
+    resumo:
+      "Concurso da Polícia Militar do Rio de Janeiro para o Curso de Formação de Oficiais (CFO), organizado pela Fundação Cesgranrio. Quem passa entra como Cadete PM e sai do curso como Aspirante a Oficial.",
+    vagas: "100 (70 ampla, 20 negros e indígenas, 10 hipossuficientes)",
+    salario: "R$ 4.604,13 como Cadete; R$ 10.389,61 como Aspirante; R$ 11.544,00 como 2º Tenente",
+    escolaridade: "Bacharel em Direito",
+    taxa: "R$ 173,89",
+    requisitos: [
+      "Bacharel em Direito",
+      "Ter de 18 a 32 anos",
+      "Altura mínima de 1,60 m (homens) e 1,55 m (mulheres)",
+      "Nacionalidade brasileira ou portuguesa",
+    ],
+    etapas: [
+      "Prova objetiva (80 questões, mínimo de 60% e sem zerar matéria) em 20/02/2027",
+      "Prova discursiva",
+      "Verificação de requisitos (FIC)",
+      "Exame de saúde",
+      "Exame de requisitos físicos",
+      "Avaliação psicológica",
+      "Exame social e toxicológico",
+      "Avaliação documental",
+    ],
+    edital: { nome: "Edital de Abertura nº 001/2026 (Cesgranrio)", url: "https://www.cesgranrio.org.br" },
+  },
   "pcpe-2026-agente-de-policia": {
     resumo:
       "Concurso da Polícia Civil de Pernambuco para Agente de Polícia, organizado pelo Cebraspe. O mesmo edital tem 1.315 vagas para Agente, Escrivão e Delegado.",
