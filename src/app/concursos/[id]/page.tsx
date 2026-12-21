@@ -91,6 +91,20 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
             </h1>
           </div>
 
+          {g && (
+            <p className="w-fit rounded-lg border border-line px-3 py-2 text-sm">
+              <span className="text-muted">Informações do </span>
+              {g.edital.url ? (
+                <a href={g.edital.url} target="_blank" rel="noopener noreferrer" className="font-medium underline hover:text-fg">
+                  {g.edital.nome}
+                </a>
+              ) : (
+                <span className="font-medium">{g.edital.nome}</span>
+              )}
+              <span className="text-muted">, publicado em {g.edital.data}.</span>
+            </p>
+          )}
+
           {g && <p className="max-w-[720px]">{g.resumo}</p>}
 
           <Cartao className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-5 p-6 text-sm">
@@ -185,13 +199,9 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
             </section>
           )}
 
-          {g?.edital && (
+          {g && (
             <p className="text-sm text-muted">
-              Fonte:{" "}
-              <a href={g.edital.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">
-                {g.edital.nome}
-              </a>
-              . Confira sempre o edital oficial e as retificações.
+              Fonte: {g.edital.nome}, de {g.edital.data}. Se sair um edital novo deste órgão, as informações podem mudar: confira sempre o edital oficial e as retificações.
             </p>
           )}
 
