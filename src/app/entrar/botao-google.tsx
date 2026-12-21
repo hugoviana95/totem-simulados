@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { entrarComTokenGoogle } from "./acoes";
 
-const CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
+// ID público do cliente OAuth "Web" do Google Cloud (não é segredo).
+const CLIENT_ID =
+  process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? "959825545815-7i2cdv355nae6vddmpq2c69rv7j145jp.apps.googleusercontent.com";
 
 type Google = {
   accounts: {
