@@ -11,7 +11,7 @@ function lerCookie(nome: string) {
 }
 
 /**
- * Aviso de cookies + Pixel da Meta. O pixel só carrega depois que a pessoa aceita (LGPD).
+ * Aviso de cookies (só informativo, com Ok; decisão do Hugo em 21/12) + Pixel da Meta, que carrega em toda visita.
  * Dispara PageView a cada troca de página e os eventos que o servidor deixa no cookie totem_evento.
  */
 export function MetaPixel() {
@@ -35,14 +35,14 @@ export function MetaPixel() {
     }
   }, [pronto, pathname]);
 
-  function escolher(valor: "sim" | "nao") {
+  function escolher(valor: "sim") {
     document.cookie = `${COOKIE_CONSENTIMENTO}=${valor}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
     setEscolha(valor);
   }
 
   return (
     <>
-      {escolha === "sim" && (
+      {escolha !== null && (
         <Script id="meta-pixel" strategy="afterInteractive" onReady={() => setPronto(true)}>
           {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${PIXEL_ID}');`}
         </Script>
@@ -54,17 +54,12 @@ export function MetaPixel() {
           className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-[640px] flex-col gap-3 rounded-xl border border-line bg-surface p-4 text-sm shadow-lg sm:flex-row sm:items-center"
         >
           <p className="flex-1 text-muted">
-            Usamos cookies para medir nossos anúncios.{" "}
+            Usamos cookies para melhorar sua experiência e medir nossos anúncios.{" "}
             <Link href="/privacidade" className="underline hover:text-fg">Saiba mais</Link>
           </p>
-          <div className="flex gap-2">
-            <button onClick={() => escolher("nao")} className="rounded-lg px-3 py-1.5 text-muted hover:bg-line hover:text-fg">
-              Recusar
-            </button>
-            <button onClick={() => escolher("sim")} className="rounded-lg px-3 py-1.5 font-medium hover:bg-line">
-              Aceitar
-            </button>
-          </div>
+          <button onClick={() => escolher("sim")} className="self-end rounded-lg px-4 py-1.5 font-medium hover:bg-line sm:self-auto">
+            Ok
+          </button>
         </div>
       )}
     </>
