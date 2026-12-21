@@ -605,12 +605,12 @@ export function Prova({
               </button>
             </div>
           </div>
-          {/* Só em tela de toque. Sempre ocupa a mesma linha (fica invisível com a ferramenta desligada):
+          {/* Em qualquer tela (o overflow do body também trava a roda do mouse). Sempre ocupa a mesma linha (fica invisível com a ferramenta desligada):
               assim o texto da questão não muda de lugar e os traços não saem do ponto. */}
           <p
             role="status"
             aria-hidden={!ferramenta}
-            className={`hidden truncate rounded-lg border border-warn-fill/40 bg-warn-soft px-3 py-1.5 text-[13px] text-warn pointer-coarse:block ${ferramenta ? "" : "invisible"}`}
+            className={`truncate rounded-lg border border-warn-fill/40 bg-warn-soft px-3 py-1.5 text-[13px] text-warn ${ferramenta ? "" : "invisible"}`}
           >
             Rolagem travada. Desligue a ferramenta para rolar a tela.
           </p>
