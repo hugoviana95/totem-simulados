@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
-import { BotaoLink, Cartao, Container } from "@/components/ui";
+import { BotaoLink, botaoClasses, Cartao, Container } from "@/components/ui";
 import { catalogo } from "@/lib/catalogo";
 import { type Edital, type Simulado } from "@/lib/dados";
 import { SITE_NOME, SITE_URL } from "@/lib/site";
@@ -103,6 +103,11 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
               )}
               <span className="text-muted">, publicado em {g.edital.data}.</span>
             </p>
+          )}
+          {g?.edital.pdf && (
+            <a href={g.edital.pdf} download className={`${botaoClasses("secundario", "sm")} w-fit`}>
+              Baixar edital (PDF)
+            </a>
           )}
 
           {g && <p className="max-w-[720px]">{g.resumo}</p>}
