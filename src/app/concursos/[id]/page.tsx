@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
-import { BotaoLink, Cartao, Container, Etiqueta, EtiquetaFase, NotaEstrelas } from "@/components/ui";
+import { BotaoLink, Cartao, Container } from "@/components/ui";
 import { catalogo } from "@/lib/catalogo";
-import { formatarPreco, type Edital, type Simulado } from "@/lib/dados";
+import { type Edital, type Simulado } from "@/lib/dados";
 import { SITE_NOME, SITE_URL } from "@/lib/site";
+import { GUIAS } from "@/data/guias";
 
 /** Página pública de um concurso/cargo: feita para o Google e para quem chega de anúncio ou link. */
 
@@ -23,14 +24,15 @@ export async function generateStaticParams() {
   return editais.length ? editais.map((e) => ({ id: e.id })) : [{ id: "exemplo" }];
 }
 
-const titulo = (e: Edital) => `Simulado ${e.orgaoCurto} ${e.cargo}`;
+const titulo = (e: Edital) => `Concurso ${e.orgaoCurto} ${e.cargo}`;
 
 export async function generateMetadata({ params }: PageProps<"/concursos/[id]">): Promise<Metadata> {
   const { id } = await params;
   const d = await dados(id);
   if (!d) return { title: "Concurso não encontrado", robots: { index: false } };
   const { edital: e, lista } = d;
-  const descricao = `Simulados para ${e.orgao} (${e.cargo}), banca ${e.banca || "a definir"}: questões no estilo da prova, gabarito comentado e comparação com a nota de corte.${lista.length ? ` ${lista.length} ${lista.length === 1 ? "simulado disponível" : "simulados disponíveis"}.` : ""}`;
+  const g = GUIAS[e.id];
+  const descricao = `${[g?.vagas && `${g.vagas} vagas`, g?.salario && `salário ${g.salario.split(" (")[0]}`].filter(Boolean).join(", ")}${g?.vagas || g?.salario ? ". " : ""}Requisitos, etapas, matérias e simulados para ${e.orgao} (${e.cargo}), banca ${e.banca || "a definir"}: questões no estilo da prova, gabarito comentado e comparação com a nota de corte.${lista.length ? ` ${lista.length} ${lista.length === 1 ? "simulado disponível" : "simulados disponíveis"}.` : ""}`;
   return {
     title: `${titulo(e)}${e.banca ? ` (${e.banca})` : ""}`,
     description: descricao,
@@ -47,6 +49,7 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
   const cortes = lista.find((s) => s.cortes?.length)?.cortes ?? [];
   const materias = lista[0]?.materias ?? [];
   const questoes = materias.reduce((t, m) => t + m.questoes, 0);
+  const g = GUIAS[e.id];
   const cadastro = (proximo: string) => `/entrar?cadastro=1&proximo=${encodeURIComponent(proximo)}`;
 
   const jsonLd = {
@@ -84,76 +87,60 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
               {[e.banca, e.uf].filter(Boolean).join(" · ")}
             </span>
             <h1 className="text-[32px] leading-tight font-bold tracking-tight sm:text-[40px]">
-              Simulado {e.orgao}: {e.cargo}
+              Concurso {e.orgao}: {e.cargo}
             </h1>
-            <p className="max-w-[720px] text-muted">
-              Simulados no estilo da {e.banca || "banca"}, com a mesma distribuição de matérias da prova, gabarito comentado,
-              correção na hora e comparação com a nota de corte das últimas provas.
-            </p>
           </div>
 
+          {g && <p className="max-w-[720px]">{g.resumo}</p>}
+
           <Cartao className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-5 p-6 text-sm">
-            <div className="flex flex-col gap-0.5">
-              <span className="text-muted">Data da prova</span>
-              <span className="font-medium tabular-nums">{e.dataProva}</span>
-            </div>
-            {e.inscricoesAte && (
-              <div className="flex flex-col gap-0.5">
-                <span className="text-muted">Inscrições até</span>
-                <span className="font-medium tabular-nums">{e.inscricoesAte}</span>
-              </div>
-            )}
-            <div className="flex flex-col gap-0.5">
-              <span className="text-muted">Banca</span>
-              <span className="font-medium">{e.banca || "a definir"}</span>
-            </div>
-            <div className="flex flex-col gap-0.5">
-              <span className="text-muted">Formato</span>
-              <span className="font-medium">{e.formato}</span>
-            </div>
+            {[
+              ["Vagas", g?.vagas],
+              ["Salário inicial", g?.salario],
+              ["Escolaridade", g?.escolaridade],
+              ["Banca", e.banca || "a definir"],
+              ["Inscrições até", e.inscricoesAte],
+              ["Taxa de inscrição", g?.taxa],
+              ["Data da prova", e.dataProva],
+              ["Formato da prova", e.formato],
+            ]
+              .filter(([, v]) => v)
+              .map(([rotulo, valor]) => (
+                <div key={rotulo} className="flex flex-col gap-0.5">
+                  <span className="text-muted">{rotulo}</span>
+                  <span className="font-medium tabular-nums">{valor}</span>
+                </div>
+              ))}
           </Cartao>
 
-          <section className="flex flex-col gap-4" aria-labelledby="lista">
-            <h2 id="lista" className="text-xl font-semibold">
-              {lista.length ? `Simulados disponíveis (${lista.length})` : "Simulados"}
-            </h2>
-            {lista.length > 0 ? (
-              <Cartao>
-                <ul>
-                  {lista.map((s, i) => (
-                    <li key={s.id} className={`flex flex-wrap items-center justify-between gap-3 px-5 py-4 ${i ? "border-t border-line" : ""}`}>
-                      <span className="flex flex-col gap-0.5">
-                        <span className="flex flex-wrap items-center gap-2">
-                          <span className="font-medium">{s.titulo}</span>
-                          <EtiquetaFase fase={s.fase} />
-                          <NotaEstrelas avaliacao={s.avaliacao} />
-                        </span>
-                        <span className="text-[13px] text-muted tabular-nums">
-                          {s.materias.reduce((t, m) => t + m.questoes, 0)} questões · {Math.round(s.duracaoMin / 60)}h de prova
-                        </span>
-                      </span>
-                      <span className="flex items-center gap-3">
-                        {s.preco != null && <span className="text-sm font-semibold tabular-nums">{formatarPreco(s.preco)}</span>}
-                        <BotaoLink href={cadastro(`/comprar?simulado=${s.id}`)} variante="secundario" tamanho="sm">
-                          Comprar
-                        </BotaoLink>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </Cartao>
-            ) : (
-              <div className="flex flex-col items-start gap-3 rounded-xl border border-dashed border-line p-5">
-                <Etiqueta tom="warn">SIMULADO EM BREVE</Etiqueta>
-                <p className="text-sm text-muted">Estamos preparando o primeiro simulado deste concurso. Crie sua conta e avisamos quando sair.</p>
-                <BotaoLink href={cadastro("/painel")} variante="secundario">Avise-me quando sair</BotaoLink>
-              </div>
-            )}
-          </section>
+          {(g?.requisitos?.length || g?.etapas?.length) && (
+            <div className="grid gap-6 md:grid-cols-2">
+              {g?.requisitos?.length ? (
+                <section className="flex flex-col gap-3" aria-labelledby="requisitos">
+                  <h2 id="requisitos" className="text-xl font-semibold">Requisitos</h2>
+                  <Cartao className="p-6 text-sm">
+                    <ul className="flex list-disc flex-col gap-1.5 pl-5">
+                      {g.requisitos.map((r) => <li key={r}>{r}</li>)}
+                    </ul>
+                  </Cartao>
+                </section>
+              ) : null}
+              {g?.etapas?.length ? (
+                <section className="flex flex-col gap-3" aria-labelledby="etapas">
+                  <h2 id="etapas" className="text-xl font-semibold">Etapas do concurso</h2>
+                  <Cartao className="p-6 text-sm">
+                    <ol className="flex list-decimal flex-col gap-1.5 pl-5">
+                      {g.etapas.map((r) => <li key={r}>{r}</li>)}
+                    </ol>
+                  </Cartao>
+                </section>
+              ) : null}
+            </div>
+          )}
 
           {materias.length > 0 && (
             <section className="flex flex-col gap-4" aria-labelledby="materias">
-              <h2 id="materias" className="text-xl font-semibold">Matérias cobradas no simulado</h2>
+              <h2 id="materias" className="text-xl font-semibold">Matérias da prova objetiva</h2>
               <Cartao className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
                   <thead className="border-b border-line text-muted">
@@ -198,10 +185,28 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
             </section>
           )}
 
+          {g?.edital && (
+            <p className="text-sm text-muted">
+              Fonte:{" "}
+              <a href={g.edital.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">
+                {g.edital.nome}
+              </a>
+              . Confira sempre o edital oficial e as retificações.
+            </p>
+          )}
+
           <section className="flex flex-col items-start gap-3 rounded-xl border border-line bg-surface p-6">
-            <h2 className="text-lg font-semibold">Quer testar antes de comprar?</h2>
-            <p className="text-sm text-muted">Crie sua conta grátis e faça o simulado de exemplo, com correção e gabarito comentado.</p>
-            <BotaoLink href={cadastro("/painel")}>Criar conta grátis</BotaoLink>
+            <h2 className="text-lg font-semibold">
+              {lista.length ? "Treine com simulados deste concurso" : "Simulado em breve"}
+            </h2>
+            <p className="text-sm text-muted">
+              {lista.length
+                ? `${lista.length} ${lista.length === 1 ? "simulado" : "simulados"} no estilo da ${e.banca || "banca"}, com a mesma distribuição de matérias, gabarito comentado e correção na hora.`
+                : "Estamos preparando o primeiro simulado deste concurso. Crie sua conta e avisamos quando sair."}
+            </p>
+            <BotaoLink href={cadastro(lista.length ? `/simulados?cargo=${e.id}` : "/painel")}>
+              {lista.length ? "Ver simulados deste concurso" : "Avise-me quando sair"}
+            </BotaoLink>
           </section>
         </Container>
       </main>
