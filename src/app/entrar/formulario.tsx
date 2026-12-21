@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { Botao } from "@/components/ui";
 import { cadastrar, entrar, entrarComGoogle, esqueciSenha, type EstadoForm } from "./acoes";
+import { BotaoGoogle } from "./botao-google";
 import { EMAIL_CONTATO } from "@/lib/contato";
 
 type Modo = "entrar" | "cadastro" | "esqueci";
@@ -61,6 +62,10 @@ export function FormularioEntrar({
 
       {modo !== "esqueci" && (
         <>
+          <BotaoGoogle
+            proximo={proximo}
+            cadastro={modo === "cadastro"}
+            alternativa={
           <form action={entrarComGoogle}>
             <input type="hidden" name="proximo" value={proximo} />
             <Botao type="submit" variante="secundario" className="w-full">
@@ -73,6 +78,8 @@ export function FormularioEntrar({
               {modo === "cadastro" ? "Criar conta com Google" : "Entrar com Google"}
             </Botao>
           </form>
+            }
+          />
           <div className="flex items-center gap-3 text-xs text-muted" aria-hidden="true">
             <span className="h-px flex-1 bg-line" />
             ou com e-mail
