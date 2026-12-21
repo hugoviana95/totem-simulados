@@ -1,5 +1,6 @@
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
+import { COOKIE_EVENTO } from "@/lib/pixel";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 
 /**
@@ -23,5 +24,12 @@ export async function GET(request: NextRequest) {
   }
 
   if (!ok) return NextResponse.redirect(`${origin}/entrar?erro=link`);
-  return NextResponse.redirect(`${origin}${proximo}`);
+  const resposta = NextResponse.redirect(`${origin}${proximo}`);
+  // Conta criada há poucos minutos (confirmação de e-mail ou 1º login com Google): evento de cadastro no pixel.
+  if (tipo !== "recovery") {
+    const { data } = await supabase.auth.getUser();
+    const criada = data.user?.created_at ? Date.parse(data.user.created_at) : 0;
+    if (Date.now() - criada < 15 * 60 * 1000) resposta.cookies.set(COOKIE_EVENTO, "cadastro", { path: "/", maxAge: 600 });
+  }
+  return resposta;
 }

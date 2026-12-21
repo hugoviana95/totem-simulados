@@ -25,6 +25,7 @@ export default function PrivacidadePage() {
         <li><strong>Uso dos simulados:</strong> respostas, notas, tempo de prova e por questão, e simulados liberados na conta.</li>
         <li><strong>Compras:</strong> simulado comprado, valor, data e a identificação do pagamento no Mercado Pago. Não recebemos nem guardamos dados bancários.</li>
         <li><strong>Dados técnicos:</strong> cookies essenciais de sessão (para manter você logado e lembrar o tema claro ou escuro) e registros técnicos de acesso, como endereço IP e data, exigidos pelo Marco Civil da Internet.</li>
+        <li><strong>Cookies de anúncios:</strong> usamos o Pixel da Meta (Facebook e Instagram) para medir nossos anúncios: visitas às páginas, cadastro, início do simulado grátis e compras (valor e simulado). Você pode bloquear esses cookies nas configurações do navegador ou em facebook.com/adpreferences.</li>
       </ul>
 
       <h2>3. Para que usamos e com que base legal</h2>

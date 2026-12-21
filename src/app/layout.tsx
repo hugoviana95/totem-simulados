@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { MetaPixel } from "@/components/meta-pixel";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { SincronizarSessao } from "@/components/sincronizar-sessao";
@@ -52,6 +54,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col font-sans">
         {children}
         <SincronizarSessao />
+        <Suspense fallback={null}>
+          <MetaPixel />
+        </Suspense>
       </body>
     </html>
   );
