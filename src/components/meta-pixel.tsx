@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import Script from "next/script";
-import { useEffect, useState } from "react";
-import { COOKIE_CONSENTIMENTO, COOKIE_EVENTO, PIXEL_ID, rastrear } from "@/lib/pixel";
+import { useEffect, useRef, useState } from "react";
+import { COOKIE_CONSENTIMENTO, COOKIE_EVENTO, rastrear } from "@/lib/pixel";
 
 function lerCookie(nome: string) {
   return document.cookie.split("; ").find((c) => c.startsWith(`${nome}=`))?.split("=")[1];
@@ -17,7 +16,8 @@ function lerCookie(nome: string) {
 export function MetaPixel() {
   const pathname = usePathname();
   const [escolha, setEscolha] = useState<string | undefined | null>(null);
-  const [pronto, setPronto] = useState(false);
+  // O 1º PageView sai do código no <head>; aqui só as trocas de página seguintes.
+  const primeira = useRef(true);
 
   useEffect(() => {
     // Lê o cookie só no navegador; null = ainda não lido (não mostra o aviso no servidor).
@@ -26,14 +26,14 @@ export function MetaPixel() {
   }, []);
 
   useEffect(() => {
-    if (!pronto) return;
-    rastrear("PageView");
+    if (primeira.current) primeira.current = false;
+    else rastrear("PageView");
     const evento = lerCookie(COOKIE_EVENTO);
     if (evento) {
       document.cookie = `${COOKIE_EVENTO}=; path=/; max-age=0`;
       if (evento === "cadastro") rastrear("CompleteRegistration");
     }
-  }, [pronto, pathname]);
+  }, [pathname]);
 
   function escolher(valor: "sim") {
     document.cookie = `${COOKIE_CONSENTIMENTO}=${valor}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
@@ -42,11 +42,6 @@ export function MetaPixel() {
 
   return (
     <>
-      {escolha !== null && (
-        <Script id="meta-pixel" strategy="afterInteractive" onReady={() => setPronto(true)}>
-          {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${PIXEL_ID}');`}
-        </Script>
-      )}
       {escolha === undefined && (
         <div
           role="dialog"

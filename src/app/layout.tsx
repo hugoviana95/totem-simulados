@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { MetaPixel } from "@/components/meta-pixel";
+import { PIXEL_ID, PIXEL_SCRIPT } from "@/lib/pixel";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { SincronizarSessao } from "@/components/sincronizar-sessao";
@@ -50,6 +51,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Pixel da Meta: código padrão no HTML, para o Pixel Helper e o Testar eventos acharem. */}
+        <script dangerouslySetInnerHTML={{ __html: PIXEL_SCRIPT }} />
+        <noscript>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img height="1" width="1" style={{ display: "none" }} alt="" src={`https://www.facebook.com/tr?id=${PIXEL_ID}&ev=PageView&noscript=1`} />
+        </noscript>
       </head>
       <body className="min-h-full flex flex-col font-sans">
         {children}
