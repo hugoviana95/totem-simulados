@@ -28,6 +28,10 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/simulados/[i
   }
 
   const questoes = await questoesDoBanco(db, id);
+  const { data: det } = await db.from("simulados").select("detalhes").eq("id", id).maybeSingle();
+  const provas = ((det?.detalhes as { provas?: { codigo?: string; nome?: string }[] } | null)?.provas ?? [])
+    .filter((p) => p.codigo && p.nome)
+    .map((p) => ({ codigo: p.codigo!, nome: p.nome! }));
   if (questoes.length === 0) return new NextResponse("Simulado sem questões.", { status: 404 });
 
   const pdf = await gerarPdfSimulado({
@@ -37,6 +41,7 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/simulados/[i
     titulo: simulado.titulo,
     duracaoMin: simulado.duracaoMin,
     aluno: { nome: usuario.nome || usuario.email, email: usuario.email },
+    provas,
     // Campos copiados um a um: o objeto do banco traz um gabarito fictício que não pode ir para o arquivo.
     questoes: questoes.map((q) => ({
       numero: q.numero,
