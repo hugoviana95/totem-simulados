@@ -26,6 +26,7 @@ export default function PrivacidadePage() {
         <li><strong>Compras:</strong> simulado comprado, valor, data e a identificação do pagamento no Mercado Pago. Não recebemos nem guardamos dados bancários.</li>
         <li><strong>Dados técnicos:</strong> cookies essenciais de sessão (para manter você logado e lembrar o tema claro ou escuro) e registros técnicos de acesso, como endereço IP e data, exigidos pelo Marco Civil da Internet.</li>
         <li><strong>Cookies de anúncios:</strong> usamos o Pixel da Meta (Facebook e Instagram) para medir nossos anúncios: visitas às páginas, cadastro, início do simulado grátis e compras (valor e simulado). Você pode bloquear esses cookies nas configurações do navegador ou em facebook.com/adpreferences.</li>
+        <li><strong>Contagem de visitas:</strong> usamos o Web Analytics da Vercel para saber quantas pessoas visitam o site, quais páginas abrem e de onde vêm (site de origem, país, tipo de aparelho e navegador). Ele não usa cookies e não identifica você: os dados são agregados.</li>
       </ul>
 
       <h2>3. Para que usamos e com que base legal</h2>
@@ -40,7 +41,7 @@ export default function PrivacidadePage() {
       <p>Não vendemos seus dados. Eles são compartilhados apenas com os serviços que fazem o site funcionar:</p>
       <ul>
         <li><strong>Supabase:</strong> banco de dados e login (servidores no Brasil).</li>
-        <li><strong>Vercel:</strong> hospedagem do site.</li>
+        <li><strong>Vercel:</strong> hospedagem do site e contagem de visitas.</li>
         <li><strong>Mercado Pago:</strong> processamento dos pagamentos por Pix.</li>
         <li><strong>Google:</strong> quando você escolhe entrar com o Google.</li>
         <li><strong>Resend:</strong> envio dos e-mails do site, como confirmação de cadastro e troca de senha.</li>
