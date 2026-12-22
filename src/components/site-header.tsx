@@ -24,19 +24,20 @@ async function EntrarOuNada() {
   return usuario ? null : <BotaoEntrar />;
 }
 
-export function SiteHeader() {
+/** semCarreiras: tira o link "Todas as carreiras" (página inicial, que já tem a escolha do concurso). */
+export function SiteHeader({ semCarreiras = false }: { semCarreiras?: boolean } = {}) {
   return (
     <header className="border-b border-line">
       <Container className="flex flex-wrap items-center justify-between gap-4 py-4">
         <div className="flex items-center gap-2">
           <Suspense fallback={null}>
-            <MenuUsuario />
+            <MenuUsuario semEntrar />
           </Suspense>
           <Logo />
         </div>
         <nav aria-label="Principal" className="flex flex-wrap items-center gap-2 text-sm">
           <Link href="/#como" className="hidden px-3 py-2.5 text-muted hover:text-fg sm:inline">Como funciona</Link>
-          <Link href="/simulados" className="hidden px-3 py-2.5 text-muted hover:text-fg sm:inline">Simulados</Link>
+          {!semCarreiras && <Link href="/simulados" className="hidden px-3 py-2.5 text-muted hover:text-fg sm:inline">Todas as carreiras</Link>}
           <Link href="/#precos" className="hidden px-3 py-2.5 text-muted hover:text-fg sm:inline">Preços</Link>
           <Suspense fallback={<BotaoEntrar />}>
             <EntrarOuNada />
