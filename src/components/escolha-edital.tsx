@@ -101,6 +101,7 @@ export function EscolhaEdital({
 
   return (
     <div className="flex flex-col gap-6">
+      <h2 className="text-2xl font-bold tracking-tight">Para qual concurso você está estudando?</h2>
       {carreiras.length > 0 && (
         <MenuCarreiras
           carreiras={carreiras}
@@ -115,7 +116,7 @@ export function EscolhaEdital({
       {/* Lista de editais */}
       <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-3">
         <label className="flex flex-col gap-2">
-          <span className="text-sm font-medium">Para qual concurso você está estudando?</span>
+          <span className="text-sm font-medium">Buscar concurso</span>
           <input
             type="search"
             value={busca}

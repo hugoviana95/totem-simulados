@@ -99,12 +99,19 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
   const porCargo = new Map<string, string[]>();
   linhas.forEach((l) => porCargo.set(l.cargo_id, [...(porCargo.get(l.cargo_id) ?? []), l.id]));
 
-  // Primeiro os cargos com simulado; depois os "em breve", pelo prazo de inscrição mais próximo.
+  // Primeiro os cargos com simulado; depois os "em breve". Dentro de cada grupo, vem antes quem tem prova
+  // marcada daqui para a frente, depois quem ainda está com inscrições abertas; inscrições encerradas
+  // e prova sem data vão para o fim. Assim a página não abre num concurso que já fechou.
+  const hoje = new Date().toISOString().slice(0, 10);
+  const etapa = (g: LinhaCargo) =>
+    g.data_prova && g.data_prova >= hoje ? 0 : g.concursos.inscricoes_ate && g.concursos.inscricoes_ate >= hoje ? 1 : 2;
   const editais = (cargos.data as unknown as LinhaCargo[])
     .filter((g) => !cargosDeExemplo.has(g.id) && (porCargo.has(g.id) || (g.visivel && g.concursos.visivel)))
     .sort(
       (a, b) =>
         Number(porCargo.has(b.id)) - Number(porCargo.has(a.id)) ||
+        etapa(a) - etapa(b) ||
+        (a.data_prova ?? "9999").localeCompare(b.data_prova ?? "9999") ||
         (a.concursos.inscricoes_ate ?? "9999").localeCompare(b.concursos.inscricoes_ate ?? "9999") ||
         a.concursos.orgao_curto.localeCompare(b.concursos.orgao_curto, "pt-BR") ||
         a.nome.localeCompare(b.nome, "pt-BR"),
