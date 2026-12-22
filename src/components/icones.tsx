@@ -50,3 +50,8 @@ export const IconeComprar = () => (
     <path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h9.6a1 1 0 0 0 1-.8L21 7H6" />
   </svg>
 );
+export const IconeBaixar = () => (
+  <svg {...props}>
+    <path d="M12 3v12M7 10l5 5 5-5M4 21h16" />
+  </svg>
+);
