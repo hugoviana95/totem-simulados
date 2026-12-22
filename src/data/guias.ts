@@ -24,7 +24,7 @@ export const GUIAS: Record<string, Guia> = {
     taxa: "R$ 105,00",
     requisitos: ["Diploma de curso superior reconhecido pelo MEC", "CNH categoria AB", "Ter 18 anos na posse"],
     etapas: [
-      "Provas objetiva (100 questões) e discursiva em 24/01/2027",
+      "Provas objetiva (100 questões) e discursiva em 28/02/2027 (data retificada)",
       "Prova de títulos",
       "Prova de aptidão física",
       "Exame psicotécnico",
