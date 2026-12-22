@@ -1,0 +1,162 @@
+import "server-only";
+import { exigirUsuario } from "@/lib/auth";
+import { cliente, simuladosDoBanco } from "@/lib/banco";
+import { catalogo } from "@/lib/catalogo";
+import { ALUNO_EXEMPLO, formatarPreco, getSimulado, type Edital, type Simulado } from "@/lib/dados";
+
+/** Dados do painel do aluno (resumo, meus simulados e desempenho), usados pelas três páginas do painel. */
+export type ItemMeu = {
+  chave: string;
+  nome: string;
+  meta: string;
+  acao: string;
+  href: string;
+  primario: boolean;
+  /** Segundo botão (ex.: refazer um simulado já entregue). */
+  extra?: { acao: string; href: string };
+  /** Download do caderno em PDF (só para quem tem acesso). */
+  pdf?: string;
+};
+
+export type DadosPainel = {
+  nome: string;
+  exemplo: boolean;
+  ultima: { nota: number; variacao: number | null; rotulo: string } | null;
+  feitos: { total: number; gratis: number; comprados: number };
+  evolucao: { rotulo: string; nota: number }[];
+  porMateria: { nome: string; pct: number; tempoMedioSeg: number | null }[];
+  meus: ItemMeu[];
+  /** Simulado de exemplo grátis, só enquanto o aluno ainda não o começou. */
+  simuladoExemplo: Simulado | null;
+  /** Simulados à venda que o aluno ainda não tem (os primeiros; o resto em /simulados). */
+  disponiveis: Simulado[];
+  /** Concurso (cargo) do aluno: o salvo na conta ou, sem ele, o do último simulado comprado/feito. */
+  cargoAlvo: string | null;
+  /** true quando o aluno escolheu (salvo na conta); false quando veio do último simulado. */
+  cargoSalvo: boolean;
+  /** Editais do catálogo (para o seletor e para filtrar por concurso). */
+  editais: Edital[];
+  todos: Simulado[];
+}
+
+export function dadosDeExemplo(): DadosPainel {
+  const aluno = ALUNO_EXEMPLO;
+  const ultimo = getSimulado(aluno.ultimoSimulado)!;
+  return {
+    nome: aluno.nome,
+    exemplo: true,
+    ultima: { nota: aluno.ultimaNota, variacao: aluno.variacao, rotulo: `${ultimo.concursoCurto} · ${ultimo.titulo}` },
+    feitos: aluno.feitos,
+    evolucao: aluno.evolucao,
+    porMateria: aluno.porMateria.map((m, i) => ({ ...m, tempoMedioSeg: [95, 140, 110, 72, 88, 101, 79, 165, 150, 132][i] ?? null })),
+    meus: [
+      { chave: "1", nome: `${ultimo.titulo} · ${ultimo.concursoCurto}`, meta: `${aluno.ultimaNota}% de acertos`, acao: "Ver resultado", href: `/simulados/${ultimo.id}/resultado`, primario: false },
+    ],
+    simuladoExemplo: null,
+    disponiveis: [],
+    cargoAlvo: null,
+    cargoSalvo: false,
+    editais: [],
+    todos: [],
+  };
+}
+
+export async function dadosDoBanco(): Promise<DadosPainel | null> {
+  const db = await cliente();
+  if (!db) return null;
+  const usuario = await exigirUsuario("/painel");
+
+  const [{ data: tentativas }, { data: acessos }, { data: materias }, simulados, { editais }, { data: perfil }] = await Promise.all([
+    db
+      .from("tentativas")
+      .select("id, simulado_id, entregue_em, nota")
+      .eq("usuario_id", usuario.id)
+      .order("iniciada_em"),
+    db.from("acessos").select("simulado_id, origem").eq("usuario_id", usuario.id),
+    db
+      .from("desempenho_disciplinas")
+      .select("disciplina, questoes, acertos, pct_acertos, tempo_medio_seg")
+      .eq("usuario_id", usuario.id)
+      .order("pct_acertos", { ascending: false }),
+    simuladosDoBanco(db),
+    catalogo(),
+    db.from("perfis").select("cargo_alvo").eq("id", usuario.id).maybeSingle(),
+  ]);
+
+  const porId = new Map(simulados.map((s) => [s.id, s]));
+  const rotulo = (id: string) => {
+    const s = porId.get(id);
+    return s ? `${s.concursoCurto} · ${s.titulo}` : id;
+  };
+  const entregues = (tentativas ?? []).filter((t) => t.entregue_em) as { simulado_id: string; nota: number; entregue_em: string }[];
+  const ultima = entregues.at(-1);
+  const penultima = entregues.at(-2);
+  const origem = new Map((acessos ?? []).map((a) => [a.simulado_id as string, a.origem as string]));
+  const feitosIds = new Set(entregues.map((t) => t.simulado_id));
+
+  // "Meus simulados" = os que o aluno já liberou, começou ou fez. O resto o aluno acha em /simulados.
+  const comecados = new Set([...origem.keys(), ...(tentativas ?? []).map((t) => t.simulado_id as string)]);
+  const meus: ItemMeu[] = simulados.filter((s) => comecados.has(s.id)).map((s) => {
+    const nome = `${s.titulo} · ${s.concursoCurto}`;
+    const ultimaDoSimulado = [...entregues].reverse().find((t) => t.simulado_id === s.id);
+    if (ultimaDoSimulado)
+      return {
+        chave: s.id,
+        nome,
+        meta: `${Math.round(Number(ultimaDoSimulado.nota))}% de acertos`,
+        acao: "Ver resultado",
+        href: `/simulados/${s.id}/resultado`,
+        primario: false,
+        extra: { acao: "Refazer", href: `/simulados/${s.id}` },
+        pdf: `/simulados/${s.id}/pdf`,
+      };
+    if (origem.has(s.id) || s.status === "gratis")
+      return { chave: s.id, nome, meta: s.status === "gratis" ? "grátis" : "liberado", acao: "Começar", href: `/simulados/${s.id}`, primario: true, pdf: `/simulados/${s.id}/pdf` };
+    return { chave: s.id, nome, meta: formatarPreco(s.preco ?? null), acao: "Comprar", href: `/comprar?simulado=${s.id}`, primario: false };
+  });
+
+  // Concurso do aluno: o salvo; sem ele, o do último simulado comprado ou feito (o de exemplo não conta).
+  const salvo = (perfil?.cargo_alvo as string | null) ?? null;
+  const cargoDe = (id: string) => editais.find((e) => e.simulados.includes(id))?.id ?? null;
+  const recentes = [...(tentativas ?? []).map((t) => t.simulado_id as string).reverse(), ...[...origem.keys()]];
+  const cargoAlvo =
+    (salvo && editais.some((e) => e.id === salvo) ? salvo : null) ??
+    recentes.map(cargoDe).find((c) => c != null) ??
+    null;
+
+  return {
+    nome: usuario.nome || usuario.email,
+    exemplo: false,
+    ultima: ultima
+      ? {
+          nota: Math.round(Number(ultima.nota)),
+          variacao: penultima ? Math.round(Number(ultima.nota) - Number(penultima.nota)) : null,
+          rotulo: rotulo(ultima.simulado_id),
+        }
+      : null,
+    feitos: {
+      total: feitosIds.size,
+      gratis: [...feitosIds].filter((id) => origem.get(id) === "gratis").length,
+      comprados: [...feitosIds].filter((id) => origem.get(id) === "compra").length,
+    },
+    evolucao: entregues.slice(-8).map((t, i) => ({ rotulo: `${i + 1}º`, nota: Math.round(Number(t.nota)) })),
+    porMateria: ((materias ?? []) as { disciplina: string; pct_acertos: number; tempo_medio_seg: number | null }[]).map((m) => ({
+      nome: m.disciplina,
+      pct: Math.round(Number(m.pct_acertos)),
+      tempoMedioSeg: m.tempo_medio_seg == null ? null : Number(m.tempo_medio_seg),
+    })),
+    meus,
+    simuladoExemplo: simulados.find((s) => s.exemplo && !comecados.has(s.id)) ?? null,
+    disponiveis: simulados.filter((s) => !s.exemplo && !comecados.has(s.id) && s.status !== "em-breve"),
+    cargoAlvo,
+    cargoSalvo: Boolean(salvo),
+    editais,
+    todos: simulados,
+  };
+}
+
+export function tempoCurto(seg: number) {
+  const s = Math.round(seg);
+  return s >= 60 ? `${Math.floor(s / 60)}min ${String(s % 60).padStart(2, "0")}s` : `${s}s`;
+}
+
