@@ -78,6 +78,20 @@
   --color-grafico-texto: var(--grafico-texto);
   --color-tag-soft: var(--tag-soft);
   --color-tag-text: var(--tag-text);
+  /* Nomes do shadcn/ui ligados às cores do site (components/shadcn). */
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--fg);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--grafico);
+  --color-primary: var(--fg);
+  --color-primary-foreground: var(--bg);
+  --color-secondary: var(--surface);
+  --color-secondary-foreground: var(--fg);
+  --color-accent-foreground: var(--fg);
+  --color-destructive: var(--danger);
   --font-sans: var(--font-inter);
   /* Sem fonte monoespaçada: os textos "mono" usam a Inter com números de largura fixa. */
   --font-mono: var(--font-inter);

@@ -187,7 +187,7 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
 
           {cortes.length > 0 && (
             <section className="flex flex-col gap-4" aria-labelledby="cortes">
-              <h2 id="cortes" className="text-xl font-semibold">Nota de corte nas últimas provas</h2>
+              <h2 id="cortes" className="text-xl font-semibold">Nota de corte da última prova</h2>
               <Cartao className="flex flex-col gap-3 p-6 text-sm">
                 {cortes.map((c) => (
                   <p key={c.ano}>

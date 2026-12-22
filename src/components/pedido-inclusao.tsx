@@ -7,7 +7,7 @@ import { Botao } from "./ui";
 const campo = "w-full rounded-lg border border-line bg-bg px-3 py-2.5 text-base text-fg placeholder:text-muted focus:border-accent focus:outline-none";
 
 /** "Não achou seu concurso?": link discreto que abre um formulário curto; o pedido vai para o admin. */
-export function PedidoInclusao({ sugestao = "", texto = "Não achou seu concurso? Solicite a inclusão" }: { sugestao?: string; texto?: string }) {
+export function PedidoInclusao({ sugestao = "", pergunta = "Não achou seu concurso?", texto = "Solicite a inclusão" }: { sugestao?: string; pergunta?: string; texto?: string }) {
   const [aberto, setAberto] = useState(false);
   const [estado, enviar, enviando] = useActionState<EstadoPedido, FormData>(pedirInclusao, {});
 
@@ -15,12 +15,15 @@ export function PedidoInclusao({ sugestao = "", texto = "Não achou seu concurso
     return <p className="px-1 text-sm text-ok">Pedido enviado. Obrigado! A gente avisa no site quando o simulado sair.</p>;
   if (!aberto)
     return (
-      <button type="button" onClick={() => setAberto(true)} className="cursor-pointer self-start px-1 text-left text-sm text-muted underline underline-offset-2 hover:text-fg">
-        {texto}
-      </button>
+      <p className="px-1 text-sm text-muted">
+        {pergunta && `${pergunta} `}
+        <button type="button" onClick={() => setAberto(true)} className="cursor-pointer text-fg underline underline-offset-4 hover:text-muted">
+          {texto}
+        </button>
+      </p>
     );
   return (
-    <form action={enviar} className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
+    <form action={enviar} className="flex w-full flex-col gap-3 rounded-xl border border-line bg-surface p-4">
       <p className="text-sm font-medium">Qual concurso você quer no Totem?</p>
       <label className="flex flex-col gap-1.5 text-sm">
         Órgão ou concurso
