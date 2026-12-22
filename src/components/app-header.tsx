@@ -12,11 +12,11 @@ import { sair } from "@/app/entrar/acoes";
 import { FormSair } from "@/components/form-sair";
 
 /** Menu lateral com as opções do usuário logado (lê a sessão). */
-export async function MenuUsuario() {
+export async function MenuUsuario({ semEntrar = false }: { semEntrar?: boolean } = {}) {
   const usuario = await getUsuario();
   // Páginas públicas com este cabeçalho (o catálogo /simulados): quem não entrou vê o botão Entrar.
   if (!usuario)
-    return (
+    return semEntrar ? null : (
       <Link href="/entrar" className="rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium hover:bg-line">
         Entrar
       </Link>
@@ -54,7 +54,7 @@ export function AppHeader({ caminho }: { caminho?: Passo[] }) {
           <div className="flex items-center gap-1.5">
             {[
               ["/painel", "Painel"],
-              ["/simulados", "Simulados"],
+              ["/simulados", "Todas as carreiras"],
               ["/painel/desempenho", "Desempenho"],
             ].map(([href, rotulo]) => (
               <Link key={href} href={href} className="hidden rounded-lg px-4 py-[11px] text-sm font-medium text-fg hover:bg-line sm:block">

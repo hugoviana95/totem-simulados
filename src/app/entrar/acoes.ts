@@ -77,7 +77,7 @@ export async function cadastrar(_: EstadoForm, form: FormData): Promise<EstadoFo
     password: senha,
     options: {
       data: { nome, whatsapp, avisos },
-      emailRedirectTo: `${await origem()}/auth/confirmar?proximo=/painel`,
+      emailRedirectTo: `${await origem()}/auth/confirmar?proximo=${encodeURIComponent(destinoSeguro(form.get("proximo")))}`,
     },
   });
   if (error) return { erro: traduzirErro(error.message), campos: camposDigitados(form) };

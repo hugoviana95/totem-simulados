@@ -16,7 +16,6 @@ import { GUIAS } from "@/data/guias";
  * O texto para o Google fica no guia /concursos/<cargo>: esta página aponta para ele como canônica.
  */
 
-const CADASTRO = "/entrar?cadastro=1&proximo=/comecar";
 
 async function dados(id: string) {
   const { editais, simulados, exemplo } = await catalogo();
@@ -69,6 +68,7 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
   if (!d) notFound();
   const { edital: e, lista, exemplo } = d;
   const g = GUIAS[e.id];
+  const CADASTRO = `/entrar?cadastro=1&proximo=${encodeURIComponent(`/comecar/${e.id}`)}`;
   const base = lista[0];
   const questoes = base ? base.materias.reduce((t, m) => t + m.questoes, 0) : null;
   const maxMat = base ? Math.max(...base.materias.map((m) => m.questoes)) : 1;
@@ -123,8 +123,9 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
             </div>
             <ol className="flex w-full max-w-[460px] gap-1">
               {trilha.map((p, i) => (
-                <li key={i} className="flex min-w-0 flex-1 flex-col items-center gap-2 text-center">
-                  <span className={`flex size-9 items-center justify-center rounded-full border text-sm font-semibold tabular-nums ${i === 0 ? "border-grafico text-fg" : "border-line text-muted"} ${i === trilha.length - 1 ? "border-dashed" : ""}`}>
+                <li key={i} className="relative flex min-w-0 flex-1 flex-col items-center gap-2 text-center">
+                  {i < trilha.length - 1 && <span aria-hidden="true" className="absolute top-[18px] left-1/2 h-px w-full bg-line" />}
+                  <span className={`relative flex size-9 items-center justify-center rounded-full border text-sm font-semibold tabular-nums bg-surface ${i === 0 ? "border-grafico text-fg" : "border-line text-muted"} ${i === trilha.length - 1 ? "border-dashed" : ""}`}>
                     {i === trilha.length - 1 ? "⚑" : i + 1}
                   </span>
                   <span className="text-[11px] leading-tight sm:text-xs">
@@ -146,7 +147,7 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
               <ul className="flex flex-col">
                 {exemplo && (
                   <li className="flex items-center justify-between gap-3 border-t border-line py-3">
-                    <span className="min-w-0 truncate">Teste grátis · {qExemplo} questões</span>
+                    <span className="min-w-0 truncate">Teste grátis<span className="hidden sm:inline"> · {qExemplo} questões</span></span>
                     <span className="flex flex-none items-center gap-2">
                       <Etiqueta tom="accent">grátis</Etiqueta>
                       <LinkMarcandoConcurso concurso={e.id} href={CADASTRO} className={botaoClasses("secundario", "sm")}>Fazer</LinkMarcandoConcurso>
@@ -155,7 +156,7 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
                 )}
                 {lista.map((s) => (
                   <li key={s.id} className="flex items-center justify-between gap-3 border-t border-line py-3">
-                    <span className="min-w-0 truncate">{s.titulo} · {s.materias.reduce((t, m) => t + m.questoes, 0)} questões</span>
+                    <span className="min-w-0 truncate">{s.titulo}<span className="hidden sm:inline"> · {s.materias.reduce((t, m) => t + m.questoes, 0)} questões</span></span>
                     <span className="flex flex-none items-center gap-2">
                       <span className="text-sm text-muted tabular-nums">{formatarPreco(s.preco ?? null)}</span>
                       <LinkMarcandoConcurso concurso={e.id} href={`/comprar?simulado=${s.id}`} className={botaoClasses("secundario", "sm")}>Ver</LinkMarcandoConcurso>
