@@ -85,12 +85,12 @@ export function Avisos({
               </p>
             </div>
 
-            <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+            <div className="flex gap-3 sm:justify-end [&>*]:flex-1 [&>*]:whitespace-nowrap sm:[&>*]:flex-none">
               <BotaoLink href="/painel" variante="secundario" tamanho="lg">
                 Agora não
               </BotaoLink>
               <BotaoLink href={`/simulados/${simuladoId}?iniciar=1`} tamanho="lg" prefetch={false}>
-                Estou pronto, iniciar simulado
+                Iniciar simulado
               </BotaoLink>
             </div>
           </Cartao>
