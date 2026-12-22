@@ -22,6 +22,8 @@ export type DadosPdf = {
   titulo: string; // ex.: Simulado 1
   duracaoMin: number;
   aluno: { nome: string; email: string };
+  /** Nome de cada prova pelo código usado nas questões (ex.: P1 → Conhecimentos Básicos). */
+  provas?: { codigo: string; nome: string }[];
   questoes: QuestaoPdf[];
 };
 
@@ -72,8 +74,12 @@ export function gerarPdfSimulado(d: DadosPdf): Promise<Buffer> {
 
   // Blocos da prova (ex.: Conhecimentos Básicos), na ordem em que aparecem.
   const blocos: { nome: string; total: number }[] = [];
+  const nomeProva = (c?: string) => {
+    const k = c?.trim() || "";
+    return d.provas?.find((p) => p.codigo === k)?.nome || k;
+  };
   for (const q of d.questoes) {
-    const nome = q.prova?.trim() || "";
+    const nome = nomeProva(q.prova);
     const b = blocos.find((x) => x.nome === nome);
     if (b) b.total++;
     else blocos.push({ nome, total: 1 });
@@ -93,15 +99,16 @@ export function gerarPdfSimulado(d: DadosPdf): Promise<Buffer> {
   const celulas: [string, string][] = [
     ["Questões", String(d.questoes.length)],
     ["Tempo sugerido", duracao(d.duracaoMin)],
-    ...blocos.filter((b) => b.nome).slice(0, 2).map((b) => [b.nome, String(b.total)] as [string, string]),
+    ...(blocos.length > 1 ? blocos.map((b) => [b.nome || "Questões", String(b.total)] as [string, string]) : []),
   ];
-  const cel = cw / 4;
+  // Todas as provas aparecem (a soma fecha o total); com muitas, os rótulos quebram em duas linhas.
+  const cel = cw / celulas.length;
   linha(cx, y, cx + cw, y, mm(0.3), PRETO);
-  celulas.slice(0, 4).forEach(([k, v], i) => {
-    doc.font("r").fontSize(7.5).fillColor(C2).text(k.toUpperCase(), cx + i * cel, y + mm(4), { width: cel - mm(3), lineBreak: false, ellipsis: true });
-    doc.font("b").fontSize(13).fillColor(PRETO).text(v, cx + i * cel, y + mm(8));
+  celulas.forEach(([k, v], i) => {
+    doc.font("r").fontSize(7.5).fillColor(C2).text(k.toUpperCase(), cx + i * cel, y + mm(4), { width: cel - mm(3), height: mm(7), ellipsis: true, lineGap: 0.5 });
+    doc.font("b").fontSize(13).fillColor(PRETO).text(v, cx + i * cel, y + mm(11.5), { lineBreak: false });
   });
-  y += mm(19);
+  y += mm(22);
   linha(cx, y, cx + cw, y, mm(0.3), PRETO);
   y += mm(12);
   for (const [rot, w] of [["Nome", cw], ["Data de realização", cw * 0.35]] as const) {
@@ -158,7 +165,7 @@ export function gerarPdfSimulado(d: DadosPdf): Promise<Buffer> {
   let blocoAnterior: string | null = null;
   let textoAnterior = "";
   for (const q of d.questoes) {
-    const bloco = q.prova?.trim() || "";
+    const bloco = nomeProva(q.prova);
     if (bloco && bloco !== blocoAnterior) {
       // Título do bloco ocupa as duas colunas: começa embaixo do que já foi escrito, ou em página nova.
       if (col === 1 || y > TOPO + 1) novaPagina();
