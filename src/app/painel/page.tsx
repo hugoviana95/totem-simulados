@@ -4,8 +4,9 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AppHeader } from "@/components/app-header";
 import { GraficoEvolucao } from "@/components/grafico-evolucao";
-import { IconeBaixar, IconeComecar, IconeComprar, IconeRefazer, IconeResultado } from "@/components/icones";
-import { BotaoLink, botaoClasses, Cartao, Container } from "@/components/ui";
+import { BotaoPdf } from "@/components/botao-pdf";
+import { IconeComecar, IconeComprar, IconeRefazer, IconeResultado } from "@/components/icones";
+import { BotaoLink, Cartao, Container } from "@/components/ui";
 
 /** Ícone de cada ação da lista "Meus simulados" (no celular o botão mostra só o ícone). */
 const ICONES: Record<string, React.ReactNode> = {
@@ -261,14 +262,7 @@ async function Conteudo() {
                 <span className="truncate text-base sm:flex-1">{e.nome}</span>
                 <span className="text-sm text-muted tabular-nums">{e.meta}</span>
               </div>
-              {e.pdf && (
-                <a href={e.pdf} download className={`${botaoClasses("secundario", "sm")} max-sm:aspect-square max-sm:px-0`} title="Baixar PDF">
-                  <span aria-hidden="true" className="inline-flex h-4 w-4 items-center justify-center">
-                    <IconeBaixar />
-                  </span>
-                  <span className="sr-only sm:not-sr-only">PDF</span>
-                </a>
-              )}
+              {e.pdf && <BotaoPdf href={e.pdf} />}
               {e.extra && (
                 <BotaoLink href={e.extra.href} tamanho="sm" icone={ICONES[e.extra.acao]} title={e.extra.acao}>
                   {e.extra.acao}
