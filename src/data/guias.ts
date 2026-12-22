@@ -67,7 +67,7 @@ export const GUIAS: Record<string, Guia> = {
     taxa: "R$ 250,00",
     requisitos: ["Diploma de curso superior reconhecido pelo MEC", "CNH categoria B ou superior", "Ter 18 anos completos na posse", "Nacionalidade brasileira ou portuguesa"],
     etapas: [
-      "Provas objetivas e discursiva",
+      "Provas objetivas e discursiva em 07/03/2027, à tarde",
       "Exames médicos",
       "Prova de capacidade física",
       "Avaliação psicológica",
@@ -85,7 +85,7 @@ export const GUIAS: Record<string, Guia> = {
     taxa: "R$ 250,00",
     requisitos: ["Diploma de curso superior reconhecido pelo MEC", "CNH categoria B ou superior", "Ter 18 anos completos na posse", "Nacionalidade brasileira ou portuguesa"],
     etapas: [
-      "Provas objetivas e discursiva",
+      "Provas objetivas e discursiva em 07/03/2027, pela manhã",
       "Exames médicos",
       "Prova de capacidade física",
       "Prova prática de digitação",
