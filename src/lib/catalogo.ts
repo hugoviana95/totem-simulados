@@ -102,6 +102,10 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
   // Primeiro os cargos com simulado; depois os "em breve". Dentro de cada grupo, vem antes quem tem prova
   // marcada daqui para a frente, depois quem ainda está com inscrições abertas; inscrições encerradas
   // e prova sem data vão para o fim. Assim a página não abre num concurso que já fechou.
+  const soPreEdital = (cargo: string) => {
+    const ls = linhas.filter((l) => l.cargo_id === cargo);
+    return ls.length > 0 && ls.every((l) => l.fase === "pre-edital");
+  };
   const hoje = new Date().toISOString().slice(0, 10);
   const etapa = (g: LinhaCargo) =>
     g.data_prova && g.data_prova >= hoje ? 0 : g.concursos.inscricoes_ate && g.concursos.inscricoes_ate >= hoje ? 1 : 2;
@@ -124,7 +128,8 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
         cargo: g.nome,
         banca: g.concursos.bancas?.nome ?? "",
         uf: g.concursos.uf ?? "",
-        situacao: g.concursos.situacao,
+        // Concurso só com simulados pré-edital ainda não tem edital: aparece como "pré-edital", não "aberto".
+        situacao: soPreEdital(g.id) ? "previsto" : g.concursos.situacao,
         dataProva: data(g.data_prova),
         inscricoesAte: g.concursos.inscricoes_ate ? data(g.concursos.inscricoes_ate) : undefined,
         formato: g.formato ?? "a definir",
