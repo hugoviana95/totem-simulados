@@ -8,7 +8,7 @@ import { definirConcurso } from "./acoes";
 export type OpcaoConcurso = { id: string; rotulo: string };
 
 /** Seletor "Meu concurso" do painel: grava na conta e recarrega o painel filtrado. */
-export function SeletorConcurso({ opcoes, atual, abrir = false }: { opcoes: OpcaoConcurso[]; atual: string | null; abrir?: boolean }) {
+export function SeletorConcurso({ opcoes, atual, abrir = false, compacto = false }: { opcoes: OpcaoConcurso[]; atual: string | null; abrir?: boolean; compacto?: boolean }) {
   const router = useRouter();
   const [pendente, iniciar] = useTransition();
   const [erro, setErro] = useState<string | null>(null);
@@ -19,8 +19,8 @@ export function SeletorConcurso({ opcoes, atual, abrir = false }: { opcoes: Opca
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor="meu-concurso" className="text-sm font-medium text-muted">
-        Meu concurso
+      <label htmlFor="meu-concurso" className={compacto ? "sr-only" : "text-sm font-medium text-muted"}>
+        {compacto ? "Trocar concurso" : "Meu concurso"}
       </label>
       <div className="flex items-center gap-2">
         <select
@@ -37,9 +37,9 @@ export function SeletorConcurso({ opcoes, atual, abrir = false }: { opcoes: Opca
               else router.refresh();
             });
           }}
-          className="h-11 w-full rounded-lg border border-line bg-surface px-3 text-base text-fg focus:border-accent focus:outline-none disabled:opacity-60 sm:w-auto sm:min-w-[320px]"
+          className={`h-11 w-full rounded-lg border border-line bg-surface px-3 text-base text-fg focus:border-accent focus:outline-none disabled:opacity-60 ${compacto ? "sm:w-56" : "sm:w-auto sm:min-w-[320px]"}`}
         >
-          <option value="">Escolha seu concurso…</option>
+          <option value="">{compacto ? "Trocar concurso" : "Escolha seu concurso…"}</option>
           {opcoes.map((o) => (
             <option key={o.id} value={o.id}>
               {o.rotulo}

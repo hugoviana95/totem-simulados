@@ -37,6 +37,8 @@ export type DadosPainel = {
   /** Editais do catálogo (para o seletor e para filtrar por concurso). */
   editais: Edital[];
   todos: Simulado[];
+  /** Simulados entregues, do mais antigo ao mais novo (nota e data). */
+  entregas: { simuladoId: string; nota: number; data: string }[];
 }
 
 export function dadosDeExemplo(): DadosPainel {
@@ -58,6 +60,7 @@ export function dadosDeExemplo(): DadosPainel {
     cargoSalvo: false,
     editais: [],
     todos: [],
+    entregas: [],
   };
 }
 
@@ -152,6 +155,7 @@ export async function dadosDoBanco(): Promise<DadosPainel | null> {
     cargoSalvo: Boolean(salvo),
     editais,
     todos: simulados,
+    entregas: entregues.map((t) => ({ simuladoId: t.simulado_id, nota: Math.round(Number(t.nota)), data: t.entregue_em })),
   };
 }
 
