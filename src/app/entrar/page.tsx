@@ -47,7 +47,7 @@ export default function EntrarPage({ searchParams }: PageProps<"/entrar">) {
           <Formulario searchParams={searchParams} />
         </Suspense>
       </main>
-      <SiteFooter />
+      <SiteFooter semAviso />
     </div>
   );
 }

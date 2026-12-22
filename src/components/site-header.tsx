@@ -47,7 +47,8 @@ export function SiteHeader() {
   );
 }
 
-export function SiteFooter() {
+/** semAviso: tira a linha "Não afiliado..." (a tela de login fica mais limpa). */
+export function SiteFooter({ semAviso = false }: { semAviso?: boolean } = {}) {
   return (
     <footer className="mt-auto border-t border-line">
       <Container className="flex flex-wrap justify-between gap-4 py-8 text-sm text-muted">
@@ -66,7 +67,7 @@ export function SiteFooter() {
             <a href="/termos" className="hover:text-fg hover:underline">Termos de uso</a>
             <a href="/privacidade" className="hover:text-fg hover:underline">Política de privacidade</a>
           </span>
-          <span>Não afiliado às bancas nem aos órgãos dos concursos.</span>
+          {!semAviso && <span>Não afiliado às bancas nem aos órgãos dos concursos.</span>}
         </span>
       </Container>
     </footer>
