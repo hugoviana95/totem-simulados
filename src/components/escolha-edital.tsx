@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { buscar, indice } from "@/lib/busca-concurso";
 import { MenuCarreiras, carreiraInicial, noFiltro, resumirOrgaos } from "./menu-carreiras";
 import { BotaoLink, Etiqueta } from "./ui";
 import { RANKING_MINIMO, RANKING_VISIVEL, formatarPreco, type Carreira, type Edital, type Simulado } from "@/lib/dados";
@@ -70,23 +71,13 @@ export function EscolhaEdital({
     } catch {}
   }
 
+  const indices = useMemo(() => editais.map((e) => indice(e)), [editais]);
+  // Com busca, procura em todos os concursos (sigla, nome, estado, carreira, erros de digitação); sem busca, o filtro escolhido.
   const lista = useMemo(() => {
-    const t = busca
-      .trim()
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/\p{Diacritic}/gu, "");
-    const daCarreira = editais.filter((e) => noFiltro(e.orgaoId, carreira, orgao));
-    if (!t) return daCarreira;
-    return daCarreira.filter((e) =>
-      [e.orgao, e.orgaoCurto, e.cargo, e.banca, e.uf]
-        .join(" ")
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/\p{Diacritic}/gu, "")
-        .includes(t),
-    );
-  }, [busca, editais, carreira, orgao]);
+    const t = busca.trim();
+    if (t) return buscar(t, indices).map((i) => editais[i]);
+    return editais.filter((e) => noFiltro(e.orgaoId, carreira, orgao));
+  }, [busca, editais, indices, carreira, orgao]);
 
   // Sem busca, mostra só os 4 primeiros (prova mais próxima), mais o escolhido se ficou de fora.
   // Assim a página inicial não cresce com o catálogo; o resto aparece na busca e na página Simulados.
