@@ -30,7 +30,7 @@ async function Conteudo() {
           <h1 className="text-[32px] font-bold tracking-tight">Olá, {admin.nome || admin.email}</h1>
         </div>
         <div className="flex flex-wrap gap-2">
-          <BotaoLink href="/admin/avaliacoes" variante="secundario">Avaliações e erros</BotaoLink>
+          <BotaoLink href="/admin/avaliacoes" variante="secundario">Avaliações, erros e pedidos</BotaoLink>
           <BotaoLink href="/admin/simulados">Gerenciar simulados</BotaoLink>
         </div>
       </div>

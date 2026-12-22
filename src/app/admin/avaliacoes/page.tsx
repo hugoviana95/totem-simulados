@@ -6,11 +6,13 @@ import { Cartao, Container } from "@/components/ui";
 import { exigirAdmin } from "@/lib/auth";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 import { TIPOS_ERRO } from "@/app/simulados/[id]/resultado/tipos-erro";
-import { marcarResolvido } from "./acoes";
+import { marcarPedidoResolvido, marcarResolvido } from "./acoes";
 
 export const metadata: Metadata = { title: "Avaliações e erros" };
 
 const data = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo" });
+
+type Pedido = { id: number; orgao: string; cargo: string | null; uf: string | null; resolvido: boolean; criado_em: string };
 
 type Avaliacao = {
   simulado_id: string;
@@ -34,7 +36,7 @@ type Erro = {
 async function Conteudo() {
   await exigirAdmin();
   const supabase = await criarClienteServidor();
-  const [av, er] = await Promise.all([
+  const [av, er, pe] = await Promise.all([
     supabase
       .from("avaliacoes")
       .select("simulado_id, estrelas, comentario, atualizado_em, simulados ( titulo ), perfis ( nome, email )")
@@ -46,7 +48,13 @@ async function Conteudo() {
       .order("resolvido")
       .order("criado_em", { ascending: false })
       .limit(200),
+    supabase.from("pedidos_inclusao").select("id, orgao, cargo, uf, resolvido, criado_em").order("resolvido").order("criado_em", { ascending: false }).limit(300),
   ]);
+  const pedidos = (pe.data ?? []) as Pedido[];
+  // Quantas vezes cada concurso foi pedido (sem acento e maiúsculas).
+  const chave = (p: Pedido) => `${p.orgao} ${p.cargo ?? ""}`.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/\s+/g, " ").trim();
+  const vezes = new Map<string, number>();
+  for (const p of pedidos) if (!p.resolvido) vezes.set(chave(p), (vezes.get(chave(p)) ?? 0) + 1);
   const avaliacoes = (av.data ?? []) as unknown as Avaliacao[];
   const erros = (er.data ?? []) as unknown as Erro[];
 
@@ -61,7 +69,33 @@ async function Conteudo() {
 
   return (
     <>
-      <h1 className="text-[32px] font-bold tracking-tight">Avaliações e erros</h1>
+      <h1 className="text-[32px] font-bold tracking-tight">Avaliações, erros e pedidos</h1>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-xl font-semibold">Pedidos de concurso ({pedidos.filter((p) => !p.resolvido).length} abertos)</h2>
+        {pedidos.length === 0 ? (
+          <p className="text-sm text-muted">Nenhum pedido ainda.</p>
+        ) : (
+          <Cartao className="divide-y divide-line">
+            {pedidos.map((p) => (
+              <div key={p.id} className={`flex flex-wrap items-start justify-between gap-3 px-4 py-3 ${p.resolvido ? "opacity-60" : ""}`}>
+                <div className="flex min-w-0 flex-col gap-1 text-sm">
+                  <span className="font-medium">
+                    {[p.orgao, p.cargo, p.uf].filter(Boolean).join(" · ")}
+                    {!p.resolvido && (vezes.get(chave(p)) ?? 0) > 1 && <span className="text-muted tabular-nums"> · pedido {vezes.get(chave(p))} vezes</span>}
+                  </span>
+                  <span className="text-sm text-muted">{data.format(new Date(p.criado_em))}</span>
+                </div>
+                <form action={marcarPedidoResolvido.bind(null, p.id, !p.resolvido)}>
+                  <button type="submit" className="cursor-pointer rounded-lg border border-line px-3 py-2 text-sm hover:bg-line">
+                    {p.resolvido ? "Reabrir" : "Marcar resolvido"}
+                  </button>
+                </form>
+              </div>
+            ))}
+          </Cartao>
+        )}
+      </section>
 
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-semibold">Erros reportados ({erros.filter((e) => !e.resolvido).length} abertos)</h2>
