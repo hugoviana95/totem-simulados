@@ -36,7 +36,7 @@ export function SiteHeader() {
         </div>
         <nav aria-label="Principal" className="flex flex-wrap items-center gap-2 text-sm">
           <Link href="/#como" className="hidden px-3 py-2.5 text-muted hover:text-fg sm:inline">Como funciona</Link>
-          <Link href="/#simulados" className="hidden px-3 py-2.5 text-muted hover:text-fg sm:inline">Simulados</Link>
+          <Link href="/simulados" className="hidden px-3 py-2.5 text-muted hover:text-fg sm:inline">Simulados</Link>
           <Link href="/#precos" className="hidden px-3 py-2.5 text-muted hover:text-fg sm:inline">Preços</Link>
           <Suspense fallback={<BotaoEntrar />}>
             <EntrarOuNada />
