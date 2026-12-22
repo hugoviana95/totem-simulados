@@ -20,6 +20,8 @@ const SITUACAO: Record<Edital["situacao"], string> = {
  * A escolha fica só no navegador; a conta do aluno não fica presa a um edital.
  * A lista vem do banco (lib/catalogo): concursos com simulado publicado ou marcados como visíveis.
  */
+const PEDIDO = `mailto:contato@totemsimulados.com.br?subject=${encodeURIComponent("Pedido de inclusão de concurso")}&body=${encodeURIComponent("Olá! Gostaria que o Totem tivesse simulados para:\n\nÓrgão:\nCargo:\nEstado:\n")}`;
+
 export function EscolhaEdital({
   editais,
   carreiras = [],
@@ -199,13 +201,16 @@ export function EscolhaEdital({
               ) : (
                 "Ainda não temos esse concurso. "
               )}
-              <a href="/entrar?cadastro=1" className="text-accent-text underline underline-offset-2">
-                Crie sua conta e peça o seu
+              <a href={PEDIDO} className="text-fg underline underline-offset-2">
+                Solicite a inclusão
               </a>{" "}
               que a gente avisa quando sair.
             </p>
           )}
         </fieldset>
+        <a href={PEDIDO} className="self-start px-1 text-sm text-muted underline underline-offset-2 hover:text-fg">
+          Não achou seu concurso? Solicite a inclusão
+        </a>
       </div>
 
       {/* Resumo do edital escolhido */}
