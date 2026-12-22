@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { buscar, indice } from "@/lib/busca-concurso";
 import { MenuCarreiras, carreiraInicial, noFiltro, resumirOrgaos } from "./menu-carreiras";
 import { BotaoLink, Etiqueta } from "./ui";
@@ -24,11 +25,14 @@ export function EscolhaEdital({
   carreiras = [],
   simulados: todos,
   precoAvulso,
+  direto = false,
 }: {
   editais: Edital[];
   carreiras?: Carreira[];
   simulados: Simulado[];
   precoAvulso: number | null;
+  /** Página inicial: cada concurso é um link para a página dele (/prova/<cargo>), sem o quadro de resumo. */
+  direto?: boolean;
 }) {
   const [busca, setBusca] = useState("");
   const [escolhido, setEscolhido] = useState<string>(editais[0]?.id ?? "");
@@ -131,6 +135,25 @@ export function EscolhaEdital({
             const on = e.id === escolhido;
             const qtd = e.simulados.length;
             return (
+              direto ? (
+                <Link key={e.id} href={`/prova/${e.id}`} className="flex items-center gap-4 rounded-xl border border-line bg-surface p-4 hover:border-muted">
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="font-semibold">
+                    {e.orgaoCurto} · {e.cargo}
+                  </span>
+                  <span className="font-mono text-sm text-muted">
+                    {[e.banca, e.uf, e.inscricoesAte ? `inscrições até ${e.inscricoesAte}` : SITUACAO[e.situacao]].filter(Boolean).join(" · ")}
+                  </span>
+                </span>
+                {qtd > 0 ? (
+                  <span className="flex-none font-mono text-xs text-muted">
+                    {qtd} {qtd === 1 ? "simulado" : "simulados"}
+                  </span>
+                ) : (
+                  <Etiqueta tom="warn">SIMULADO EM BREVE</Etiqueta>
+                )}
+              </Link>
+              ) : (
               <label
                 key={e.id}
                 className={`flex cursor-pointer items-center gap-4 rounded-xl border p-4 ${on ? "border-accent bg-accent-soft" : "border-line bg-surface hover:border-muted"}`}
@@ -148,7 +171,7 @@ export function EscolhaEdital({
                     {e.orgaoCurto} · {e.cargo}
                   </span>
                   <span className="font-mono text-sm text-muted">
-                    {e.banca} · {e.uf} · {e.inscricoesAte ? `inscrições até ${e.inscricoesAte}` : SITUACAO[e.situacao]}
+                    {[e.banca, e.uf, e.inscricoesAte ? `inscrições até ${e.inscricoesAte}` : SITUACAO[e.situacao]].filter(Boolean).join(" · ")}
                   </span>
                 </span>
                 {qtd > 0 ? (
@@ -159,6 +182,7 @@ export function EscolhaEdital({
                   <Etiqueta tom="warn">SIMULADO EM BREVE</Etiqueta>
                 )}
               </label>
+              )
             );
           })}
           {escondidos > 0 && (
@@ -185,6 +209,7 @@ export function EscolhaEdital({
       </div>
 
       {/* Resumo do edital escolhido */}
+      {!direto && (
       <section
         aria-live="polite"
         aria-label={`Resumo: ${edital.orgao}, ${edital.cargo}`}
@@ -254,6 +279,7 @@ export function EscolhaEdital({
           </div>
         )}
       </section>
+      )}
     </div>
     </div>
   );
