@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AppHeader } from "@/components/app-header";
 import { GraficoEvolucao } from "@/components/grafico-evolucao";
+import { BotaoPdf } from "@/components/botao-pdf";
 import { IconeComecar, IconeComprar, IconeRefazer, IconeResultado } from "@/components/icones";
 import { BotaoLink, Cartao, Container } from "@/components/ui";
 
@@ -31,6 +32,8 @@ type ItemMeu = {
   primario: boolean;
   /** Segundo botão (ex.: refazer um simulado já entregue). */
   extra?: { acao: string; href: string };
+  /** Download do caderno em PDF (só para quem tem acesso). */
+  pdf?: string;
 };
 
 type DadosPainel = {
@@ -107,9 +110,10 @@ async function dadosDoBanco(): Promise<DadosPainel | null> {
         href: `/simulados/${s.id}/resultado`,
         primario: false,
         extra: { acao: "Refazer", href: `/simulados/${s.id}` },
+        pdf: `/simulados/${s.id}/pdf`,
       };
     if (origem.has(s.id) || s.status === "gratis")
-      return { chave: s.id, nome, meta: s.status === "gratis" ? "grátis" : "liberado", acao: "Começar", href: `/simulados/${s.id}`, primario: true };
+      return { chave: s.id, nome, meta: s.status === "gratis" ? "grátis" : "liberado", acao: "Começar", href: `/simulados/${s.id}`, primario: true, pdf: `/simulados/${s.id}/pdf` };
     return { chave: s.id, nome, meta: formatarPreco(s.preco ?? null), acao: "Comprar", href: `/comprar?simulado=${s.id}`, primario: false };
   });
 
@@ -258,6 +262,7 @@ async function Conteudo() {
                 <span className="truncate text-base sm:flex-1">{e.nome}</span>
                 <span className="text-sm text-muted tabular-nums">{e.meta}</span>
               </div>
+              {e.pdf && <BotaoPdf href={e.pdf} />}
               {e.extra && (
                 <BotaoLink href={e.extra.href} tamanho="sm" icone={ICONES[e.extra.acao]} title={e.extra.acao}>
                   {e.extra.acao}
