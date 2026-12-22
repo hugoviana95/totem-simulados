@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { buscar, indice } from "@/lib/busca-concurso";
+import { PedidoInclusao } from "./pedido-inclusao";
 import { MenuCarreiras, carreiraInicial, noFiltro, resumirOrgaos } from "./menu-carreiras";
 import { BotaoLink, Etiqueta } from "./ui";
 import { RANKING_MINIMO, RANKING_VISIVEL, formatarPreco, type Carreira, type Edital, type Simulado } from "@/lib/dados";
@@ -20,8 +21,6 @@ const SITUACAO: Record<Edital["situacao"], string> = {
  * A escolha fica só no navegador; a conta do aluno não fica presa a um edital.
  * A lista vem do banco (lib/catalogo): concursos com simulado publicado ou marcados como visíveis.
  */
-const PEDIDO = `mailto:contato@totemsimulados.com.br?subject=${encodeURIComponent("Pedido de inclusão de concurso")}&body=${encodeURIComponent("Olá! Gostaria que o Totem tivesse simulados para:\n\nÓrgão:\nCargo:\nEstado:\n")}`;
-
 export function EscolhaEdital({
   editais,
   carreiras = [],
@@ -193,24 +192,21 @@ export function EscolhaEdital({
             </p>
           )}
           {lista.length === 0 && (
-            <p className="rounded-xl border border-dashed border-line p-4 text-sm text-muted">
-              {orgaoEscolhido && !busca.trim() ? (
-                <>
-                  Ainda não temos edital da <strong className="text-fg">{orgaoEscolhido.sigla}</strong> ({orgaoEscolhido.nome}).{" "}
-                </>
-              ) : (
-                "Ainda não temos esse concurso. "
-              )}
-              <a href={PEDIDO} className="text-fg underline underline-offset-2">
-                Solicite a inclusão
-              </a>{" "}
-              que a gente avisa quando sair.
-            </p>
+            <div className="flex flex-col gap-2">
+              <p className="rounded-xl border border-dashed border-line p-4 text-sm text-muted">
+                {orgaoEscolhido && !busca.trim() ? (
+                  <>
+                    Ainda não temos edital da <strong className="text-fg">{orgaoEscolhido.sigla}</strong> ({orgaoEscolhido.nome}).
+                  </>
+                ) : (
+                  "Ainda não temos esse concurso."
+                )}
+              </p>
+              <PedidoInclusao sugestao={busca.trim() || orgaoEscolhido?.nome || ""} texto="Solicite a inclusão dele" />
+            </div>
           )}
         </fieldset>
-        <a href={PEDIDO} className="self-start px-1 text-sm text-muted underline underline-offset-2 hover:text-fg">
-          Não achou seu concurso? Solicite a inclusão
-        </a>
+        {lista.length > 0 && <PedidoInclusao sugestao={busca.trim()} />}
       </div>
 
       {/* Resumo do edital escolhido */}
