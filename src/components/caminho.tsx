@@ -6,7 +6,7 @@ export type Passo = { rotulo: string; href?: string };
 /** Caminho da página atual (breadcrumb), mostrado logo abaixo do cabeçalho. O último passo é a página atual. */
 export function Caminho({ passos, solto = false }: { passos: Passo[]; solto?: boolean }) {
   const lista = (
-    <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted">
+    <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
       {passos.map((p, i) => {
         const ultimo = i === passos.length - 1;
         return (

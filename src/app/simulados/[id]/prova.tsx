@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { rastrear } from "@/lib/pixel";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { IconeAvancar, IconeVoltar } from "@/components/icones";
 import { LogoMark } from "@/components/logo";
 import { MenuLateral } from "@/components/menu-lateral";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -502,7 +503,7 @@ export function Prova({
               <LogoMark size={26} />
             </Link>
             <nav aria-label="Você está em">
-              <ol className="flex flex-wrap items-center gap-2 text-[14px] text-muted">
+              <ol className="flex flex-wrap items-center gap-2 text-sm text-muted">
                 <li className="flex items-center gap-2">
                   <Link href="/painel" onClick={(e) => pedirSaida(e, "/painel")} className="hover:text-fg hover:underline">
                     Meu painel
@@ -517,12 +518,12 @@ export function Prova({
           </div>
           <div className="flex items-center gap-2.5">
             <span
-              className={`flex items-center gap-2 rounded-lg border px-3.5 py-2.5 font-mono text-[15px] ${passouDoTempo ? "border-warn-fill text-warn" : "border-line bg-surface text-fg"}`}
+              className={`flex items-center gap-2 rounded-lg border px-3.5 py-2.5 font-mono text-base ${passouDoTempo ? "border-warn-fill text-warn" : "border-line bg-surface text-fg"}`}
               aria-label={`Tempo de prova: ${formatarTempo(decorrido)}`}
               title={`Tempo da prova oficial: ${simulado.duracaoMin / 60}h`}
               role="timer"
             >
-              <span aria-hidden="true" className="text-[13px] text-muted">⏱</span>
+              <span aria-hidden="true" className="text-sm text-muted">⏱</span>
               {formatarTempo(decorrido)}
             </span>
             {!usuario && <ThemeToggle />}
@@ -560,7 +561,7 @@ export function Prova({
       />
       <main className="mx-auto flex w-full max-w-[1120px] flex-wrap items-start gap-8 px-6 pt-10 pb-16">
         <section className="flex min-w-0 flex-[999_1_560px] flex-col gap-5" aria-labelledby="enunciado">
-          <div className="flex justify-between font-mono text-[13px] text-muted">
+          <div className="flex justify-between font-mono text-sm text-muted">
             <span>
               Questão {String(q.numero).padStart(2, "0")} de {total}
             </span>
@@ -586,11 +587,11 @@ export function Prova({
                 disabled={tamanho === 0}
                 aria-label="Diminuir texto"
                 title="Diminuir texto"
-                className="px-3 py-2 text-[13px] font-semibold text-fg transition hover:text-accent-text disabled:opacity-40"
+                className="px-3 py-2 text-sm font-semibold text-fg transition hover:text-accent-text disabled:opacity-40"
               >
                 A−
               </button>
-              <span className="w-12 border-x border-line text-center text-[12px] text-muted tabular-nums" aria-live="polite">
+              <span className="w-12 border-x border-line text-center text-xs text-muted tabular-nums" aria-live="polite">
                 {Math.round(TAMANHOS[tamanho] * 100)}%
               </span>
               <button
@@ -599,7 +600,7 @@ export function Prova({
                 disabled={tamanho === TAMANHOS.length - 1}
                 aria-label="Aumentar texto"
                 title="Aumentar texto"
-                className="px-3 py-2 text-[17px] font-semibold text-fg transition hover:text-accent-text disabled:opacity-40"
+                className="px-3 py-2 text-xl font-semibold text-fg transition hover:text-accent-text disabled:opacity-40"
               >
                 A+
               </button>
@@ -610,7 +611,7 @@ export function Prova({
           <p
             role="status"
             aria-hidden={!ferramenta}
-            className={`truncate rounded-lg border border-warn-fill/40 bg-warn-soft px-3 py-1.5 text-[13px] text-warn ${ferramenta ? "" : "invisible"}`}
+            className={`truncate rounded-lg border border-warn-fill/40 bg-warn-soft px-3 py-1.5 text-sm text-warn ${ferramenta ? "" : "invisible"}`}
           >
             Rolagem travada. Desligue a ferramenta para rolar a tela.
           </p>
@@ -622,16 +623,16 @@ export function Prova({
           >
           {q.textoBase && (
             <details open className="rounded-xl border border-line bg-surface">
-              <summary className="cursor-pointer px-5 py-3 text-[15px] font-semibold">{q.textoBase.titulo}</summary>
-              <div className="flex flex-col gap-3 border-t border-line px-5 py-4 text-[15px] leading-[1.7] whitespace-pre-line">
+              <summary className="cursor-pointer px-5 py-3 text-base font-semibold">{q.textoBase.titulo}</summary>
+              <div className="flex flex-col gap-3 border-t border-line px-5 py-4 text-base leading-[1.7] whitespace-pre-line">
                 {q.textoBase.conteudo.split("\n\n").map((p, i) => (
                   <p key={i}>{grifavel(`texto:${q.textoBase!.id}:${i}`, p)}</p>
                 ))}
-                <p className="text-[13px] text-muted">{q.textoBase.fonte}</p>
+                <p className="text-sm text-muted">{q.textoBase.fonte}</p>
               </div>
             </details>
           )}
-          <h1 id="enunciado" ref={enunciadoRef} tabIndex={-1} className="text-lg leading-[1.7] font-normal whitespace-pre-line outline-none">
+          <h1 id="enunciado" ref={enunciadoRef} tabIndex={-1} className="text-xl leading-[1.7] font-normal whitespace-pre-line outline-none">
             {grifavel(`enunciado:${q.numero}`, q.enunciado)}
           </h1>
 
@@ -663,7 +664,7 @@ export function Prova({
                     className={`flex min-w-0 flex-1 cursor-pointer items-center gap-3.5 rounded-l-[10px] py-3 pl-4 text-left ${riscada ? "text-muted" : ""}`}
                   >
                     <span
-                      className={`flex h-7 w-7 flex-none items-center justify-center rounded-md font-mono text-[13px] font-semibold ${on ? "bg-accent text-ink" : riscada ? "bg-line text-muted" : "bg-line text-fg"}`}
+                      className={`flex h-7 w-7 flex-none items-center justify-center rounded-md font-mono text-sm font-semibold ${on ? "bg-accent text-ink" : riscada ? "bg-line text-muted" : "bg-line text-fg"}`}
                     >
                       {a.letra}
                     </span>
@@ -689,26 +690,21 @@ export function Prova({
           </div>
           </div>
 
-          <div className="relative z-[2] grid grid-cols-2 items-center gap-3 sm:flex sm:justify-between">
-            <Botao variante="secundario" onClick={() => irPara(atual - 1)} disabled={atual === 0} className="py-[13px] text-[15px]">
-              ← Anterior
+          <div className="relative z-[2] flex items-center justify-between gap-3">
+            <Botao tamanho="lg" icone={<IconeVoltar />} onClick={() => irPara(atual - 1)} disabled={atual === 0}>
+              Anterior
             </Botao>
             <button
               type="button"
               onClick={alternarRevisao}
               aria-pressed={emRevisao}
-              className={`order-last col-span-2 flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-[11px] text-sm font-medium sm:order-none ${emRevisao ? "bg-warn-soft text-warn" : "text-muted hover:text-fg"}`}
+              className={`flex h-10 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg border px-3 text-sm font-medium sm:h-11 sm:flex-none sm:px-4 ${emRevisao ? "border-warn-fill/50 bg-warn-soft text-warn" : "border-line bg-surface text-fg hover:bg-line"}`}
             >
-              <span aria-hidden="true" className={`h-2 w-2 rounded-full ${emRevisao ? "bg-warn-fill" : "border border-current"}`} />
-              {emRevisao ? "Marcada para revisar" : "Marcar para revisar"}
+              <span aria-hidden="true" className={`h-2 w-2 flex-none rounded-full ${emRevisao ? "bg-warn-fill" : "border border-current"}`} />
+              <span className="truncate">{emRevisao ? "Marcada para revisar" : "Marcar para revisar"}</span>
             </button>
-            <Botao
-              variante="secundario"
-              onClick={() => irPara(atual + 1)}
-              disabled={atual === total - 1}
-              className="bg-surface py-[13px] text-[15px]"
-            >
-              Próxima →
+            <Botao tamanho="lg" icone={<IconeAvancar />} onClick={() => irPara(atual + 1)} disabled={atual === total - 1}>
+              Próxima
             </Botao>
           </div>
         </section>
@@ -762,7 +758,7 @@ export function Prova({
       >
         <div className="flex flex-col gap-4 p-6">
           <h2 id="titulo-entregar" className="text-xl font-bold">Entregar o simulado?</h2>
-          <p className="text-[15px] leading-relaxed text-muted">
+          <p className="text-base leading-relaxed text-muted">
             Você respondeu <strong className="text-fg">{respondidas} de {total}</strong> questões
             {total - respondidas > 0 && (
               <>
@@ -791,7 +787,7 @@ export function Prova({
       >
         <div className="flex flex-col gap-4 p-6">
           <h2 id="titulo-sair" className="text-xl font-bold">Abandonar a prova?</h2>
-          <p className="text-[15px] leading-relaxed text-muted">
+          <p className="text-base leading-relaxed text-muted">
             Se você abandonar agora, <strong className="text-fg">tudo será perdido</strong>: as respostas e o tempo desta
             tentativa são apagados e o simulado recomeça do zero na próxima vez.
           </p>

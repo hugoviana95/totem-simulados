@@ -1,9 +1,19 @@
+import { EsqueletoLista } from "@/components/carregando";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { AppHeader } from "@/components/app-header";
 import { GraficoEvolucao } from "@/components/grafico-evolucao";
+import { IconeComecar, IconeComprar, IconeRefazer, IconeResultado } from "@/components/icones";
 import { BotaoLink, Cartao, Container } from "@/components/ui";
+
+/** Ícone de cada ação da lista "Meus simulados" (no celular o botão mostra só o ícone). */
+const ICONES: Record<string, React.ReactNode> = {
+  "Ver resultado": <IconeResultado />,
+  Refazer: <IconeRefazer />,
+  "Começar": <IconeComecar />,
+  Comprar: <IconeComprar />,
+};
 import { exigirUsuario } from "@/lib/auth";
 import { cliente, simuladosDoBanco } from "@/lib/banco";
 import { ALUNO_EXEMPLO, formatarPreco, getSimulado, type Simulado } from "@/lib/dados";
@@ -147,14 +157,14 @@ async function Conteudo() {
     <>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h1 className="text-[32px] font-bold tracking-tight">Olá, {d.nome}</h1>
-        {d.exemplo && <span className="font-mono text-[13px] text-muted">dados de exemplo</span>}
+        {d.exemplo && <span className="font-mono text-sm text-muted">dados de exemplo</span>}
       </div>
 
       <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
         <Cartao className="flex flex-col gap-1.5 p-5">
-          <span className="text-[13px] text-muted">Última nota</span>
+          <span className="text-sm text-muted">Última nota</span>
           <span className="text-4xl font-bold tracking-[-0.03em] tabular-nums">{d.ultima ? `${d.ultima.nota}%` : "—"}</span>
-          <span className="font-mono text-[13px] text-muted">
+          <span className="font-mono text-sm text-muted">
             {d.ultima ? (
               <>
                 {d.ultima.variacao != null && (
@@ -170,9 +180,9 @@ async function Conteudo() {
           </span>
         </Cartao>
         <Cartao className="flex flex-col gap-1.5 p-5">
-          <span className="text-[13px] text-muted">Simulados feitos</span>
+          <span className="text-sm text-muted">Simulados feitos</span>
           <span className="text-4xl font-bold tracking-[-0.03em] tabular-nums">{d.feitos.total}</span>
-          <span className="font-mono text-[13px] text-muted">
+          <span className="font-mono text-sm text-muted">
             {d.feitos.gratis} grátis · {d.feitos.comprados} comprados
           </span>
         </Cartao>
@@ -243,11 +253,19 @@ async function Conteudo() {
         )}
         <ul>
           {d.meus.map((e) => (
-            <li key={e.chave} className="flex flex-wrap items-center gap-3 border-t border-line px-6 py-3 transition-colors hover:bg-accent-soft">
-              <span className="flex-[1_1_260px] text-[15px]">{e.nome}</span>
-              <span className="font-mono text-[13px] text-muted">{e.meta}</span>
-              {e.extra && <BotaoLink href={e.extra.href} variante="fantasma" tamanho="sm">{e.extra.acao}</BotaoLink>}
-              <BotaoLink href={e.href} tamanho="sm" variante={e.primario ? "primario" : "secundario"}>{e.acao}</BotaoLink>
+            <li key={e.chave} className="flex items-center gap-3 border-t border-line px-4 py-3 transition-colors hover:bg-accent-soft sm:px-6">
+              <div className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-3">
+                <span className="truncate text-base sm:flex-1">{e.nome}</span>
+                <span className="text-sm text-muted tabular-nums">{e.meta}</span>
+              </div>
+              {e.extra && (
+                <BotaoLink href={e.extra.href} tamanho="sm" icone={ICONES[e.extra.acao]} title={e.extra.acao}>
+                  {e.extra.acao}
+                </BotaoLink>
+              )}
+              <BotaoLink href={e.href} tamanho="sm" icone={ICONES[e.acao]} title={e.acao}>
+                {e.acao}
+              </BotaoLink>
             </li>
           ))}
         </ul>
@@ -263,7 +281,7 @@ export default function PainelPage() {
       <AppHeader caminho={[{ rotulo: "Meu painel" }]} />
       <main>
         <Container className="flex flex-col gap-6 pt-10 pb-16">
-          <Suspense fallback={<p className="text-sm text-muted">Carregando...</p>}>
+          <Suspense fallback={<EsqueletoLista />}>
             <Conteudo />
           </Suspense>
         </Container>

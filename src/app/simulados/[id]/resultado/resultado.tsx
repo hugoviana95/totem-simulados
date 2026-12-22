@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { IconePainel, IconeRefazer } from "@/components/icones";
 import { BotaoLink, Cartao, Container } from "@/components/ui";
 import { CartaoRanking, ComparacaoCortes } from "@/components/desempenho";
 import { ALUNO_EXEMPLO, RANKING_VISIVEL, type Questao, type Simulado } from "@/lib/dados";
@@ -109,14 +110,14 @@ export function Resultado({
 
         <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
           <Cartao className="flex flex-col gap-1.5 p-5">
-            <span className="text-[13px] text-muted">Nota</span>
+            <span className="text-sm text-muted">Nota</span>
             <span className="text-4xl font-bold tracking-[-0.03em]">{calc.nota}%</span>
-            <span className="font-mono text-[13px] text-muted">{calc.acertos} de {questoes.length} questões</span>
+            <span className="font-mono text-sm text-muted">{calc.acertos} de {questoes.length} questões</span>
           </Cartao>
           {RANKING_VISIVEL && <CartaoRanking simulado={simulado} posicao={ALUNO_EXEMPLO.posicao} />}
           <Cartao className="flex flex-col gap-1.5 p-5">
-            <span className="text-[13px] text-muted">Respostas</span>
-            <span className="font-mono text-[15px] leading-7">
+            <span className="text-sm text-muted">Respostas</span>
+            <span className="font-mono text-base leading-7">
               <span className="text-ok">{calc.acertos} certas</span>
               <br />
               <span className="text-danger">{calc.erros} erradas</span>
@@ -125,9 +126,9 @@ export function Resultado({
             </span>
           </Cartao>
           <Cartao className="flex flex-col gap-1.5 p-5">
-            <span className="text-[13px] text-muted">Tempo usado</span>
+            <span className="text-sm text-muted">Tempo usado</span>
             <span className="text-4xl font-bold tracking-[-0.03em]">{duracaoTexto(tentativa.entregueEm - tentativa.inicio)}</span>
-            <span className="font-mono text-[13px] text-muted">
+            <span className="font-mono text-sm text-muted">
               prova oficial: {duracaoTexto(simulado.duracaoMin * 60000)} {calc.mediaGeralMs != null && <> · {formatarSegundos(calc.mediaGeralMs)} por questão</>}
             </span>
           </Cartao>
@@ -194,32 +195,46 @@ export function Resultado({
               return (
                 <li key={q.numero}>
                   <details className="group rounded-xl border border-line bg-surface">
-                    <summary className="flex cursor-pointer list-none flex-wrap items-center gap-3 px-5 py-4">
-                      <span className="font-mono text-[13px] text-muted">Q{String(q.numero).padStart(2, "0")}</span>
-                      <span className="flex-1 text-[15px]">{q.materia}</span>
-                      <span className="font-mono text-[13px]">
-                        {r == null ? (
-                          <span className="text-warn">em branco</span>
-                        ) : certo ? (
-                          <span className="text-ok">{r} · certa</span>
-                        ) : (
-                          <span className="text-danger">{r} · errada</span>
-                        )}
-                        <span className="text-muted"> · gabarito {q.gabarito}</span>
-                        {tempos[q.numero] != null && <span className="text-muted"> · {formatarSegundos(tempos[q.numero])}</span>}
+                    <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3.5 sm:px-5 [&::-webkit-details-marker]:hidden">
+                      <div className="flex min-w-0 flex-1 flex-col gap-1">
+                        <p className="flex min-w-0 items-baseline gap-2 text-base">
+                          <span className="flex-none text-sm text-muted tabular-nums">Q{String(q.numero).padStart(2, "0")}</span>
+                          <span className="truncate">
+                            {q.assunto?.nome ?? q.materia}
+                          </span>
+                        </p>
+                        <p className="truncate text-sm tabular-nums whitespace-nowrap">
+                          {r == null ? (
+                            <span className="text-warn">Em branco</span>
+                          ) : certo ? (
+                            <span className="text-ok">{r} · certa</span>
+                          ) : (
+                            <span className="text-danger">{r} · errada</span>
+                          )}
+                          <span className="text-muted"> · gabarito {q.gabarito}</span>
+                          {q.assunto && <span className="text-muted"> · {q.materia}</span>}
+                          {tempos[q.numero] != null && <span className="text-muted"> · {formatarSegundos(tempos[q.numero])}</span>}
+                        </p>
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className="flex h-9 w-9 flex-none items-center justify-center rounded-lg border border-line bg-surface text-fg transition-colors group-hover:bg-line"
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 transition-transform group-open:rotate-180">
+                          <path d="M6 9l6 6 6-6" />
+                        </svg>
                       </span>
-                      <span aria-hidden="true" className="text-muted transition-transform group-open:rotate-180">⌄</span>
                     </summary>
-                    <div className="flex flex-col gap-3 border-t border-line px-5 py-4 text-[15px] leading-relaxed">
+                    <div className="flex flex-col gap-3 border-t border-line px-5 py-4 text-base leading-relaxed">
                       <p className="whitespace-pre-line">{q.enunciado}</p>
                       <p className="text-muted">{q.comentario}</p>
                       {q.justificativas && (
-                        <ul className="flex flex-col gap-1.5 text-[14px] text-muted">
+                        <ul className="flex flex-col gap-1.5 text-sm text-muted">
                           {q.alternativas.map((a) => (
                             <li key={a.letra} className={a.letra === q.gabarito ? "text-ok" : undefined}>
                               <span className="font-mono">{a.letra}</span> {a.texto}
                               <br />
-                              <span className="text-[13px]">{q.justificativas?.[a.letra]}</span>
+                              <span className="text-sm">{q.justificativas?.[a.letra]}</span>
                             </li>
                           ))}
                         </ul>
@@ -235,8 +250,8 @@ export function Resultado({
         </section>
 
         <div className="flex flex-wrap gap-3">
-          <BotaoLink href="/painel" variante="secundario">Voltar ao painel</BotaoLink>
-          <BotaoLink href={`/simulados/${simulado.id}`} variante="secundario">Refazer este simulado</BotaoLink>
+          <BotaoLink href="/painel" icone={<IconePainel />}>Voltar ao painel</BotaoLink>
+          <BotaoLink href={`/simulados/${simulado.id}`} icone={<IconeRefazer />}>Refazer este simulado</BotaoLink>
           <BotaoLink href="/comprar">Próximo simulado</BotaoLink>
         </div>
       </Container>

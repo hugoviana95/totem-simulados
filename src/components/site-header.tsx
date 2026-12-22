@@ -50,7 +50,7 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-line">
-      <Container className="flex flex-wrap justify-between gap-4 py-8 text-[13px] text-muted">
+      <Container className="flex flex-wrap justify-between gap-4 py-8 text-sm text-muted">
         <span className="flex flex-col gap-1">
           <span>Totem Simulados · simulados para concursos</span>
           <span>

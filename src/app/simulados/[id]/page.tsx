@@ -1,7 +1,7 @@
+import { EsqueletoProva } from "@/components/carregando";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
-import { Container } from "@/components/ui";
 import { exigirUsuario } from "@/lib/auth";
 import {
   cliente,
@@ -113,7 +113,7 @@ async function Conteudo({
 
 export default function SimuladoPage({ params, searchParams }: PageProps<"/simulados/[id]">) {
   return (
-    <Suspense fallback={<Container className="py-16 text-muted">Carregando a prova…</Container>}>
+    <Suspense fallback={<EsqueletoProva />}>
       <Conteudo params={params} searchParams={searchParams} />
     </Suspense>
   );
