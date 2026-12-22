@@ -46,7 +46,7 @@ export function MetaPixel() {
         <div
           role="dialog"
           aria-label="Aviso de cookies"
-          className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-[640px] flex-col gap-3 rounded-xl border border-line bg-surface p-4 text-sm shadow-lg sm:flex-row sm:items-center"
+          data-sem-impressao className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-[640px] flex-col gap-3 rounded-xl border border-line bg-surface p-4 text-sm shadow-lg sm:flex-row sm:items-center"
         >
           <p className="flex-1 text-muted">
             Usamos cookies para melhorar sua experiência e medir nossos anúncios.{" "}
