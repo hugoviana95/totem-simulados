@@ -46,6 +46,8 @@ type DadosPainel = {
   meus: ItemMeu[];
   /** Simulado de exemplo grátis, só enquanto o aluno ainda não o começou. */
   simuladoExemplo: Simulado | null;
+  /** Simulados à venda que o aluno ainda não tem (os primeiros; o resto em /simulados). */
+  disponiveis: Simulado[];
 };
 
 function dadosDeExemplo(): DadosPainel {
@@ -62,6 +64,7 @@ function dadosDeExemplo(): DadosPainel {
       { chave: "1", nome: `${ultimo.titulo} · ${ultimo.concursoCurto}`, meta: `${aluno.ultimaNota}% de acertos`, acao: "Ver resultado", href: `/simulados/${ultimo.id}/resultado`, primario: false },
     ],
     simuladoExemplo: null,
+    disponiveis: [],
   };
 }
 
@@ -140,6 +143,7 @@ async function dadosDoBanco(): Promise<DadosPainel | null> {
     })),
     meus,
     simuladoExemplo: simulados.find((s) => s.exemplo && !comecados.has(s.id)) ?? null,
+    disponiveis: simulados.filter((s) => !s.exemplo && !comecados.has(s.id) && s.status !== "em-breve").slice(0, 5),
   };
 }
 
@@ -156,6 +160,8 @@ async function Conteudo() {
     .map((m) => ({ nome: m.nome, seg: m.tempoMedioSeg! }))
     .sort((x, y) => y.seg - x.seg);
   const maiorTempo = Math.max(1, ...tempos.map((t) => t.seg));
+  // Aluno novo: ainda não entregou nenhum simulado.
+  const novo = d.feitos.total === 0 && d.evolucao.length === 0;
 
   return (
     <>
@@ -164,6 +170,79 @@ async function Conteudo() {
         {d.exemplo && <span className="font-mono text-sm text-muted">dados de exemplo</span>}
       </div>
 
+      {novo && <h2 className="-mb-2 text-xl font-semibold">Comece por aqui</h2>}
+      {d.simuladoExemplo && <DestaqueExemplo simulado={d.simuladoExemplo} />}
+
+      {(!novo || d.meus.length > 0) && (
+      <section className="overflow-hidden rounded-xl border border-line bg-surface">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-surface px-6 py-4">
+          <h2 className="text-base font-semibold">Meus simulados</h2>
+          <Link href="/simulados" className="text-sm font-medium text-accent-text hover:underline">
+            Buscar todos os simulados →
+          </Link>
+        </div>
+        {d.meus.length === 0 && (
+          <p className="border-t border-line px-6 py-4 text-sm text-muted">
+            Você ainda não começou nenhum simulado.{" "}
+            <Link href="/simulados" className="font-medium text-accent-text hover:underline">
+              Escolha um simulado
+            </Link>
+            .
+          </p>
+        )}
+        <ul>
+          {d.meus.map((e) => (
+            <li key={e.chave} className="flex items-center gap-3 border-t border-line px-4 py-3 transition-colors hover:bg-accent-soft sm:px-6">
+              <div className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-3">
+                <span className="truncate text-base sm:flex-1">{e.nome}</span>
+                <span className="text-sm text-muted tabular-nums">{e.meta}</span>
+              </div>
+              {e.pdf && <BotaoPdf href={e.pdf} />}
+              {e.extra && (
+                <BotaoLink href={e.extra.href} tamanho="sm" icone={ICONES[e.extra.acao]} title={e.extra.acao}>
+                  {e.extra.acao}
+                </BotaoLink>
+              )}
+              <BotaoLink href={e.href} tamanho="sm" icone={ICONES[e.acao]} title={e.acao}>
+                {e.acao}
+              </BotaoLink>
+            </li>
+          ))}
+        </ul>
+      </section>
+      )}
+
+      {d.disponiveis.length > 0 && (
+        <section className="overflow-hidden rounded-xl border border-line bg-surface">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4">
+            <h2 className="text-base font-semibold">Simulados disponíveis</h2>
+            <Link href="/simulados" className="text-sm font-medium text-accent-text hover:underline">
+              Ver todos →
+            </Link>
+          </div>
+          <ul>
+            {d.disponiveis.map((s) => (
+              <li key={s.id} className="flex items-center gap-3 border-t border-line px-4 py-3 transition-colors hover:bg-accent-soft sm:px-6">
+                <div className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-3">
+                  <span className="truncate text-base sm:flex-1">{`${s.titulo} · ${s.concursoCurto}`}</span>
+                  <span className="text-sm text-muted tabular-nums">
+                    {s.banca}
+                    {s.preco != null && ` · ${formatarPreco(s.preco)}`}
+                  </span>
+                </div>
+                <BotaoLink href={`/comprar?simulado=${s.id}`} tamanho="sm" icone={ICONES.Comprar} title="Comprar">
+                  Comprar
+                </BotaoLink>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* Desempenho por último; quem ainda não entregou nenhum simulado não vê gráficos vazios. */}
+      {!novo && (
+        <>
+          <h2 className="-mb-2 text-xl font-semibold">Seu desempenho</h2>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
         <Cartao className="flex flex-col gap-1.5 p-5">
           <span className="text-sm text-muted">Última nota</span>
@@ -236,46 +315,8 @@ async function Conteudo() {
           </div>
         </Cartao>
       </div>
-
-      {d.simuladoExemplo && <DestaqueExemplo simulado={d.simuladoExemplo} />}
-
-      <section className="overflow-hidden rounded-xl border border-line bg-surface">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-surface px-6 py-4">
-          <h2 className="text-base font-semibold">Meus simulados</h2>
-          <Link href="/simulados" className="text-sm font-medium text-accent-text hover:underline">
-            Buscar todos os simulados →
-          </Link>
-        </div>
-        {d.meus.length === 0 && (
-          <p className="border-t border-line px-6 py-4 text-sm text-muted">
-            Você ainda não começou nenhum simulado.{" "}
-            <Link href="/simulados" className="font-medium text-accent-text hover:underline">
-              Escolha um simulado
-            </Link>
-            .
-          </p>
-        )}
-        <ul>
-          {d.meus.map((e) => (
-            <li key={e.chave} className="flex items-center gap-3 border-t border-line px-4 py-3 transition-colors hover:bg-accent-soft sm:px-6">
-              <div className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-3">
-                <span className="truncate text-base sm:flex-1">{e.nome}</span>
-                <span className="text-sm text-muted tabular-nums">{e.meta}</span>
-              </div>
-              {e.pdf && <BotaoPdf href={e.pdf} />}
-              {e.extra && (
-                <BotaoLink href={e.extra.href} tamanho="sm" icone={ICONES[e.extra.acao]} title={e.extra.acao}>
-                  {e.extra.acao}
-                </BotaoLink>
-              )}
-              <BotaoLink href={e.href} tamanho="sm" icone={ICONES[e.acao]} title={e.acao}>
-                {e.acao}
-              </BotaoLink>
-            </li>
-          ))}
-        </ul>
-      </section>
-
+        </>
+      )}
     </>
   );
 }

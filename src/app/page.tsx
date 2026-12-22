@@ -3,7 +3,7 @@ import { SITE_DESCRICAO, SITE_NOME, SITE_URL } from "@/lib/site";
 import { DestaqueExemplo } from "@/components/destaque-exemplo";
 import { EscolhaEdital } from "@/components/escolha-edital";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
-import { BotaoLink, Container, Etiqueta, EtiquetaFase, NotaEstrelas } from "@/components/ui";
+import { BotaoLink, Container } from "@/components/ui";
 import { catalogo } from "@/lib/catalogo";
 import { formatarPreco } from "@/lib/dados";
 
@@ -66,6 +66,11 @@ export default async function Home() {
           </div>
           {exemplo && <DestaqueExemplo simulado={exemplo} />}
           <EscolhaEdital editais={editais} carreiras={carreiras} simulados={simulados} precoAvulso={precoAvulso} />
+          {simulados.length > 0 && (
+            <BotaoLink href="/simulados" variante="secundario" className="self-start">
+              Ver todos os {simulados.length} simulados
+            </BotaoLink>
+          )}
         </Container>
 
         {/* Como funciona */}
@@ -83,47 +88,6 @@ export default async function Home() {
             </div>
           </Container>
         </section>
-
-        {/* Simulados publicados */}
-        {simulados.length > 0 && (
-          <section id="simulados" className="scroll-mt-4 border-t border-line">
-            <Container className="flex flex-col gap-6 py-18">
-              <h2 className="text-[32px] font-bold tracking-tight">Simulados</h2>
-              <ul className="overflow-hidden rounded-xl border border-line bg-surface">
-                {simulados.map((s, i) => (
-                  <li
-                    key={s.id}
-                    className={`flex flex-wrap items-center gap-4 px-6 py-5 ${i === 0 ? "bg-surface" : "border-t border-line"}`}
-                  >
-                    <div className="flex flex-[1_1_280px] flex-col gap-1">
-                      <span className="flex flex-wrap items-center gap-2">
-                        <strong className="text-base">{`${s.concurso} — ${s.titulo}`}</strong>
-                        <EtiquetaFase fase={s.fase} />
-                        <NotaEstrelas avaliacao={s.avaliacao} />
-                      </span>
-                      <span className="font-mono text-sm text-muted">
-                        {s.banca} · {s.status === "gratis" ? `prova em ${s.dataProva}` : `lançamento ${s.lancamento ?? "a definir"}`}
-                      </span>
-                    </div>
-                    {s.status === "gratis" ? (
-                      <>
-                        <Etiqueta tom="ok">GRÁTIS</Etiqueta>
-                        <BotaoLink href={`/entrar?cadastro=1&proximo=/simulados/${s.id}`}>Começar</BotaoLink>
-                      </>
-                    ) : (
-                      <>
-                        {s.preco != null && (
-                          <span className="text-sm font-semibold tabular-nums">{formatarPreco(s.preco)}</span>
-                        )}
-                        <BotaoLink href={`/comprar?simulado=${s.id}`} variante="secundario">Comprar</BotaoLink>
-                      </>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </Container>
-          </section>
-        )}
 
         {/* Preço */}
         {precoAvulso != null && (
