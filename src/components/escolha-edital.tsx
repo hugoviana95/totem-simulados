@@ -9,7 +9,7 @@ const CHAVE = "totem:edital";
 
 const SITUACAO: Record<Edital["situacao"], string> = {
   aberto: "edital aberto",
-  previsto: "edital previsto",
+  previsto: "pré-edital",
   encerrado: "edital encerrado",
 };
 
