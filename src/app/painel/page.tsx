@@ -4,7 +4,16 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AppHeader } from "@/components/app-header";
 import { GraficoEvolucao } from "@/components/grafico-evolucao";
+import { IconeComecar, IconeComprar, IconeRefazer, IconeResultado } from "@/components/icones";
 import { BotaoLink, Cartao, Container } from "@/components/ui";
+
+/** Ícone de cada ação da lista "Meus simulados" (no celular o botão mostra só o ícone). */
+const ICONES: Record<string, React.ReactNode> = {
+  "Ver resultado": <IconeResultado />,
+  Refazer: <IconeRefazer />,
+  "Começar": <IconeComecar />,
+  Comprar: <IconeComprar />,
+};
 import { exigirUsuario } from "@/lib/auth";
 import { cliente, simuladosDoBanco } from "@/lib/banco";
 import { ALUNO_EXEMPLO, formatarPreco, getSimulado, type Simulado } from "@/lib/dados";
@@ -244,11 +253,19 @@ async function Conteudo() {
         )}
         <ul>
           {d.meus.map((e) => (
-            <li key={e.chave} className="flex flex-wrap items-center gap-3 border-t border-line px-6 py-3 transition-colors hover:bg-accent-soft">
-              <span className="flex-[1_1_260px] text-base">{e.nome}</span>
-              <span className="font-mono text-sm text-muted">{e.meta}</span>
-              {e.extra && <BotaoLink href={e.extra.href} variante="fantasma" tamanho="sm">{e.extra.acao}</BotaoLink>}
-              <BotaoLink href={e.href} tamanho="sm" variante={e.primario ? "primario" : "secundario"}>{e.acao}</BotaoLink>
+            <li key={e.chave} className="flex items-center gap-3 border-t border-line px-4 py-3 transition-colors hover:bg-accent-soft sm:px-6">
+              <div className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-3">
+                <span className="truncate text-base sm:flex-1">{e.nome}</span>
+                <span className="text-sm text-muted tabular-nums">{e.meta}</span>
+              </div>
+              {e.extra && (
+                <BotaoLink href={e.extra.href} tamanho="sm" icone={ICONES[e.extra.acao]} title={e.extra.acao}>
+                  {e.extra.acao}
+                </BotaoLink>
+              )}
+              <BotaoLink href={e.href} tamanho="sm" icone={ICONES[e.acao]} title={e.acao}>
+                {e.acao}
+              </BotaoLink>
             </li>
           ))}
         </ul>
