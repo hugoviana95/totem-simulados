@@ -42,7 +42,9 @@ O login usa o Supabase. Sem as chaves no `.env.local`, o site abre em modo prév
 | `/admin/simulados` | Gerenciar simulados: envia o JSON, mostra a prévia (questões por matéria, gabarito, avisos) e publica ou salva como rascunho; na lista, Publicar/Despublicar com um clique (só para admin) |
 | `/admin/avaliacoes` | Avaliações dos alunos (estrelas e comentários, média por simulado) e erros reportados por questão, com Marcar resolvido (só para admin). Tabelas `avaliacoes` e `erros_reportados`; RPCs `avaliar_simulado`, `reportar_erro`, `resolver_erro`; média pública por `medias_avaliacoes()` só com 5+ avaliações |
 | `/admin/simulados/acessos?id=` | Libera um simulado para um aluno pelo e-mail (acesso `cortesia`), lista quem tem acesso e permite revogar (só para admin) |
-| `/painel` | Área do aluno: nota, evolução, desempenho por matéria, meus simulados e link para /simulados |
+| `/painel` | Área do aluno: seletor "Meu concurso" (perfis.cargo_alvo, RPC `definir_cargo_alvo`; sem escolha, vale o concurso do último simulado comprado/feito ou o escolhido na página inicial), uma ação principal e três quadros (meus simulados, desempenho, disponíveis), sempre do concurso do aluno |
+| `/painel/simulados` | Lista dos simulados do aluno (resultado, refazer, começar, PDF) |
+| `/painel/desempenho` | Nota, evolução, acertos e tempo por matéria |
 | `/concursos`, `/concursos/<cargo>` | Públicas (SEO): lista de concursos e página de cada cargo com simulados, preço, matérias e nota de corte; entram no sitemap |
 | `/conta` | Minha conta: nome, WhatsApp e avisos; troca de e-mail (com confirmação) e de senha; compras pagas; excluir a conta (apaga o usuário; pedidos ficam com usuario_id nulo) |
 | `/termos` e `/privacidade` | Termos de uso e Política de privacidade (LGPD). Links no rodapé; o cadastro exige marcar o aceite. O responsável aparece de forma genérica (sem nome/CPF) até haver CNPJ |
