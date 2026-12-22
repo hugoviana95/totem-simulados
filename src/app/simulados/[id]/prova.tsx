@@ -643,7 +643,7 @@ export function Prova({
               return (
                 <div
                   key={a.letra}
-                  className={`flex min-h-[52px] items-stretch rounded-[10px] border text-base text-fg ${on ? "border-accent bg-accent-soft" : "border-line bg-surface hover:border-muted"}`}
+                  className={`flex min-h-[52px] items-stretch rounded-[10px] border text-base text-fg ${on ? "border-grafico bg-grafico/15" : "border-line bg-surface hover:border-muted"}`}
                 >
                   {/* div em vez de botão: dentro de <button> o navegador não deixa selecionar texto para grifar. */}
                   <div
@@ -664,7 +664,7 @@ export function Prova({
                     className={`flex min-w-0 flex-1 cursor-pointer items-center gap-3.5 rounded-l-[10px] py-3 pl-4 text-left ${riscada ? "text-muted" : ""}`}
                   >
                     <span
-                      className={`flex h-7 w-7 flex-none items-center justify-center rounded-md font-mono text-sm font-semibold ${on ? "bg-accent text-ink" : riscada ? "bg-line text-muted" : "bg-line text-fg"}`}
+                      className={`flex h-7 w-7 flex-none items-center justify-center rounded-md font-mono text-sm font-semibold ${on ? "bg-grafico text-white" : riscada ? "bg-line text-muted" : "bg-line text-fg"}`}
                     >
                       {a.letra}
                     </span>
@@ -732,7 +732,7 @@ export function Prova({
                   onClick={() => irPara(i)}
                   aria-label={`Questão ${qq.numero}${feita ? `, respondida ${respostas[qq.numero]}` : ""}${rev ? ", para revisar" : ""}`}
                   aria-current={cur ? "step" : undefined}
-                  className={`relative h-9 cursor-pointer rounded-md border p-0 font-mono text-xs ${feita ? "border-accent bg-accent text-ink" : "bg-surface text-muted"} ${cur ? "border-fg! ring-1 ring-fg" : feita ? "" : "border-line"}`}
+                  className={`relative h-9 cursor-pointer rounded-md border p-0 font-mono text-xs ${feita ? "border-grafico bg-grafico text-white" : "bg-surface text-muted"} ${cur ? "border-fg! ring-1 ring-fg" : feita ? "" : "border-line"}`}
                 >
                   {qq.numero}
                   {rev && <span className="absolute top-0.5 right-0.5 h-1.5 w-1.5 rounded-full bg-warn-fill" aria-hidden="true" />}
@@ -743,7 +743,7 @@ export function Prova({
           </div>
           ))}
           <div className="flex flex-wrap gap-3.5 font-mono text-xs text-muted">
-            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[3px] bg-accent" />respondida</span>
+            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[3px] bg-grafico" />respondida</span>
             <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[3px] border border-fg" />atual</span>
             <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-warn-fill" />revisar</span>
           </div>

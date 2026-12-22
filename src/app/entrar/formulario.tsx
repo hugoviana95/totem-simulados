@@ -5,7 +5,6 @@ import { Botao, botaoClasses, ConteudoBotao } from "@/components/ui";
 import { cadastrar, entrar, entrarComGoogle, esqueciSenha, type EstadoForm } from "./acoes";
 import { useFormStatus } from "react-dom";
 import { BotaoGoogle } from "./botao-google";
-import { EMAIL_CONTATO } from "@/lib/contato";
 
 type Modo = "entrar" | "cadastro" | "esqueci";
 
@@ -193,13 +192,6 @@ export function FormularioEntrar({
         Ao entrar ou criar conta, inclusive com o Google, você aceita os{" "}
         <a href="/termos" className="text-accent-text hover:underline">Termos de uso</a> e a{" "}
         <a href="/privacidade" className="text-accent-text hover:underline">Política de privacidade</a>.
-      </p>
-      <p className="text-center text-xs text-muted">
-        Problemas para entrar? Escreva para{" "}
-        <a href={`mailto:${EMAIL_CONTATO}`} className="text-accent-text hover:underline">
-          {EMAIL_CONTATO}
-        </a>
-        .
       </p>
       {!configurado && (
         <p className="text-center text-xs text-muted">Prévia: o login ainda não está ligado ao banco.</p>
