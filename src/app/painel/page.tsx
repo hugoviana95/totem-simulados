@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { EsqueletoLista } from "@/components/carregando";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -8,7 +9,7 @@ import { SiteFooter } from "@/components/site-header";
 import { IconeRefazer, IconeResultado } from "@/components/icones";
 import { BotaoLink, Cartao, Container } from "@/components/ui";
 import { formatarPreco, type Edital, type Simulado } from "@/lib/dados";
-import { AproveitarEscolha, SeletorConcurso } from "./concurso";
+import { SeletorConcurso } from "./concurso";
 import { dadosDeExemplo, dadosDoBanco, tempoCurto } from "./dados";
 
 export const metadata: Metadata = { title: "Área do aluno" };
@@ -33,15 +34,16 @@ type Passo = { id: string; titulo: string; estado: "feito" | "pronto" | "venda";
 
 async function Conteudo() {
   await io(); // a contagem de dias usa o relógio: sempre por requisição
-  const d = (await dadosDoBanco()) ?? dadosDeExemplo();
+  const banco = await dadosDoBanco();
+  const d = banco ?? dadosDeExemplo();
   const opcoes = d.editais.map((e) => ({ id: e.id, rotulo: `${e.orgaoCurto} · ${e.cargo}` }));
   const edital = d.editais.find((e) => e.id === d.cargoAlvo);
 
-  // Sem concurso: só a escolha (a entrada guiada vem depois).
+  // Aluno novo de verdade (nada escolhido, nada entregue): entrada guiada.
+  if (!edital && !d.cargoAlvo && d.entregas.length === 0 && d.editais.length > 0 && banco) redirect("/comecar");
   if (!edital)
     return (
       <>
-        {!d.cargoAlvo && <AproveitarEscolha validos={d.editais.map((e) => e.id)} />}
         <Cartao className="flex flex-col gap-4 p-6 sm:p-8">
           <p className="text-xs font-medium tracking-[0.08em] text-muted uppercase">Comece por aqui</p>
           <h1 className="text-[28px] leading-tight font-bold tracking-tight sm:text-[36px]">Para qual concurso você está estudando?</h1>

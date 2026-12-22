@@ -9,6 +9,7 @@ import { MenuLateral } from "./menu-lateral";
 import { getUsuario } from "@/lib/auth";
 import { EMAIL_CONTATO } from "@/lib/contato";
 import { sair } from "@/app/entrar/acoes";
+import { FormSair } from "@/components/form-sair";
 
 /** Menu lateral com as opções do usuário logado (lê a sessão). */
 export async function MenuUsuario() {
@@ -28,11 +29,11 @@ export async function MenuUsuario() {
       contato={EMAIL_CONTATO}
       tema={<ThemeToggle />}
       sair={
-        <form action={sair}>
+        <FormSair acao={sair}>
           <BotaoEnviar variante="fantasma" className="px-3 py-2.5">
             Sair
           </BotaoEnviar>
-        </form>
+        </FormSair>
       }
     />
   );
