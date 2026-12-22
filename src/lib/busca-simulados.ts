@@ -1,5 +1,5 @@
 import "server-only";
-import { exigirUsuario } from "./auth";
+import { getUsuario } from "./auth";
 import { cliente } from "./banco";
 import { catalogo } from "./catalogo";
 import { SIMULADOS, type Carreira, type Simulado } from "./dados";
@@ -36,12 +36,16 @@ export async function buscaDeSimulados(): Promise<{
 }> {
   const db = await cliente();
   if (!db) return { itens: exemplo(), carreiras: CARREIRAS_EXEMPLO, exemplo: true, simuladoExemplo: null };
-  const usuario = await exigirUsuario("/simulados");
+  // A página é pública: sem login, mostra só o catálogo (nada de questões), sem o estado de cada simulado.
+  const usuario = await getUsuario();
+  const vazio = Promise.resolve({ data: [] as { simulado_id: string; entregue_em?: string | null; nota?: number }[] });
 
   const [{ editais, simulados, carreiras, exemplo: doExemplo }, { data: tentativas }, { data: acessos }] = await Promise.all([
     catalogo(),
-    db.from("tentativas").select("simulado_id, entregue_em, nota").eq("usuario_id", usuario.id).order("iniciada_em"),
-    db.from("acessos").select("simulado_id").eq("usuario_id", usuario.id),
+    usuario
+      ? db.from("tentativas").select("simulado_id, entregue_em, nota").eq("usuario_id", usuario.id).order("iniciada_em")
+      : vazio,
+    usuario ? db.from("acessos").select("simulado_id").eq("usuario_id", usuario.id) : vazio,
   ]);
 
   const porId = new Map(simulados.map((s) => [s.id, s]));

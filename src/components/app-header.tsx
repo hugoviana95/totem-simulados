@@ -13,7 +13,13 @@ import { sair } from "@/app/entrar/acoes";
 /** Menu lateral com as opções do usuário logado (lê a sessão). */
 export async function MenuUsuario() {
   const usuario = await getUsuario();
-  if (!usuario) return null;
+  // Páginas públicas com este cabeçalho (o catálogo /simulados): quem não entrou vê o botão Entrar.
+  if (!usuario)
+    return (
+      <Link href="/entrar" className="rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium hover:bg-line">
+        Entrar
+      </Link>
+    );
   return (
     <MenuLateral
       nome={usuario.nome}
