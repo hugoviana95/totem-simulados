@@ -202,7 +202,7 @@ export function EscolhaEdital({
                   "Ainda não temos esse concurso."
                 )}
               </p>
-              <PedidoInclusao sugestao={busca.trim() || orgaoEscolhido?.nome || ""} texto="Solicite a inclusão dele" />
+              <PedidoInclusao sugestao={busca.trim() || orgaoEscolhido?.nome || ""} pergunta="" texto="Solicite a inclusão dele" />
             </div>
           )}
         </fieldset>
@@ -248,7 +248,7 @@ export function EscolhaEdital({
           </div>
           {cortes.length > 0 && (
             <div className="col-span-2 flex flex-col gap-0.5">
-              <dt className="text-muted">Nota de corte da objetiva nas últimas provas</dt>
+              <dt className="text-muted">Nota de corte da objetiva na última prova</dt>
               <dd className="font-mono">
                 {cortes
                   .map((c) => `${c.ano}: ${c.nota.toLocaleString("pt-BR")}/${c.maximo}`)

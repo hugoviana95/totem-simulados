@@ -20,7 +20,7 @@ export default async function ConcursosPage() {
         <Container className="flex flex-col gap-6 pt-10 pb-16">
           <div className="flex flex-col gap-1.5">
             <h1 className="text-[32px] font-bold tracking-tight">Concursos com simulado</h1>
-            <p className="text-muted">Escolha o concurso para ver os simulados, as matérias e a nota de corte das últimas provas.</p>
+            <p className="text-muted">Escolha o concurso para ver os simulados, as matérias e a nota de corte da última prova.</p>
           </div>
           <Cartao>
             <ul>

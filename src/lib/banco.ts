@@ -62,7 +62,9 @@ export function paraSimulado(l: LinhaSimulado, participantes: number): Simulado 
       criterio: n.criterio ?? "",
       fonte: { nome: n.fonte_nome ?? "", url: n.fonte_url ?? "" },
     }))
-    .sort((a, b) => b.ano - a.ano);
+    .sort((a, b) => b.ano - a.ano)
+    // Hugo (22/12): só a nota de corte mais recente do cargo aparece e entra nas comparações.
+    .slice(0, 1);
   return {
     id: l.id,
     concurso: c && cargo ? `${c.orgao} · ${cargo.nome.split(" ")[0]}` : l.titulo,
