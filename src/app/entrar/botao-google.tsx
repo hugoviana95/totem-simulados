@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Girando } from "@/components/carregando";
 import { entrarComTokenGoogle } from "./acoes";
 
 // ID público do cliente OAuth "Web" do Google Cloud (não é segredo).
@@ -47,6 +48,7 @@ export function BotaoGoogle({
   const caixa = useRef<HTMLDivElement>(null);
   const [falhou, setFalhou] = useState(!CLIENT_ID);
   const [erro, setErro] = useState<string>();
+  const [entrando, setEntrando] = useState(false);
 
   useEffect(() => {
     if (!CLIENT_ID) return;
@@ -62,8 +64,13 @@ export function BotaoGoogle({
           nonce: hash,
           use_fedcm_for_prompt: true,
           callback: async ({ credential }: { credential: string }) => {
+            setErro(undefined);
+            setEntrando(true);
             const r = await entrarComTokenGoogle(credential, nonce, proximo);
-            if (r?.erro) setErro(r.erro);
+            if (r?.erro) {
+              setErro(r.erro);
+              setEntrando(false);
+            }
           },
         });
         const tema = document.documentElement.getAttribute("data-theme") === "light" ? "outline" : "filled_black";
@@ -87,7 +94,14 @@ export function BotaoGoogle({
   if (falhou) return <>{alternativa}</>;
   return (
     <div className="flex flex-col gap-2">
-      <div ref={caixa} className="flex min-h-[44px] w-full justify-center" />
+      <div className="relative">
+        <div ref={caixa} aria-hidden={entrando || undefined} className={`flex min-h-[44px] w-full justify-center ${entrando ? "pointer-events-none opacity-30" : ""}`} />
+        {entrando && (
+          <p role="status" className="absolute inset-0 flex items-center justify-center gap-2 text-sm font-medium">
+            <Girando /> Entrando com o Google…
+          </p>
+        )}
+      </div>
       {erro && <p className="text-sm text-danger">{erro}</p>}
     </div>
   );

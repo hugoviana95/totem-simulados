@@ -5,7 +5,24 @@ import { useMemo, useState } from "react";
 import { MenuCarreiras, carreiraInicial, noFiltro, resumirOrgaos } from "@/components/menu-carreiras";
 import type { Carreira } from "@/lib/dados";
 import { Cartao, Etiqueta, EtiquetaFase } from "@/components/ui";
+import { useFormStatus } from "react-dom";
+import { ConteudoBotao } from "@/components/ui";
 import { alternarPublicacao } from "./acoes";
+
+/** Publicar/Despublicar: trava e mostra carregamento até a ação terminar. */
+function BotaoPublicar({ publicado }: { publicado: boolean }) {
+  const { pending } = useFormStatus();
+  return (
+    <button
+      type="submit"
+      disabled={pending}
+      aria-busy={pending || undefined}
+      className={`relative cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-semibold transition disabled:cursor-wait ${publicado ? "border-line text-muted hover:border-warn hover:text-warn" : "border-accent text-accent-text hover:bg-accent hover:text-ink"}`}
+    >
+      <ConteudoBotao carregando={pending}>{publicado ? "Despublicar" : "Publicar"}</ConteudoBotao>
+    </button>
+  );
+}
 
 export type Linha = {
   id: string;
@@ -173,12 +190,7 @@ export function TabelaSimulados({ lista, carreiras = [] }: { lista: Linha[]; car
                         name="publicar"
                         value={s.publicado ? "0" : "1"}
                       />
-                      <button
-                        type="submit"
-                        className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${s.publicado ? "border-line text-muted hover:border-warn hover:text-warn" : "border-accent text-accent-text hover:bg-accent hover:text-ink"}`}
-                      >
-                        {s.publicado ? "Despublicar" : "Publicar"}
-                      </button>
+                      <BotaoPublicar publicado={s.publicado} />
                     </form>
                     <Link
                       href={`/admin/simulados/acessos?id=${encodeURIComponent(s.id)}`}
