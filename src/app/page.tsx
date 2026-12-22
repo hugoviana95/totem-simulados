@@ -68,7 +68,7 @@ export default async function Home() {
           <EscolhaEdital editais={editais} carreiras={carreiras} simulados={simulados} precoAvulso={precoAvulso} />
           {simulados.length > 0 && (
             <BotaoLink href="/simulados" variante="secundario" className="self-start">
-              Ver todos os {simulados.length} simulados
+              Ver todos os simulados
             </BotaoLink>
           )}
         </Container>

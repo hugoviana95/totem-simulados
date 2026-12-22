@@ -88,6 +88,14 @@ export function EscolhaEdital({
     );
   }, [busca, editais, carreira, orgao]);
 
+  // Sem busca, mostra só os 4 primeiros (prova mais próxima), mais o escolhido se ficou de fora.
+  // Assim a página inicial não cresce com o catálogo; o resto aparece na busca e na página Simulados.
+  const DESTAQUES = 4;
+  const visiveis = busca.trim()
+    ? lista
+    : lista.filter((e, i) => i < DESTAQUES || e.id === escolhido);
+  const escondidos = lista.length - visiveis.length;
+
   const edital = editais.find((e) => e.id === escolhido) ?? editais[0];
   if (!edital)
     return (
@@ -128,7 +136,7 @@ export function EscolhaEdital({
 
         <fieldset className="flex max-h-[460px] flex-col gap-2 overflow-y-auto pr-1">
           <legend className="sr-only">Editais disponíveis</legend>
-          {lista.map((e) => {
+          {visiveis.map((e) => {
             const on = e.id === escolhido;
             const qtd = e.simulados.length;
             return (
@@ -162,6 +170,11 @@ export function EscolhaEdital({
               </label>
             );
           })}
+          {escondidos > 0 && (
+            <p className="px-1 text-sm text-muted">
+              Mais {escondidos} {escondidos === 1 ? "concurso" : "concursos"}: use a busca acima.
+            </p>
+          )}
           {lista.length === 0 && (
             <p className="rounded-xl border border-dashed border-line p-4 text-sm text-muted">
               {orgaoEscolhido && !busca.trim() ? (
