@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { MetaPixel } from "@/components/meta-pixel";
+import { ContagemVisitas } from "@/components/contagem-visitas";
 import Script from "next/script";
 import { PIXEL_ID, PIXEL_LIB, PIXEL_SCRIPT } from "@/lib/pixel";
 import type { Metadata } from "next";
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col font-sans">
         {children}
         <SincronizarSessao />
+        <ContagemVisitas />
         <Script src={PIXEL_LIB} strategy="afterInteractive" />
         <Suspense fallback={null}>
           <MetaPixel />
