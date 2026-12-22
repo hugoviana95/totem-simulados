@@ -10,30 +10,52 @@ type Variante = "primario" | "secundario" | "fantasma";
 const base =
   "relative inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer";
 const variantes: Record<Variante, string> = {
-  primario: "bg-transparent text-fg font-medium hover:bg-line",
+  // Todos iguais (pedido do Hugo, 22/12): borda fina, fundo de bloco e cinza no hover.
+  primario: "border border-line bg-surface text-fg hover:bg-line",
   secundario: "border border-line bg-surface text-fg hover:bg-line",
-  fantasma: "text-muted hover:text-fg",
+  fantasma: "border border-line bg-surface text-fg hover:bg-line",
 };
 const tamanhos = {
   sm: "h-8 px-3 text-sm",
   md: "h-9 px-3.5 text-sm",
-  lg: "h-11 px-5 text-base",
+  lg: "h-10 px-4 text-sm sm:h-11 sm:px-5 sm:text-base",
 };
 
 export function botaoClasses(variante: Variante = "primario", tamanho: keyof typeof tamanhos = "md") {
   return `${base} ${variantes[variante]} ${tamanhos[tamanho]}`;
 }
 
+/**
+ * Com `icone`, em tela pequena o botão mostra só o ícone (quadrado) e o texto vira o nome acessível;
+ * a partir de `sm`, ícone + texto.
+ */
+function ComIcone({ icone, children }: { icone?: ReactNode; children: ReactNode }) {
+  if (!icone) return <>{children}</>;
+  return (
+    <>
+      <span aria-hidden="true" className="inline-flex h-4 w-4 items-center justify-center">
+        {icone}
+      </span>
+      <span className="sr-only sm:not-sr-only">{children}</span>
+    </>
+  );
+}
+
+const quadrado = "max-sm:aspect-square max-sm:px-0";
+
 export function BotaoLink({
   variante = "primario",
   tamanho = "md",
   className = "",
+  icone,
   children,
   ...props
-}: ComponentProps<typeof Link> & { variante?: Variante; tamanho?: keyof typeof tamanhos }) {
+}: ComponentProps<typeof Link> & { variante?: Variante; tamanho?: keyof typeof tamanhos; icone?: ReactNode }) {
   return (
-    <Link {...props} className={`${botaoClasses(variante, tamanho)} ${className}`}>
-      <ConteudoLink>{children}</ConteudoLink>
+    <Link {...props} className={`${botaoClasses(variante, tamanho)} ${icone ? quadrado : ""} ${className}`}>
+      <ConteudoLink>
+        <ComIcone icone={icone}>{children}</ComIcone>
+      </ConteudoLink>
     </Link>
   );
 }
@@ -44,17 +66,20 @@ export function Botao({
   className = "",
   carregando,
   disabled,
+  icone,
   children,
   ...props
-}: ComponentProps<"button"> & { variante?: Variante; tamanho?: keyof typeof tamanhos; carregando?: boolean }) {
+}: ComponentProps<"button"> & { variante?: Variante; tamanho?: keyof typeof tamanhos; carregando?: boolean; icone?: ReactNode }) {
   return (
     <button
       {...props}
       disabled={disabled || carregando}
       aria-busy={carregando || undefined}
-      className={`${botaoClasses(variante, tamanho)} ${carregando ? "disabled:cursor-wait disabled:opacity-100" : ""} ${className}`}
+      className={`${botaoClasses(variante, tamanho)} ${icone ? quadrado : ""} ${carregando ? "disabled:cursor-wait disabled:opacity-100" : ""} ${className}`}
     >
-      <ConteudoBotao carregando={carregando}>{children}</ConteudoBotao>
+      <ConteudoBotao carregando={carregando}>
+        <ComIcone icone={icone}>{children}</ComIcone>
+      </ConteudoBotao>
     </button>
   );
 }

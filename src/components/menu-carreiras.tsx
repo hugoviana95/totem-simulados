@@ -122,7 +122,7 @@ export function MenuCarreiras({
         <button
           type="button"
           onClick={() => setVerTodos((v) => !v)}
-          className="w-fit cursor-pointer rounded-lg px-3 py-2 text-sm font-medium text-muted hover:bg-line hover:text-fg"
+          className="w-fit cursor-pointer rounded-lg border border-line bg-surface px-3 py-2 text-sm font-medium text-fg hover:bg-line"
         >
           {verTodos ? "Esconder órgãos sem edital" : `Ver todos os órgãos (${escondidos} sem edital)`}
         </button>

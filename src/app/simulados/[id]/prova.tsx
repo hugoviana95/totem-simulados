@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { rastrear } from "@/lib/pixel";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { IconeAvancar, IconeVoltar } from "@/components/icones";
 import { LogoMark } from "@/components/logo";
 import { MenuLateral } from "@/components/menu-lateral";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -689,26 +690,21 @@ export function Prova({
           </div>
           </div>
 
-          <div className="relative z-[2] grid grid-cols-2 items-center gap-3 sm:flex sm:justify-between">
-            <Botao variante="secundario" onClick={() => irPara(atual - 1)} disabled={atual === 0} className="py-[13px] text-base">
-              ← Anterior
+          <div className="relative z-[2] flex items-center justify-between gap-3">
+            <Botao tamanho="lg" icone={<IconeVoltar />} onClick={() => irPara(atual - 1)} disabled={atual === 0}>
+              Anterior
             </Botao>
             <button
               type="button"
               onClick={alternarRevisao}
               aria-pressed={emRevisao}
-              className={`order-last col-span-2 flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-[11px] text-sm font-medium sm:order-none ${emRevisao ? "bg-warn-soft text-warn" : "text-muted hover:text-fg"}`}
+              className={`flex h-10 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg border px-3 text-sm font-medium sm:h-11 sm:flex-none sm:px-4 ${emRevisao ? "border-warn-fill/50 bg-warn-soft text-warn" : "border-line bg-surface text-fg hover:bg-line"}`}
             >
-              <span aria-hidden="true" className={`h-2 w-2 rounded-full ${emRevisao ? "bg-warn-fill" : "border border-current"}`} />
-              {emRevisao ? "Marcada para revisar" : "Marcar para revisar"}
+              <span aria-hidden="true" className={`h-2 w-2 flex-none rounded-full ${emRevisao ? "bg-warn-fill" : "border border-current"}`} />
+              <span className="truncate">{emRevisao ? "Marcada para revisar" : "Marcar para revisar"}</span>
             </button>
-            <Botao
-              variante="secundario"
-              onClick={() => irPara(atual + 1)}
-              disabled={atual === total - 1}
-              className="bg-surface py-[13px] text-base"
-            >
-              Próxima →
+            <Botao tamanho="lg" icone={<IconeAvancar />} onClick={() => irPara(atual + 1)} disabled={atual === total - 1}>
+              Próxima
             </Botao>
           </div>
         </section>

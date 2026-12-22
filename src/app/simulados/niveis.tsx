@@ -237,7 +237,7 @@ export function BlocosOrgaos({ carreira, resumo }: { carreira: Carreira; resumo:
       )}
       {outros.length > 0 && (
         <details className="group/todos flex flex-col gap-4">
-          <summary className="w-fit cursor-pointer list-none rounded-lg px-3 py-2 text-sm font-medium text-muted hover:bg-line hover:text-fg">
+          <summary className="w-fit cursor-pointer list-none rounded-lg border border-line bg-surface px-3 py-2 text-sm font-medium text-fg hover:bg-line hover:text-fg">
             <span className="group-open/todos:hidden">Ver todos os órgãos ({outros.length} sem edital)</span>
             <span className="hidden group-open/todos:inline">Esconder órgãos sem edital</span>
           </summary>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { IconePainel, IconeRefazer } from "@/components/icones";
 import { BotaoLink, Cartao, Container } from "@/components/ui";
 import { CartaoRanking, ComparacaoCortes } from "@/components/desempenho";
 import { ALUNO_EXEMPLO, RANKING_VISIVEL, type Questao, type Simulado } from "@/lib/dados";
@@ -235,8 +236,8 @@ export function Resultado({
         </section>
 
         <div className="flex flex-wrap gap-3">
-          <BotaoLink href="/painel" variante="secundario">Voltar ao painel</BotaoLink>
-          <BotaoLink href={`/simulados/${simulado.id}`} variante="secundario">Refazer este simulado</BotaoLink>
+          <BotaoLink href="/painel" icone={<IconePainel />}>Voltar ao painel</BotaoLink>
+          <BotaoLink href={`/simulados/${simulado.id}`} icone={<IconeRefazer />}>Refazer este simulado</BotaoLink>
           <BotaoLink href="/comprar">Próximo simulado</BotaoLink>
         </div>
       </Container>
