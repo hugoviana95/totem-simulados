@@ -153,8 +153,8 @@ export function BarrasCarreiras({ carreiras, resumo }: { carreiras: Carreira[]; 
                 </>
               )}
               <span className={`relative flex min-w-0 flex-1 flex-col gap-1.5 ${banner ? "text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.6)]" : ""}`}>
-                <span className="text-lg font-bold tracking-tight sm:text-xl">{c.nome}</span>
-                <span className={`text-[13px] tabular-nums ${banner ? "text-white/80" : "text-muted"}`}>
+                <span className="text-xl font-bold tracking-tight sm:text-xl">{c.nome}</span>
+                <span className={`text-sm tabular-nums ${banner ? "text-white/80" : "text-muted"}`}>
                   {unico ? unico.nome : plural(c.orgaos.length, "órgão", "órgãos")}
                   {comSimulado > 0 && ` · ${comSimulado} com simulado`}
                   {abertos > 0 && ` · ${plural(abertos, "edital aberto", "editais abertos")}`}
@@ -164,7 +164,7 @@ export function BarrasCarreiras({ carreiras, resumo }: { carreiras: Carreira[]; 
                     {destaques(c, resumo).map((o) => (
                       <Bandeira key={o.id} uf={o.uf} tamanho={24} className="-mr-1.5 h-[17px] w-6 rounded-[3px] ring-2 ring-surface" />
                     ))}
-                    {c.orgaos.length > 9 && <span className="ml-3 text-[12px] text-muted">+{c.orgaos.length - 9}</span>}
+                    {c.orgaos.length > 9 && <span className="ml-3 text-xs text-muted">+{c.orgaos.length - 9}</span>}
                   </span>
                 )}
               </span>
@@ -207,15 +207,15 @@ export function BlocosOrgaos({ carreira, resumo }: { carreira: Carreira; resumo:
                   className={`h-full w-full transition duration-300 group-hover:scale-105 ${qtd > 0 || r?.aberto ? "" : "opacity-50 grayscale group-hover:opacity-100 group-hover:grayscale-0"}`}
                 />
                 {qtd > 0 && (
-                  <span className="absolute top-2 right-2 rounded-full bg-accent px-2 py-0.5 text-[11px] font-semibold text-ink tabular-nums shadow">
+                  <span className="absolute top-2 right-2 rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-ink tabular-nums shadow">
                     {plural(qtd, "simulado", "simulados")}
                   </span>
                 )}
               </span>
               <span className="flex flex-col gap-0.5 p-3.5">
                 <span className="text-base font-bold">{o.sigla}</span>
-                <span className="line-clamp-2 text-[12px] leading-snug text-muted">{o.nome}</span>
-                <span className={`mt-1.5 text-[12px] font-medium ${qtd > 0 ? "text-accent-text" : r?.aberto ? "text-ok" : "text-muted"}`}>
+                <span className="line-clamp-2 text-xs leading-snug text-muted">{o.nome}</span>
+                <span className={`mt-1.5 text-xs font-medium ${qtd > 0 ? "text-accent-text" : r?.aberto ? "text-ok" : "text-muted"}`}>
                   {qtd > 0 ? "Ver simulados →" : r?.aberto ? "Edital aberto" : "Sem edital"}
                 </span>
               </span>
@@ -226,7 +226,7 @@ export function BlocosOrgaos({ carreira, resumo }: { carreira: Carreira; resumo:
     <div className="flex flex-col gap-5">
       <div className="flex items-center gap-4">
         <div className="flex flex-col gap-0.5">
-          <h1 className="text-[28px] font-bold tracking-tight">{carreira.nome}</h1>
+          <h1 className="text-[32px] leading-tight font-bold tracking-tight">{carreira.nome}</h1>
           <p className="text-muted">Escolha o órgão.</p>
         </div>
       </div>
@@ -264,7 +264,7 @@ export function SimuladosDoOrgao({
         <div className="flex items-center gap-4">
           <Bandeira uf={orgao.uf} tamanho={80} className="h-14 w-20 flex-none rounded-lg border border-line" />
           <div className="flex flex-col gap-0.5">
-            <h1 className="text-[28px] font-bold tracking-tight">{orgao.sigla}</h1>
+            <h1 className="text-[32px] leading-tight font-bold tracking-tight">{orgao.sigla}</h1>
             <p className="text-muted">{orgao.nome}</p>
           </div>
         </div>
@@ -285,7 +285,7 @@ export function SimuladosDoOrgao({
             <Cartao className="flex flex-wrap items-start justify-between gap-3 p-5">
               <div className="flex flex-col gap-1">
                 <span className="text-xs tracking-[0.06em] text-muted uppercase">{[v.banca, v.uf].filter(Boolean).join(" · ")}</span>
-                <h2 className="text-lg font-semibold">{v.cargo}</h2>
+                <h2 className="text-xl font-semibold">{v.cargo}</h2>
                 <span className="text-sm text-muted">Prova: {v.dataProva}</span>
               </div>
               {v.situacao === "aberto" ? (

@@ -31,12 +31,12 @@ export default async function ConcursosPage() {
                       <span className="font-medium">
                         {e.orgaoCurto} · {e.cargo}
                       </span>
-                      <span className="text-[13px] text-muted">
+                      <span className="text-sm text-muted">
                         {[e.banca, e.uf, `prova ${e.dataProva}`].filter(Boolean).join(" · ")}
                       </span>
                     </span>
                     {e.simulados.length > 0 ? (
-                      <span className="text-[13px] text-muted tabular-nums">
+                      <span className="text-sm text-muted tabular-nums">
                         {e.simulados.length} {e.simulados.length === 1 ? "simulado" : "simulados"}
                       </span>
                     ) : (

@@ -13,7 +13,7 @@ export function GraficoEvolucao({ pontos }: { pontos: Ponto[] }) {
   return (
     <div role="img" aria-label={`Evolução da nota. ${resumo}`} className="flex min-h-52 flex-1 gap-2">
       {/* Eixo Y */}
-      <div aria-hidden="true" className="relative w-9 flex-none pt-2 pb-6 font-mono text-[11px] text-muted">
+      <div aria-hidden="true" className="relative w-9 flex-none pt-2 pb-6 font-mono text-xs text-muted">
         <div className="relative h-full">
           {[100, 50, 0].map((v) => (
             <span key={v} className="absolute right-0 -translate-y-1/2" style={{ top: `${y(v)}%` }}>
@@ -57,7 +57,7 @@ export function GraficoEvolucao({ pontos }: { pontos: Ponto[] }) {
           })}
         </div>
         {/* Eixo X */}
-        <div className="relative h-4 font-mono text-[11px] text-muted">
+        <div className="relative h-4 font-mono text-xs text-muted">
           {pontos.map((p, i) => (
             <span key={p.rotulo} className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${x(i)}%` }}>
               {p.rotulo}

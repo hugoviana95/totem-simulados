@@ -110,7 +110,7 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
             </a>
           )}
 
-          {g && <p className="max-w-[720px]">{g.resumo}</p>}
+          {g && <p className="max-w-[70ch]">{g.resumo}</p>}
 
           <Cartao className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-5 p-6 text-sm">
             {[
@@ -211,7 +211,7 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
           )}
 
           <section className="flex flex-col items-start gap-3 rounded-xl border border-line bg-surface p-6">
-            <h2 className="text-lg font-semibold">
+            <h2 className="text-xl font-semibold">
               {lista.length ? "Treine com simulados deste concurso" : "Simulado em breve"}
             </h2>
             <p className="text-sm text-muted">

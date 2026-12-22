@@ -60,7 +60,7 @@ export function Checkout({ simulado, disponivel }: { simulado: SimuladoAVenda; d
             <span className="font-medium">{simulado.nome}</span>
             <span className="text-sm text-muted">{simulado.detalhe}</span>
           </span>
-          <span className="text-lg font-semibold tabular-nums">{formatarPreco(simulado.preco)}</span>
+          <span className="text-xl font-semibold tabular-nums">{formatarPreco(simulado.preco)}</span>
         </div>
       </div>
 
@@ -105,7 +105,7 @@ export function Checkout({ simulado, disponivel }: { simulado: SimuladoAVenda; d
         ) : (
           <>
             <h2 className="text-base font-semibold">Resumo</h2>
-            <div className="flex justify-between border-t border-line pt-4 text-lg font-semibold">
+            <div className="flex justify-between border-t border-line pt-4 text-xl font-semibold">
               <span>Total</span>
               <span className="tabular-nums">{formatarPreco(simulado.preco)}</span>
             </div>

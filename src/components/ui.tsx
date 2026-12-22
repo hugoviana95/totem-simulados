@@ -15,9 +15,9 @@ const variantes: Record<Variante, string> = {
   fantasma: "text-muted hover:text-fg",
 };
 const tamanhos = {
-  sm: "h-8 px-3 text-[13px]",
+  sm: "h-8 px-3 text-sm",
   md: "h-9 px-3.5 text-sm",
-  lg: "h-11 px-5 text-[15px]",
+  lg: "h-11 px-5 text-base",
 };
 
 export function botaoClasses(variante: Variante = "primario", tamanho: keyof typeof tamanhos = "md") {
@@ -107,7 +107,7 @@ export function Container({ children, className = "" }: { children: ReactNode; c
 export function NotaEstrelas({ avaliacao }: { avaliacao?: { media: number; total: number } }) {
   if (!avaliacao) return null;
   return (
-    <span className="inline-flex items-center gap-1 text-[13px] text-muted tabular-nums" title={`${avaliacao.total} avaliações`}>
+    <span className="inline-flex items-center gap-1 text-sm text-muted tabular-nums" title={`${avaliacao.total} avaliações`}>
       <span aria-hidden="true" className="text-warn">★</span>
       {avaliacao.media.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
       <span>({avaliacao.total})</span>

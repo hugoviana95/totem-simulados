@@ -121,7 +121,7 @@ export function EscolhaEdital({
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
             placeholder="Busque por órgão, cargo, banca ou estado"
-            className="w-full rounded-lg border border-line bg-surface px-3.5 py-3 text-[15px] text-fg placeholder:text-muted focus:border-accent focus:outline-none"
+            className="w-full rounded-lg border border-line bg-surface px-3.5 py-3 text-base text-fg placeholder:text-muted focus:border-accent focus:outline-none"
           />
         </label>
 
@@ -147,7 +147,7 @@ export function EscolhaEdital({
                   <span className="font-semibold">
                     {e.orgaoCurto} · {e.cargo}
                   </span>
-                  <span className="font-mono text-[13px] text-muted">
+                  <span className="font-mono text-sm text-muted">
                     {e.banca} · {e.uf} · {e.inscricoesAte ? `inscrições até ${e.inscricoesAte}` : SITUACAO[e.situacao]}
                   </span>
                 </span>

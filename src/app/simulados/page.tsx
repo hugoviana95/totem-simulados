@@ -1,3 +1,4 @@
+import { EsqueletoLista } from "@/components/carregando";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AppHeader } from "@/components/app-header";
@@ -100,7 +101,7 @@ export default function SimuladosPage({ searchParams }: PageProps<"/simulados">)
     <Suspense
       fallback={
         <Pagina caminho={[RAIZ[0], { rotulo: "Simulados" }]}>
-          <p className="text-sm text-muted">Carregando...</p>
+          <EsqueletoLista linhas={4} />
         </Pagina>
       }
     >

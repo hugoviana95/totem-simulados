@@ -1,3 +1,4 @@
+import { EsqueletoLista } from "@/components/carregando";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
@@ -15,7 +16,7 @@ function Secao({ titulo, descricao, children }: { titulo: string; descricao?: st
   return (
     <Cartao className="flex flex-col gap-5 p-6">
       <div className="flex flex-col gap-1">
-        <h2 className="text-lg font-semibold">{titulo}</h2>
+        <h2 className="text-xl font-semibold">{titulo}</h2>
         {descricao && <p className="text-sm text-muted">{descricao}</p>}
       </div>
       {children}
@@ -113,7 +114,7 @@ export default function ContaPage() {
       <main>
         <Container className="py-10">
           <div className="mx-auto max-w-[720px]">
-            <Suspense fallback={<p className="text-sm text-muted">Carregando...</p>}>
+            <Suspense fallback={<EsqueletoLista />}>
               <Conteudo />
             </Suspense>
           </div>

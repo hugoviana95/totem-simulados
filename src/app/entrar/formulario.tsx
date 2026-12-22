@@ -9,7 +9,7 @@ import { EMAIL_CONTATO } from "@/lib/contato";
 type Modo = "entrar" | "cadastro" | "esqueci";
 
 const campo =
-  "w-full rounded-lg border border-line bg-bg px-3.5 py-3 text-[15px] text-fg placeholder:text-muted/70 focus:border-accent focus:outline-none";
+  "w-full rounded-lg border border-line bg-bg px-3.5 py-3 text-base text-fg placeholder:text-muted/70 focus:border-accent focus:outline-none";
 
 const ACOES = { entrar, cadastro: cadastrar, esqueci: esqueciSenha };
 
@@ -136,7 +136,7 @@ export function FormularioEntrar({
           </>
         )}
         {estado?.erro && (
-          <p role="alert" className="rounded-lg bg-warn-soft px-3.5 py-2.5 text-sm text-warn">{estado.erro}</p>
+          <p role="alert" className="rounded-lg bg-danger-soft px-3.5 py-2.5 text-sm text-danger">{estado.erro}</p>
         )}
         {estado?.aviso && (
           <p role="status" className="rounded-lg bg-ok-soft px-3.5 py-2.5 text-sm text-ok">{estado.aviso}</p>
