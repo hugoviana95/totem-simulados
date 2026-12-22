@@ -33,3 +33,20 @@ export const IconeRefazer = () => (
     <path d="M3 3v5h5" />
   </svg>
 );
+export const IconeResultado = () => (
+  <svg {...props}>
+    <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+  </svg>
+);
+export const IconeComecar = () => (
+  <svg {...props}>
+    <path d="M7 4l12 8-12 8z" />
+  </svg>
+);
+export const IconeComprar = () => (
+  <svg {...props}>
+    <circle cx="9" cy="20" r="1.5" />
+    <circle cx="18" cy="20" r="1.5" />
+    <path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h9.6a1 1 0 0 0 1-.8L21 7H6" />
+  </svg>
+);

@@ -195,21 +195,35 @@ export function Resultado({
               return (
                 <li key={q.numero}>
                   <details className="group rounded-xl border border-line bg-surface">
-                    <summary className="flex cursor-pointer list-none flex-wrap items-center gap-3 px-5 py-4">
-                      <span className="font-mono text-sm text-muted">Q{String(q.numero).padStart(2, "0")}</span>
-                      <span className="flex-1 text-base">{q.materia}</span>
-                      <span className="font-mono text-sm">
-                        {r == null ? (
-                          <span className="text-warn">em branco</span>
-                        ) : certo ? (
-                          <span className="text-ok">{r} · certa</span>
-                        ) : (
-                          <span className="text-danger">{r} · errada</span>
-                        )}
-                        <span className="text-muted"> · gabarito {q.gabarito}</span>
-                        {tempos[q.numero] != null && <span className="text-muted"> · {formatarSegundos(tempos[q.numero])}</span>}
+                    <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3.5 sm:px-5 [&::-webkit-details-marker]:hidden">
+                      <div className="flex min-w-0 flex-1 flex-col gap-1">
+                        <p className="flex min-w-0 items-baseline gap-2 text-base">
+                          <span className="flex-none text-sm text-muted tabular-nums">Q{String(q.numero).padStart(2, "0")}</span>
+                          <span className="truncate">
+                            {q.assunto?.nome ?? q.materia}
+                          </span>
+                        </p>
+                        <p className="truncate text-sm tabular-nums whitespace-nowrap">
+                          {r == null ? (
+                            <span className="text-warn">Em branco</span>
+                          ) : certo ? (
+                            <span className="text-ok">{r} · certa</span>
+                          ) : (
+                            <span className="text-danger">{r} · errada</span>
+                          )}
+                          <span className="text-muted"> · gabarito {q.gabarito}</span>
+                          {q.assunto && <span className="text-muted"> · {q.materia}</span>}
+                          {tempos[q.numero] != null && <span className="text-muted"> · {formatarSegundos(tempos[q.numero])}</span>}
+                        </p>
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className="flex h-9 w-9 flex-none items-center justify-center rounded-lg border border-line bg-surface text-fg transition-colors group-hover:bg-line"
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 transition-transform group-open:rotate-180">
+                          <path d="M6 9l6 6 6-6" />
+                        </svg>
                       </span>
-                      <span aria-hidden="true" className="text-muted transition-transform group-open:rotate-180">⌄</span>
                     </summary>
                     <div className="flex flex-col gap-3 border-t border-line px-5 py-4 text-base leading-relaxed">
                       <p className="whitespace-pre-line">{q.enunciado}</p>
