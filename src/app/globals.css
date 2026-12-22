@@ -190,3 +190,35 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .esqueleto { animation: none; }
 }
+
+/* Caderno em PDF (/simulados/[id]/pdf): papel branco, texto preto, licença no rodapé de cada página. */
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 14mm 18mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .caderno,
+  .caderno * {
+    color: #000 !important;
+    border-color: #999 !important;
+    background: transparent !important;
+  }
+  .caderno .licenca {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding-top: 4px;
+    font-size: 9px;
+    text-align: center;
+  }
+  [data-sem-impressao] {
+    display: none !important;
+  }
+}

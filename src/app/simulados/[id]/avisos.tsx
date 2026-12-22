@@ -89,6 +89,9 @@ export function Avisos({
               <BotaoLink href="/painel" variante="secundario" tamanho="lg">
                 Agora não
               </BotaoLink>
+              <BotaoLink href={`/simulados/${simuladoId}/pdf`} tamanho="lg" prefetch={false} target="_blank">
+                Baixar em PDF
+              </BotaoLink>
               <BotaoLink href={`/simulados/${simuladoId}?iniciar=1`} tamanho="lg" prefetch={false}>
                 Estou pronto, iniciar simulado
               </BotaoLink>
