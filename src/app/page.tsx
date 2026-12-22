@@ -56,11 +56,11 @@ export default async function Home() {
               <br />
               Saiba onde você está.
             </h1>
-            <p className="text-lg leading-relaxed text-muted">
+            <p className="text-xl leading-relaxed text-muted">
               Simulados no estilo da banca do seu edital, com correção na hora, comparação com a nota de corte das
               últimas provas e a evolução da sua nota a cada simulado.
             </p>
-            <p className="text-[13px] text-muted tabular-nums">
+            <p className="text-sm text-muted tabular-nums">
               Sem assinatura{precoAvulso != null && ` · ${formatarPreco(precoAvulso)} por simulado`} · Pix
             </p>
           </div>
@@ -75,9 +75,9 @@ export default async function Home() {
             <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4">
               {PASSOS.map((p) => (
                 <div key={p.n} className="flex flex-col gap-2.5 rounded-xl border border-line bg-surface p-6">
-                  <span className={`font-mono text-[13px] ${p.cor}`}>{p.n}</span>
-                  <h3 className="text-lg font-semibold">{p.titulo}</h3>
-                  <p className="text-[15px] leading-relaxed text-muted">{p.texto}</p>
+                  <span className={`font-mono text-sm ${p.cor}`}>{p.n}</span>
+                  <h3 className="text-xl font-semibold">{p.titulo}</h3>
+                  <p className="text-base leading-relaxed text-muted">{p.texto}</p>
                 </div>
               ))}
             </div>
@@ -101,7 +101,7 @@ export default async function Home() {
                         <EtiquetaFase fase={s.fase} />
                         <NotaEstrelas avaliacao={s.avaliacao} />
                       </span>
-                      <span className="font-mono text-[13px] text-muted">
+                      <span className="font-mono text-sm text-muted">
                         {s.banca} · {s.status === "gratis" ? `prova em ${s.dataProva}` : `lançamento ${s.lancamento ?? "a definir"}`}
                       </span>
                     </div>
@@ -136,11 +136,11 @@ export default async function Home() {
                 </p>
               </div>
               <div className="flex max-w-[360px] flex-col gap-3.5 rounded-xl border border-accent bg-surface p-7">
-                <span className="text-[15px] text-muted">Por simulado</span>
+                <span className="text-base text-muted">Por simulado</span>
                 <span className="text-[40px] font-bold tracking-[-0.03em] tabular-nums">{formatarPreco(precoAvulso)}</span>
                 <span className="text-sm text-muted">Fica na sua conta: refaça quantas vezes quiser.</span>
               </div>
-              <p className="text-[13px] text-muted">
+              <p className="text-sm text-muted">
                 Pagamento por Pix · <span className="text-ok">simulado liberado na hora</span>
               </p>
             </Container>

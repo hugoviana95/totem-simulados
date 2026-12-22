@@ -50,9 +50,9 @@ export function Avisos({
         <Container className="flex justify-center pt-12 pb-16">
           <Cartao className="flex w-full max-w-[600px] flex-col gap-6 p-6 sm:p-8">
             <div className="flex flex-col gap-2">
-              <p className="text-[13px] font-medium text-accent-text">Antes de começar</p>
+              <p className="text-sm font-medium text-accent-text">Antes de começar</p>
               <h1 className="text-2xl font-bold">{titulo}</h1>
-              <p className="text-[15px] text-muted tabular-nums">
+              <p className="text-base text-muted tabular-nums">
                 {questoes} questões · {duracao} de prova
               </p>
               {fase && (
@@ -70,13 +70,13 @@ export function Avisos({
                   </span>
                   <div className="flex flex-col gap-1">
                     <p className="font-semibold">{a.titulo}</p>
-                    <p className="text-[15px] leading-relaxed text-muted">{a.texto}</p>
+                    <p className="text-base leading-relaxed text-muted">{a.texto}</p>
                   </div>
                 </li>
               ))}
             </ol>
 
-            <div className="rounded-lg border border-line bg-bg p-4 text-[15px] leading-relaxed">
+            <div className="rounded-lg border border-line bg-bg p-4 text-base leading-relaxed">
               <p className="font-semibold">Por que isso importa</p>
               <p className="mt-1 text-muted">
                 O Totem mede quanto tempo você gasta em cada questão e em cada matéria. Fazendo a prova nas condições do

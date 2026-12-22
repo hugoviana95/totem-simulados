@@ -5,10 +5,10 @@ import { Botao } from "@/components/ui";
 import { excluirConta, salvarDados, trocarEmail, trocarSenha, type EstadoConta } from "./acoes";
 
 const campo =
-  "w-full rounded-lg border border-line bg-bg px-3.5 py-3 text-[15px] text-fg placeholder:text-muted/70 focus:border-accent focus:outline-none";
+  "w-full rounded-lg border border-line bg-bg px-3.5 py-3 text-base text-fg placeholder:text-muted/70 focus:border-accent focus:outline-none";
 
 function Aviso({ estado }: { estado: EstadoConta }) {
-  if (estado?.erro) return <p role="alert" className="rounded-lg bg-warn-soft px-3.5 py-2.5 text-sm text-warn">{estado.erro}</p>;
+  if (estado?.erro) return <p role="alert" className="rounded-lg bg-danger-soft px-3.5 py-2.5 text-sm text-danger">{estado.erro}</p>;
   if (estado?.ok) return <p role="status" className="rounded-lg bg-ok-soft px-3.5 py-2.5 text-sm text-ok">{estado.ok}</p>;
   return null;
 }
@@ -80,7 +80,7 @@ export function FormExcluir() {
   const [estado, acao, enviando] = useActionState(excluirConta, undefined);
   return (
     <details className="group">
-      <summary className="cursor-pointer list-none text-sm font-medium text-warn underline">Quero excluir minha conta</summary>
+      <summary className="cursor-pointer list-none text-sm font-medium text-danger underline">Quero excluir minha conta</summary>
       <form
         action={acao}
         onSubmit={(e) => {
@@ -97,7 +97,7 @@ export function FormExcluir() {
           <button
             type="submit"
             disabled={enviando}
-            className="rounded-lg border border-warn px-4 py-2.5 text-sm font-medium text-warn hover:bg-warn-soft disabled:opacity-60"
+            className="rounded-lg border border-danger px-4 py-2.5 text-sm font-medium text-danger hover:bg-danger-soft focus-visible:bg-danger-soft disabled:opacity-60"
           >
             {enviando ? "Excluindo…" : "Excluir minha conta"}
           </button>

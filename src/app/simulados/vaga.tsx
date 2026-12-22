@@ -16,7 +16,7 @@ export function SimuladosDaVaga({ vaga }: { vaga: ItemBusca }) {
       <Cartao className="flex flex-wrap items-start justify-between gap-4 p-5">
         <div className="flex flex-col gap-1">
           <span className="text-xs tracking-[0.06em] text-muted uppercase">{[vaga.banca, vaga.uf].filter(Boolean).join(" · ")}</span>
-          <h2 className="text-lg font-semibold">
+          <h2 className="text-xl font-semibold">
             {vaga.orgao} · {vaga.cargo}
           </h2>
           <span className="text-sm text-muted">Prova: {vaga.dataProva}</span>
@@ -57,11 +57,11 @@ export function ListaSimulados({ simulados }: { simulados: ItemBusca["simulados"
             <li key={s.id} className={`flex flex-wrap items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-accent-soft ${i > 0 ? "border-t border-line" : ""}`}>
               <span className="flex flex-col gap-0.5">
                 <span className="flex flex-wrap items-center gap-2">
-                  <span className="text-[15px] font-medium">{s.titulo}</span>
+                  <span className="text-base font-medium">{s.titulo}</span>
                   <EtiquetaFase fase={s.fase} />
                   <NotaEstrelas avaliacao={s.avaliacao} />
                 </span>
-                <span className="text-[13px] text-muted tabular-nums">{a.meta(s.nota, s.preco)}</span>
+                <span className="text-sm text-muted tabular-nums">{a.meta(s.nota, s.preco)}</span>
               </span>
               <BotaoLink
                 tamanho="sm"

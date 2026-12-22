@@ -105,7 +105,7 @@ export function MenuLateral({
                 setAberto(false);
                 aoNavegar?.(e, i.href);
               }}
-              className={`rounded-lg px-3 py-2.5 text-[15px] hover:bg-line ${ativo(i.href) ? "bg-line font-medium text-fg" : "text-fg"}`}
+              className={`rounded-lg px-3 py-2.5 text-base hover:bg-line ${ativo(i.href) ? "bg-line font-medium text-fg" : "text-fg"}`}
             >
               {i.rotulo}
             </Link>

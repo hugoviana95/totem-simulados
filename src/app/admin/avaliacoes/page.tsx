@@ -1,3 +1,4 @@
+import { EsqueletoLista } from "@/components/carregando";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AppHeader } from "@/components/app-header";
@@ -75,12 +76,12 @@ async function Conteudo() {
                     {e.questoes?.simulados?.titulo ?? "?"} · Q{String(e.questoes?.numero ?? "?").padStart(2, "0")} · {TIPOS_ERRO[e.tipo]}
                   </span>
                   {e.descricao && <span className="whitespace-pre-line">{e.descricao}</span>}
-                  <span className="text-[13px] text-muted">
+                  <span className="text-sm text-muted">
                     {e.perfis?.nome || e.perfis?.email || "conta excluída"} · {data.format(new Date(e.criado_em))} · {e.questao_id}
                   </span>
                 </div>
                 <form action={marcarResolvido.bind(null, e.id, !e.resolvido)}>
-                  <button type="submit" className="cursor-pointer rounded-lg border border-line px-3 py-2 text-[13px] hover:bg-line">
+                  <button type="submit" className="cursor-pointer rounded-lg border border-line px-3 py-2 text-sm hover:bg-line">
                     {e.resolvido ? "Reabrir" : "Marcar resolvido"}
                   </button>
                 </form>
@@ -116,7 +117,7 @@ async function Conteudo() {
                   <span className="text-line">{"★".repeat(5 - a.estrelas)}</span> · {a.simulados?.titulo ?? a.simulado_id}
                 </span>
                 {a.comentario && <span className="whitespace-pre-line">{a.comentario}</span>}
-                <span className="text-[13px] text-muted">
+                <span className="text-sm text-muted">
                   {a.perfis?.nome || a.perfis?.email} · {data.format(new Date(a.atualizado_em))}
                 </span>
               </div>
@@ -134,7 +135,7 @@ export default function AvaliacoesPage() {
       <AppHeader caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: "Administração", href: "/admin" }, { rotulo: "Avaliações e erros" }]} />
       <main>
         <Container className="flex flex-col gap-8 pt-10 pb-16">
-          <Suspense fallback={<p className="text-sm text-muted">Carregando...</p>}>
+          <Suspense fallback={<EsqueletoLista />}>
             <Conteudo />
           </Suspense>
         </Container>

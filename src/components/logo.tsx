@@ -15,7 +15,7 @@ export function LogoMark({ size = 30 }: { size?: number }) {
 
 export function Logo({ href = "/" }: { href?: string }) {
   return (
-    <Link href={href} className="flex items-center gap-2 text-[17px] font-bold tracking-tight">
+    <Link href={href} className="flex items-center gap-2 text-base font-bold tracking-tight">
       <LogoMark />
       Totem Simulados
     </Link>

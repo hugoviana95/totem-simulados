@@ -88,7 +88,7 @@ export function BotaoGoogle({
   return (
     <div className="flex flex-col gap-2">
       <div ref={caixa} className="flex min-h-[44px] w-full justify-center" />
-      {erro && <p className="text-sm text-warn">{erro}</p>}
+      {erro && <p className="text-sm text-danger">{erro}</p>}
     </div>
   );
 }

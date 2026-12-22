@@ -5,7 +5,7 @@ import { Botao } from "@/components/ui";
 import { redefinirSenha } from "./acoes";
 
 const campo =
-  "w-full rounded-lg border border-line bg-bg px-3.5 py-3 text-[15px] text-fg placeholder:text-muted/70 focus:border-accent focus:outline-none";
+  "w-full rounded-lg border border-line bg-bg px-3.5 py-3 text-base text-fg placeholder:text-muted/70 focus:border-accent focus:outline-none";
 
 export function FormularioRedefinir() {
   const [estado, acao, enviando] = useActionState(redefinirSenha, undefined);
@@ -24,7 +24,7 @@ export function FormularioRedefinir() {
         <input name="confirmar" type="password" required minLength={8} autoComplete="new-password" className={campo} />
       </label>
       {estado?.erro && (
-        <p role="alert" className="rounded-lg bg-warn-soft px-3.5 py-2.5 text-sm text-warn">{estado.erro}</p>
+        <p role="alert" className="rounded-lg bg-danger-soft px-3.5 py-2.5 text-sm text-danger">{estado.erro}</p>
       )}
       <Botao type="submit" tamanho="lg" carregando={enviando} className="mt-1">
         Salvar senha

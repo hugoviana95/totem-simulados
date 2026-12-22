@@ -208,7 +208,7 @@ export function BarraFerramentas({
               }
               aoEscolher(on ? null : f);
             }}
-            className={`flex cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-2 text-[13px] font-medium transition-colors ${on ? "border-accent bg-accent-soft text-fg" : "border-line bg-surface text-muted hover:text-fg"}`}
+            className={`flex cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition-colors ${on ? "border-accent bg-accent-soft text-fg" : "border-line bg-surface text-muted hover:text-fg"}`}
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
               {icones[f]}
@@ -225,7 +225,7 @@ export function BarraFerramentas({
         aria-hidden={!temAnotacoes}
         tabIndex={temAnotacoes ? 0 : -1}
         title="Apaga grifos, riscos e traços desta questão"
-        className={`ml-auto cursor-pointer rounded-lg px-2.5 py-2 sm:px-3 text-[13px] text-muted hover:text-fg ${temAnotacoes ? "" : "invisible"}`}
+        className={`ml-auto cursor-pointer rounded-lg px-2.5 py-2 sm:px-3 text-sm text-muted hover:text-fg ${temAnotacoes ? "" : "invisible"}`}
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 sm:hidden" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
           <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />

@@ -20,21 +20,21 @@ export function CartaoRanking({
   if (aberto) {
     return (
       <Cartao className="flex flex-col gap-1.5 p-5">
-        <span className="text-[13px] text-muted">Posição no ranking</span>
+        <span className="text-sm text-muted">Posição no ranking</span>
         <span className="text-4xl font-bold tracking-[-0.03em]">#{posicao}</span>
-        <span className="font-mono text-[13px] text-muted">de {simulado.participantes} candidatos</span>
+        <span className="font-mono text-sm text-muted">de {simulado.participantes} candidatos</span>
       </Cartao>
     );
   }
   const pct = Math.round((simulado.participantes / RANKING_MINIMO) * 100);
   return (
     <Cartao className="flex flex-col gap-2 p-5">
-      <span className="text-[13px] text-muted">Ranking</span>
+      <span className="text-sm text-muted">Ranking</span>
       <span className="text-xl leading-tight font-semibold">Abre com {RANKING_MINIMO} participantes</span>
       <div className="h-1.5 rounded-md bg-line" aria-hidden="true">
         <div className="h-1.5 rounded-md bg-accent" style={{ width: `${pct}%` }} />
       </div>
-      <span className="font-mono text-[13px] text-muted">
+      <span className="font-mono text-sm text-muted">
         {simulado.participantes} de {RANKING_MINIMO} até agora
       </span>
     </Cartao>
@@ -100,7 +100,7 @@ function LinhaCorte({ corte, nota, banca }: { corte: CorteHistorico; nota: numbe
         </span>
         <span className="font-mono text-xs text-muted">corte {fmt(corte.nota)}</span>
       </div>
-      <span className={`text-[17px] leading-snug font-semibold ${passou ? "text-ok" : "text-warn"}`}>
+      <span className={`text-base leading-snug font-semibold ${passou ? "text-ok" : "text-warn"}`}>
         {passou
           ? `Você teria passado da objetiva em ${corte.ano}`
           : falta <= 1
@@ -115,7 +115,7 @@ function LinhaCorte({ corte, nota, banca }: { corte: CorteHistorico; nota: numbe
         <div className={`h-2 rounded-md ${passou ? "bg-ok-fill" : "bg-warn-fill"}`} style={{ width: `${pctNota}%` }} />
         <div className="absolute -top-1 h-4 w-0.5 bg-fg" style={{ left: `calc(${pctCorte}% - 1px)` }} />
       </div>
-      <span className="font-mono text-[13px] text-muted">
+      <span className="font-mono text-sm text-muted">
         sua nota {fmt(nota)} / {corte.maximo}
         {corte.descontoPorErro > 0 && ` (com desconto de ${fmt(corte.descontoPorErro)} por erro)`}
       </span>

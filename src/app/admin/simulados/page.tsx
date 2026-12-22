@@ -1,3 +1,4 @@
+import { EsqueletoLista } from "@/components/carregando";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AppHeader } from "@/components/app-header";
@@ -42,7 +43,7 @@ async function Conteudo() {
       <EnviarSimulado />
       <h2 className="mt-4 text-xl font-semibold">Simulados no banco</h2>
       <p className="-mt-3 text-sm text-muted">Despublicar tira o simulado do site para todos, inclusive para quem já tem acesso, até você publicar de novo. Os acessos e as notas ficam guardados.</p>
-      <Suspense fallback={<p className="text-sm text-muted">Carregando...</p>}>
+      <Suspense fallback={<EsqueletoLista />}>
         <ListaSimulados />
       </Suspense>
     </>
@@ -61,7 +62,7 @@ export default function SubirSimuladoPage() {
       />
       <main>
         <Container className="flex flex-col gap-6 pt-10 pb-16">
-          <Suspense fallback={<p className="text-sm text-muted">Carregando...</p>}>
+          <Suspense fallback={<EsqueletoLista />}>
             <Conteudo />
           </Suspense>
         </Container>

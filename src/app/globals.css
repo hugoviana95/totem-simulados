@@ -23,7 +23,8 @@
   --warn: #f59e0b; /* âmbar: atenção */
   --warn-fill: #f59e0b;
   --warn-soft: #f59e0b1f;
-  --danger: #f87171;
+  --danger: #f87171; /* vermelho: erro e ação destrutiva */
+  --danger-soft: #f871711f;
   color-scheme: dark;
 }
 
@@ -48,6 +49,7 @@
   --warn-fill: #f59e0b;
   --warn-soft: #f59e0b26;
   --danger: #b91c1c;
+  --danger-soft: #b91c1c14;
   color-scheme: light;
 }
 
@@ -67,6 +69,7 @@
   --color-warn-fill: var(--warn-fill);
   --color-warn-soft: var(--warn-soft);
   --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
   --color-ink: var(--ink); /* texto sobre botões e etiquetas cheias */
   --color-tag: var(--tag);
   --color-grafico: var(--grafico);
@@ -173,4 +176,17 @@ body {
 .anotando * {
   touch-action: none;
   overscroll-behavior: none;
+}
+
+/* Esqueleto de carregamento: bloco cinza que pulsa no formato do conteúdo. */
+.esqueleto {
+  border-radius: 0.5rem;
+  background: var(--line);
+  animation: esqueleto 1.4s ease-in-out infinite;
+}
+@keyframes esqueleto {
+  50% { opacity: 0.55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .esqueleto { animation: none; }
 }

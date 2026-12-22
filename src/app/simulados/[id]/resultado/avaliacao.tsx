@@ -6,7 +6,7 @@ import { avaliarSimulado, reportarErro } from "./acoes";
 import { TIPOS_ERRO } from "./tipos-erro";
 
 const campo =
-  "w-full rounded-lg border border-line bg-bg px-3.5 py-2.5 text-[15px] text-fg placeholder:text-muted/70 focus:border-accent focus:outline-none";
+  "w-full rounded-lg border border-line bg-bg px-3.5 py-2.5 text-base text-fg placeholder:text-muted/70 focus:border-accent focus:outline-none";
 
 export type AvaliacaoInicial = { estrelas: number; comentario: string } | null;
 
@@ -51,15 +51,18 @@ export function AvaliarSimulado({ simuladoId, inicial }: { simuladoId: string; i
           </button>
         ))}
       </div>
+      <label className="flex flex-col gap-1.5 text-sm font-medium">
+        Comentário (opcional)
       <textarea
         value={comentario}
         onChange={(e) => setComentario(e.target.value)}
         maxLength={500}
         rows={3}
-        placeholder="Conte o que achou (opcional): dificuldade, se parecia a prova da banca, o que melhorar…"
-        className={campo}
+        placeholder="Dificuldade, se parecia a prova da banca, o que melhorar…"
+        className={`${campo} font-normal`}
       />
-      {msg.erro && <p role="alert" className="text-sm text-warn">{msg.erro}</p>}
+      </label>
+      {msg.erro && <p role="alert" className="text-sm text-danger">{msg.erro}</p>}
       {msg.ok && <p role="status" className="text-sm text-ok">{msg.ok}</p>}
       <div>
         <Botao variante="secundario" onClick={enviar} disabled={enviando}>
@@ -78,10 +81,10 @@ export function ReportarErro({ questaoId }: { questaoId: string }) {
   const [msg, setMsg] = useState<{ ok?: string; erro?: string }>({});
   const [enviando, iniciar] = useTransition();
 
-  if (msg.ok) return <p role="status" className="text-[13px] text-ok">{msg.ok}</p>;
+  if (msg.ok) return <p role="status" className="text-sm text-ok">{msg.ok}</p>;
   if (!aberto) {
     return (
-      <button type="button" onClick={() => setAberto(true)} className="cursor-pointer self-start text-[13px] text-muted underline hover:text-fg">
+      <button type="button" onClick={() => setAberto(true)} className="cursor-pointer self-start text-sm text-muted underline hover:text-fg">
         Reportar erro nesta questão
       </button>
     );
@@ -94,15 +97,18 @@ export function ReportarErro({ questaoId }: { questaoId: string }) {
           <option key={v} value={v}>{r}</option>
         ))}
       </select>
+      <label className="flex flex-col gap-1.5 text-sm font-medium">
+        O que está errado (opcional)
       <textarea
         value={descricao}
         onChange={(e) => setDescricao(e.target.value)}
         maxLength={1000}
         rows={3}
-        placeholder="Explique rapidamente (opcional)"
-        className={campo}
+        placeholder="Explique rapidamente"
+        className={`${campo} font-normal`}
       />
-      {msg.erro && <p role="alert" className="text-sm text-warn">{msg.erro}</p>}
+      </label>
+      {msg.erro && <p role="alert" className="text-sm text-danger">{msg.erro}</p>}
       <div className="flex gap-2">
         <Botao
           variante="secundario"

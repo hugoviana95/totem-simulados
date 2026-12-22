@@ -82,15 +82,17 @@ export function TabelaSimulados({ lista, carreiras = [] }: { lista: Linha[]; car
           )}
         </div>
       )}
-      <div className="flex flex-wrap gap-2">
-        <input
-          type="search"
-          value={busca}
-          onChange={(e) => setBusca(e.target.value)}
-          placeholder="Buscar por órgão, cargo, título ou código"
-          aria-label="Buscar simulado"
-          className={`${seletor} flex-[1_1_240px]`}
-        />
+      <div className="flex flex-wrap items-end gap-2">
+        <label className="flex flex-[1_1_240px] flex-col gap-1.5 text-sm font-medium">
+          Buscar simulado
+          <input
+            type="search"
+            value={busca}
+            onChange={(e) => setBusca(e.target.value)}
+            placeholder="Órgão, cargo, título ou código"
+            className={`${seletor} font-normal`}
+          />
+        </label>
         <select
           value={situacao}
           onChange={(e) => setSituacao(e.target.value)}

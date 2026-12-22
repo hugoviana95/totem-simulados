@@ -84,7 +84,7 @@ export function MenuCarreiras({
             >
               {c.nome}
               {comSimulado > 0 && (
-                <span className="rounded-full bg-accent px-1.5 text-[11px] font-semibold text-ink tabular-nums">{comSimulado}</span>
+                <span className="rounded-full bg-accent px-1.5 text-xs font-semibold text-ink tabular-nums">{comSimulado}</span>
               )}
             </button>
           );
@@ -111,7 +111,7 @@ export function MenuCarreiras({
               className={`flex cursor-pointer flex-col items-start gap-0.5 rounded-lg border px-3 py-2.5 text-left ${estilo}`}
             >
               <span className="text-sm font-semibold">{o.sigla}</span>
-              <span className={`text-[11px] ${qtd > 0 ? "text-accent-text" : r?.aberto ? "text-ok" : "text-muted"}`}>
+              <span className={`text-xs ${qtd > 0 ? "text-accent-text" : r?.aberto ? "text-ok" : "text-muted"}`}>
                 {qtd > 0 ? `${qtd} ${qtd === 1 ? "simulado" : "simulados"}` : r?.aberto ? "edital aberto" : "sem edital"}
               </span>
             </button>

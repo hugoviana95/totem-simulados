@@ -1,3 +1,4 @@
+import { EsqueletoLista } from "@/components/carregando";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -34,7 +35,7 @@ async function Conteudo({ searchParams }: { searchParams: Promise<{ id?: string 
         <Link href="/admin/simulados" className="text-sm text-accent-text hover:underline">
           ← Simulados
         </Link>
-        <h1 className="text-[28px] font-bold tracking-tight">
+        <h1 className="text-[32px] leading-tight font-bold tracking-tight">
           {s.concursos?.orgao_curto} · {s.cargos?.nome} · {s.titulo}
         </h1>
         <p className="text-sm text-muted">
@@ -101,7 +102,7 @@ export default function AcessosPage({ searchParams }: { searchParams: Promise<{ 
       />
       <main>
         <Container className="flex flex-col gap-6 pt-10 pb-16">
-          <Suspense fallback={<p className="text-sm text-muted">Carregando...</p>}>
+          <Suspense fallback={<EsqueletoLista />}>
             <Conteudo searchParams={searchParams} />
           </Suspense>
         </Container>
