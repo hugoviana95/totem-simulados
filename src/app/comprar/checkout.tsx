@@ -97,7 +97,7 @@ export function Checkout({ simulado, disponivel }: { simulado: SimuladoAVenda; d
               Assim que o pagamento cair, o simulado é liberado e esta página abre a prova. Pode levar alguns segundos.
             </p>
             {restante === 0 && (
-              <Botao onClick={() => iniciar(async () => setPix(await gerarPix(simulado.id)))} disabled={gerando}>
+              <Botao onClick={() => iniciar(async () => setPix(await gerarPix(simulado.id)))} carregando={gerando}>
                 Gerar novo Pix
               </Botao>
             )}
@@ -110,7 +110,7 @@ export function Checkout({ simulado, disponivel }: { simulado: SimuladoAVenda; d
               <span className="tabular-nums">{formatarPreco(simulado.preco)}</span>
             </div>
             {disponivel ? (
-              <Botao tamanho="lg" disabled={gerando} onClick={() => iniciar(async () => setPix(await gerarPix(simulado.id)))}>
+              <Botao tamanho="lg" carregando={gerando} onClick={() => iniciar(async () => setPix(await gerarPix(simulado.id)))}>
                 {gerando ? "Gerando Pix…" : "Pagar com Pix"}
               </Botao>
             ) : (

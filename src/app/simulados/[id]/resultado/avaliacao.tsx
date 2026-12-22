@@ -65,8 +65,8 @@ export function AvaliarSimulado({ simuladoId, inicial }: { simuladoId: string; i
       {msg.erro && <p role="alert" className="text-sm text-danger">{msg.erro}</p>}
       {msg.ok && <p role="status" className="text-sm text-ok">{msg.ok}</p>}
       <div>
-        <Botao variante="secundario" onClick={enviar} disabled={enviando}>
-          {enviando ? "Enviando…" : salva ? "Atualizar avaliação" : "Enviar avaliação"}
+        <Botao variante="secundario" onClick={enviar} carregando={enviando}>
+          {salva ? "Atualizar avaliação" : "Enviar avaliação"}
         </Botao>
       </div>
     </Cartao>
@@ -112,7 +112,7 @@ export function ReportarErro({ questaoId }: { questaoId: string }) {
       <div className="flex gap-2">
         <Botao
           variante="secundario"
-          disabled={enviando}
+          carregando={enviando}
           onClick={() => {
             if (!tipo) return setMsg({ erro: "Escolha o tipo do problema." });
             iniciar(async () => {
@@ -121,7 +121,7 @@ export function ReportarErro({ questaoId }: { questaoId: string }) {
             });
           }}
         >
-          {enviando ? "Enviando…" : "Enviar"}
+          Enviar
         </Botao>
         <Botao variante="fantasma" onClick={() => setAberto(false)}>Cancelar</Botao>
       </div>
