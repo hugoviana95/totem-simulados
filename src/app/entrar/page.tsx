@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Caminho } from "@/components/caminho";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { googleProprioConfigurado } from "@/lib/google-oauth";
 import { supabaseConfigurado } from "@/lib/supabase/config";
 import { FormularioEntrar } from "./formulario";
 import { SiteFooter } from "@/components/site-header";
@@ -27,6 +28,7 @@ async function Formulario({ searchParams }: Pick<PageProps<"/entrar">, "searchPa
         modoInicial={cadastro ? "cadastro" : "entrar"}
         proximo={typeof proximo === "string" ? proximo : "/painel"}
         configurado={supabaseConfigurado}
+        googleProprio={googleProprioConfigurado}
       />
     </div>
   );
