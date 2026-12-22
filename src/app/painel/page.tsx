@@ -87,7 +87,7 @@ async function Conteudo() {
       titulo = "Descubra seu nível em 1 hora.";
       principal = { texto: "Fazer o teste grátis", href: `/simulados/${exemplo.id}` };
       detalhe = "Teste de carreiras policiais com correção na hora e desempenho por matéria.";
-      if (venda) secundario = { texto: `Ver simulados de ${edital.cargo}`, href: `/simulados?cargo=${edital.id}` };
+      if (venda) secundario = { texto: `Ver simulados da ${edital.orgaoCurto}`, href: `/simulados?cargo=${edital.id}` };
     } else if (venda) {
       titulo = `Comece pelo ${venda.titulo}.`;
       principal = { texto: `Comprar ${venda.titulo}${venda.preco != null ? ` · ${formatarPreco(venda.preco)}` : ""}`, href: `/comprar?simulado=${venda.id}` };
@@ -96,7 +96,7 @@ async function Conteudo() {
       principal = { texto: "Ver outros concursos", href: "/simulados" };
     }
   } else {
-    const n = <span className="text-grafico">{ultima.nota}%</span>;
+    const n = <span className="text-grafico-texto">{ultima.nota}%</span>;
     const linha1 = !anterior ? (
       <>Sua nota: {n}.</>
     ) : ultima.nota > anterior.nota ? (
@@ -127,6 +127,29 @@ async function Conteudo() {
     else if (!prox) detalhe = "Refazer ajuda a fixar o que você errou. Avisamos quando sair simulado novo.";
   }
 
+  // Trilha: no máximo 4 passos de largura igual (sem rolagem); o aluno novo começa pelo teste grátis.
+  type Etapa = { id: string; titulo: string; sub: string; estado: "feito" | "pronto" | "venda" | "prova" | "mais"; numero?: number; rotulo?: string; atual?: boolean };
+  const proximoId = (pronto ?? venda)?.id;
+  const etapas: Etapa[] = [
+    ...(!ultima && exemplo ? [{ id: exemplo.id, titulo: "Teste grátis", sub: "grátis", estado: "pronto" as const, atual: true }] : []),
+    ...passos.map((p) => ({
+      id: p.id,
+      titulo: p.titulo,
+      estado: p.estado,
+      sub: p.estado === "feito" ? `${p.nota}%` : p.estado === "pronto" ? "liberado" : p.preco != null ? formatarPreco(p.preco) : "",
+      atual: !(!ultima && exemplo) && p.id === proximoId,
+    })),
+  ].map((e, i) => ({ ...e, numero: i + 1 }));
+  const MAX = 3;
+  const sobra = etapas.length - MAX;
+  const trilha: Etapa[] = [
+    ...etapas.slice(0, sobra > 0 ? MAX - 1 : MAX),
+    ...(sobra > 0 ? [{ id: "mais", titulo: "", sub: "", estado: "mais" as const, rotulo: `+${sobra + 1}` }] : []),
+    { id: "prova", titulo: "Prova", sub: prazo ? prazo.curta : "a definir", estado: "prova" as const },
+  ];
+
+  const novoNoConcurso = !ultima && !passos.some((p) => p.estado === "pronto");
+
   // Lista: simulados do concurso que o aluno tem, mais o teste grátis se já fez.
   const lista = d.meus.filter((m) => idsConcurso.has(m.chave) || porId.get(m.chave)?.exemplo);
   const tempos = d.porMateria.filter((m) => m.tempoMedioSeg != null);
@@ -150,7 +173,6 @@ async function Conteudo() {
                 prazo ? `Prova em ${prazo.longa}` : "Prova sem data marcada",
                 edital.banca,
                 questoes ? `${questoes} questões` : null,
-                base ? `${Math.round(base.duracaoMin / 60)} horas` : null,
               ]
                 .filter(Boolean)
                 .join(" · ")}
@@ -179,33 +201,31 @@ async function Conteudo() {
             )}
           </div>
         </div>
-        {passos.length > 0 && (
-          <ol className="flex min-w-0 items-start overflow-x-auto pb-1 lg:max-w-[50%]">
-            {[...passos.slice(0, 6), null].map((p, i, arr) => (
-              <li key={p?.id ?? "prova"} className="flex min-w-[76px] flex-1 flex-col items-center gap-2 text-center">
+        {trilha.length > 0 && (
+          <ol className="flex min-w-0 items-start lg:w-[46%]">
+            {trilha.map((p, i) => (
+              <li key={p.id} className="flex min-w-0 flex-1 flex-col items-center gap-2 text-center">
                 <div className="flex w-full items-center">
-                  <span className={`h-0.5 flex-1 ${i === 0 ? "invisible" : p && p.estado === "feito" ? "bg-grafico" : "bg-line"}`} />
+                  <span className={`h-0.5 flex-1 ${i === 0 ? "invisible" : p.estado === "feito" ? "bg-grafico" : "bg-line"}`} />
                   <span
                     className={`flex size-9 flex-none items-center justify-center rounded-full text-sm font-semibold tabular-nums ${
-                      !p
+                      p.estado === "prova"
                         ? "border border-dashed border-muted text-muted"
                         : p.estado === "feito"
                           ? "bg-grafico text-white"
-                          : p.id === (pronto ?? venda)?.id
+                          : p.atual
                             ? "border-2 border-fg"
                             : "border border-line text-muted"
                     }`}
                   >
-                    {!p ? "⚑" : p.estado === "feito" ? "✓" : i + 1}
+                    {p.estado === "prova" ? "⚑" : p.estado === "feito" ? "✓" : p.estado === "mais" ? p.rotulo : p.numero}
                   </span>
-                  <span className={`h-0.5 flex-1 ${i === arr.length - 1 ? "invisible" : arr[i + 1]?.estado === "feito" ? "bg-grafico" : "bg-line"}`} />
+                  <span className={`h-0.5 flex-1 ${i === trilha.length - 1 ? "invisible" : trilha[i + 1]?.estado === "feito" ? "bg-grafico" : "bg-line"}`} />
                 </div>
-                <span className="text-xs leading-tight">
-                  {p ? p.titulo : "Prova"}
+                <span className="w-full truncate px-0.5 text-[11px] leading-tight sm:text-xs">
+                  {p.estado === "mais" ? "mais" : p.titulo}
                   <br />
-                  <span className="text-muted tabular-nums">
-                    {!p ? (prazo ? prazo.curta : "a definir") : p.estado === "feito" ? `${p.nota}%` : p.estado === "pronto" ? "liberado" : p.preco != null ? formatarPreco(p.preco) : ""}
-                  </span>
+                  <span className="text-muted tabular-nums">{p.sub}</span>
                 </span>
               </li>
             ))}
@@ -213,7 +233,56 @@ async function Conteudo() {
         )}
       </Cartao>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.5fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {novoNoConcurso ? (
+          <>
+            <Cartao className="flex min-w-0 flex-col p-5 sm:p-6">
+              <div className="flex items-center justify-between pb-3">
+                <h2 className="text-base font-semibold">Simulados da {edital.orgaoCurto}</h2>
+                <Link href={`/simulados?cargo=${edital.id}`} className="text-sm text-muted hover:text-fg hover:underline">Ver todos</Link>
+              </div>
+              <ul>
+                {exemplo && (
+                  <li className="flex items-center gap-3 border-t border-line py-3">
+                    <span className="min-w-0 flex-1 truncate">Teste grátis</span>
+                    <span className="text-sm text-muted">grátis</span>
+                    <BotaoLink href={`/simulados/${exemplo.id}`} tamanho="sm" variante="secundario">Fazer</BotaoLink>
+                  </li>
+                )}
+                {passos.map((p) => (
+                  <li key={p.id} className="flex items-center gap-3 border-t border-line py-3">
+                    <span className="min-w-0 flex-1 truncate">{p.titulo}</span>
+                    {p.estado === "pronto" ? (
+                      <BotaoLink href={`/simulados/${p.id}`} tamanho="sm" variante="secundario">Começar</BotaoLink>
+                    ) : (
+                      <>
+                        {p.preco != null && <span className="text-sm text-muted tabular-nums">{formatarPreco(p.preco)}</span>}
+                        <BotaoLink href={`/comprar?simulado=${p.id}`} tamanho="sm" variante="secundario">Comprar</BotaoLink>
+                      </>
+                    )}
+                  </li>
+                ))}
+                {passos.length === 0 && <li className="border-t border-line pt-3 text-sm text-muted">Simulado em breve para este concurso.</li>}
+              </ul>
+            </Cartao>
+            <Cartao className="flex min-w-0 flex-col gap-3 p-5 sm:p-6">
+              <h2 className="text-base font-semibold">Como a prova é cobrada</h2>
+              {base && base.materias.length > 0 ? (
+                <ul className="flex flex-col">
+                  {base.materias.map((m) => (
+                    <li key={m.nome} className="flex justify-between gap-3 border-t border-line py-2.5 text-sm">
+                      <span className="truncate">{m.nome}</span>
+                      <span className="text-muted tabular-nums">{m.questoes} questões</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-sm text-muted">As matérias aparecem quando o primeiro simulado deste concurso sair.</p>
+              )}
+            </Cartao>
+          </>
+        ) : (
+          <>
         <Cartao className="flex min-w-0 flex-col p-5 sm:p-6">
           <div className="flex items-center justify-between pb-3">
             <h2 className="text-base font-semibold">Meus simulados</h2>
@@ -274,6 +343,8 @@ async function Conteudo() {
             </>
           )}
         </Cartao>
+          </>
+        )}
       </div>
     </>
   );

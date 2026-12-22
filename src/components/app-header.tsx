@@ -51,12 +51,15 @@ export function AppHeader({ caminho }: { caminho?: Passo[] }) {
             <Logo href="/painel" />
           </div>
           <div className="flex items-center gap-1.5">
-            <Link
-              href="/simulados"
-              className="hidden rounded-lg px-4 py-[11px] text-sm font-medium text-fg hover:bg-line sm:block"
-            >
-              Simulados
-            </Link>
+            {[
+              ["/painel", "Painel"],
+              ["/simulados", "Simulados"],
+              ["/painel/desempenho", "Desempenho"],
+            ].map(([href, rotulo]) => (
+              <Link key={href} href={href} className="hidden rounded-lg px-4 py-[11px] text-sm font-medium text-fg hover:bg-line sm:block">
+                {rotulo}
+              </Link>
+            ))}
           </div>
         </Container>
       </header>
