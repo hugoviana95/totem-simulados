@@ -50,7 +50,7 @@ export function InicioConcursos({ editais, carreiras }: { editais: Edital[]; car
   return (
     <div className="mx-auto flex w-full max-w-[720px] flex-col gap-6 sm:gap-8">
       <div className="flex flex-col gap-3">
-        <h1 className="text-[28px] leading-[1.1] font-bold tracking-[-0.03em] sm:text-[40px]">
+        <h1 className="text-balance text-[28px] leading-[1.1] font-bold tracking-[-0.03em] sm:text-[40px]">
           Treine no formato da sua prova.
           <br />
           Saiba onde você está.
@@ -126,7 +126,7 @@ export function InicioConcursos({ editais, carreiras }: { editais: Edital[]; car
                     <span className="flex size-11 flex-none items-center justify-center rounded-lg border border-line bg-bg text-center text-[11px] leading-tight font-bold">{e.orgaoCurto}</span>
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="truncate font-semibold">{e.cargo}</span>
-                      <span className="truncate text-sm text-muted">{detalhe(e)}</span>
+                      <span className="line-clamp-2 text-sm text-muted">{detalhe(e)}</span>
                     </span>
                     {e.situacao === "previsto" ? (
                       <Badge className="flex-none border-transparent bg-tag-soft text-tag-text">pré-edital</Badge>
