@@ -86,7 +86,7 @@ async function Conteudo() {
                   <span className="text-sm text-muted">{data.format(new Date(p.criado_em))}</span>
                 </div>
                 <form action={marcarPedidoResolvido.bind(null, p.id, !p.resolvido)}>
-                  <button type="submit" className="cursor-pointer rounded-lg border border-line px-3 py-2 text-sm hover:bg-line">
+                  <button type="submit" className="cursor-pointer rounded-lg border border-botao-borda bg-botao px-3 py-2 text-sm hover:bg-botao-hover">
                     {p.resolvido ? "Reabrir" : "Marcar resolvido"}
                   </button>
                 </form>
@@ -114,7 +114,7 @@ async function Conteudo() {
                   </span>
                 </div>
                 <form action={marcarResolvido.bind(null, e.id, !e.resolvido)}>
-                  <button type="submit" className="cursor-pointer rounded-lg border border-line px-3 py-2 text-sm hover:bg-line">
+                  <button type="submit" className="cursor-pointer rounded-lg border border-botao-borda bg-botao px-3 py-2 text-sm hover:bg-botao-hover">
                     {e.resolvido ? "Reabrir" : "Marcar resolvido"}
                   </button>
                 </form>

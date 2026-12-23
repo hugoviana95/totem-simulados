@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { cookies } from "next/headers";
-import { BarraCelular, ItemSair, MolduraCliente, PainelLateral } from "./painel-lateral";
+import { BarraCelular, ItemSair, MolduraCliente, PainelLateral, SeletorTopo } from "./painel-lateral";
 import { SiteFooter, SiteHeader } from "./site-header";
 import { concursosDoAluno } from "@/lib/concurso-aluno";
 import { ThemeToggle } from "./theme-toggle";
@@ -48,8 +48,6 @@ async function PainelDados() {
     <>
       <PainelLateral
         usuario={{ nome: usuario.nome, email: usuario.email, admin: usuario.papel === "admin" }}
-        atual={atual}
-        lista={lista}
         contato={EMAIL_CONTATO}
         sair={<ItemSair acao={sair} />}
       />
@@ -68,6 +66,11 @@ function EsqueletoPainel({ aberto }: { aberto: boolean }) {
   );
 }
 
+async function SeletorDados({ usuarioId }: { usuarioId: string }) {
+  const { atual, lista } = await concursosDoAluno(usuarioId);
+  return <SeletorTopo atual={atual} lista={lista} />;
+}
+
 async function Moldura({ children }: { children: ReactNode }) {
   const [usuario, biscoitos] = await Promise.all([getUsuario(), cookies()]);
   const aberto = biscoitos.get("sidebar_state")?.value !== "false";
@@ -84,6 +87,13 @@ async function Moldura({ children }: { children: ReactNode }) {
       }
       topo={usuario ? null : <SiteHeader />}
       rodape={usuario ? null : <SiteFooter />}
+      seletor={
+        usuario ? (
+          <Suspense fallback={null}>
+            <SeletorDados usuarioId={usuario.id} />
+          </Suspense>
+        ) : null
+      }
     >
       {children}
     </MolduraCliente>

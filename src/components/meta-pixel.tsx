@@ -52,7 +52,7 @@ export function MetaPixel() {
             Usamos cookies para melhorar sua experiência e medir nossos anúncios.{" "}
             <Link href="/privacidade" className="underline hover:text-fg">Saiba mais</Link>
           </p>
-          <button onClick={() => escolher("sim")} className="self-end rounded-lg border border-line px-4 py-1.5 font-medium hover:bg-line sm:self-auto">
+          <button onClick={() => escolher("sim")} className="self-end rounded-lg border border-botao-borda bg-botao px-4 py-1.5 font-medium hover:bg-botao-hover sm:self-auto">
             Ok
           </button>
         </div>

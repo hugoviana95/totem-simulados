@@ -8,7 +8,7 @@ export { ConteudoBotao, Girando } from "./carregando";
 type Variante = "primario" | "secundario" | "fantasma";
 
 const base =
-  "relative inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer";
+  "relative inline-flex items-center justify-center gap-2 rounded-lg font-medium whitespace-nowrap transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer";
 const variantes: Record<Variante, string> = {
   // Todos iguais (pedido do Hugo, 22/12): borda fina, fundo de bloco e cinza no hover.
   primario: "border border-botao-borda bg-botao text-fg hover:bg-botao-hover",
