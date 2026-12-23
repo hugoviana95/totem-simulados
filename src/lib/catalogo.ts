@@ -144,6 +144,8 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
         orgaoId: g.concursos.orgao_id ?? undefined,
         status: g.concursos.status ?? undefined,
         vagas: g.vagas ?? undefined,
+        // Data de inscrição já passou (dia de Brasília): o site mostra "inscrições encerradas".
+        inscricoesEncerradas: Boolean(g.concursos.inscricoes_ate && g.concursos.inscricoes_ate < hoje),
       }),
     );
 
