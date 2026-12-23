@@ -32,6 +32,7 @@ async function Conteudo() {
         <div className="flex flex-wrap gap-2">
           <BotaoLink href="/admin/avaliacoes" variante="secundario">Avaliações, erros e pedidos</BotaoLink>
           <BotaoLink href="/admin/questoes" variante="secundario">Banco de questões</BotaoLink>
+          <BotaoLink href="/admin/montagem" variante="secundario">Montar simulados</BotaoLink>
           <BotaoLink href="/admin/simulados">Gerenciar simulados</BotaoLink>
         </div>
       </div>

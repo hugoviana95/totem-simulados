@@ -108,13 +108,17 @@ export async function dadosDoBanco(): Promise<DadosPainel | null> {
   const situacao = new Map<string, boolean>();
   if (comRegra.length) {
     const [{ data: qs }, { data: rs }] = await Promise.all([
-      db.from("questoes").select("id, simulado_id, prova, disciplina_id").in("simulado_id", comRegra.map((t) => t.simulado_id)),
+      db.from("simulado_questoes").select("questao_id, simulado_id, prova, questoes ( disciplina_id )").in("simulado_id", comRegra.map((t) => t.simulado_id)),
       db.from("respostas").select("tentativa_id, questao_id").in("tentativa_id", comRegra.map((t) => t.id)).eq("correta", true),
     ]);
     for (const t of comRegra) {
       const questoes = (qs ?? [])
         .filter((q) => q.simulado_id === t.simulado_id)
-        .map((q) => ({ id: q.id as string, prova: q.prova as string | null, disciplina: q.disciplina_id as string }));
+        .map((q) => ({
+          id: q.questao_id as string,
+          prova: q.prova as string | null,
+          disciplina: (q.questoes as unknown as { disciplina_id: string } | null)?.disciplina_id ?? "",
+        }));
       const corretas = new Set((rs ?? []).filter((r) => r.tentativa_id === t.id).map((r) => r.questao_id as string));
       if (questoes.length) situacao.set(t.simulado_id, aprovado(regraDoSimulado(t.simulado_id)!, questoes, corretas));
     }

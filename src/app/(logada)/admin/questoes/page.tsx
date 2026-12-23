@@ -57,7 +57,7 @@ async function Conteudo({ searchParams }: { searchParams: Promise<Params> }) {
   let consulta = db
     .from("questoes")
     .select(
-      "id, numero, prova, enunciado, gabarito, comentario, dificuldade, topico, origem, curadoria, simulado_id, disciplinas(nome), assuntos(codigo, nome), textos_base(titulo, conteudo), simulados(titulo, publicado), alternativas(letra, texto, justificativa)",
+      "id, numero, prova, enunciado, gabarito, comentario, dificuldade, topico, origem, curadoria, simulado_id, disciplinas(nome), assuntos(codigo, nome), textos_base(titulo, conteudo), simulados!questoes_simulado_id_fkey(titulo, publicado), alternativas(letra, texto, justificativa)",
       { count: "exact" },
     )
     .eq("curadoria", status);

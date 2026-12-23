@@ -43,7 +43,7 @@ async function Conteudo() {
       .limit(200),
     supabase
       .from("erros_reportados")
-      .select("id, questao_id, tipo, descricao, resolvido, criado_em, questoes ( numero, simulados ( titulo ) ), perfis ( nome, email )")
+      .select("id, questao_id, tipo, descricao, resolvido, criado_em, questoes ( numero, simulados!questoes_simulado_id_fkey ( titulo ) ), perfis ( nome, email )")
       .order("resolvido")
       .order("criado_em", { ascending: false })
       .limit(200),
