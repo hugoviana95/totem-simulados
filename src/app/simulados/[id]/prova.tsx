@@ -6,7 +6,11 @@ import { rastrear } from "@/lib/pixel";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { IconeAvancar, IconeVoltar } from "@/components/icones";
 import { LogoMark } from "@/components/logo";
-import { MenuLateral } from "@/components/menu-lateral";
+import { BotaoPainel, PainelLateral } from "@/components/painel-lateral";
+import { SidebarInset, SidebarProvider } from "@/components/shadcn/sidebar";
+import { DropdownMenuItem } from "@/components/shadcn/dropdown-menu";
+import { LogOut } from "lucide-react";
+import type { ConcursoMenu } from "@/lib/concurso-aluno";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { sair } from "@/app/entrar/acoes";
 import { EMAIL_CONTATO } from "@/lib/contato";
@@ -43,11 +47,13 @@ export function Prova({
   questoes,
   banco,
   usuario,
+  concursos,
 }: {
   simulado: Simulado;
   questoes: QuestaoProva[];
   banco?: ProvaBanco;
   usuario?: UsuarioMenu;
+  concursos?: { atual: ConcursoMenu | null; lista: ConcursoMenu[] };
 }) {
   const router = useRouter();
   const total = questoes.length;
@@ -479,29 +485,18 @@ export function Prova({
     }));
   }
 
-  return (
+  const tela = (
     <div className={`flex min-h-screen flex-col ${ferramenta ? "anotando" : ""}`}>
       <header ref={cabecalho} className="sticky top-0 z-10 border-b border-line bg-bg">
         <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-4 px-6 py-3.5">
           <div className="flex items-center gap-2.5">
             {usuario ? (
-              <MenuLateral
-                nome={usuario.nome}
-                email={usuario.email}
-                admin={usuario.admin}
-                contato={EMAIL_CONTATO}
-                tema={<ThemeToggle />}
-                aoNavegar={pedirSaida}
-                sair={
-                  <Botao variante="fantasma" className="px-3 py-2.5" onClick={(e) => pedirSaida(e, "sair")}>
-                    Sair
-                  </Botao>
-                }
-              />
-            ) : null}
-            <Link href="/painel" aria-label="Meu painel" onClick={(e) => pedirSaida(e, "/painel")}>
-              <LogoMark size={26} />
-            </Link>
+              <BotaoPainel />
+            ) : (
+              <Link href="/painel" aria-label="Meu painel" onClick={(e) => pedirSaida(e, "/painel")}>
+                <LogoMark size={26} />
+              </Link>
+            )}
             <nav aria-label="Você está em">
               <ol className="flex flex-wrap items-center gap-2 text-sm text-muted">
                 <li className="flex items-center gap-2">
@@ -798,5 +793,24 @@ export function Prova({
         </div>
       </dialog>
     </div>
+  );
+  if (!usuario) return tela;
+  return (
+    <SidebarProvider defaultOpen={false}>
+      <PainelLateral
+        usuario={usuario}
+        atual={concursos?.atual ?? null}
+        lista={concursos?.lista ?? []}
+        contato={EMAIL_CONTATO}
+        aoNavegar={pedirSaida}
+        sair={
+          <DropdownMenuItem onSelect={(e) => pedirSaida(e as unknown as React.MouseEvent, "sair")}>
+            <LogOut aria-hidden="true" className="size-4" />
+            Sair
+          </DropdownMenuItem>
+        }
+      />
+      <SidebarInset className="min-w-0 bg-bg">{tela}</SidebarInset>
+    </SidebarProvider>
   );
 }

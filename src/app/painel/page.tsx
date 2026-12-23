@@ -5,8 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { io } from "next/cache";
 import { Suspense } from "react";
-import { AppHeader } from "@/components/app-header";
-import { SiteFooter } from "@/components/site-header";
+import { AreaLogada } from "@/components/app-header";
 import { IconeRefazer, IconeResultado } from "@/components/icones";
 import { BotaoLink, Cartao, Container } from "@/components/ui";
 import { formatarPreco, type Edital, type Simulado } from "@/lib/dados";
@@ -351,7 +350,7 @@ async function Conteudo() {
 export default function PainelPage() {
   return (
     <>
-      <AppHeader caminho={[{ rotulo: "Meu painel" }]} />
+      <AreaLogada caminho={[{ rotulo: "Meu painel" }]}>
       <main>
         <Container className="flex flex-col gap-6 pt-8 pb-16">
           <Suspense fallback={<EsqueletoLista />}>
@@ -359,7 +358,7 @@ export default function PainelPage() {
           </Suspense>
         </Container>
       </main>
-      <SiteFooter />
+    </AreaLogada>
     </>
   );
 }

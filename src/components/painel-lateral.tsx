@@ -1,0 +1,316 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useState, useTransition, type MouseEvent, type ReactNode } from "react";
+import { BarChart3, Check, ChevronsUpDown, FileText, Home, LayoutGrid, LogOut, Mail, Moon, Plus, Settings, Sun, UserRound } from "lucide-react";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarSeparator,
+  SidebarTrigger,
+  useSidebar,
+} from "@/components/shadcn/sidebar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/shadcn/dropdown-menu";
+import { Avatar, AvatarFallback } from "@/components/shadcn/avatar";
+import { useFormStatus } from "react-dom";
+import { Girando } from "@/components/ui";
+import { FormSair } from "@/components/form-sair";
+import { definirConcurso } from "@/app/painel/acoes";
+import type { ConcursoMenu } from "@/lib/concurso-aluno";
+
+export type UsuarioMenu = { nome: string; email: string; admin: boolean };
+
+/** Na prova, sair da página descarta a tentativa: a prova confirma antes de navegar. */
+type AoNavegar = (e: MouseEvent, href: string) => void;
+
+const ESTUDO = [
+  { href: "/painel", rotulo: "Meu painel", icone: Home },
+  { href: "/painel/simulados", rotulo: "Meus simulados", icone: FileText },
+  { href: "/painel/desempenho", rotulo: "Desempenho", icone: BarChart3 },
+  { href: "/simulados", rotulo: "Todas as carreiras", icone: LayoutGrid },
+];
+
+function Sigla({ sigla, className = "" }: { sigla: string; className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`flex size-8 shrink-0 items-center justify-center rounded-md border border-line bg-surface text-[10px] leading-[1.05] font-bold text-fg ${className}`}
+    >
+      <span className="line-clamp-2 text-center break-words">{sigla}</span>
+    </span>
+  );
+}
+
+/** Seletor do concurso: o aluno vê o concurso atual e troca por outro dele ou escolhe um novo. */
+export function SeletorConcursoMenu({
+  atual,
+  lista,
+  aoNavegar,
+  largo = false,
+}: {
+  atual: ConcursoMenu | null;
+  lista: ConcursoMenu[];
+  aoNavegar?: AoNavegar;
+  largo?: boolean;
+}) {
+  const router = useRouter();
+  const { isMobile, state } = useSidebar();
+  const [pendente, iniciar] = useTransition();
+  const [erro, setErro] = useState<string | null>(null);
+
+  function trocar(id: string) {
+    if (id === atual?.id) return;
+    setErro(null);
+    iniciar(async () => {
+      const r = await definirConcurso(id);
+      if (r.erro) setErro(r.erro);
+      else router.refresh();
+    });
+  }
+
+  const gatilho = (
+    <button
+      type="button"
+      aria-label={atual ? `Concurso: ${atual.titulo}. Trocar` : "Escolher concurso"}
+      title={state === "collapsed" && !isMobile && !largo ? (atual ? `${atual.titulo} · trocar` : "Escolher concurso") : undefined}
+      className="flex w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-lg border border-line bg-surface p-2 text-left outline-none hover:bg-line focus-visible:ring-2 focus-visible:ring-grafico group-data-[collapsible=icon]:size-10 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:p-1"
+    >
+      {atual ? <Sigla sigla={atual.sigla} /> : <Plus aria-hidden="true" className="size-5 shrink-0 text-muted" />}
+      <span className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
+        <span className="block truncate text-sm font-semibold text-fg">{atual ? atual.titulo : "Escolher concurso"}</span>
+        {atual?.detalhe && <span className="block truncate text-xs text-muted tabular-nums">{atual.detalhe}</span>}
+      </span>
+      {pendente ? <Girando /> : <ChevronsUpDown aria-hidden="true" className="size-4 shrink-0 text-muted group-data-[collapsible=icon]:hidden" />}
+    </button>
+  );
+
+  return (
+    <div className="flex w-full min-w-0 flex-col gap-1">
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild disabled={pendente}>
+          {gatilho}
+        </DropdownMenuTrigger>
+        <DropdownMenuContent
+          side={isMobile || largo || state === "expanded" ? "bottom" : "right"}
+          align="start"
+          className="w-(--radix-dropdown-menu-trigger-width) min-w-64 border-line"
+        >
+          {lista.length > 0 && <DropdownMenuLabel className="text-xs text-muted">Meus concursos</DropdownMenuLabel>}
+          {lista.map((c) => (
+            <DropdownMenuItem
+              key={c.id}
+              onSelect={(e) => {
+                if (aoNavegar && c.id !== atual?.id) {
+                  // Na prova, trocar de concurso leva ao painel: passa pela confirmação de sair.
+                  aoNavegar(e as unknown as MouseEvent, "/painel");
+                  if (e.defaultPrevented) return;
+                }
+                trocar(c.id);
+              }}
+              className="gap-2.5"
+            >
+              <Sigla sigla={c.sigla} className="size-7" />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm text-fg">{c.titulo}</span>
+                {c.detalhe && <span className="block truncate text-xs text-muted tabular-nums">{c.detalhe}</span>}
+              </span>
+              {c.id === atual?.id && <Check aria-label="atual" className="size-4 text-fg" />}
+            </DropdownMenuItem>
+          ))}
+          {lista.length > 0 && <DropdownMenuSeparator className="bg-line" />}
+          <DropdownMenuItem asChild className="gap-2.5">
+            <Link href="/comecar" onClick={(e) => aoNavegar?.(e, "/comecar")}>
+              <Plus aria-hidden="true" className="size-4" />
+              Adicionar concurso
+            </Link>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      {erro && <p className="px-1 text-xs text-danger">{erro}</p>}
+    </div>
+  );
+}
+
+function BotaoTema() {
+  function alternar() {
+    const atual = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+    const novo = atual === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", novo);
+    try {
+      localStorage.setItem("theme", novo);
+    } catch {}
+  }
+  return (
+    <SidebarMenuButton onClick={alternar} tooltip="Trocar tema">
+      <Sun aria-hidden="true" className="icon-sun" />
+      <Moon aria-hidden="true" className="icon-moon" />
+      <span className="icon-sun">Tema claro</span>
+      <span className="icon-moon">Tema escuro</span>
+    </SidebarMenuButton>
+  );
+}
+
+/** Painel lateral da área logada (Sidebar do shadcn): concurso no topo, navegação e conta no rodapé. */
+export function PainelLateral({
+  usuario,
+  atual,
+  lista,
+  contato,
+  sair,
+  aoNavegar,
+}: {
+  usuario: UsuarioMenu;
+  atual: ConcursoMenu | null;
+  lista: ConcursoMenu[];
+  contato: string;
+  /** Formulário de sair (servidor) ou, na prova, um botão que confirma antes. */
+  sair: ReactNode;
+  aoNavegar?: AoNavegar;
+}) {
+  const caminho = usePathname();
+  const { setOpenMobile } = useSidebar();
+  const ativo = (href: string) => caminho === href || (href !== "/painel" && caminho.startsWith(href + "/"));
+  const conta = [
+    { href: "/conta", rotulo: "Minha conta", icone: UserRound },
+    ...(usuario.admin ? [{ href: "/admin", rotulo: "Administração", icone: Settings }] : []),
+  ];
+  const inicial = (usuario.nome || usuario.email || "?").trim().charAt(0).toUpperCase();
+
+  const item = (i: { href: string; rotulo: string; icone: typeof Home }) => (
+    <SidebarMenuItem key={i.href}>
+      <SidebarMenuButton asChild isActive={ativo(i.href)} tooltip={i.rotulo}>
+        <Link
+          href={i.href}
+          aria-current={ativo(i.href) ? "page" : undefined}
+          onClick={(e) => {
+            aoNavegar?.(e, i.href);
+            if (!e.defaultPrevented) setOpenMobile(false);
+          }}
+        >
+          <i.icone aria-hidden="true" />
+          <span>{i.rotulo}</span>
+        </Link>
+      </SidebarMenuButton>
+    </SidebarMenuItem>
+  );
+
+  return (
+    <Sidebar collapsible="icon" aria-label="Menu">
+      <SidebarHeader className="p-3 group-data-[collapsible=icon]:px-2">
+        <SeletorConcursoMenu atual={atual} lista={lista} aoNavegar={aoNavegar} />
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel className="text-muted">Estudo</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>{ESTUDO.map(item)}</SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+        <SidebarSeparator className="mx-3 bg-line" />
+        <SidebarGroup>
+          <SidebarGroupLabel className="text-muted">Conta</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>{conta.map(item)}</SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+      <SidebarFooter className="p-2">
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <BotaoTema />
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild tooltip="Ajuda e contato">
+              <a href={`mailto:${contato}`}>
+                <Mail aria-hidden="true" />
+                <span>Ajuda e contato</span>
+              </a>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <SidebarMenuButton size="lg" tooltip={usuario.nome || usuario.email} className="mt-1 border-t border-line pt-3 group-data-[collapsible=icon]:border-0">
+                  <Avatar className="size-8 rounded-full">
+                    <AvatarFallback className="rounded-full bg-grafico text-sm font-semibold text-white">{inicial}</AvatarFallback>
+                  </Avatar>
+                  <span className="grid min-w-0 flex-1 text-left leading-tight">
+                    <span className="truncate text-sm font-medium">{usuario.nome || "Minha conta"}</span>
+                    <span className="truncate text-xs text-muted">{usuario.email}</span>
+                  </span>
+                  <ChevronsUpDown aria-hidden="true" className="ml-auto size-4 text-muted" />
+                </SidebarMenuButton>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent side="top" align="start" className="w-(--radix-dropdown-menu-trigger-width) min-w-56 border-line">
+                <DropdownMenuLabel className="font-normal">
+                  <span className="block truncate text-sm font-medium text-fg">{usuario.nome || "Minha conta"}</span>
+                  <span className="block truncate text-xs text-muted">{usuario.email}</span>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator className="bg-line" />
+                {[
+                  ["/conta", "Minha conta"],
+                  ["/termos", "Termos de uso"],
+                  ["/privacidade", "Política de privacidade"],
+                ].map(([href, rotulo]) => (
+                  <DropdownMenuItem key={href} asChild>
+                    <Link href={href} onClick={(e) => aoNavegar?.(e, href)}>
+                      {rotulo}
+                    </Link>
+                  </DropdownMenuItem>
+                ))}
+                <DropdownMenuSeparator className="bg-line" />
+                {sair}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
+    </Sidebar>
+  );
+}
+
+/** Ícone para esconder ou mostrar o painel (Ctrl/Cmd+B também funciona). */
+export function BotaoPainel() {
+  const { state, isMobile } = useSidebar();
+  const rotulo = isMobile ? "Abrir menu" : state === "expanded" ? "Esconder painel" : "Mostrar painel";
+  return <SidebarTrigger aria-label={rotulo} title={rotulo} className="size-10 shrink-0 rounded-lg hover:bg-line" />;
+}
+
+function TextoSair() {
+  const { pending } = useFormStatus();
+  return (
+    <>
+      {pending ? <Girando /> : <LogOut aria-hidden="true" className="size-4" />}
+      Sair
+    </>
+  );
+}
+
+/** Item "Sair" do menu do usuário: envia o formulário de sair e mostra o carregamento até terminar. */
+export function ItemSair({ acao }: { acao: () => Promise<void> }) {
+  return (
+    <FormSair acao={acao}>
+      <DropdownMenuItem asChild onSelect={(e) => e.preventDefault()}>
+        <button type="submit" className="w-full cursor-pointer">
+          <TextoSair />
+        </button>
+      </DropdownMenuItem>
+    </FormSair>
+  );
+}
