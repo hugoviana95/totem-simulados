@@ -5,9 +5,8 @@ import type { Passo } from "@/components/caminho";
 import { Container } from "@/components/ui";
 import { buscaDeSimulados } from "@/lib/busca-simulados";
 import { BarrasCarreiras, BlocosOrgaos, SimuladosDoOrgao, resumoPorOrgao } from "./niveis";
-import { AtalhoUltimoOrgao, LembrarOrgao } from "./ultimo-orgao";
+import { LembrarOrgao } from "./ultimo-orgao";
 import { SimuladosDaVaga } from "./vaga";
-import { DestaqueExemplo } from "@/components/destaque-exemplo";
 
 export const metadata: Metadata = { title: "Simulados" };
 
@@ -21,7 +20,7 @@ const RAIZ: Passo[] = [{ rotulo: "Meu painel", href: "/painel" }, { rotulo: "Sim
  * /simulados?cargo=<id> (uma vaga só) continua funcionando.
  */
 async function Conteudo({ searchParams }: Pick<PageProps<"/simulados">, "searchParams">) {
-  const [params, { itens, carreiras, simuladoExemplo }] = await Promise.all([searchParams, buscaDeSimulados()]);
+  const [params, { itens, carreiras }] = await Promise.all([searchParams, buscaDeSimulados()]);
   const texto = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
   const todosOrgaos = carreiras.flatMap((c) => c.orgaos.map((o) => ({ ...o, carreira: c })));
   const resumo = resumoPorOrgao(itens);
@@ -71,8 +70,6 @@ async function Conteudo({ searchParams }: Pick<PageProps<"/simulados">, "searchP
         <h1 className="text-[32px] font-bold tracking-tight">Simulados</h1>
         <p className="text-muted">Escolha a carreira.</p>
       </div>
-      <AtalhoUltimoOrgao orgaos={todosOrgaos} />
-      {simuladoExemplo && <DestaqueExemplo simulado={simuladoExemplo.simulado} feito={simuladoExemplo.feito} />}
       {carreiras.length > 0 ? (
         <BarrasCarreiras carreiras={carreiras} resumo={resumo} />
       ) : (
