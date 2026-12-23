@@ -8,7 +8,7 @@ import { BotaoLink, botaoClasses, Cartao, Container } from "@/components/ui";
 import { catalogo } from "@/lib/catalogo";
 import { type Edital, type Simulado } from "@/lib/dados";
 import { SITE_NOME, SITE_URL } from "@/lib/site";
-import { GUIAS } from "@/data/guias";
+import { guiaDoCargo } from "@/lib/guias";
 
 /** Página pública de um concurso/cargo: feita para o Google e para quem chega de anúncio ou link. */
 
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/concursos/[id]">)
   const d = await dados(id);
   if (!d) return { title: "Concurso não encontrado", robots: { index: false } };
   const { edital: e, lista } = d;
-  const g = GUIAS[e.id];
+  const g = await guiaDoCargo(e.id);
   const descricao = `${[g?.vagas && `${g.vagas} vagas`, g?.salario && `salário ${g.salario.split(" (")[0]}`].filter(Boolean).join(", ")}${g?.vagas || g?.salario ? ". " : ""}Requisitos, etapas, matérias e simulados para ${e.orgao} (${e.cargo}), banca ${e.banca || "a definir"}: questões no estilo da prova, gabarito comentado e comparação com a nota de corte.${lista.length ? ` ${lista.length} ${lista.length === 1 ? "simulado disponível" : "simulados disponíveis"}.` : ""}`;
   return {
     title: `${titulo(e)}${e.banca ? ` (${e.banca})` : ""}`,
@@ -51,7 +51,7 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
   const cortes = lista.find((s) => s.cortes?.length)?.cortes ?? [];
   const materias = lista[0]?.materias ?? [];
   const questoes = materias.reduce((t, m) => t + m.questoes, 0);
-  const g = GUIAS[e.id];
+  const g = await guiaDoCargo(e.id);
   const cadastro = (proximo: string) => `/entrar?cadastro=1&proximo=${encodeURIComponent(proximo)}`;
 
   const jsonLd = {
