@@ -72,9 +72,6 @@ export default function MontagemPage({ searchParams }: PageProps<"/admin/montage
           <p className="text-sm text-muted">
             Cada cargo tem uma receita: quantas questões de cada matéria e dificuldade. O simulado é montado com questões aprovadas do banco e fica igual para todos.
           </p>
-          <p className="text-sm text-warn">
-            Por enquanto, simulado montado fica em rascunho: o botão Publicar não funciona para ele até esta versão do site ir para a produção.
-          </p>
         </div>
         <Suspense fallback={<EsqueletoLista />}>
           <Conteudo searchParams={searchParams} />
