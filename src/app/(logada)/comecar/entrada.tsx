@@ -7,18 +7,17 @@ import { useRouter } from "next/navigation";
 import { Botao } from "@/components/ui";
 import { definirConcurso } from "../painel/acoes";
 import { diasAte } from "@/lib/datas";
+import { buscar, indice } from "@/lib/busca-concurso";
 
 type Gratis = { id: string; titulo: string; questoes: number; duracaoMin: number } | null;
-type Opcao = { id: string; orgaoCurto: string; cargo: string; banca: string; uf: string; dataProva: string; temSimulado: boolean; gratis: Gratis };
-
-const normalizar = (t: string) => t.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
+type Opcao = { id: string; orgaoCurto: string; orgao: string; orgaoId?: string; cargo: string; banca: string; uf: string; dataProva: string; temSimulado: boolean; gratis: Gratis };
 
 function diasAteProva(data: string) {
   const dias = diasAte(data, Date.now());
   return dias != null && dias >= 0 ? dias : null;
 }
 
-/** Passos 1 e 2 da entrada guiada. O passo 3 (antes de começar) e o 4 (resultado) são as telas do simulado. */
+/** Entrada guiada em 2 passos: escolher o concurso e ver o que ganha. Depois disso já são as telas do simulado. */
 export function Entrada({ opcoes }: { opcoes: Opcao[] }) {
   const router = useRouter();
   const [passo, setPasso] = useState<1 | 2>(1);
@@ -41,11 +40,12 @@ export function Entrada({ opcoes }: { opcoes: Opcao[] }) {
   const [salvando, iniciar] = useTransition();
   const [dias, setDias] = useState<number | null>(null);
 
+  // Mesma busca da página inicial: sigla, nome por extenso, cargo, estado, sem acento e com erro de digitação.
+  const indices = useMemo(() => opcoes.map(indice), [opcoes]);
   const lista = useMemo(() => {
-    const t = normalizar(busca.trim());
-    const todos = t ? opcoes.filter((o) => normalizar(`${o.orgaoCurto} ${o.cargo} ${o.banca} ${o.uf}`).includes(t)) : opcoes;
-    return t ? todos : todos.slice(0, 5);
-  }, [busca, opcoes]);
+    const t = busca.trim();
+    return t ? buscar(t, indices).map((i) => opcoes[i]) : opcoes.slice(0, 5);
+  }, [busca, opcoes, indices]);
   const sel = opcoes.find((o) => o.id === escolhido);
 
 
@@ -66,11 +66,11 @@ export function Entrada({ opcoes }: { opcoes: Opcao[] }) {
     <div className="flex w-full max-w-[520px] flex-col gap-6">
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between text-sm text-muted">
-          <span className="tabular-nums">Passo {passo} de 5</span>
+          <span className="tabular-nums">Passo {passo} de 2</span>
           <Link href="/simulados" className="hover:text-fg hover:underline">Pular</Link>
         </div>
-        <div className="grid grid-cols-5 gap-1.5" aria-hidden="true">
-          {[1, 2, 3, 4, 5].map((n) => (
+        <div className="grid grid-cols-2 gap-1.5" aria-hidden="true">
+          {[1, 2].map((n) => (
             <span key={n} className={`h-1 rounded-full ${n <= passo ? "bg-grafico" : "bg-line"}`} />
           ))}
         </div>
