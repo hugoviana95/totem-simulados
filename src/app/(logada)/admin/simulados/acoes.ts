@@ -109,9 +109,6 @@ export async function importarSimulado(conteudo: string, publicar: boolean): Pro
   return { ok: true, id: data as string, publicado: publicar || Boolean(conferencia.banco?.publicado) };
 }
 
-/** Ligar até a produção ter o código que lê simulado_questoes (PR 174). */
-const TRAVAR_MONTADOS = true;
-
 /** Publica ou tira do ar (rascunho). Rascunho some para todos os alunos (RLS); acessos e tentativas ficam guardados. */
 export async function alternarPublicacao(formData: FormData) {
   await exigirAdmin();
@@ -119,12 +116,6 @@ export async function alternarPublicacao(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   if (!db || !id) return;
   const publicar = formData.get("publicar") === "1";
-  // Trava temporária: simulado montado pelo banco de questões (sem questões próprias) só pode ser publicado
-  // quando a produção ler as questões por simulado_questoes. Até lá, ele apareceria vazio no site no ar.
-  if (publicar && TRAVAR_MONTADOS) {
-    const { count } = await db.from("questoes").select("id", { count: "exact", head: true }).eq("simulado_id", id);
-    if (!count) return;
-  }
   await db
     .from("simulados")
     .update({ publicado: publicar, atualizado_em: new Date().toISOString() })
