@@ -58,11 +58,11 @@ Visão: `desempenho_disciplinas` (acertos por matéria do aluno). Tabela técnic
 
 - carreiras ← orgaos ← concursos → bancas; concursos ← cargos ← notas_corte, receitas
 - concursos/cargos ← simulados ← acessos, tentativas, avaliacoes, pedidos, textos_base
-- simulados ← questoes (origem) e simulados ← simulado_questoes → questoes
+- simulados ← questoes (origem); simulado_questoes → questoes (o simulado_id é conferido por gatilho, sem chave estrangeira, para não criar um segundo caminho questoes↔simulados)
 - questoes ← alternativas, respostas, erros_reportados; questoes → disciplinas, assuntos, textos_base
 - perfis ← acessos, tentativas, avaliacoes, erros_reportados, pedidos; tentativas ← respostas
 - Apagar um simulado apaga em cascata acessos, tentativas, avaliações, textos e questões de origem.
-- **Atenção:** como há dois caminhos entre `questoes` e `simulados`, consultas aninhadas precisam do nome da chave: `simulados!questoes_simulado_id_fkey(...)`.
+- **Atenção:** não crie outra chave estrangeira entre uma tabela de ligação e `simulados`/`questoes` sem conferir as consultas aninhadas (o PostgREST recusa quando há dois caminhos). Apagar um simulado apaga suas ligações por gatilho.
 
 ## Funções (RPC)
 
@@ -88,7 +88,7 @@ Visão: `desempenho_disciplinas` (acertos por matéria do aluno). Tabela técnic
 | `normalizar_nome(p)` | interna | Normaliza nomes para comparação |
 | `criar_perfil_novo_usuario()` | gatilho | Cria perfil ao cadastrar |
 
-Esquema `privado`: `eh_admin()`, `tem_acesso(p_simulado)`, `eh_primeiro_do_cargo(p_simulado)`, `ligar_questao_origem()` (gatilho que cria a ligação em `simulado_questoes` ao inserir questão).
+Esquema `privado`: `eh_admin()`, `tem_acesso(p_simulado)`, `eh_primeiro_do_cargo(p_simulado)`, `ligar_questao_origem()` (gatilho que cria a ligação em `simulado_questoes` ao inserir questão), `conferir_simulado_da_ligacao()` e `apagar_ligacoes_do_simulado()` (substituem a chave simulado_questoes → simulados).
 
 ## Como manter
 
