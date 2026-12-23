@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { EtiquetaStatus } from "@/components/etiqueta-status";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight, Search } from "lucide-react";
@@ -11,7 +12,7 @@ import { Label } from "@/components/shadcn/label";
 import { Separator } from "@/components/shadcn/separator";
 import { ToggleGroup, ToggleGroupItem } from "@/components/shadcn/toggle-group";
 import { buscar, indice } from "@/lib/busca-concurso";
-import { rotuloStatus, type Carreira, type Edital } from "@/lib/dados";
+import { textoInscricoes, type Carreira, type Edital } from "@/lib/dados";
 import { carreiraInicial, noFiltro, resumirOrgaos } from "./menu-carreiras";
 import { PedidoInclusao } from "./pedido-inclusao";
 
@@ -25,7 +26,7 @@ function Bandeira({ uf }: { uf: string }) {
 }
 
 function detalhe(e: Edital) {
-  const insc = e.inscricoesAte ? `inscrições até ${e.inscricoesAte.slice(0, 5)}` : e.situacao === "encerrado" ? "inscrições encerradas" : null;
+  const insc = textoInscricoes(e);
   return [e.banca || "Banca a definir", e.uf, insc].filter(Boolean).join(" · ");
 }
 
@@ -128,7 +129,7 @@ export function InicioConcursos({ editais, carreiras }: { editais: Edital[]; car
                       <span className="line-clamp-2 text-sm text-muted">{detalhe(e)}</span>
                     </span>
                     <span className="flex flex-none flex-col items-end gap-1 sm:flex-row sm:items-center">
-                      {e.status !== "edital_publicado" && <Badge className="border-transparent bg-tag-soft text-tag-text">{rotuloStatus(e)}</Badge>}
+                      <EtiquetaStatus cargo={e} />
                       <Badge variant="outline" className="border-line text-fg tabular-nums">
                         {qtd > 0 ? `${qtd} ${qtd === 1 ? "simulado" : "simulados"}` : "em desenvolvimento"}
                       </Badge>

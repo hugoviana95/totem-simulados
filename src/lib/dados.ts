@@ -327,7 +327,14 @@ export type Edital = {
   /** Status do certame (concursos.status): só estes 3 valores. */
   status?: StatusCertame;
   vagas?: number;
+  inscricoesEncerradas?: boolean;
 };
+
+/** "inscrições até dd/mm" ou "inscrições encerradas" quando a data passou. */
+export function textoInscricoes(e: Pick<Edital, "inscricoesAte" | "inscricoesEncerradas" | "situacao">) {
+  if (e.inscricoesEncerradas || (!e.inscricoesAte && e.situacao === "encerrado")) return "inscrições encerradas";
+  return e.inscricoesAte ? `inscrições até ${e.inscricoesAte.slice(0, 5)}` : null;
+}
 
 export type StatusCertame = "autorizado" | "banca_contratada" | "edital_publicado";
 export const STATUS_CERTAME: Record<StatusCertame, string> = {

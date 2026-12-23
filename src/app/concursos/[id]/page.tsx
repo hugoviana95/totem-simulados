@@ -1,4 +1,5 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/shadcn/table";
+import { EtiquetaStatus } from "@/components/etiqueta-status";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -90,6 +91,7 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
             <h1 className="text-[32px] leading-tight font-bold tracking-tight sm:text-[40px]">
               Concurso {e.orgao}: {e.cargo}
             </h1>
+            <EtiquetaStatus cargo={e} />
           </div>
 
           {g && (

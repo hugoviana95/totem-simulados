@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { Badge } from "@/components/shadcn/badge";
 import { BotaoEstudar } from "@/components/botao-estudar";
 import { Card } from "@/components/shadcn/card";
 import { EM_DESENVOLVIMENTO, type StatusCertame } from "@/lib/dados";
+import { EtiquetaStatus, statusDe } from "@/components/etiqueta-status";
 
 type Cargo = {
   cargo: string;
@@ -12,28 +12,6 @@ type Cargo = {
   status?: StatusCertame;
   vagas?: number;
 };
-
-/** Status do certame sem status gravado: cai na situação antiga. */
-function statusDe(c: Pick<Cargo, "status" | "situacao">): StatusCertame {
-  return c.status ?? (c.situacao === "previsto" ? "autorizado" : "edital_publicado");
-}
-
-const ROTULO: Record<StatusCertame, string> = { autorizado: "Autorizado", banca_contratada: "Banca contratada", edital_publicado: "Edital publicado" };
-// Família roxa do --tag; a força da cor indica o estágio (spec do Design, 23/12).
-const ESTILO: Record<StatusCertame, string> = {
-  autorizado: "border-line bg-transparent text-muted",
-  banca_contratada: "border-transparent bg-tag-soft text-tag-text",
-  edital_publicado: "border-transparent bg-tag text-white",
-};
-
-export function EtiquetaStatus({ cargo }: { cargo: Pick<Cargo, "status" | "situacao"> }) {
-  const s = statusDe(cargo);
-  return (
-    <Badge variant="outline" className={`rounded-md text-xs font-medium whitespace-nowrap ${ESTILO[s]}`}>
-      {ROTULO[s]}
-    </Badge>
-  );
-}
 
 /**
  * Bloco do cargo: cargo e status na linha 1 (no celular o status desce), detalhes só com o que existe na linha 2,
