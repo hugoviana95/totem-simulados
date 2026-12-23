@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { AreaLogada } from "@/components/app-header";
 import { Container } from "@/components/ui";
 import { exigirUsuario } from "@/lib/auth";
 import { cliente, temAcesso } from "@/lib/banco";
@@ -55,7 +54,6 @@ async function CheckoutDoSimulado({ searchParams }: Pick<PageProps<"/comprar">, 
 export default function ComprarPage({ searchParams }: PageProps<"/comprar">) {
   return (
     <>
-      <AreaLogada caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: "Comprar simulado" }]}>
       <main>
         <Container className="flex flex-col gap-6 pt-10 pb-16">
           <div className="flex flex-col gap-1.5">
@@ -73,7 +71,6 @@ export default function ComprarPage({ searchParams }: PageProps<"/comprar">) {
           </Suspense>
         </Container>
       </main>
-    </AreaLogada>
     </>
   );
 }

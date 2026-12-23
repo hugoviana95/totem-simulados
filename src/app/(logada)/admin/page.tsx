@@ -1,7 +1,6 @@
 import { EsqueletoLista } from "@/components/carregando";
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { AreaLogada } from "@/components/app-header";
 import { BotaoLink, Cartao, Container } from "@/components/ui";
 import { exigirAdmin } from "@/lib/auth";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
@@ -76,7 +75,6 @@ async function Conteudo() {
 export default function AdminPage() {
   return (
     <>
-      <AreaLogada caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: "Administração" }]}>
       <main>
         <Container className="flex flex-col gap-6 pt-10 pb-16">
           <Suspense fallback={<EsqueletoLista />}>
@@ -84,7 +82,6 @@ export default function AdminPage() {
           </Suspense>
         </Container>
       </main>
-    </AreaLogada>
     </>
   );
 }

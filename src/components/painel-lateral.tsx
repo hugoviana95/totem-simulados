@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useTransition, type MouseEvent, type ReactNode } from "react";
-import { BarChart3, Check, ChevronsUpDown, FileText, Home, LayoutGrid, LogOut, Mail, Moon, Plus, Settings, Sun, UserRound } from "lucide-react";
+import { ArrowLeft, BarChart3, Check, ChevronsUpDown, FileText, Home, LayoutGrid, LogOut, Mail, Moon, Plus, Settings, Sun, UserRound } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -31,7 +31,7 @@ import { Avatar, AvatarFallback } from "@/components/shadcn/avatar";
 import { useFormStatus } from "react-dom";
 import { Girando } from "@/components/ui";
 import { FormSair } from "@/components/form-sair";
-import { definirConcurso } from "@/app/painel/acoes";
+import { definirConcurso } from "@/app/(logada)/painel/acoes";
 import type { ConcursoMenu } from "@/lib/concurso-aluno";
 
 export type UsuarioMenu = { nome: string; email: string; admin: boolean };
@@ -311,5 +311,43 @@ export function ItemSair({ acao }: { acao: () => Promise<void> }) {
         </button>
       </DropdownMenuItem>
     </FormSair>
+  );
+}
+
+/** Subpáginas com link "Voltar" para a página de cima (o painel e as páginas do menu não precisam). */
+function paginaDeCima(caminho: string): string | null {
+  if (/^\/admin\/simulados\/acessos/.test(caminho)) return "/admin/simulados";
+  if (/^\/admin\/.+/.test(caminho)) return "/admin";
+  if (/^\/simulados\/[^/]+\/resultado/.test(caminho)) return "/painel/simulados";
+  return null;
+}
+
+/** Linha no topo do conteúdo (computador): botão do painel, "Voltar" nas subpáginas e o título do painel. */
+export function TopoConteudo() {
+  const caminho = usePathname();
+  const cima = paginaDeCima(caminho);
+  return (
+    <div className="mx-auto hidden w-full max-w-[1120px] items-center gap-2 px-6 pt-4 md:flex">
+      <BotaoPainel />
+      {cima && (
+        <Link href={cima} className="inline-flex items-center gap-1.5 rounded-lg px-2 py-2 text-sm text-muted hover:bg-line hover:text-fg">
+          <ArrowLeft aria-hidden="true" className="size-4" />
+          Voltar
+        </Link>
+      )}
+      {caminho === "/painel" && <span className="text-sm font-medium text-muted">Meu painel</span>}
+    </div>
+  );
+}
+
+/** Barra do celular: botão do menu e o concurso em largura total (fixa no topo). */
+export function BarraCelular({ atual, lista }: { atual: ConcursoMenu | null; lista: ConcursoMenu[] }) {
+  return (
+    <div className="fixed inset-x-0 top-0 z-30 flex h-14 items-center gap-2 border-b border-line bg-bg px-3 md:hidden">
+      <BotaoPainel />
+      <div className="min-w-0 flex-1">
+        <SeletorConcursoMenu atual={atual} lista={lista} largo />
+      </div>
+    </div>
   );
 }

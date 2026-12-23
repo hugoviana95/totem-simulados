@@ -2,7 +2,6 @@ import { EsqueletoLista } from "@/components/carregando";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { AreaLogada } from "@/components/app-header";
 import { Cartao, Container, Etiqueta } from "@/components/ui";
 import { exigirAdmin } from "@/lib/auth";
 import { criarClienteAdmin } from "@/lib/supabase/admin";
@@ -92,13 +91,6 @@ async function Conteudo({ searchParams }: { searchParams: Promise<{ id?: string 
 export default function AcessosPage({ searchParams }: { searchParams: Promise<{ id?: string }> }) {
   return (
     <>
-      <AreaLogada
-        caminho={[
-          { rotulo: "Meu painel", href: "/painel" },
-          { rotulo: "Administração", href: "/admin" },
-          { rotulo: "Simulados", href: "/admin/simulados" },
-          { rotulo: "Acessos" },
-        ]}>
       <main>
         <Container className="flex flex-col gap-6 pt-10 pb-16">
           <Suspense fallback={<EsqueletoLista />}>
@@ -106,7 +98,6 @@ export default function AcessosPage({ searchParams }: { searchParams: Promise<{ 
           </Suspense>
         </Container>
       </main>
-    </AreaLogada>
     </>
   );
 }
