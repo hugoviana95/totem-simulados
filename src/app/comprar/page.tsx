@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { AppHeader } from "@/components/app-header";
+import { AreaLogada } from "@/components/app-header";
 import { Container } from "@/components/ui";
 import { exigirUsuario } from "@/lib/auth";
 import { cliente, temAcesso } from "@/lib/banco";
@@ -10,7 +10,6 @@ import { catalogo } from "@/lib/catalogo";
 import { getSimulado } from "@/lib/dados";
 import { Checkout } from "./checkout";
 import { mercadoPagoConfigurado } from "@/lib/mercadopago";
-import { SiteFooter } from "@/components/site-header";
 import { EMAIL_CONTATO } from "@/lib/contato";
 
 export const metadata: Metadata = { title: "Comprar simulado" };
@@ -56,7 +55,7 @@ async function CheckoutDoSimulado({ searchParams }: Pick<PageProps<"/comprar">, 
 export default function ComprarPage({ searchParams }: PageProps<"/comprar">) {
   return (
     <>
-      <AppHeader caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: "Comprar simulado" }]} />
+      <AreaLogada caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: "Comprar simulado" }]}>
       <main>
         <Container className="flex flex-col gap-6 pt-10 pb-16">
           <div className="flex flex-col gap-1.5">
@@ -74,7 +73,7 @@ export default function ComprarPage({ searchParams }: PageProps<"/comprar">) {
           </Suspense>
         </Container>
       </main>
-      <SiteFooter />
+    </AreaLogada>
     </>
   );
 }

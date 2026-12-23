@@ -1,7 +1,7 @@
 import { EsqueletoLista } from "@/components/carregando";
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { AppHeader } from "@/components/app-header";
+import { AreaLogada } from "@/components/app-header";
 import { Container } from "@/components/ui";
 import { exigirAdmin } from "@/lib/auth";
 import { criarClienteAdmin } from "@/lib/supabase/admin";
@@ -53,13 +53,12 @@ async function Conteudo() {
 export default function SubirSimuladoPage() {
   return (
     <>
-      <AppHeader
+      <AreaLogada
         caminho={[
           { rotulo: "Meu painel", href: "/painel" },
           { rotulo: "Administração", href: "/admin" },
           { rotulo: "Gerenciar simulados" },
-        ]}
-      />
+        ]}>
       <main>
         <Container className="flex flex-col gap-6 pt-10 pb-16">
           <Suspense fallback={<EsqueletoLista />}>
@@ -67,6 +66,7 @@ export default function SubirSimuladoPage() {
           </Suspense>
         </Container>
       </main>
+    </AreaLogada>
     </>
   );
 }

@@ -1,14 +1,13 @@
 import { EsqueletoLista } from "@/components/carregando";
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { AppHeader } from "@/components/app-header";
+import { AreaLogada } from "@/components/app-header";
 import type { Passo } from "@/components/caminho";
 import { Container } from "@/components/ui";
 import { buscaDeSimulados } from "@/lib/busca-simulados";
 import { BarrasCarreiras, BlocosOrgaos, SimuladosDoOrgao, resumoPorOrgao } from "./niveis";
 import { AtalhoUltimoOrgao, LembrarOrgao } from "./ultimo-orgao";
 import { SimuladosDaVaga } from "./vaga";
-import { SiteFooter } from "@/components/site-header";
 import { DestaqueExemplo } from "@/components/destaque-exemplo";
 
 export const metadata: Metadata = { title: "Simulados" };
@@ -87,11 +86,11 @@ async function Conteudo({ searchParams }: Pick<PageProps<"/simulados">, "searchP
 function Pagina({ caminho, children }: { caminho: Passo[]; children: React.ReactNode }) {
   return (
     <>
-      <AppHeader caminho={caminho} />
+      <AreaLogada caminho={caminho}>
       <main>
         <Container className="flex flex-col gap-6 pt-10 pb-16">{children}</Container>
       </main>
-      <SiteFooter />
+    </AreaLogada>
     </>
   );
 }

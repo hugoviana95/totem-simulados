@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { AppHeader } from "@/components/app-header";
+import { AreaLogada } from "@/components/app-header";
 import { Container } from "@/components/ui";
 import { exigirUsuario } from "@/lib/auth";
 import { cliente, resultadoDoBanco, simuladoDoBanco } from "@/lib/banco";
 import { getQuestoes, getSimulado } from "@/lib/dados";
 import { Resultado } from "./resultado";
-import { SiteFooter } from "@/components/site-header";
 
 export const metadata: Metadata = { title: "Resultado" };
 
@@ -21,9 +20,9 @@ async function Conteudo({ params }: { params: PageProps<"/simulados/[id]/resulta
     if (!simulado || simulado.status === "em-breve") notFound();
     return (
       <>
-        <AppHeader caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: `${simulado.concursoCurto} · ${simulado.titulo}` }, { rotulo: "Resultado" }]} />
+        <AreaLogada caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: `${simulado.concursoCurto} · ${simulado.titulo}` }, { rotulo: "Resultado" }]}>
         <Resultado simulado={simulado} questoes={getQuestoes(simulado)} />
-        <SiteFooter />
+      </AreaLogada>
       </>
     );
   }
@@ -38,11 +37,11 @@ async function Conteudo({ params }: { params: PageProps<"/simulados/[id]/resulta
   ]);
   return (
     <>
-      <AppHeader caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: `${simulado.concursoCurto} · ${simulado.titulo}` }, { rotulo: "Resultado" }]} />
+      <AreaLogada caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: `${simulado.concursoCurto} · ${simulado.titulo}` }, { rotulo: "Resultado" }]}>
       <Resultado simulado={simulado} questoes={resultado?.questoes ?? []} inicial={resultado?.tentativa ?? null}
         avaliacao={av ? { estrelas: av.estrelas, comentario: av.comentario ?? "" } : null}
       />
-      <SiteFooter />
+    </AreaLogada>
     </>
   );
 }

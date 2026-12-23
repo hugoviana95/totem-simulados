@@ -1,7 +1,7 @@
 import { EsqueletoLista } from "@/components/carregando";
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { AppHeader } from "@/components/app-header";
+import { AreaLogada } from "@/components/app-header";
 import { Cartao, Container } from "@/components/ui";
 import { exigirAdmin } from "@/lib/auth";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
@@ -166,7 +166,7 @@ async function Conteudo() {
 export default function AvaliacoesPage() {
   return (
     <>
-      <AppHeader caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: "Administração", href: "/admin" }, { rotulo: "Avaliações e erros" }]} />
+      <AreaLogada caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: "Administração", href: "/admin" }, { rotulo: "Avaliações e erros" }]}>
       <main>
         <Container className="flex flex-col gap-8 pt-10 pb-16">
           <Suspense fallback={<EsqueletoLista />}>
@@ -174,6 +174,7 @@ export default function AvaliacoesPage() {
           </Suspense>
         </Container>
       </main>
+    </AreaLogada>
     </>
   );
 }

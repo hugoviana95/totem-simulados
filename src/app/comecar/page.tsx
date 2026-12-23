@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { EsqueletoLista } from "@/components/carregando";
-import { AppHeader } from "@/components/app-header";
+import { AreaLogada } from "@/components/app-header";
 import { Container } from "@/components/ui";
 import { exigirUsuario } from "@/lib/auth";
 import { catalogo } from "@/lib/catalogo";
@@ -28,7 +28,7 @@ async function Conteudo() {
 export default function ComecarPage() {
   return (
     <>
-      <AppHeader />
+      <AreaLogada>
       <main>
         <Container className="flex justify-center pt-8 pb-16">
           <Suspense fallback={<EsqueletoLista />}>
@@ -36,6 +36,7 @@ export default function ComecarPage() {
           </Suspense>
         </Container>
       </main>
+    </AreaLogada>
     </>
   );
 }
