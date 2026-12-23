@@ -45,7 +45,7 @@ export function Filtros({ filtros }: { filtros: { nome: string; rotulo: string; 
 }
 
 /** Aprovar / excluir / voltar a pendente. Excluir pede confirmação e avisa se a questão está em simulado publicado. */
-export function AcoesQuestao({ id, status, publicada }: { id: string; status: Curadoria; publicada: boolean }) {
+export function AcoesQuestao({ id, status, publicada, conferida = true }: { id: string; status: Curadoria; publicada: boolean; conferida?: boolean }) {
   const [pendente, iniciar] = useTransition();
   const [alvo, setAlvo] = useState<Curadoria | null>(null);
   const [confirmar, setConfirmar] = useState(false);
@@ -55,13 +55,18 @@ export function AcoesQuestao({ id, status, publicada }: { id: string; status: Cu
     iniciar(async () => {
       const r = await curarQuestao(id, novo);
       if (r.erro) toast.error(r.erro);
-      else toast.success(novo === "aprovada" ? "Questão aprovada." : novo === "excluida" ? "Questão excluída do banco." : "Questão voltou para pendente.");
+      else toast.success(novo === "aprovada" ? (conferida ? "Questão aprovada." : "Questão conferida.") : novo === "excluida" ? "Questão excluída do banco." : "Questão voltou para pendente.");
       setAlvo(null);
     });
   }
 
   return (
     <div className="flex flex-wrap gap-2">
+      {status === "aprovada" && !conferida && (
+        <Botao tamanho="sm" carregando={pendente && alvo === "aprovada"} disabled={pendente} onClick={() => mudar("aprovada")}>
+          Marcar como conferida
+        </Botao>
+      )}
       {status !== "aprovada" && (
         <Botao tamanho="sm" carregando={pendente && alvo === "aprovada"} disabled={pendente} onClick={() => mudar("aprovada")}>
           Aprovar
