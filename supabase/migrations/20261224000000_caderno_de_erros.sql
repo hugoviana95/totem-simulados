@@ -315,3 +315,18 @@ revoke all on function public.caderno_erros(text), public.caderno_pendentes(text
 grant execute on function public.caderno_erros(text), public.caderno_pendentes(text), public.caderno_questao(text),
   public.responder_revisao(text, text), public.salvar_caderno(text, text, text), public.arquivar_item(text, boolean, boolean) to authenticated;
 revoke all on function privado.versao_questao(text), privado.caderno_erro_ultimo(text), privado.caderno_linha(text) from public, anon, authenticated;
+
+-- Correção (gabarito + comentário) para anotar pela lista: só questão errada em tentativa entregue do próprio aluno.
+create or replace function public.caderno_correcao(p_questao text)
+returns table (gabarito text, comentario text)
+language plpgsql stable security definer set search_path to ''
+as $$
+begin
+  if privado.caderno_erro_ultimo(p_questao) is null then
+    raise exception 'fora_do_caderno' using errcode = '42501';
+  end if;
+  return query select q.gabarito, q.comentario from public.questoes q where q.id = p_questao;
+end;
+$$;
+revoke all on function public.caderno_correcao(text) from public, anon;
+grant execute on function public.caderno_correcao(text) to authenticated;

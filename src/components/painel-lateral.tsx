@@ -185,6 +185,7 @@ export function PainelLateral({
       <SidebarMenuButton asChild isActive={ativo(i.href)} tooltip={i.rotulo}>
         <Link
           href={i.href}
+          className="relative"
           aria-current={ativo(i.href) ? "page" : undefined}
           onClick={(e) => {
             navegar?.(e, i.href);
@@ -193,6 +194,9 @@ export function PainelLateral({
         >
           <i.icone aria-hidden="true" />
           <span>{i.rotulo}</span>
+          {i.href === "/caderno" && revisoesHoje > 0 && (
+            <span aria-hidden="true" className="absolute top-1.5 right-1.5 hidden size-2 rounded-full bg-grafico group-data-[collapsible=icon]:block" />
+          )}
         </Link>
       </SidebarMenuButton>
       {i.href === "/caderno" && revisoesHoje > 0 && (
