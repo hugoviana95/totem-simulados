@@ -131,7 +131,8 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
         orgao: g.concursos.orgao,
         orgaoCurto: curto(g),
         cargo: g.nome,
-        banca: g.concursos.bancas?.nome ?? "",
+        // Concurso só autorizado ainda não tem banca: a do simulado-base (edital antigo) não aparece como se fosse a dele.
+        banca: g.concursos.status === "autorizado" ? "" : (g.concursos.bancas?.nome ?? ""),
         uf: g.concursos.uf ?? "",
         // Concurso só com simulados pré-edital ainda não tem edital: aparece como "pré-edital", não "aberto".
         situacao: soPreEdital(g.id) ? "previsto" : g.concursos.situacao,

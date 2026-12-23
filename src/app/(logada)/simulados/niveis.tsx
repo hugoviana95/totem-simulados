@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { BotaoLink, Cartao, Etiqueta } from "@/components/ui";
+import { BotaoLink } from "@/components/ui";
 import type { ItemBusca } from "@/lib/busca-simulados";
-import { rotuloStatus, type Carreira } from "@/lib/dados";
+import type { Carreira } from "@/lib/dados";
+import { CabecalhoCargo } from "@/components/cabecalho-cargo";
 import { ListaSimulados } from "./vaga";
 
 /**
@@ -282,20 +283,15 @@ export function SimuladosDoOrgao({
       ) : (
         itens.map((v) => (
           <section key={v.id} className="flex flex-col gap-3" aria-label={`${v.orgaoCurto} · ${v.cargo}`}>
-            <Cartao className="flex flex-wrap items-start justify-between gap-3 p-5">
-              <div className="flex flex-col gap-1">
-                <span className="text-xs tracking-[0.06em] text-muted uppercase">{[v.banca, v.uf].filter(Boolean).join(" · ")}</span>
-                <h2 className="text-xl font-semibold">{v.cargo}</h2>
-                <span className="text-sm text-muted">Prova: {v.dataProva}</span>
-              </div>
-              <div className="flex flex-col items-end gap-2">
-                <Etiqueta tom={v.status === "edital_publicado" || (!v.status && v.situacao === "aberto") ? "ok" : "warn"}>{rotuloStatus(v).toUpperCase()}</Etiqueta>
-                {/* Grava o concurso na conta e abre o painel montado com ele. */}
+            <CabecalhoCargo
+              cargo={v}
+              acao={
+                /* Grava o concurso na conta e abre o painel montado com ele. */
                 <BotaoLink href={`/comecar/${v.id}`} prefetch={false} tamanho="sm">
                   Estudar para este concurso
                 </BotaoLink>
-              </div>
-            </Cartao>
+              }
+            />
             <ListaSimulados simulados={v.simulados} />
           </section>
         ))

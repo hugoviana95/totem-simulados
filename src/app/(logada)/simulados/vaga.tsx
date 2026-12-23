@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { BotaoLink, Cartao, Etiqueta, EtiquetaFase, NotaEstrelas } from "@/components/ui";
+import { BotaoLink, Cartao, EtiquetaFase, NotaEstrelas } from "@/components/ui";
 import type { EstadoSimulado, ItemBusca } from "@/lib/busca-simulados";
-import { EM_DESENVOLVIMENTO, rotuloStatus } from "@/lib/dados";
+import { EM_DESENVOLVIMENTO } from "@/lib/dados";
+import { CabecalhoCargo } from "@/components/cabecalho-cargo";
 
 const ACAO: Record<EstadoSimulado, { meta: (nota?: number, preco?: number) => string; acao: string; primario: boolean; resultado?: boolean }> = {
   feito: { meta: (n) => (n != null ? `${n}% de acertos` : "feito"), acao: "Ver resultado", primario: false, resultado: true },
@@ -14,24 +15,15 @@ const ACAO: Record<EstadoSimulado, { meta: (nota?: number, preco?: number) => st
 export function SimuladosDaVaga({ vaga }: { vaga: ItemBusca }) {
   return (
     <div className="flex flex-col gap-6">
-      <Cartao className="flex flex-wrap items-start justify-between gap-4 p-5">
-        <div className="flex flex-col gap-1">
-          <span className="text-xs tracking-[0.06em] text-muted uppercase">{[vaga.banca, vaga.uf].filter(Boolean).join(" · ")}</span>
-          <h2 className="text-xl font-semibold">
-            {vaga.orgao} · {vaga.cargo}
-          </h2>
-          <span className="text-sm text-muted">Prova: {vaga.dataProva}</span>
-        </div>
-        <div className="flex flex-col items-end gap-2">
-          <Etiqueta tom={vaga.status === "edital_publicado" || (!vaga.status && vaga.situacao === "aberto") ? "ok" : "warn"}>{rotuloStatus(vaga).toUpperCase()}</Etiqueta>
-          <Link
-            href={vaga.orgaoId ? `/simulados?orgao=${vaga.orgaoId}` : "/simulados"}
-            className="text-sm font-medium text-accent-text hover:underline"
-          >
+      <CabecalhoCargo
+        cargo={vaga}
+        titulo={`${vaga.orgao} · ${vaga.cargo}`}
+        acao={
+          <Link href={vaga.orgaoId ? `/simulados?orgao=${vaga.orgaoId}` : "/simulados"} className="text-sm font-medium text-accent-text hover:underline">
             Ver outras vagas
           </Link>
-        </div>
-      </Cartao>
+        }
+      />
 
       <section className="flex flex-col gap-3" aria-labelledby="disponiveis">
         <h2 id="disponiveis" className="text-xl font-semibold">
