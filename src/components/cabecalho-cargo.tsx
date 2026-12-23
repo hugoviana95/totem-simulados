@@ -71,7 +71,16 @@ export function CabecalhoCargo({
           <EtiquetaStatus cargo={cargo} />
         </span>
       </div>
-      {detalhes.length > 0 && <p className="text-sm text-muted">{detalhes.join(" · ")}</p>}
+      {detalhes.length > 0 && (
+        <p className="text-sm text-muted">
+          {detalhes.map((d, i) => (
+            <span key={i} className="whitespace-nowrap">
+              {i > 0 && " · "}
+              {d}
+            </span>
+          ))}
+        </p>
+      )}
       {(href || simulados != null || extra) && (
         <div className="mt-2 flex flex-wrap items-center gap-3">
           {href && (
