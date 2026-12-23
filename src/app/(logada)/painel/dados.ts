@@ -1,4 +1,4 @@
-import { aprovado, regraDoSimulado } from "@/lib/aprovacao";
+import { aprovado, type Regra } from "@/lib/aprovacao";
 import "server-only";
 import { exigirUsuario } from "@/lib/auth";
 import { cliente, simuladosDoBanco } from "@/lib/banco";
@@ -104,6 +104,15 @@ export async function dadosDoBanco(): Promise<DadosPainel | null> {
 
   // Etiqueta aprovado/reprovado: última tentativa entregue de cada simulado que tem regra.
   const ultimaPorSimulado = new Map(entregues.map((t) => [t.simulado_id, t]));
+  const regras = new Map<string, Regra>();
+  if (ultimaPorSimulado.size) {
+    const { data: rg } = await db.from("simulados").select("id, cargos ( regra_aprovacao )").in("id", [...ultimaPorSimulado.keys()]);
+    for (const r of rg ?? []) {
+      const regra = (r.cargos as unknown as { regra_aprovacao: Regra | null } | null)?.regra_aprovacao;
+      if (regra) regras.set(r.id as string, regra);
+    }
+  }
+  const regraDoSimulado = (id: string) => regras.get(id) ?? null;
   const comRegra = [...ultimaPorSimulado.values()].filter((t) => regraDoSimulado(t.simulado_id));
   const situacao = new Map<string, boolean>();
   if (comRegra.length) {
