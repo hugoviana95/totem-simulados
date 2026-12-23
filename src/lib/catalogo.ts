@@ -37,6 +37,7 @@ type LinhaCargo = {
   concursos: {
     orgao: string;
     orgao_curto: string;
+    orgaos: { nome_curto: string | null } | null;
     uf: string | null;
     situacao: Edital["situacao"];
     inscricoes_ate: string | null;
@@ -71,7 +72,7 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
     db
       .from("cargos")
       .select(
-        "id, nome, data_prova, formato, visivel, concursos!inner ( orgao, orgao_curto, uf, situacao, inscricoes_ate, visivel, orgao_id, bancas ( nome ) )",
+        "id, nome, data_prova, formato, visivel, concursos!inner ( orgao, orgao_curto, orgaos ( nome_curto ), uf, situacao, inscricoes_ate, visivel, orgao_id, bancas ( nome ) )",
       ),
     db.from("simulados").select(`cargo_id, ${COLUNAS_SIMULADO}`).order("criado_em"),
     db.rpc("participantes_simulados"),
@@ -107,6 +108,8 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
     return ls.length > 0 && ls.every((l) => l.fase === "pre-edital");
   };
   const hoje = hojeBrasilia(Date.now());
+  // Nome curto do órgão vem da tabela orgaos; concursos.orgao_curto só quando o concurso não tem órgão.
+  const curto = (g: LinhaCargo) => g.concursos.orgaos?.nome_curto || g.concursos.orgao_curto;
   const etapa = (g: LinhaCargo) =>
     g.data_prova && g.data_prova >= hoje ? 0 : g.concursos.inscricoes_ate && g.concursos.inscricoes_ate >= hoje ? 1 : 2;
   const editais = (cargos.data as unknown as LinhaCargo[])
@@ -117,14 +120,14 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
         etapa(a) - etapa(b) ||
         (a.data_prova ?? "9999").localeCompare(b.data_prova ?? "9999") ||
         (a.concursos.inscricoes_ate ?? "9999").localeCompare(b.concursos.inscricoes_ate ?? "9999") ||
-        a.concursos.orgao_curto.localeCompare(b.concursos.orgao_curto, "pt-BR") ||
+        curto(a).localeCompare(curto(b), "pt-BR") ||
         a.nome.localeCompare(b.nome, "pt-BR"),
     )
     .map(
       (g): Edital => ({
         id: g.id,
         orgao: g.concursos.orgao,
-        orgaoCurto: g.concursos.orgao_curto,
+        orgaoCurto: curto(g),
         cargo: g.nome,
         banca: g.concursos.bancas?.nome ?? "",
         uf: g.concursos.uf ?? "",

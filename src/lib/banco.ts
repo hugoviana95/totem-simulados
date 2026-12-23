@@ -24,7 +24,7 @@ export type LinhaSimulado = {
   cargos: {
     nome: string;
     data_prova: string | null;
-    concursos: { orgao: string; orgao_curto: string; bancas: { nome: string } | null } | null;
+    concursos: { orgao: string; orgao_curto: string; orgaos: { nome_curto: string | null } | null; bancas: { nome: string } | null } | null;
     notas_corte: {
       ano: number;
       cargo: string;
@@ -39,7 +39,7 @@ export type LinhaSimulado = {
 };
 
 export const COLUNAS_SIMULADO = `id, titulo, duracao_min, gratis, preco_centavos, lancamento, fase, exemplo, detalhes,
-  cargos ( nome, data_prova, concursos ( orgao, orgao_curto, bancas ( nome ) ),
+  cargos ( nome, data_prova, concursos ( orgao, orgao_curto, orgaos ( nome_curto ), bancas ( nome ) ),
     notas_corte ( ano, cargo, nota, maximo, desconto_por_erro, criterio, fonte_nome, fonte_url ) )`;
 
 export function dataBr(iso: string | null) {
@@ -68,7 +68,7 @@ export function paraSimulado(l: LinhaSimulado, participantes: number): Simulado 
   return {
     id: l.id,
     concurso: c && cargo ? `${c.orgao} · ${cargo.nome.split(" ")[0]}` : l.titulo,
-    concursoCurto: c && cargo ? `${c.orgao_curto} ${cargo.nome.split(" ")[0]}` : "",
+    concursoCurto: c && cargo ? `${c.orgaos?.nome_curto || c.orgao_curto} ${cargo.nome.split(" ")[0]}` : "",
     banca: c?.bancas?.nome ?? "",
     titulo: l.titulo,
     dataProva: dataBr(cargo?.data_prova ?? null),
