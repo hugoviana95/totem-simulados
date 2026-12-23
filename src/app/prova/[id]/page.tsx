@@ -11,7 +11,7 @@ import { botaoClasses, Cartao, Container, Etiqueta } from "@/components/ui";
 import { catalogo } from "@/lib/catalogo";
 import { formatarPreco, rotuloStatus, type Edital, type Simulado } from "@/lib/dados";
 import { SITE_URL } from "@/lib/site";
-import { GUIAS } from "@/data/guias";
+import { guiaDoCargo } from "@/lib/guias";
 
 /**
  * Página do concurso escolhido na página inicial (endereço próprio para posts e anúncios).
@@ -67,7 +67,7 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
   const { edital: e, lista } = d;
   // O grátis da conta é o 1º simulado deste concurso (o teste genérico saiu).
   const exemplo = lista[0] ?? null;
-  const g = GUIAS[e.id];
+  const g = await guiaDoCargo(e.id);
   const CADASTRO = `/entrar?cadastro=1&proximo=${encodeURIComponent(`/comecar/${e.id}`)}`;
   const base = lista[0];
   const questoes = base ? base.materias.reduce((t, m) => t + m.questoes, 0) : null;
