@@ -48,7 +48,7 @@ export function FormularioEntrar({
         </h1>
         <p className="text-sm text-muted">
           {modo === "cadastro"
-            ? "Faça o simulado de exemplo grátis. Sem cartão, sem assinatura."
+            ? "Seu primeiro simulado é grátis. Sem cartão, sem assinatura."
             : modo === "esqueci"
               ? "Mandamos um link para você criar uma senha nova."
               : "Continue de onde parou."}

@@ -8,7 +8,7 @@ import { Entrada } from "./entrada";
 
 export const metadata: Metadata = { title: "Começar" };
 
-/** Entrada guiada do aluno novo: escolhe o concurso, vê o que ganha e vai para o teste grátis. */
+/** Entrada guiada do aluno novo: escolhe o concurso, vê o que ganha e vai para o Simulado 1 grátis. */
 async function Conteudo() {
   await exigirUsuario("/comecar");
   const { editais, simulados } = await catalogo();

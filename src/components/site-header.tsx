@@ -31,8 +31,8 @@ async function EntrarOuNada() {
   );
 }
 
-/** semCarreiras: tira o link "Todas as carreiras" (página inicial, que já tem a escolha do concurso). */
-export function SiteHeader({ semCarreiras = false }: { semCarreiras?: boolean } = {}) {
+/** Cabeçalho de quem não está logado: logo, tema e Entrar (sem link para "Todas as carreiras", pedido do Hugo). */
+export function SiteHeader() {
   return (
     <header className="border-b border-line">
       <Container className="flex flex-wrap items-center justify-between gap-4 py-4">
@@ -40,7 +40,6 @@ export function SiteHeader({ semCarreiras = false }: { semCarreiras?: boolean } 
           <Logo />
         </div>
         <nav aria-label="Principal" className="flex flex-wrap items-center gap-2 text-sm">
-          {!semCarreiras && <Link href="/simulados" className="hidden px-3 py-2.5 text-muted hover:text-fg sm:inline">Todas as carreiras</Link>}
           <Suspense fallback={<BotaoEntrar />}>
             <EntrarOuNada />
           </Suspense>

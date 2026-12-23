@@ -39,7 +39,7 @@ export default async function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
-      <SiteHeader semCarreiras />
+      <SiteHeader />
       <main>
         {/* Só a escolha do concurso: cada um leva à página dele (/prova/<cargo>). */}
         <Container className="pt-8 pb-16 sm:pt-14">
