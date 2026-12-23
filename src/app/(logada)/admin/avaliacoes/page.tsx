@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { Cartao, Container } from "@/components/ui";
 import { exigirAdmin } from "@/lib/auth";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
-import { TIPOS_ERRO } from "@/app/simulados/[id]/resultado/tipos-erro";
+import { TIPOS_ERRO } from "@/app/(logada)/simulados/[id]/resultado/tipos-erro";
 import { marcarPedidoResolvido, marcarResolvido } from "./acoes";
 
 export const metadata: Metadata = { title: "Avaliações e erros" };

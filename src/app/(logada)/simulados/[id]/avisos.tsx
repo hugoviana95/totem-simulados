@@ -1,4 +1,3 @@
-import { AreaLogada } from "@/components/app-header";
 import { BotaoLink, Cartao, Container, EtiquetaFase } from "@/components/ui";
 import type { FaseEdital } from "@/lib/dados";
 
@@ -45,7 +44,6 @@ export function Avisos({
 
   return (
     <>
-      <AreaLogada caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: titulo }]} recolhido>
       <main>
         <Container className="flex justify-center pt-12 pb-16">
           <Cartao className="flex w-full max-w-[600px] flex-col gap-6 p-6 sm:p-8">
@@ -96,7 +94,6 @@ export function Avisos({
           </Cartao>
         </Container>
       </main>
-    </AreaLogada>
     </>
   );
 }

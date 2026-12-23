@@ -1,11 +1,9 @@
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { cookies } from "next/headers";
-import { SidebarInset, SidebarProvider } from "@/components/shadcn/sidebar";
-import { BarraCelular, ItemSair, PainelLateral, TopoConteudo } from "./painel-lateral";
+import { BarraCelular, ItemSair, MolduraCliente, PainelLateral } from "./painel-lateral";
 import { SiteFooter, SiteHeader } from "./site-header";
 import { concursosDoAluno } from "@/lib/concurso-aluno";
-import type { Passo } from "./caminho";
 import { ThemeToggle } from "./theme-toggle";
 import { BotaoEnviar } from "./botao-enviar";
 import { MenuLateral } from "./menu-lateral";
@@ -70,53 +68,36 @@ function EsqueletoPainel({ aberto }: { aberto: boolean }) {
   );
 }
 
-async function Provedor({ recolhido = false, children }: { recolhido?: boolean; children: ReactNode }) {
-  const salvo = (await cookies()).get("sidebar_state")?.value;
-  const aberto = recolhido ? false : salvo !== "false";
+async function Moldura({ children }: { children: ReactNode }) {
+  const [usuario, biscoitos] = await Promise.all([getUsuario(), cookies()]);
+  const aberto = biscoitos.get("sidebar_state")?.value !== "false";
   return (
-    <SidebarProvider defaultOpen={aberto}>
-      <Suspense fallback={<EsqueletoPainel aberto={aberto} />}>
-        <PainelDados />
-      </Suspense>
-      <SidebarInset className="min-w-0 bg-bg pt-14 md:pt-0">
-        <TopoConteudo />
-        {children}
-      </SidebarInset>
-    </SidebarProvider>
+    <MolduraCliente
+      aluno={Boolean(usuario)}
+      aberto={aberto}
+      lateral={
+        usuario ? (
+          <Suspense fallback={<EsqueletoPainel aberto={aberto} />}>
+            <PainelDados />
+          </Suspense>
+        ) : null
+      }
+      topo={usuario ? null : <SiteHeader />}
+      rodape={usuario ? null : <SiteFooter />}
+    >
+      {children}
+    </MolduraCliente>
   );
 }
 
 /**
- * Layout da área logada: o painel lateral fica montado e só o conteúdo troca ao navegar.
- * Usado no layout de app/(logada) (painel, conta, admin, comprar, começar).
+ * Layout com o painel lateral: ele fica montado entre as páginas e só o conteúdo troca ao navegar.
+ * Usado em app/(logada) e em app/simulados (quem não entrou vê o cabeçalho do site).
  */
 export function LayoutAreaLogada({ children }: { children: ReactNode }) {
   return (
     <Suspense fallback={null}>
-      <Provedor>{children}</Provedor>
-    </Suspense>
-  );
-}
-
-async function Moldura({ recolhido, children }: { recolhido: boolean; children: ReactNode }) {
-  const usuario = await getUsuario();
-  // Páginas abertas ao público com este layout (o catálogo /simulados): visitante vê o cabeçalho do site.
-  if (!usuario)
-    return (
-      <>
-        <SiteHeader />
-        {children}
-        <SiteFooter />
-      </>
-    );
-  return <Provedor recolhido={recolhido}>{children}</Provedor>;
-}
-
-/** Mesma área logada para páginas fora de app/(logada) (/simulados, resultado, antes da prova). */
-export function AreaLogada({ recolhido = false, children }: { caminho?: Passo[]; recolhido?: boolean; children: ReactNode }) {
-  return (
-    <Suspense fallback={<div className="min-h-svh" />}>
-      <Moldura recolhido={recolhido}>{children}</Moldura>
+      <Moldura>{children}</Moldura>
     </Suspense>
   );
 }

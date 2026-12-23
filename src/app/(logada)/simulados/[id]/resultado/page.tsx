@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { AreaLogada } from "@/components/app-header";
 import { Container } from "@/components/ui";
 import { exigirUsuario } from "@/lib/auth";
 import { cliente, resultadoDoBanco, simuladoDoBanco } from "@/lib/banco";
@@ -20,9 +19,7 @@ async function Conteudo({ params }: { params: PageProps<"/simulados/[id]/resulta
     if (!simulado || simulado.status === "em-breve") notFound();
     return (
       <>
-        <AreaLogada caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: `${simulado.concursoCurto} · ${simulado.titulo}` }, { rotulo: "Resultado" }]}>
         <Resultado simulado={simulado} questoes={getQuestoes(simulado)} />
-      </AreaLogada>
       </>
     );
   }
@@ -37,11 +34,9 @@ async function Conteudo({ params }: { params: PageProps<"/simulados/[id]/resulta
   ]);
   return (
     <>
-      <AreaLogada caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: `${simulado.concursoCurto} · ${simulado.titulo}` }, { rotulo: "Resultado" }]}>
       <Resultado simulado={simulado} questoes={resultado?.questoes ?? []} inicial={resultado?.tentativa ?? null}
         avaliacao={av ? { estrelas: av.estrelas, comentario: av.comentario ?? "" } : null}
       />
-    </AreaLogada>
     </>
   );
 }
