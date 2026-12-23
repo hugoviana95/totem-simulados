@@ -1,6 +1,8 @@
 "use client";
 
 import { Input } from "@/components/shadcn/input";
+import { EtiquetaStatus } from "@/components/etiqueta-status";
+import type { StatusCertame } from "@/lib/dados";
 import { useMemo, useSyncExternalStore, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -10,7 +12,7 @@ import { diasAte } from "@/lib/datas";
 import { buscar, indice } from "@/lib/busca-concurso";
 
 type Gratis = { id: string; titulo: string; questoes: number; duracaoMin: number } | null;
-type Opcao = { id: string; orgaoCurto: string; orgao: string; orgaoId?: string; cargo: string; banca: string; uf: string; dataProva: string; temSimulado: boolean; gratis: Gratis };
+type Opcao = { id: string; orgaoCurto: string; orgao: string; orgaoId?: string; status?: StatusCertame; situacao: "aberto" | "previsto" | "encerrado"; cargo: string; banca: string; uf: string; dataProva: string; temSimulado: boolean; gratis: Gratis };
 
 function diasAteProva(data: string) {
   const dias = diasAte(data, Date.now());
@@ -103,8 +105,11 @@ export function Entrada({ opcoes }: { opcoes: Opcao[] }) {
                 >
                   <input type="radio" name="concurso" className="sr-only" checked={on} onChange={() => setEscolhido(o.id)} />
                   <span className="flex min-w-0 flex-col">
-                    <span className="truncate font-semibold">
-                      {o.orgaoCurto} · {o.cargo}
+                    <span className="flex min-w-0 flex-wrap items-center gap-2">
+                      <span className="truncate font-semibold">
+                        {o.orgaoCurto} · {o.cargo}
+                      </span>
+                      <EtiquetaStatus cargo={o} />
                     </span>
                     <span className="text-sm text-muted tabular-nums">
                       {[o.dataProva !== "a definir" ? `prova ${o.dataProva.slice(0, 5)}` : "prova a definir", o.banca || null, o.temSimulado ? null : "simulados em desenvolvimento"]

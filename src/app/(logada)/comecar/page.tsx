@@ -18,6 +18,8 @@ async function Conteudo() {
     orgaoCurto: e.orgaoCurto,
     orgao: e.orgao,
     orgaoId: e.orgaoId,
+    status: e.status,
+    situacao: e.situacao,
     cargo: e.cargo,
     banca: e.banca,
     uf: e.uf,

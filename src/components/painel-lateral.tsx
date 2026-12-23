@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { EtiquetaStatus } from "@/components/etiqueta-status";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useState, useTransition, type MouseEvent, type ReactNode } from "react";
 import { ArrowLeft, BarChart3, Check, ChevronsUpDown, FileText, Home, LayoutGrid, LogOut, Mail, Moon, Plus, Settings, Sun, UserRound } from "lucide-react";
@@ -110,9 +111,10 @@ export function SeletorConcursoMenu({
               }}
               className="gap-2.5"
             >
-                            <span className="min-w-0 flex-1">
+              <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm text-fg">{c.titulo}</span>
               </span>
+              <EtiquetaStatus cargo={c} />
               {c.id === atual?.id && <Check aria-label="atual" className="size-4 text-fg" />}
             </DropdownMenuItem>
           ))}
