@@ -45,6 +45,10 @@ const nomeDiag = (d: Diagnostico | null) => DIAGNOSTICOS.find((x) => x.id === d)
 const ETAPAS = ["24h", "7 dias", "30 dias"];
 type Aba = "hoje" | "proximas" | "arquivadas";
 const TODOS = "todos";
+/** Barra de rolagem fina, sem fundo, dentro do bloco. */
+const ROLAGEM = "overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:var(--line)_transparent]";
+/** Janela de baixo no celular; no computador, centralizada com margem em cima e embaixo. */
+const JANELA = "flex max-h-[90dvh] flex-col gap-0 overflow-hidden p-0 sm:inset-x-0 sm:bottom-6 sm:mx-auto sm:max-h-[calc(100dvh-3rem)] sm:max-w-2xl sm:rounded-xl sm:border";
 const ABA = "px-3 data-[state=on]:bg-fg data-[state=on]:text-bg data-[state=on]:hover:bg-fg data-[state=on]:hover:text-bg";
 /** Botão principal da tela, preenchido (um por tela). */
 const PRINCIPAL = "!border-fg !bg-fg font-semibold !text-bg hover:!bg-fg/90";
@@ -176,7 +180,7 @@ export function Caderno({ itensIniciais, hoje }: { itensIniciais: ItemCaderno[];
               {filtros ? <span className="tabular-nums">{filtros}</span> : null}
             </Button>
           </SheetTrigger>
-          <SheetContent side="bottom" className="gap-4 p-5">
+          <SheetContent side="bottom" className={`${JANELA} gap-4 p-5`}>
             <SheetHeader className="p-0">
               <SheetTitle>Filtros</SheetTitle>
             </SheetHeader>
@@ -221,13 +225,14 @@ export function Caderno({ itensIniciais, hoje }: { itensIniciais: ItemCaderno[];
       )}
 
       <Sheet open={anotando != null} onOpenChange={(a) => !a && setAnotando(null)}>
-        <SheetContent side="bottom" className="max-h-[90vh] gap-0 overflow-y-auto p-5 sm:mx-auto sm:max-w-2xl sm:rounded-t-xl">
-          <SheetHeader className="p-0 pb-4">
+        <SheetContent side="bottom" className={JANELA}>
+          <SheetHeader className="shrink-0 border-b border-line px-5 py-4">
             <SheetTitle>Anote no caderno</SheetTitle>
           </SheetHeader>
-          {anotando && <ContextoAnotacao questaoId={anotando.questaoId} />}
           {anotando && (
             <Anotacao
+              fixo
+              antes={<ContextoAnotacao questaoId={anotando.questaoId} />}
               item={anotando}
               rotuloSalvar="Salvar"
               aoSalvar={(regra, diagnostico) => {
@@ -257,17 +262,17 @@ function ContextoAnotacao({ questaoId }: { questaoId: string }) {
       vivo = false;
     };
   }, [questaoId]);
-  if (erro) return <p role="alert" className="mb-4 text-sm text-warn">{erro}</p>;
+  if (erro) return <p role="alert" className="text-sm text-warn">{erro}</p>;
   if (!dados)
     return (
-      <div className="mb-4 flex flex-col gap-2" aria-busy="true">
+      <div className="flex flex-col gap-2" aria-busy="true">
         <div className="h-16 animate-pulse rounded-lg bg-line" />
         <div className="h-10 animate-pulse rounded-lg bg-line" />
       </div>
     );
   const { q, c } = dados;
   return (
-    <details className="mb-4 rounded-lg border border-line" open>
+    <details className="rounded-lg border border-line" open>
       <summary className="cursor-pointer px-4 py-3 text-sm font-medium">Questão e correção</summary>
       <div className="flex flex-col gap-3 px-4 pb-4">
         {q.texto && <p className="line-clamp-4 text-sm whitespace-pre-line text-muted">{q.texto.conteudo}</p>}
@@ -440,12 +445,17 @@ function Item({
 
 function Anotacao({
   item,
+  fixo = false,
+  antes,
   rotuloSalvar,
   rotuloPular,
   aoSalvar,
   aoPular,
 }: {
   item: ItemCaderno;
+  /** Na janela: só o miolo rola e os botões ficam fixos embaixo. */
+  fixo?: boolean;
+  antes?: React.ReactNode;
   rotuloSalvar: string;
   rotuloPular: string;
   aoSalvar: (regra: string, diagnostico: Diagnostico | null) => void;
@@ -467,8 +477,9 @@ function Anotacao({
     });
   const idRegra = `regra-${item.questaoId}`;
 
-  return (
-    <div className="flex flex-col gap-4">
+  const campos = (
+    <>
+      {antes}
       <div className="flex flex-col gap-1.5">
         <span className="text-sm font-medium">Gancho</span>
         <p className="rounded-lg border border-line bg-bg px-3 py-2 text-sm">{item.gancho}</p>
@@ -502,7 +513,10 @@ function Anotacao({
           {erro}
         </p>
       )}
-      <div className="flex flex-wrap gap-2">
+    </>
+  );
+  const botoes = (
+      <div className={`flex flex-wrap gap-2 ${fixo ? "shrink-0 border-t border-line px-5 py-4" : ""}`}>
         <Botao onClick={salvar} carregando={salvando} className={`flex-1 sm:flex-none ${PRINCIPAL}`}>
           {rotuloSalvar}
         </Botao>
@@ -510,6 +524,18 @@ function Anotacao({
           {rotuloPular}
         </Botao>
       </div>
+  );
+  if (fixo)
+    return (
+      <>
+        <div className={`flex min-h-0 flex-1 flex-col gap-4 px-5 py-4 ${ROLAGEM}`}>{campos}</div>
+        {botoes}
+      </>
+    );
+  return (
+    <div className="flex flex-col gap-4">
+      {campos}
+      {botoes}
     </div>
   );
 }
@@ -575,12 +601,14 @@ function Revisao({ fila, aoMudar, aoSair }: { fila: ItemCaderno[]; aoMudar: (id:
               Ler texto inteiro
             </Button>
           </SheetTrigger>
-          <SheetContent side="bottom" className="max-h-[85vh] overflow-y-auto p-5">
-            <SheetHeader className="p-0 pb-3">
+          <SheetContent side="bottom" className={JANELA}>
+            <SheetHeader className="shrink-0 border-b border-line px-5 py-4">
               <SheetTitle>{questao.texto.titulo}</SheetTitle>
             </SheetHeader>
-            <p className="text-base whitespace-pre-line">{questao.texto.conteudo}</p>
-            {questao.texto.fonte && <p className="mt-3 text-xs text-muted">{questao.texto.fonte}</p>}
+            <div className={`min-h-0 flex-1 px-5 py-4 ${ROLAGEM}`}>
+              <p className="text-base whitespace-pre-line">{questao.texto.conteudo}</p>
+              {questao.texto.fonte && <p className="mt-3 text-xs text-muted">{questao.texto.fonte}</p>}
+            </div>
           </SheetContent>
         </Sheet>
       </div>
