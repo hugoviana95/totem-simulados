@@ -1,4 +1,5 @@
 import { diasAte } from "@/lib/datas";
+import { EtiquetaStatus } from "@/components/etiqueta-status";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -91,7 +92,10 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
       <main>
         <Container className="flex flex-col gap-6 pt-8 pb-16">
           <Link href="/" className="flex h-14 items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 text-base hover:border-muted">
-            <span className="truncate">{nome(e)}</span>
+            <span className="flex min-w-0 items-center gap-2">
+              <span className="truncate">{nome(e)}</span>
+              <EtiquetaStatus cargo={e} />
+            </span>
             <span className="text-sm text-muted">Trocar</span>
           </Link>
 

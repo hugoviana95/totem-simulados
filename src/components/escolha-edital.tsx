@@ -1,13 +1,14 @@
 "use client";
 
 import { Input } from "@/components/shadcn/input";
+import { EtiquetaStatus } from "@/components/etiqueta-status";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { buscar, indice } from "@/lib/busca-concurso";
 import { PedidoInclusao } from "./pedido-inclusao";
 import { MenuCarreiras, carreiraInicial, noFiltro, resumirOrgaos } from "./menu-carreiras";
 import { BotaoLink, Etiqueta } from "./ui";
-import { RANKING_MINIMO, RANKING_VISIVEL, formatarPreco, rotuloStatus, type Carreira, type Edital, type Simulado } from "@/lib/dados";
+import { RANKING_MINIMO, RANKING_VISIVEL, formatarPreco, type Carreira, type Edital, type Simulado } from "@/lib/dados";
 
 const CHAVE = "totem:edital";
 
@@ -134,11 +135,14 @@ export function EscolhaEdital({
               direto ? (
                 <Link key={e.id} href={`/prova/${e.id}`} className="flex items-center gap-4 rounded-xl border border-line bg-surface p-4 hover:border-muted">
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <span className="font-semibold">
-                    {e.orgaoCurto} · {e.cargo}
+                  <span className="flex flex-wrap items-center gap-2">
+                    <span className="font-semibold">
+                      {e.orgaoCurto} · {e.cargo}
+                    </span>
+                    <EtiquetaStatus cargo={e} />
                   </span>
                   <span className="font-mono text-sm text-muted">
-                    {[e.banca, e.uf, e.inscricoesAte ? `inscrições até ${e.inscricoesAte}` : rotuloStatus(e)].filter(Boolean).join(" · ")}
+                    {[e.banca, e.uf, e.inscricoesAte ? `inscrições até ${e.inscricoesAte}` : null].filter(Boolean).join(" · ")}
                   </span>
                 </span>
                 {qtd > 0 ? (
@@ -163,11 +167,14 @@ export function EscolhaEdital({
                   className="h-4 w-4 flex-none accent-[var(--accent)]"
                 />
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <span className="font-semibold">
-                    {e.orgaoCurto} · {e.cargo}
+                  <span className="flex flex-wrap items-center gap-2">
+                    <span className="font-semibold">
+                      {e.orgaoCurto} · {e.cargo}
+                    </span>
+                    <EtiquetaStatus cargo={e} />
                   </span>
                   <span className="font-mono text-sm text-muted">
-                    {[e.banca, e.uf, e.inscricoesAte ? `inscrições até ${e.inscricoesAte}` : rotuloStatus(e)].filter(Boolean).join(" · ")}
+                    {[e.banca, e.uf, e.inscricoesAte ? `inscrições até ${e.inscricoesAte}` : null].filter(Boolean).join(" · ")}
                   </span>
                 </span>
                 {qtd > 0 ? (
