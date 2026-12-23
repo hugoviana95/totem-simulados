@@ -14,7 +14,7 @@ import { Textarea } from "@/components/shadcn/textarea";
 import { Toaster } from "@/components/shadcn/sonner";
 import { ToggleGroup, ToggleGroupItem } from "@/components/shadcn/toggle-group";
 import { Botao, Cartao } from "@/components/ui";
-import { arquivarQuestao, buscarQuestao, responderRevisao, salvarAnotacao, type QuestaoCaderno, type RespostaRevisao } from "./acoes";
+import { arquivarQuestao, buscarCorrecao, buscarQuestao, responderRevisao, salvarAnotacao, type QuestaoCaderno, type RespostaRevisao } from "./acoes";
 
 export type Diagnostico = "conteudo" | "atencao" | "pegadinha" | "cansaco";
 
@@ -45,6 +45,9 @@ const nomeDiag = (d: Diagnostico | null) => DIAGNOSTICOS.find((x) => x.id === d)
 const ETAPAS = ["24h", "7 dias", "30 dias"];
 type Aba = "hoje" | "proximas" | "arquivadas";
 const TODOS = "todos";
+const ABA = "px-3 data-[state=on]:bg-fg data-[state=on]:text-bg data-[state=on]:hover:bg-fg data-[state=on]:hover:text-bg";
+/** Botão principal da tela, preenchido (um por tela). */
+const PRINCIPAL = "!border-fg !bg-fg font-semibold !text-bg hover:!bg-fg/90";
 
 /** "AAAA-MM-DD" → "DD/MM/AAAA". */
 const dataBR = (iso: string) => iso.slice(0, 10).split("-").reverse().join("/");
@@ -127,12 +130,12 @@ export function Caderno({ itensIniciais, hoje }: { itensIniciais: ItemCaderno[];
         <div className="flex flex-col gap-1">
           <h1 className="text-[32px] font-bold tracking-tight">Caderno de erros</h1>
           <p className="text-sm text-muted tabular-nums">
-            {deHoje.length} para hoje{atrasadas ? `, ${atrasadas} ${atrasadas === 1 ? "atrasada" : "delas atrasadas"}` : ""} · {ativos.length} no ciclo ·{" "}
+            {deHoje.length} para hoje{atrasadas ? `, ${atrasadas} ${atrasadas === 1 ? "atrasada" : "atrasadas"}` : ""} · {ativos.length} no ciclo ·{" "}
             {arquivadas.length} {arquivadas.length === 1 ? "arquivada" : "arquivadas"}
           </p>
         </div>
         {deHoje.length > 0 && (
-          <Botao onClick={() => setRevisao(deHoje.map((i) => i.questaoId))}>Revisar as de hoje ({deHoje.length})</Botao>
+          <Botao className={PRINCIPAL} onClick={() => setRevisao(deHoje.map((i) => i.questaoId))}>Revisar as de hoje ({deHoje.length})</Botao>
         )}
       </div>
 
@@ -140,7 +143,7 @@ export function Caderno({ itensIniciais, hoje }: { itensIniciais: ItemCaderno[];
         <Cartao className="flex flex-col gap-3 p-5">
           <span className="text-sm text-muted">Por que você erra</span>
           <div className="flex flex-wrap gap-2">
-            {contagem.map((d) => (
+            {contagem.filter((d) => d.total > 0).map((d) => (
               <Button
                 key={d.id}
                 variant="outline"
@@ -161,9 +164,9 @@ export function Caderno({ itensIniciais, hoje }: { itensIniciais: ItemCaderno[];
 
       <div className="flex flex-wrap items-center gap-2">
         <ToggleGroup type="single" variant="outline" value={aba} onValueChange={(v) => v && setAba(v as Aba)} aria-label="Lista">
-          <ToggleGroupItem value="hoje" className="px-3">Hoje</ToggleGroupItem>
-          <ToggleGroupItem value="proximas" className="px-3">Próximas</ToggleGroupItem>
-          <ToggleGroupItem value="arquivadas" className="px-3">Arquivadas</ToggleGroupItem>
+          <ToggleGroupItem value="hoje" className={ABA}>Hoje</ToggleGroupItem>
+          <ToggleGroupItem value="proximas" className={ABA}>Próximas</ToggleGroupItem>
+          <ToggleGroupItem value="arquivadas" className={ABA}>Arquivadas</ToggleGroupItem>
         </ToggleGroup>
         <div className="hidden flex-wrap gap-2 md:flex">{filtrosCampos}</div>
         <Sheet>
@@ -184,8 +187,19 @@ export function Caderno({ itensIniciais, hoje }: { itensIniciais: ItemCaderno[];
 
       {lista.length === 0 ? (
         <Cartao className="p-6 text-sm text-muted">
-          {aba === "hoje"
-            ? `Nenhuma revisão para hoje.${proxima ? ` A próxima é em ${dataBR(proxima)}.` : ""}`
+          {aba === "hoje" ? (
+            <span className="flex flex-col items-start gap-3">
+              <span>
+                Nenhuma revisão para hoje.{proxima ? ` A próxima é em ${dataBR(proxima)}.` : ""} A questão errada entra na revisão no dia seguinte à
+                entrega do simulado. Até lá, você já pode anotar ou refazer em Próximas.
+              </span>
+              {ativos.some((i) => i.proximaRevisao > hoje) && (
+                <Button variant="outline" size="sm" onClick={() => setAba("proximas")}>
+                  Ver próximas
+                </Button>
+              )}
+            </span>
+          )
             : aba === "proximas"
               ? "Nenhuma revisão marcada para os próximos dias."
               : "Nenhuma questão arquivada. Elas vêm para cá quando você acerta a revisão de 30 dias ou arquiva por conta própria."}
@@ -211,6 +225,7 @@ export function Caderno({ itensIniciais, hoje }: { itensIniciais: ItemCaderno[];
           <SheetHeader className="p-0 pb-4">
             <SheetTitle>Anote no caderno</SheetTitle>
           </SheetHeader>
+          {anotando && <ContextoAnotacao questaoId={anotando.questaoId} />}
           {anotando && (
             <Anotacao
               item={anotando}
@@ -226,6 +241,49 @@ export function Caderno({ itensIniciais, hoje }: { itensIniciais: ItemCaderno[];
         </SheetContent>
       </Sheet>
     </>
+  );
+}
+
+/** Questão e correção acima da anotação feita pela lista (o aluno precisa de onde tirar a regra). */
+function ContextoAnotacao({ questaoId }: { questaoId: string }) {
+  const [dados, setDados] = useState<{ q: QuestaoCaderno; c: { gabarito: string; comentario: string | null } } | null>(null);
+  const [erro, setErro] = useState("");
+  useEffect(() => {
+    let vivo = true;
+    Promise.all([buscarQuestao(questaoId), buscarCorrecao(questaoId)])
+      .then(([q, c]) => vivo && setDados({ q, c }))
+      .catch((e: Error) => vivo && setErro(e.message));
+    return () => {
+      vivo = false;
+    };
+  }, [questaoId]);
+  if (erro) return <p role="alert" className="mb-4 text-sm text-warn">{erro}</p>;
+  if (!dados)
+    return (
+      <div className="mb-4 flex flex-col gap-2" aria-busy="true">
+        <div className="h-16 animate-pulse rounded-lg bg-line" />
+        <div className="h-10 animate-pulse rounded-lg bg-line" />
+      </div>
+    );
+  const { q, c } = dados;
+  return (
+    <details className="mb-4 rounded-lg border border-line" open>
+      <summary className="cursor-pointer px-4 py-3 text-sm font-medium">Questão e correção</summary>
+      <div className="flex flex-col gap-3 px-4 pb-4">
+        {q.texto && <p className="line-clamp-4 text-sm whitespace-pre-line text-muted">{q.texto.conteudo}</p>}
+        <p className="text-sm whitespace-pre-line">{q.enunciado}</p>
+        <ul className="flex flex-col gap-1 text-sm">
+          {q.alternativas.map((a) => (
+            <li key={a.letra} className={a.letra === c.gabarito ? "font-semibold text-ok" : "text-muted"}>
+              {a.letra}) {a.texto}
+            </li>
+          ))}
+        </ul>
+        <p className="text-sm">
+          <span className="font-semibold">A certa é a {c.gabarito}.</span> {c.comentario && <span className="whitespace-pre-line">{c.comentario}</span>}
+        </p>
+      </div>
+    </details>
   );
 }
 
@@ -422,7 +480,7 @@ function Anotacao({
       </div>
       <fieldset className="flex flex-col gap-1.5">
         <legend className="mb-1.5 text-sm font-medium">Por que você errou?</legend>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <div className="grid grid-cols-2 gap-2">
           {DIAGNOSTICOS.map((d) => (
             <button
               key={d.id}
@@ -430,7 +488,7 @@ function Anotacao({
               aria-pressed={diagnostico === d.id}
               onClick={() => setDiagnostico(diagnostico === d.id ? null : d.id)}
               className={`flex flex-col gap-0.5 rounded-lg border px-4 py-3 text-left hover:bg-line focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${
-                diagnostico === d.id ? "border-fg bg-line" : "border-line bg-surface"
+                diagnostico === d.id ? "border-2 border-fg bg-line px-[15px] py-[11px]" : "border-line bg-surface"
               }`}
             >
               <span className="text-sm font-semibold">{d.nome}</span>
@@ -445,7 +503,7 @@ function Anotacao({
         </p>
       )}
       <div className="flex flex-wrap gap-2">
-        <Botao onClick={salvar} carregando={salvando} className="flex-1 sm:flex-none">
+        <Botao onClick={salvar} carregando={salvando} className={`flex-1 sm:flex-none ${PRINCIPAL}`}>
           {rotuloSalvar}
         </Botao>
         <Botao variante="secundario" onClick={aoPular} disabled={salvando} className="flex-1 sm:flex-none">
@@ -608,7 +666,7 @@ function Revisao({ fila, aoMudar, aoSair }: { fila: ItemCaderno[]; aoMudar: (id:
               )}
 
               {!resposta ? (
-                <Botao onClick={responder} disabled={!letra} carregando={respondendo} className="w-full sm:w-auto sm:self-start">
+                <Botao onClick={responder} disabled={!letra} carregando={respondendo} className={`w-full sm:w-auto sm:self-start ${PRINCIPAL}`}>
                   Responder
                 </Botao>
               ) : (

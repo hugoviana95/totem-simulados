@@ -76,7 +76,7 @@ Visão: `desempenho_disciplinas` (acertos por matéria do aluno). Tabela técnic
 
 ## Funções (RPC)
 
-- Caderno de erros: `caderno_erros(p_cargo)`, `caderno_pendentes(p_cargo)`, `caderno_questao(p_questao)` (sem gabarito), `responder_revisao(p_questao, p_letra)`, `salvar_caderno(p_questao, p_regra, p_diagnostico)`, `arquivar_item(p_questao, p_arquivar, p_reiniciar)`. Só aceitam questão errada ou em branco em tentativa entregue do próprio aluno.
+- Caderno de erros: `caderno_erros(p_cargo)`, `caderno_pendentes(p_cargo)`, `caderno_questao(p_questao)` (sem gabarito), `responder_revisao(p_questao, p_letra)`, `caderno_correcao(p_questao)`, `salvar_caderno(p_questao, p_regra, p_diagnostico)`, `arquivar_item(p_questao, p_arquivar, p_reiniciar)`. Só aceitam questão errada ou em branco em tentativa entregue do próprio aluno.
 
 | Função | Quem chama | O que faz |
 |---|---|---|

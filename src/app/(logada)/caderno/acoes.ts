@@ -44,3 +44,9 @@ export async function arquivarQuestao(questaoId: string, arquivar: boolean, rein
   const { error } = await (await db()).rpc("arquivar_item", { p_questao: questaoId, p_arquivar: arquivar, p_reiniciar: reiniciar });
   if (error) throw new Error(arquivar ? "Não foi possível arquivar. Tente de novo." : "Não foi possível trazer de volta. Tente de novo.");
 }
+
+export async function buscarCorrecao(questaoId: string): Promise<{ gabarito: string; comentario: string | null }> {
+  const { data, error } = await (await db()).rpc("caderno_correcao", { p_questao: questaoId }).single();
+  if (error || !data) throw new Error("Não foi possível abrir a correção. Tente de novo.");
+  return data as { gabarito: string; comentario: string | null };
+}
