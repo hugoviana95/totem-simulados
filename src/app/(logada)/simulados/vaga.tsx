@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BotaoLink, Cartao, Etiqueta, EtiquetaFase, NotaEstrelas } from "@/components/ui";
 import type { EstadoSimulado, ItemBusca } from "@/lib/busca-simulados";
+import { EM_DESENVOLVIMENTO, rotuloStatus } from "@/lib/dados";
 
 const ACAO: Record<EstadoSimulado, { meta: (nota?: number, preco?: number) => string; acao: string; primario: boolean; resultado?: boolean }> = {
   feito: { meta: (n) => (n != null ? `${n}% de acertos` : "feito"), acao: "Ver resultado", primario: false, resultado: true },
@@ -22,11 +23,7 @@ export function SimuladosDaVaga({ vaga }: { vaga: ItemBusca }) {
           <span className="text-sm text-muted">Prova: {vaga.dataProva}</span>
         </div>
         <div className="flex flex-col items-end gap-2">
-          {vaga.situacao === "aberto" ? (
-            <Etiqueta tom="ok">EDITAL ABERTO</Etiqueta>
-          ) : vaga.situacao === "previsto" ? (
-            <Etiqueta tom="warn">PREVISTO</Etiqueta>
-          ) : null}
+          <Etiqueta tom={vaga.status === "edital_publicado" || (!vaga.status && vaga.situacao === "aberto") ? "ok" : "warn"}>{rotuloStatus(vaga).toUpperCase()}</Etiqueta>
           <Link
             href={vaga.orgaoId ? `/simulados?orgao=${vaga.orgaoId}` : "/simulados"}
             className="text-sm font-medium text-accent-text hover:underline"
@@ -78,7 +75,7 @@ export function ListaSimulados({ simulados }: { simulados: ItemBusca["simulados"
     </Cartao>
   ) : (
     <p className="rounded-xl border border-dashed border-line p-5 text-sm text-muted">
-      Ainda não há simulado para esta vaga. Estamos preparando e ele aparece aqui assim que sair.
+      {EM_DESENVOLVIMENTO}. Eles aparecem aqui assim que ficarem prontos.
     </p>
   );
 }

@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { BotaoLink, Cartao, Etiqueta } from "@/components/ui";
 import type { ItemBusca } from "@/lib/busca-simulados";
-import type { Carreira } from "@/lib/dados";
+import { rotuloStatus, type Carreira } from "@/lib/dados";
 import { ListaSimulados } from "./vaga";
 
 /**
@@ -289,11 +289,7 @@ export function SimuladosDoOrgao({
                 <span className="text-sm text-muted">Prova: {v.dataProva}</span>
               </div>
               <div className="flex flex-col items-end gap-2">
-                {v.situacao === "aberto" ? (
-                  <Etiqueta tom="ok">EDITAL ABERTO</Etiqueta>
-                ) : v.situacao === "previsto" ? (
-                  <Etiqueta tom="warn">PREVISTO</Etiqueta>
-                ) : null}
+                <Etiqueta tom={v.status === "edital_publicado" || (!v.status && v.situacao === "aberto") ? "ok" : "warn"}>{rotuloStatus(v).toUpperCase()}</Etiqueta>
                 {/* Grava o concurso na conta e abre o painel montado com ele. */}
                 <BotaoLink href={`/comecar/${v.id}`} prefetch={false} tamanho="sm">
                   Estudar para este concurso

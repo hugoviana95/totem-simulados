@@ -213,7 +213,7 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
 
           <section className="flex flex-col items-start gap-3 rounded-xl border border-line bg-surface p-6">
             <h2 className="text-xl font-semibold">
-              {lista.length ? "Treine com simulados deste concurso" : "Simulado em breve"}
+              {lista.length ? "Treine com simulados deste concurso" : "Simulados em desenvolvimento"}
             </h2>
             <p className="text-sm text-muted">
               {lista.length

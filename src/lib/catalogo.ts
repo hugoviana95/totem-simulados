@@ -38,6 +38,8 @@ type LinhaCargo = {
     orgao: string;
     orgao_curto: string;
     orgaos: { nome_curto: string | null } | null;
+    previa: boolean;
+    status: Edital["status"] | null;
     uf: string | null;
     situacao: Edital["situacao"];
     inscricoes_ate: string | null;
@@ -72,7 +74,7 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
     db
       .from("cargos")
       .select(
-        "id, nome, data_prova, formato, visivel, concursos!inner ( orgao, orgao_curto, orgaos ( nome_curto ), uf, situacao, inscricoes_ate, visivel, orgao_id, bancas ( nome ) )",
+        "id, nome, data_prova, formato, visivel, concursos!inner ( orgao, orgao_curto, orgaos ( nome_curto ), uf, situacao, inscricoes_ate, visivel, previa, status, orgao_id, bancas ( nome ) )",
       ),
     db.from("simulados").select(`cargo_id, ${COLUNAS_SIMULADO}`).order("criado_em"),
     db.rpc("participantes_simulados"),
@@ -113,7 +115,7 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
   const etapa = (g: LinhaCargo) =>
     g.data_prova && g.data_prova >= hoje ? 0 : g.concursos.inscricoes_ate && g.concursos.inscricoes_ate >= hoje ? 1 : 2;
   const editais = (cargos.data as unknown as LinhaCargo[])
-    .filter((g) => !cargosDeExemplo.has(g.id) && (porCargo.has(g.id) || (g.visivel && g.concursos.visivel)))
+    .filter((g) => !cargosDeExemplo.has(g.id) && (porCargo.has(g.id) || (g.visivel && (g.concursos.visivel || g.concursos.previa))))
     .sort(
       (a, b) =>
         Number(porCargo.has(b.id)) - Number(porCargo.has(a.id)) ||
@@ -138,6 +140,7 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
         formato: g.formato ?? "a definir",
         simulados: porCargo.get(g.id) ?? [],
         orgaoId: g.concursos.orgao_id ?? undefined,
+        status: g.concursos.status ?? undefined,
       }),
     );
 

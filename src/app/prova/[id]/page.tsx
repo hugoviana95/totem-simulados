@@ -8,7 +8,7 @@ import { LinkMarcandoConcurso } from "@/components/marcar-concurso";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
 import { botaoClasses, Cartao, Container, Etiqueta } from "@/components/ui";
 import { catalogo } from "@/lib/catalogo";
-import { formatarPreco, type Edital, type Simulado } from "@/lib/dados";
+import { formatarPreco, rotuloStatus, type Edital, type Simulado } from "@/lib/dados";
 import { SITE_URL } from "@/lib/site";
 import { GUIAS } from "@/data/guias";
 
@@ -72,7 +72,7 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
   const qExemplo = exemplo ? exemplo.materias.reduce((t, m) => t + m.questoes, 0) : null;
   const cortes = lista.flatMap((s) => s.cortes ?? []).filter((c, i, a) => a.findIndex((x) => x.ano === c.ano && x.cargo === c.cargo) === i);
   const info = [
-    e.dataProva !== "a definir" ? `Prova em ${e.dataProva}` : e.situacao === "previsto" ? "Pré-edital" : "Prova a definir",
+    e.dataProva !== "a definir" ? `Prova em ${e.dataProva}` : rotuloStatus(e),
     e.banca || null,
     g?.vagas ? `${g.vagas} vagas` : null,
     questoes ? `${questoes} questões` : null,
@@ -156,7 +156,7 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
                     </span>
                   </li>
                 ))}
-                {lista.length === 0 && <li className="border-t border-line py-3 text-sm text-muted">Simulado deste concurso em breve.</li>}
+                {lista.length === 0 && <li className="border-t border-line py-3 text-sm text-muted">Simulados em desenvolvimento. Avisamos quando o primeiro estiver pronto.</li>}
               </ul>
             </Cartao>
 

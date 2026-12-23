@@ -247,7 +247,7 @@ async function Conteudo() {
                     )}
                   </li>
                 ))}
-                {passos.length === 0 && <li className="border-t border-line pt-3 text-sm text-muted">Simulado em breve para este concurso.</li>}
+                {passos.length === 0 && <li className="border-t border-line pt-3 text-sm text-muted">Simulados em desenvolvimento para este concurso.</li>}
               </ul>
             </Cartao>
             <Cartao className="flex min-w-0 flex-col gap-3 p-5 sm:p-6">

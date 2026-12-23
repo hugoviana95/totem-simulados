@@ -18,7 +18,7 @@ Documento de referência do banco do Totem. Gerado a partir do banco real em 23/
 | `carreiras` | Grupos do menu (PM, bombeiros, PC, penal, PF, PRF) | id, nome, ordem |
 | `orgaos` | Órgãos (id = sigla minúscula: pcpe, pmesp…). **Fonte do nome do órgão no site** | id, sigla, nome, nome_curto (como o site mostra: "PM SP", "Polícia Penal PE"), uf, carreira_id → carreiras |
 | `bancas` | Bancas organizadoras | id, nome |
-| `concursos` | Um edital (ou um "pré-edital") | id, orgao, orgao_curto (reserva, só sem orgao_id), banca_id → bancas, orgao_id → orgaos, uf, ano, edital, situacao, visivel, inscricoes_ate |
+| `concursos` | Um edital (ou um "pré-edital") | id, orgao, orgao_curto (reserva, só sem orgao_id), banca_id → bancas, orgao_id → orgaos, uf, ano, edital, situacao (antigo, ainda lido pela produção), status (só autorizado / banca_contratada / edital_publicado), visivel (aparece na produção), previa (aparece na testes antes de o Hugo liberar), inscricoes_ate |
 | `cargos` | Cargo dentro do concurso (id = concurso-cargo) | id, concurso_id → concursos, nome, vagas, data_prova, formato, visivel |
 | `notas_corte` | Notas de corte de anos anteriores | cargo_id → cargos, ano, nota, maximo, desconto_por_erro, criterio, fonte |
 | `disciplinas` | Lista oficial de matérias (nome único, sem duplicata) | id, nome, apelidos[] |
