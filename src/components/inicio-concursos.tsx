@@ -16,7 +16,7 @@ import { carreiraInicial, noFiltro, resumirOrgaos } from "./menu-carreiras";
 import { PedidoInclusao } from "./pedido-inclusao";
 
 const pilula =
-  "h-9 flex-none rounded-full border border-line bg-surface px-4 text-sm font-medium text-fg first:rounded-full last:rounded-full hover:bg-line hover:text-fg data-[state=on]:border-fg data-[state=on]:bg-fg data-[state=on]:text-bg";
+  "h-9 flex-none !rounded-full !border !border-line bg-surface px-4 text-sm font-medium text-fg first:rounded-full last:rounded-full hover:bg-line hover:text-fg data-[state=on]:!border-fg data-[state=on]:bg-fg data-[state=on]:text-bg";
 
 function Bandeira({ uf }: { uf: string }) {
   return (
@@ -108,12 +108,12 @@ export function InicioConcursos({ editais, carreiras }: { editais: Edital[]; car
             onChange={(e) => setBusca(e.target.value)}
             placeholder="Buscar por cargo, órgão ou estado"
             aria-label="Buscar concurso"
-            className="h-12 rounded-xl bg-surface pl-10 text-base"
+            className="h-12 rounded-xl border-line bg-surface pl-10 text-base shadow-none md:text-base dark:bg-surface"
           />
         </div>
 
         {lista.length > 0 ? (
-          <Card className="gap-0 overflow-hidden rounded-xl py-0 shadow-none">
+          <Card className="gap-0 overflow-hidden rounded-xl border-line py-0 shadow-none">
             {lista.map((e, i) => {
               const qtd = e.simulados.length;
               return (
@@ -142,7 +142,7 @@ export function InicioConcursos({ editais, carreiras }: { editais: Edital[]; car
             })}
           </Card>
         ) : (
-          <Card className="items-start gap-2 rounded-xl border-dashed px-5 py-5 shadow-none">
+          <Card className="items-start gap-2 rounded-xl border-dashed border-line px-5 py-5 shadow-none">
             <p className="text-sm font-medium">Nenhum concurso encontrado</p>
             <p className="text-sm text-muted">Peça o seu: a gente avisa quando o simulado sair.</p>
           </Card>
