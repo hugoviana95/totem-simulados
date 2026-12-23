@@ -9,6 +9,8 @@ import { LogoMark } from "@/components/logo";
 import { useSaida } from "@/components/painel-lateral";
 import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from "@/components/shadcn/alert-dialog";
 import { useSidebar } from "@/components/shadcn/sidebar";
+import { Toaster } from "@/components/shadcn/sonner";
+import { toast } from "sonner";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { sair } from "@/app/entrar/acoes";
 import { Botao } from "@/components/ui";
@@ -105,6 +107,14 @@ export function Prova({
   const ultimoRegistro = useRef<number | null>(null);
   // Anotações (grifos, alternativas riscadas e caneta): só no navegador, por tentativa.
   const [ferramenta, setFerramenta] = useState<Ferramenta>(null);
+  // Com uma ferramenta de anotação ligada a rolagem fica travada: avisa num toast enquanto ela estiver ligada.
+  useEffect(() => {
+    if (ferramenta) toast.warning("Rolagem travada", { id: "rolagem", description: "Desligue a ferramenta para rolar a tela.", duration: Infinity });
+    else toast.dismiss("rolagem");
+    return () => {
+      toast.dismiss("rolagem");
+    };
+  }, [ferramenta]);
   // Tamanho do texto da questão (texto-base, enunciado e alternativas), lembrado neste navegador.
   const [tamanho, setTamanho] = useState(TAMANHO_PADRAO);
   useEffect(() => {
@@ -501,6 +511,7 @@ export function Prova({
 
   const tela = (
     <div className={`flex min-h-screen flex-col ${ferramenta ? "anotando" : ""}`}>
+      <Toaster position="top-center" />
       <header ref={cabecalho} className="sticky top-0 z-10 border-b border-line bg-bg">
         <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-4 px-6 py-3.5">
           <div className="flex items-center gap-2.5">
@@ -556,8 +567,8 @@ export function Prova({
         aoDesenhar={(t) => anotar((a) => ({ ...a, tracos: { ...a.tracos, [q.numero]: [...(a.tracos[q.numero] ?? []), t] } }))}
         aoApagar={(i) => anotar((a) => ({ ...a, tracos: { ...a.tracos, [q.numero]: (a.tracos[q.numero] ?? []).filter((_, j) => j !== i) } }))}
       />
-      <main className="mx-auto flex w-full max-w-[1120px] flex-wrap items-start gap-8 px-6 pt-10 pb-16">
-        <section className="flex min-w-0 flex-[999_1_560px] flex-col gap-5" aria-labelledby="enunciado">
+      <main className="mx-auto flex w-full max-w-[1120px] flex-wrap items-start gap-8 px-6 pt-5 pb-16">
+        <section className="flex min-w-0 flex-[999_1_560px] flex-col gap-2" aria-labelledby="enunciado">
           <div className="flex justify-between font-mono text-sm text-muted">
             <span>
               Questão {String(q.numero).padStart(2, "0")} de {total}
@@ -603,15 +614,6 @@ export function Prova({
               </button>
             </div>
           </div>
-          {/* Em qualquer tela (o overflow do body também trava a roda do mouse). Sempre ocupa a mesma linha (fica invisível com a ferramenta desligada):
-              assim o texto da questão não muda de lugar e os traços não saem do ponto. */}
-          <p
-            role="status"
-            aria-hidden={!ferramenta}
-            className={`truncate rounded-lg border border-warn-fill/40 bg-warn-soft px-3 py-1.5 text-sm text-warn ${ferramenta ? "" : "invisible"}`}
-          >
-            Rolagem travada. Desligue a ferramenta para rolar a tela.
-          </p>
           </div>
           <div
             ref={areaQuestao}
