@@ -93,7 +93,6 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
   );
   const todas = simulados.data as unknown as (LinhaSimulado & { cargo_id: string })[];
   // O simulado de exemplo não pertence a nenhum concurso da lista: sai daqui e vai para `exemplo`.
-  const linhaExemplo = todas.find((l) => l.exemplo) ?? null;
   const linhas = todas.filter((l) => !l.exemplo);
   const cargosDeExemplo = new Set(todas.filter((l) => l.exemplo).map((l) => l.cargo_id));
 
@@ -166,7 +165,8 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
       const s = paraSimulado(l, qtd.get(l.id) ?? 0);
       return comNota(s.dataProva === "[DATA]" ? { ...s, dataProva: "a definir" } : s);
     }),
-    exemplo: linhaExemplo ? paraSimulado(linhaExemplo, qtd.get(linhaExemplo.id) ?? 0) : null,
+    // Hugo (22/12): o teste genérico saiu; o grátis agora é o 1º simulado do cargo escolhido (resgatar_primeiro_gratis).
+    exemplo: null,
     precoAvulso: precos.length ? Math.min(...precos) / 100 : null,
   };
 }

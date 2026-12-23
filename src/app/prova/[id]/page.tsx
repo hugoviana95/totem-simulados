@@ -19,11 +19,11 @@ import { GUIAS } from "@/data/guias";
 
 
 async function dados(id: string) {
-  const { editais, simulados, exemplo } = await catalogo();
+  const { editais, simulados } = await catalogo();
   const edital = editais.find((e) => e.id === id);
   if (!edital) return null;
   const lista = edital.simulados.map((s) => simulados.find((x) => x.id === s)).filter((s): s is Simulado => !!s);
-  return { edital, lista, exemplo };
+  return { edital, lista };
 }
 
 export async function generateStaticParams() {
@@ -61,7 +61,9 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
   const { id } = await params;
   const d = await dados(id);
   if (!d) notFound();
-  const { edital: e, lista, exemplo } = d;
+  const { edital: e, lista } = d;
+  // O grátis da conta é o 1º simulado deste concurso (o teste genérico saiu).
+  const exemplo = lista[0] ?? null;
   const g = GUIAS[e.id];
   const CADASTRO = `/entrar?cadastro=1&proximo=${encodeURIComponent(`/comecar/${e.id}`)}`;
   const base = lista[0];
@@ -76,8 +78,8 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
     questoes ? `${questoes} questões` : null,
   ].filter(Boolean);
   const trilha = [
-    ...(exemplo ? [{ t: "Teste grátis", s: `${qExemplo} questões` }] : []),
-    ...lista.slice(0, 2).map((s) => ({ t: s.titulo, s: `${s.materias.reduce((t, m) => t + m.questoes, 0)} questões` })),
+    ...(exemplo ? [{ t: `${exemplo.titulo} grátis`, s: `${qExemplo} questões` }] : []),
+    ...lista.slice(1, 3).map((s) => ({ t: s.titulo, s: `${s.materias.reduce((t, m) => t + m.questoes, 0)} questões` })),
     { t: "Prova", s: e.dataProva !== "a definir" ? e.dataProva.slice(0, 5) : "a definir" },
   ];
 
@@ -108,11 +110,11 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
               <h2 className="text-[28px] leading-tight font-bold tracking-tight sm:text-[36px]">Descubra seu nível antes da prova.</h2>
               <p className="text-base text-muted">
                 {exemplo
-                  ? `Comece com o teste grátis: ${qExemplo} questões, com nota e correção na hora. Leva 1 minuto para criar a conta.`
+                  ? `Seu primeiro simulado é grátis: o ${exemplo.titulo}, com ${qExemplo} questões, nota e correção na hora. Leva 1 minuto para criar a conta.`
                   : "Crie sua conta em 1 minuto e acompanhe os simulados deste concurso."}
               </p>
               <LinkMarcandoConcurso concurso={e.id} href={CADASTRO} className="mt-2 inline-flex h-12 items-center justify-center self-start rounded-lg bg-fg px-6 font-semibold text-bg hover:opacity-90">
-                {exemplo ? "Fazer o teste grátis" : "Criar conta"}
+                {exemplo ? `Fazer o ${exemplo.titulo} grátis` : "Criar conta"}
               </LinkMarcandoConcurso>
             </div>
             <ol className="flex w-full max-w-[460px] gap-1">
@@ -139,21 +141,12 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
                 <Link href="/simulados" className="text-sm text-muted hover:text-fg">Ver todos</Link>
               </div>
               <ul className="flex flex-col">
-                {exemplo && (
-                  <li className="flex items-center justify-between gap-3 border-t border-line py-3">
-                    <span className="min-w-0 truncate">Teste grátis<span className="hidden sm:inline"> · {qExemplo} questões</span></span>
-                    <span className="flex flex-none items-center gap-2">
-                      <Etiqueta tom="accent">grátis</Etiqueta>
-                      <LinkMarcandoConcurso concurso={e.id} href={CADASTRO} className={botaoClasses("secundario", "sm")}>Fazer</LinkMarcandoConcurso>
-                    </span>
-                  </li>
-                )}
-                {lista.map((s) => (
+                {lista.map((s, i) => (
                   <li key={s.id} className="flex items-center justify-between gap-3 border-t border-line py-3">
                     <span className="min-w-0 truncate">{s.titulo}<span className="hidden sm:inline"> · {s.materias.reduce((t, m) => t + m.questoes, 0)} questões</span></span>
                     <span className="flex flex-none items-center gap-2">
-                      <span className="text-sm text-muted tabular-nums">{formatarPreco(s.preco ?? null)}</span>
-                      <LinkMarcandoConcurso concurso={e.id} href={`/comprar?simulado=${s.id}`} className={botaoClasses("secundario", "sm")}>Ver</LinkMarcandoConcurso>
+                      {i === 0 ? <Etiqueta tom="accent">grátis</Etiqueta> : <span className="text-sm text-muted tabular-nums">{formatarPreco(s.preco ?? null)}</span>}
+                      <LinkMarcandoConcurso concurso={e.id} href={i === 0 ? CADASTRO : `/comprar?simulado=${s.id}`} className={botaoClasses("secundario", "sm")}>{i === 0 ? "Fazer" : "Ver"}</LinkMarcandoConcurso>
                     </span>
                   </li>
                 ))}

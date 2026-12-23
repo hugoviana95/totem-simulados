@@ -58,7 +58,7 @@ async function Conteudo() {
   const passos: Passo[] = doConcurso.map((s) => ({
     id: s.id,
     titulo: s.titulo,
-    estado: notaDe.has(s.id) ? "feito" : meusIds.has(s.id) ? "pronto" : "venda",
+    estado: notaDe.has(s.id) ? "feito" : meusIds.has(s.id) || d.primeiroGratis.includes(s.id) ? "pronto" : "venda",
     nota: notaDe.get(s.id),
     preco: s.preco,
   }));
@@ -70,7 +70,7 @@ async function Conteudo() {
   const venda = passos.find((p) => p.estado === "venda");
   const prazo = prazoDaProva(edital);
   const base = doConcurso[0];
-  const exemplo = d.simuladoExemplo;
+  const gratis = doConcurso.find((s) => d.primeiroGratis.includes(s.id)) ?? null;
 
   // Frase e botões, conforme a situação.
   let titulo: React.ReactNode;
@@ -78,13 +78,13 @@ async function Conteudo() {
   let secundario: { texto: string; href: string } | null = null;
   let detalhe: string | null = null;
   if (!ultima) {
-    if (pronto) {
+    if (pronto && pronto.id !== gratis?.id) {
       titulo = `${pronto.titulo} está pronto.`;
       principal = { texto: `Começar ${pronto.titulo}`, href: `/simulados/${pronto.id}` };
-    } else if (exemplo) {
+    } else if (gratis) {
       titulo = "Descubra seu nível com o simulado grátis.";
-      principal = { texto: "Fazer o teste grátis", href: `/simulados/${exemplo.id}` };
-      detalhe = "Teste de carreiras policiais com correção na hora e desempenho por matéria.";
+      principal = { texto: `Fazer o ${gratis.titulo} grátis`, href: `/simulados/${gratis.id}` };
+      detalhe = "Seu primeiro simulado é por nossa conta: correção na hora e desempenho por matéria.";
       if (venda) secundario = { texto: `Ver simulados da ${edital.orgaoCurto}`, href: `/simulados?cargo=${edital.id}` };
     } else if (venda) {
       titulo = `Comece pelo ${venda.titulo}.`;
@@ -129,13 +129,12 @@ async function Conteudo() {
   type Etapa = { id: string; titulo: string; sub: string; estado: "feito" | "pronto" | "venda" | "prova" | "mais"; numero?: number; rotulo?: string; atual?: boolean };
   const proximoId = (pronto ?? venda)?.id;
   const etapas: Etapa[] = [
-    ...(!ultima && exemplo ? [{ id: exemplo.id, titulo: "Teste grátis", sub: "grátis", estado: "pronto" as const, atual: true }] : []),
     ...passos.map((p) => ({
       id: p.id,
       titulo: p.titulo,
       estado: p.estado,
-      sub: p.estado === "feito" ? `${p.nota}%` : p.estado === "pronto" ? "liberado" : p.preco != null ? formatarPreco(p.preco) : "",
-      atual: !(!ultima && exemplo) && p.id === proximoId,
+      sub: p.estado === "feito" ? `${p.nota}%` : p.id === gratis?.id ? "grátis" : p.estado === "pronto" ? "liberado" : p.preco != null ? formatarPreco(p.preco) : "",
+      atual: p.id === proximoId,
     })),
   ].map((e, i) => ({ ...e, numero: i + 1 }));
   const MAX = 3;
@@ -218,13 +217,6 @@ async function Conteudo() {
                 <Link href={`/simulados?cargo=${edital.id}`} className="text-sm text-muted hover:text-fg hover:underline">Ver todos</Link>
               </div>
               <ul>
-                {exemplo && (
-                  <li className="flex items-center gap-3 border-t border-line py-3">
-                    <span className="min-w-0 flex-1 truncate">Teste grátis</span>
-                    <span className="text-sm text-muted">grátis</span>
-                    <BotaoLink href={`/simulados/${exemplo.id}`} tamanho="sm" variante="secundario">Fazer</BotaoLink>
-                  </li>
-                )}
                 {passos.map((p) => (
                   <li key={p.id} className="flex items-center gap-3 border-t border-line py-3">
                     <span className="min-w-0 flex-1 truncate">{p.titulo}</span>

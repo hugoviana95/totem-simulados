@@ -8,8 +8,8 @@ import { Botao } from "@/components/ui";
 import { definirConcurso } from "../painel/acoes";
 import { diasAte } from "@/lib/datas";
 
-type Opcao = { id: string; orgaoCurto: string; cargo: string; banca: string; uf: string; dataProva: string; temSimulado: boolean };
-type Exemplo = { id: string; questoes: number; duracaoMin: number } | null;
+type Gratis = { id: string; titulo: string; questoes: number; duracaoMin: number } | null;
+type Opcao = { id: string; orgaoCurto: string; cargo: string; banca: string; uf: string; dataProva: string; temSimulado: boolean; gratis: Gratis };
 
 const normalizar = (t: string) => t.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
 
@@ -19,7 +19,7 @@ function diasAteProva(data: string) {
 }
 
 /** Passos 1 e 2 da entrada guiada. O passo 3 (antes de começar) e o 4 (resultado) são as telas do simulado. */
-export function Entrada({ opcoes, exemplo }: { opcoes: Opcao[]; exemplo: Exemplo }) {
+export function Entrada({ opcoes }: { opcoes: Opcao[] }) {
   const router = useRouter();
   const [passo, setPasso] = useState<1 | 2>(1);
   const [busca, setBusca] = useState("");
@@ -153,13 +153,13 @@ export function Entrada({ opcoes, exemplo }: { opcoes: Opcao[]; exemplo: Exemplo
                 </li>
               ))}
             </ol>
-            {exemplo ? (
+            {sel.gratis ? (
               <>
                 <p className="text-sm text-muted">
-                  Comece com um teste grátis de {exemplo.questoes} questões ({Math.round(exemplo.duracaoMin / 60) || 1}h), de carreiras policiais.
+                  Seu primeiro simulado é grátis: o {sel.gratis.titulo}, com {sel.gratis.questoes} questões ({Math.round(sel.gratis.duracaoMin / 60) || 1}h).
                 </p>
-                <Botao tamanho="lg" className="w-full" onClick={() => router.push(`/simulados/${exemplo.id}`)}>
-                  Fazer o teste grátis
+                <Botao tamanho="lg" className="w-full" onClick={() => router.push(`/simulados/${sel.gratis!.id}`)}>
+                  Fazer o {sel.gratis.titulo} grátis
                 </Botao>
               </>
             ) : (

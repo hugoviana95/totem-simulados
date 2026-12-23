@@ -11,7 +11,8 @@ export const metadata: Metadata = { title: "Começar" };
 /** Entrada guiada do aluno novo: escolhe o concurso, vê o que ganha e vai para o teste grátis. */
 async function Conteudo() {
   await exigirUsuario("/comecar");
-  const { editais, exemplo } = await catalogo();
+  const { editais, simulados } = await catalogo();
+  const porId = new Map(simulados.map((s) => [s.id, s]));
   const opcoes = editais.map((e) => ({
     id: e.id,
     orgaoCurto: e.orgaoCurto,
@@ -20,8 +21,13 @@ async function Conteudo() {
     uf: e.uf,
     dataProva: e.dataProva,
     temSimulado: e.simulados.length > 0,
+    // O grátis da conta: o 1º simulado deste concurso.
+    gratis: (() => {
+      const s = porId.get(e.simulados[0]);
+      return s ? { id: s.id, titulo: s.titulo, questoes: s.materias.reduce((t, m) => t + m.questoes, 0), duracaoMin: s.duracaoMin } : null;
+    })(),
   }));
-  return <Entrada opcoes={opcoes} exemplo={exemplo ? { id: exemplo.id, questoes: exemplo.materias.reduce((t, m) => t + m.questoes, 0), duracaoMin: exemplo.duracaoMin } : null} />;
+  return <Entrada opcoes={opcoes} />;
 }
 
 export default function ComecarPage() {
