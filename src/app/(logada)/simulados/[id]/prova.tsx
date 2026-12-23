@@ -6,7 +6,7 @@ import { rastrear } from "@/lib/pixel";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { IconeAvancar, IconeVoltar } from "@/components/icones";
 import { LogoMark } from "@/components/logo";
-import { BotaoPainel, useSaida } from "@/components/painel-lateral";
+import { useSaida } from "@/components/painel-lateral";
 import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from "@/components/shadcn/alert-dialog";
 import { useSidebar } from "@/components/shadcn/sidebar";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -504,26 +504,14 @@ export function Prova({
       <header ref={cabecalho} className="sticky top-0 z-10 border-b border-line bg-bg">
         <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-4 px-6 py-3.5">
           <div className="flex items-center gap-2.5">
-            {usuario ? (
-              <BotaoPainel />
-            ) : (
+            {!usuario && (
               <Link href="/painel" aria-label="Meu painel" onClick={(e) => pedirSaida(e, "/painel")}>
                 <LogoMark size={26} />
               </Link>
             )}
-            <nav aria-label="Você está em">
-              <ol className="flex flex-wrap items-center gap-2 text-sm text-muted">
-                <li className="flex items-center gap-2">
-                  <Link href="/painel" onClick={(e) => pedirSaida(e, "/painel")} className="hover:text-fg hover:underline">
-                    Meu painel
-                  </Link>
-                  <span aria-hidden="true" className="text-line">/</span>
-                </li>
-                <li aria-current="page" className="font-semibold text-fg">
-                  {simulado.concursoCurto} · {simulado.titulo}
-                </li>
-              </ol>
-            </nav>
+            <h1 className="text-sm font-semibold">
+              {simulado.concursoCurto} · {simulado.titulo}
+            </h1>
           </div>
           <div className="flex items-center gap-2.5">
             <span
