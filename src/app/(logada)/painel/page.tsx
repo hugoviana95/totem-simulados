@@ -126,7 +126,7 @@ async function Conteudo() {
   }
 
   // Trilha: no máximo 4 passos de largura igual (sem rolagem); o aluno novo começa pelo teste grátis.
-  type Etapa = { id: string; titulo: string; sub: string; estado: "feito" | "pronto" | "venda" | "prova" | "mais"; numero?: number; rotulo?: string; atual?: boolean };
+  type Etapa = { id: string; titulo: string; sub: string; estado: "feito" | "pronto" | "venda" | "prova" | "mais"; numero?: number; rotulo?: string; atual?: boolean; fase?: "pre-edital" | "pos-edital" };
   const proximoId = (pronto ?? venda)?.id;
   const etapas: Etapa[] = [
     ...passos.map((p) => ({
@@ -135,6 +135,7 @@ async function Conteudo() {
       estado: p.estado,
       sub: p.estado === "feito" ? `${p.nota}%` : p.id === gratis?.id ? "grátis" : p.estado === "pronto" ? "liberado" : p.preco != null ? formatarPreco(p.preco) : "",
       atual: p.id === proximoId,
+      fase: porId.get(p.id)?.fase,
     })),
   ].map((e, i) => ({ ...e, numero: i + 1 }));
   const MAX = 3;
@@ -201,6 +202,12 @@ async function Conteudo() {
                   {p.estado === "mais" ? "mais" : p.titulo}
                   <br />
                   <span className="text-muted tabular-nums">{p.sub}</span>
+                  {p.fase && (
+                    <>
+                      <br />
+                      <span className="text-[10px] text-tag">{p.fase === "pre-edital" ? "pré-edital" : "pós-edital"}</span>
+                    </>
+                  )}
                 </span>
               </li>
             ))}
