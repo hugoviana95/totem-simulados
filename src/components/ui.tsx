@@ -11,9 +11,9 @@ const base =
   "relative inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer";
 const variantes: Record<Variante, string> = {
   // Todos iguais (pedido do Hugo, 22/12): borda fina, fundo de bloco e cinza no hover.
-  primario: "border border-line bg-surface text-fg hover:bg-line",
-  secundario: "border border-line bg-surface text-fg hover:bg-line",
-  fantasma: "border border-line bg-surface text-fg hover:bg-line",
+  primario: "border border-botao-borda bg-botao text-fg hover:bg-botao-hover",
+  secundario: "border border-botao-borda bg-botao text-fg hover:bg-botao-hover",
+  fantasma: "border border-botao-borda bg-botao text-fg hover:bg-botao-hover",
 };
 const tamanhos = {
   sm: "h-8 px-3 text-sm",

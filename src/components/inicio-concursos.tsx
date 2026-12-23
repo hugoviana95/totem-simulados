@@ -16,7 +16,7 @@ import { carreiraInicial, noFiltro, resumirOrgaos } from "./menu-carreiras";
 import { PedidoInclusao } from "./pedido-inclusao";
 
 const pilula =
-  "h-9 flex-none !rounded-full !border !border-line bg-surface px-4 text-sm font-medium text-fg first:rounded-full last:rounded-full hover:bg-line hover:text-fg data-[state=on]:!border-fg data-[state=on]:bg-fg data-[state=on]:text-bg";
+  "h-9 flex-none !rounded-full !border !border-botao-borda bg-botao px-4 text-sm font-medium text-fg first:rounded-full last:rounded-full hover:bg-botao-hover hover:text-fg data-[state=on]:!border-fg data-[state=on]:bg-fg data-[state=on]:text-bg";
 
 function Bandeira({ uf }: { uf: string }) {
   return (

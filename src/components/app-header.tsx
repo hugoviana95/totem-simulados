@@ -22,7 +22,7 @@ export async function MenuUsuario({ semEntrar = false }: { semEntrar?: boolean }
   // Páginas públicas com este cabeçalho (o catálogo /simulados): quem não entrou vê o botão Entrar.
   if (!usuario)
     return semEntrar ? null : (
-      <Link href="/entrar" className="rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium hover:bg-line">
+      <Link href="/entrar" className="rounded-lg border border-botao-borda bg-botao px-4 py-2.5 text-sm font-medium hover:bg-botao-hover">
         Entrar
       </Link>
     );

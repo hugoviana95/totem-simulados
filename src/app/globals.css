@@ -28,6 +28,10 @@
   --warn-soft: #f59e0b1f;
   --danger: #f87171; /* vermelho: erro e ação destrutiva */
   --danger-soft: #f871711f;
+  /* Botões: um degrau acima dos blocos, com borda visível (contraste pedido pelo Hugo). */
+  --botao: #2c2b29;
+  --botao-borda: #45443f;
+  --botao-hover: #363532;
   color-scheme: dark;
 }
 
@@ -54,12 +58,18 @@
   --warn-soft: #f59e0b26;
   --danger: #b91c1c;
   --danger-soft: #b91c1c14;
+  --botao: #ffffff;
+  --botao-borda: #d2cfc5;
+  --botao-hover: #ebe8df;
   color-scheme: light;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-botao: var(--botao);
+  --color-botao-borda: var(--botao-borda);
+  --color-botao-hover: var(--botao-hover);
   --color-line: var(--line);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
