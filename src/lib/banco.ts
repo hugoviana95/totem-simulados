@@ -135,15 +135,19 @@ type LinhaQuestao = {
 
 /** Questões do simulado sem gabarito (a RLS só devolve se o aluno liberou o simulado). */
 export async function questoesDoBanco(db: Db, simuladoId: string): Promise<Questao[]> {
+  // Pela ligação simulado_questoes: a mesma questão pode estar em vários simulados (número e prova vêm da ligação).
   const { data, error } = await db
-    .from("questoes")
+    .from("simulado_questoes")
     .select(
-      "id, numero, prova, disciplina_id, enunciado, disciplinas ( nome ), assuntos ( codigo, item_edital, nome ), textos_base ( id, titulo, conteudo, fonte ), alternativas ( letra, texto )",
+      "numero, prova, questoes ( id, numero, prova, disciplina_id, enunciado, disciplinas ( nome ), assuntos ( codigo, item_edital, nome ), textos_base ( id, titulo, conteudo, fonte ), alternativas ( letra, texto ) )",
     )
     .eq("simulado_id", simuladoId)
     .order("numero");
   if (error) throw error;
-  return ((data ?? []) as unknown as LinhaQuestao[]).map((q) => ({
+  const linhas = ((data ?? []) as unknown as { numero: number; prova: string | null; questoes: LinhaQuestao | null }[])
+    .filter((l) => l.questoes)
+    .map((l) => ({ ...l.questoes!, numero: l.numero, prova: l.prova ?? l.questoes!.prova }));
+  return linhas.map((q) => ({
     id: q.id,
     numero: q.numero,
     prova: q.prova ?? undefined,
