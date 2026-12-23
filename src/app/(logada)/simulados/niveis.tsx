@@ -260,16 +260,16 @@ export function SimuladosDoOrgao({
 }) {
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="flex items-center gap-4">
-          <Bandeira uf={orgao.uf} tamanho={80} className="h-14 w-20 flex-none rounded-lg border border-line" />
-          <div className="flex flex-col gap-0.5">
-            <h1 className="text-[32px] leading-tight font-bold tracking-tight">{orgao.sigla}</h1>
-            <p className="text-muted">{orgao.nome}</p>
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+          <Bandeira uf={orgao.uf} tamanho={80} className="h-10 w-14 flex-none rounded-md border border-line sm:h-14 sm:w-20 sm:rounded-lg" />
+          <div className="flex min-w-0 flex-col gap-0.5">
+            <h1 className="text-2xl leading-tight font-bold tracking-tight sm:text-[32px]">{orgao.sigla}</h1>
+            <p className="text-sm text-muted sm:text-base">{orgao.nome}</p>
           </div>
         </div>
         {carreira && carreira.orgaos.length > 1 && (
-          <Link href={`/simulados?carreira=${carreira.id}`} className="text-sm font-medium text-accent-text hover:underline">
+          <Link href={`/simulados?carreira=${carreira.id}`} className="mt-1 flex-none text-sm font-medium whitespace-nowrap text-accent-text hover:underline">
             Trocar órgão
           </Link>
         )}

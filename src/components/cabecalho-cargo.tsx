@@ -64,11 +64,9 @@ export function CabecalhoCargo({
       ].filter(Boolean);
   return (
     <Card className="gap-4 border-line bg-surface p-5 shadow-none sm:p-6">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <h2 className="text-xl leading-tight font-semibold">{titulo ?? cargo.cargo}</h2>
-        <span className="self-start">
-          <EtiquetaStatus cargo={cargo} />
-        </span>
+        <EtiquetaStatus cargo={cargo} />
       </div>
       {detalhes.length > 0 && (
         <p className="text-sm text-muted">
