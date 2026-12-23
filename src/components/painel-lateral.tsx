@@ -48,17 +48,6 @@ const ESTUDO = [
   { href: "/simulados", rotulo: "Todas as carreiras", icone: LayoutGrid },
 ];
 
-function Sigla({ sigla, className = "" }: { sigla: string; className?: string }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={`flex size-8 shrink-0 items-center justify-center text-[11px] leading-[1.05] font-bold text-fg ${className}`}
-    >
-      <span className="line-clamp-2 text-center break-words">{sigla}</span>
-    </span>
-  );
-}
-
 /** Seletor do concurso: o aluno vê o concurso atual e troca por outro dele ou escolhe um novo. */
 export function SeletorConcursoMenu({
   atual,
@@ -72,7 +61,6 @@ export function SeletorConcursoMenu({
   largo?: boolean;
 }) {
   const router = useRouter();
-  const { isMobile, state } = useSidebar();
   const [pendente, iniciar] = useTransition();
   const [erro, setErro] = useState<string | null>(null);
 
@@ -90,15 +78,10 @@ export function SeletorConcursoMenu({
     <button
       type="button"
       aria-label={atual ? `Concurso: ${atual.titulo}. Trocar` : "Escolher concurso"}
-      title={state === "collapsed" && !isMobile && !largo ? (atual ? `${atual.titulo} · trocar` : "Escolher concurso") : undefined}
-      className="flex w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-lg border border-botao-borda bg-botao p-2 text-left outline-none hover:bg-botao-hover focus-visible:ring-2 focus-visible:ring-grafico group-data-[collapsible=icon]:size-10 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:p-1"
+      className="flex max-w-full min-w-0 cursor-pointer items-center gap-1.5 rounded-md px-1 py-1 text-left outline-none hover:text-muted focus-visible:ring-2 focus-visible:ring-grafico"
     >
-      {atual ? <Sigla sigla={atual.sigla} className="hidden group-data-[collapsible=icon]:flex" /> : <Plus aria-hidden="true" className="hidden size-5 shrink-0 text-muted group-data-[collapsible=icon]:block" />}
-      <span className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
-        <span className="block truncate text-sm font-semibold text-fg">{atual ? atual.titulo : "Escolher concurso"}</span>
-        {atual?.detalhe && <span className="block truncate text-xs text-muted tabular-nums">{atual.detalhe}</span>}
-      </span>
-      {pendente ? <Girando /> : <ChevronsUpDown aria-hidden="true" className="size-4 shrink-0 text-muted group-data-[collapsible=icon]:hidden" />}
+      <span className={`truncate font-semibold text-fg ${largo ? "text-sm" : "text-base"}`}>{atual ? atual.titulo : "Escolher concurso"}</span>
+      {pendente ? <Girando /> : <ChevronsUpDown aria-hidden="true" className="size-4 shrink-0 text-muted" />}
     </button>
   );
 
@@ -109,9 +92,9 @@ export function SeletorConcursoMenu({
           {gatilho}
         </DropdownMenuTrigger>
         <DropdownMenuContent
-          side={isMobile || largo || state === "expanded" ? "bottom" : "right"}
+          side="bottom"
           align="start"
-          className="w-(--radix-dropdown-menu-trigger-width) min-w-64 border-line"
+          className="min-w-64 border-line"
         >
           {lista.length > 0 && <DropdownMenuLabel className="text-xs text-muted">Meus concursos</DropdownMenuLabel>}
           {lista.map((c) => (
@@ -129,7 +112,6 @@ export function SeletorConcursoMenu({
             >
                             <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm text-fg">{c.titulo}</span>
-                {c.detalhe && <span className="block truncate text-xs text-muted tabular-nums">{c.detalhe}</span>}
               </span>
               {c.id === atual?.id && <Check aria-label="atual" className="size-4 text-fg" />}
             </DropdownMenuItem>
@@ -170,15 +152,11 @@ function BotaoTema() {
 /** Painel lateral da área logada (Sidebar do shadcn): concurso no topo, navegação e conta no rodapé. */
 export function PainelLateral({
   usuario,
-  atual,
-  lista,
   contato,
   sair,
   aoNavegar,
 }: {
   usuario: UsuarioMenu;
-  atual: ConcursoMenu | null;
-  lista: ConcursoMenu[];
   contato: string;
   /** Formulário de sair (servidor) ou, na prova, um botão que confirma antes. */
   sair: ReactNode;
@@ -215,8 +193,9 @@ export function PainelLateral({
 
   return (
     <Sidebar collapsible="icon" aria-label="Menu">
-      <SidebarHeader className="p-3 group-data-[collapsible=icon]:px-2">
-        <SeletorConcursoMenu atual={atual} lista={lista} aoNavegar={navegar} />
+      <SidebarHeader className="flex-row items-center gap-1 p-2">
+        <BotaoPainel />
+        <span className="truncate text-sm font-medium text-muted group-data-[collapsible=icon]:hidden">{tituloDaPagina(caminho)}</span>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
@@ -289,9 +268,10 @@ export function PainelLateral({
 }
 
 /** Ícone para esconder ou mostrar o painel (Ctrl/Cmd+B também funciona). */
-export function BotaoPainel() {
-  const { state, isMobile } = useSidebar();
-  const rotulo = isMobile ? "Abrir menu" : state === "expanded" ? "Esconder painel" : "Mostrar painel";
+export function BotaoPainel({ celular = false }: { celular?: boolean }) {
+  const { state } = useSidebar();
+  // Sem depender do tamanho da tela no rótulo: o servidor não sabe se é celular (evita erro de hidratação).
+  const rotulo = celular ? "Abrir menu" : state === "expanded" ? "Esconder painel" : "Mostrar painel";
   return <SidebarTrigger aria-label={rotulo} title={rotulo} className="size-10 shrink-0 rounded-lg hover:bg-line" />;
 }
 
@@ -334,28 +314,49 @@ function paginaDeCima(caminho: string): string | null {
 }
 
 /** Linha no topo do conteúdo (computador): botão do painel, "Voltar" nas subpáginas e o título do painel. */
-export function TopoConteudo() {
+export function TopoConteudo({ seletor }: { seletor?: ReactNode }) {
   const caminho = usePathname();
   const cima = paginaDeCima(caminho);
   return (
-    <div className="mx-auto hidden w-full max-w-[1120px] items-center gap-2 px-6 pt-4 md:flex">
-      <BotaoPainel />
+    <div className="mx-auto hidden min-h-14 w-full max-w-[1120px] items-center gap-2 px-6 pt-4 md:flex">
       {cima && (
         <Link href={cima} className="inline-flex items-center gap-1.5 rounded-lg px-2 py-2 text-sm text-muted hover:bg-line hover:text-fg">
           <ArrowLeft aria-hidden="true" className="size-4" />
           Voltar
         </Link>
       )}
-      {caminho === "/painel" && <span className="text-sm font-medium text-muted">Meu painel</span>}
+      <div className="min-w-0">{seletor}</div>
     </div>
   );
+}
+
+/** Seletor do concurso no topo do conteúdo (pergunta antes de sair, na prova). */
+export function SeletorTopo({ atual, lista }: { atual: ConcursoMenu | null; lista: ConcursoMenu[] }) {
+  const { saida } = useSaida();
+  return <SeletorConcursoMenu atual={atual} lista={lista} aoNavegar={saida ?? undefined} />;
+}
+
+const TITULOS: [RegExp, string][] = [
+  [/^\/painel$/, "Meu painel"],
+  [/^\/painel\/simulados/, "Meus simulados"],
+  [/^\/painel\/desempenho/, "Desempenho"],
+  [/^\/simulados\/[^/]+\/resultado/, "Resultado"],
+  [/^\/simulados\/[^/]+$/, "Simulado"],
+  [/^\/simulados/, "Todas as carreiras"],
+  [/^\/conta/, "Minha conta"],
+  [/^\/admin/, "Administração"],
+  [/^\/comprar/, "Comprar simulado"],
+  [/^\/comecar/, "Escolher concurso"],
+];
+function tituloDaPagina(caminho: string) {
+  return TITULOS.find(([r]) => r.test(caminho))?.[1] ?? "";
 }
 
 /** Barra do celular: botão do menu e o concurso em largura total (fixa no topo). */
 export function BarraCelular({ atual, lista }: { atual: ConcursoMenu | null; lista: ConcursoMenu[] }) {
   return (
     <div className="fixed inset-x-0 top-0 z-30 flex h-14 items-center gap-2 border-b border-line bg-bg px-3 md:hidden">
-      <BotaoPainel />
+      <BotaoPainel celular />
       <div className="min-w-0 flex-1">
         <SeletorCelular atual={atual} lista={lista} />
       </div>
@@ -385,8 +386,10 @@ export function MolduraCliente({
   lateral,
   topo,
   rodape,
+  seletor,
   children,
 }: {
+  seletor?: ReactNode;
   aluno: boolean;
   aberto: boolean;
   lateral?: ReactNode;
@@ -413,7 +416,7 @@ export function MolduraCliente({
       <SidebarProvider defaultOpen={aberto}>
         {lateral}
         <SidebarInset className="min-w-0 bg-bg pt-14 md:pt-0">
-          {!/^\/simulados\/[^/]+$/.test(caminho) && <TopoConteudo />}
+          {!/^\/simulados\/[^/]+$/.test(caminho) && <TopoConteudo seletor={seletor} />}
           {children}
         </SidebarInset>
       </SidebarProvider>

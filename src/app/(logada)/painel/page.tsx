@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "Área do aluno" };
 
 /** Único botão preenchido da tela: a ação principal. */
 const PRINCIPAL =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-fg px-5 py-2.5 text-center text-base font-semibold text-bg transition-opacity hover:opacity-90";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-fg px-5 py-2.5 text-center text-base sm:whitespace-nowrap font-semibold text-bg transition-opacity hover:opacity-90";
 
 const agora = () => Date.now();
 
@@ -175,7 +175,6 @@ async function Conteudo() {
             </p>
           </div>
         </div>
-        <SeletorConcurso opcoes={opcoes} atual={d.cargoAlvo} compacto />
       </div>
 
       {/* Jornada */}
@@ -186,7 +185,7 @@ async function Conteudo() {
           </p>
           <h2 className="text-[28px] leading-[1.1] font-bold tracking-tight sm:text-[40px]">{titulo}</h2>
           {detalhe && <p className="text-base text-muted">{detalhe}</p>}
-          <div className="mt-1 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-1 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href={principal.href} className={PRINCIPAL}>
               {principal.texto} <span aria-hidden="true">→</span>
             </Link>

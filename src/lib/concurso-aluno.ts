@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { catalogo } from "@/lib/catalogo";
 import type { Edital } from "@/lib/dados";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
@@ -8,7 +9,7 @@ export type ConcursoMenu = { id: string; sigla: string; titulo: string; detalhe:
 const paraMenu = (e: Edital): ConcursoMenu => ({
   id: e.id,
   sigla: e.orgaoCurto,
-  titulo: `${e.orgaoCurto} · ${e.cargo}`,
+  titulo: [e.orgaoCurto, e.cargo, e.banca].filter(Boolean).join(" · "),
   detalhe: [e.dataProva ? `Prova ${e.dataProva.slice(0, 5)}` : null, e.banca || null].filter(Boolean).join(" · "),
 });
 
@@ -16,7 +17,7 @@ const paraMenu = (e: Edital): ConcursoMenu => ({
  * Concurso escolhido pelo aluno e os outros em que ele já tem simulado (liberado, comprado ou feito),
  * para o seletor do painel lateral. Mesma regra do painel: o salvo; sem ele, o do último simulado.
  */
-export async function concursosDoAluno(usuarioId: string): Promise<{ atual: ConcursoMenu | null; lista: ConcursoMenu[] }> {
+export const concursosDoAluno = cache(async function concursosDoAluno(usuarioId: string): Promise<{ atual: ConcursoMenu | null; lista: ConcursoMenu[] }> {
   const db = await criarClienteServidor();
   const [{ editais }, { data: perfil }, { data: acessos }, { data: tentativas }] = await Promise.all([
     catalogo(),
@@ -31,4 +32,4 @@ export async function concursosDoAluno(usuarioId: string): Promise<{ atual: Conc
   const ids = [...new Set([atualId, ...recentes].filter((c): c is string => c != null))];
   const lista = ids.map((id) => editais.find((e) => e.id === id)).filter((e): e is Edital => e != null).map(paraMenu);
   return { atual: lista.find((c) => c.id === atualId) ?? null, lista };
-}
+});

@@ -36,22 +36,26 @@ async function Conteudo() {
             .
           </p>
         )}
-        <ul>
+        <ul className="grid grid-cols-1 gap-4 border-t border-line p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-3">
           {d.meus.map((e) => (
-            <li key={e.chave} className="flex items-center gap-3 border-t border-line px-4 py-3 transition-colors hover:bg-accent-soft sm:px-6">
-              <div className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-3">
-                <span className="truncate text-base sm:flex-1">{e.nome}</span>
+            <li key={e.chave} className="flex min-h-44 flex-col justify-between gap-4 rounded-xl border border-line bg-bg p-5">
+              <div className="flex min-w-0 flex-col gap-1">
+                <span className="line-clamp-2 text-base font-semibold">{e.nome}</span>
                 <span className="text-sm text-muted tabular-nums">{e.meta}</span>
               </div>
-              {e.pdf && <BotaoPdf href={e.pdf} />}
-              {e.extra && (
-                <BotaoLink href={e.extra.href} tamanho="sm" icone={ICONES[e.extra.acao]} title={e.extra.acao}>
-                  {e.extra.acao}
+              <div className="flex flex-wrap items-center gap-2">
+                <BotaoLink href={e.href} tamanho="sm" title={e.acao}>
+                  {ICONES[e.acao]}
+                  {e.acao}
                 </BotaoLink>
-              )}
-              <BotaoLink href={e.href} tamanho="sm" icone={ICONES[e.acao]} title={e.acao}>
-                {e.acao}
-              </BotaoLink>
+                {e.extra && (
+                  <BotaoLink href={e.extra.href} tamanho="sm" title={e.extra.acao}>
+                    {ICONES[e.extra.acao]}
+                    {e.extra.acao}
+                  </BotaoLink>
+                )}
+                {e.pdf && <BotaoPdf href={e.pdf} />}
+              </div>
             </li>
           ))}
         </ul>

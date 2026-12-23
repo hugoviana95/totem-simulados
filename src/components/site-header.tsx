@@ -11,7 +11,7 @@ function BotaoEntrar() {
   return (
     <>
       <ThemeToggle />
-      <Link href="/entrar" className="rounded-lg border border-line px-4 py-[11px] font-medium hover:bg-surface">
+      <Link href="/entrar" className="rounded-lg border border-botao-borda bg-botao px-4 py-[11px] font-medium hover:bg-botao-hover">
         Entrar
       </Link>
     </>
