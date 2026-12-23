@@ -20,15 +20,9 @@ const ICONES: Record<string, React.ReactNode> = {
 async function Conteudo() {
   const d = (await dadosDoBanco()) ?? dadosDeExemplo();
   return (
-      <section className="overflow-hidden rounded-xl border border-line bg-surface">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-surface px-6 py-4">
-          <h2 className="text-base font-semibold">Simulados que você tem</h2>
-          <Link href="/simulados" className="text-sm font-medium text-accent-text hover:underline">
-            Buscar todos os simulados →
-          </Link>
-        </div>
+      <section className="flex flex-col gap-4">
         {d.meus.length === 0 && (
-          <p className="border-t border-line px-6 py-4 text-sm text-muted">
+          <p className="text-sm text-muted">
             Você ainda não começou nenhum simulado.{" "}
             <Link href="/simulados" className="font-medium text-accent-text hover:underline">
               Escolha um simulado
@@ -36,9 +30,9 @@ async function Conteudo() {
             .
           </p>
         )}
-        <ul className="grid grid-cols-1 gap-4 border-t border-line p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {d.meus.map((e) => (
-            <li key={e.chave} className="flex min-h-44 flex-col justify-between gap-4 rounded-xl border border-line bg-bg p-5">
+            <li key={e.chave} className="flex min-h-44 flex-col justify-between gap-4 rounded-xl border border-line bg-surface p-5">
               <div className="flex min-w-0 flex-col gap-1">
                 <span className="line-clamp-2 text-base font-semibold">{e.nome}</span>
                 <span className="text-sm text-muted tabular-nums">{e.meta}</span>
