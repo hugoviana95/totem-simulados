@@ -1,5 +1,6 @@
 "use client";
 
+import { Input } from "@/components/shadcn/input";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { buscar, indice } from "@/lib/busca-concurso";
@@ -121,7 +122,7 @@ export function EscolhaEdital({
       <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-3">
         <label className="flex flex-col gap-2">
           <span className="text-sm font-medium">Buscar concurso</span>
-          <input
+          <Input
             type="search"
             value={busca}
             onChange={(e) => setBusca(e.target.value)}

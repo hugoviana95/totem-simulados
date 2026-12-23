@@ -1,5 +1,7 @@
 "use client";
 
+import { Seletor } from "@/components/seletor";
+import { Textarea } from "@/components/shadcn/textarea";
 import { useState, useTransition } from "react";
 import { Botao, Cartao } from "@/components/ui";
 import { avaliarSimulado, reportarErro } from "./acoes";
@@ -53,7 +55,7 @@ export function AvaliarSimulado({ simuladoId, inicial }: { simuladoId: string; i
       </div>
       <label className="flex flex-col gap-1.5 text-sm font-medium">
         Comentário (opcional)
-      <textarea
+      <Textarea
         value={comentario}
         onChange={(e) => setComentario(e.target.value)}
         maxLength={500}
@@ -91,15 +93,10 @@ export function ReportarErro({ questaoId }: { questaoId: string }) {
   }
   return (
     <div className="flex flex-col gap-2.5 rounded-lg border border-line bg-bg p-4">
-      <select value={tipo} onChange={(e) => setTipo(e.target.value)} className={campo} aria-label="Tipo do problema">
-        <option value="">Qual é o problema?</option>
-        {Object.entries(TIPOS_ERRO).map(([v, r]) => (
-          <option key={v} value={v}>{r}</option>
-        ))}
-      </select>
+      <Seletor value={tipo} onChange={setTipo} rotulo="Tipo do problema" opcoes={[{ valor: "", rotulo: "Qual é o problema?" }, ...Object.entries(TIPOS_ERRO).map(([v, r]) => ({ valor: v, rotulo: r }))]} className={campo} />
       <label className="flex flex-col gap-1.5 text-sm font-medium">
         O que está errado (opcional)
-      <textarea
+      <Textarea
         value={descricao}
         onChange={(e) => setDescricao(e.target.value)}
         maxLength={1000}

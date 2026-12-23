@@ -1,5 +1,6 @@
 "use client";
 
+import { Input } from "@/components/shadcn/input";
 import { useMemo, useSyncExternalStore, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -83,7 +84,7 @@ export function Entrada({ opcoes, exemplo }: { opcoes: Opcao[]; exemplo: Exemplo
           </div>
           <label className="flex flex-col gap-1.5">
             <span className="sr-only">Buscar concurso</span>
-            <input
+            <Input
               type="search"
               value={busca}
               onChange={(e) => setBusca(e.target.value)}

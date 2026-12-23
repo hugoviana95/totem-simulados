@@ -1,3 +1,4 @@
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/shadcn/table";
 import { EsqueletoLista } from "@/components/carregando";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -49,27 +50,27 @@ async function Conteudo({ searchParams }: { searchParams: Promise<{ id?: string 
         <p className="text-sm text-muted">Ninguém ainda.</p>
       ) : (
         <Cartao className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-line text-muted">
-              <tr>
-                <th className="px-4 py-2 font-medium">Aluno</th>
-                <th className="px-4 py-2 font-medium">Como</th>
-                <th className="px-4 py-2 font-medium">Desde</th>
-                <th className="px-4 py-2" />
-              </tr>
-            </thead>
-            <tbody>
+          <Table className="w-full text-left text-sm">
+            <TableHeader className="border-b border-line text-muted">
+              <TableRow>
+                <TableHead className="px-4 py-2 font-medium">Aluno</TableHead>
+                <TableHead className="px-4 py-2 font-medium">Como</TableHead>
+                <TableHead className="px-4 py-2 font-medium">Desde</TableHead>
+                <TableHead className="px-4 py-2" />
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {acessos.map((a) => (
-                <tr key={a.usuario_id} className="border-b border-line transition-colors last:border-0 hover:bg-accent-soft">
-                  <td className="px-4 py-2">
+                <TableRow key={a.usuario_id} className="border-b border-line transition-colors last:border-0 hover:bg-accent-soft">
+                  <TableCell className="px-4 py-2">
                     <span className="block">{a.perfis?.nome ?? "—"}</span>
                     <span className="text-xs text-muted">{a.perfis?.email}</span>
-                  </td>
-                  <td className="px-4 py-2">
+                  </TableCell>
+                  <TableCell className="px-4 py-2">
                     <Etiqueta tom={a.origem === "cortesia" ? "accent" : undefined}>{ORIGEM[a.origem] ?? a.origem}</Etiqueta>
-                  </td>
-                  <td className="px-4 py-2 text-muted tabular-nums">{data.format(new Date(a.criado_em))}</td>
-                  <td className="px-4 py-2 text-right">
+                  </TableCell>
+                  <TableCell className="px-4 py-2 text-muted tabular-nums">{data.format(new Date(a.criado_em))}</TableCell>
+                  <TableCell className="px-4 py-2 text-right">
                     <form action={revogarAcesso}>
                       <input type="hidden" name="usuario" value={a.usuario_id} />
                       <input type="hidden" name="simulado" value={s.id} />
@@ -77,11 +78,11 @@ async function Conteudo({ searchParams }: { searchParams: Promise<{ id?: string 
                         Revogar
                       </button>
                     </form>
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </Cartao>
       )}
     </>

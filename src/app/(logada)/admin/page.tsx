@@ -1,3 +1,4 @@
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/shadcn/table";
 import { EsqueletoLista } from "@/components/carregando";
 import type { Metadata } from "next";
 import { Suspense } from "react";
@@ -46,26 +47,26 @@ async function Conteudo() {
       </div>
 
       <Cartao className="overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <thead className="border-b border-line text-muted">
-            <tr>
-              <th className="px-4 py-2 font-medium">Nome</th>
-              <th className="px-4 py-2 font-medium">E-mail</th>
-              <th className="px-4 py-2 font-medium">Papel</th>
-              <th className="px-4 py-2 font-medium">Criada em</th>
-            </tr>
-          </thead>
-          <tbody>
+        <Table className="w-full text-left text-sm">
+          <TableHeader className="border-b border-line text-muted">
+            <TableRow>
+              <TableHead className="px-4 py-2 font-medium">Nome</TableHead>
+              <TableHead className="px-4 py-2 font-medium">E-mail</TableHead>
+              <TableHead className="px-4 py-2 font-medium">Papel</TableHead>
+              <TableHead className="px-4 py-2 font-medium">Criada em</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
             {lista.map((p) => (
-              <tr key={p.id} className="border-b border-line transition-colors last:border-0 hover:bg-accent-soft">
-                <td className="px-4 py-2">{p.nome || "—"}</td>
-                <td className="px-4 py-2 text-muted">{p.email}</td>
-                <td className="px-4 py-2">{p.papel === "admin" ? "Admin" : "Aluno"}</td>
-                <td className="px-4 py-2 text-muted tabular-nums">{data.format(new Date(p.criado_em))}</td>
-              </tr>
+              <TableRow key={p.id} className="border-b border-line transition-colors last:border-0 hover:bg-accent-soft">
+                <TableCell className="px-4 py-2">{p.nome || "—"}</TableCell>
+                <TableCell className="px-4 py-2 text-muted">{p.email}</TableCell>
+                <TableCell className="px-4 py-2">{p.papel === "admin" ? "Admin" : "Aluno"}</TableCell>
+                <TableCell className="px-4 py-2 text-muted tabular-nums">{data.format(new Date(p.criado_em))}</TableCell>
+              </TableRow>
             ))}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       </Cartao>
       <p className="text-sm text-muted">Mostrando as 50 contas mais recentes.</p>
     </>

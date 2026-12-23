@@ -1,5 +1,7 @@
 "use client";
 
+import { Checkbox } from "@/components/shadcn/checkbox";
+import { Input } from "@/components/shadcn/input";
 import { useActionState, useEffect, useState } from "react";
 import { Botao, botaoClasses, ConteudoBotao } from "@/components/ui";
 import { cadastrar, entrar, entrarComGoogle, esqueciSenha, type EstadoForm } from "./acoes";
@@ -122,17 +124,17 @@ export function FormularioEntrar({
         {modo === "cadastro" && (
           <label className="flex flex-col gap-1.5 text-sm font-medium">
             Nome
-            <input name="nome" defaultValue={estado?.campos?.nome} required autoComplete="name" className={campo} />
+            <Input name="nome" defaultValue={estado?.campos?.nome} required autoComplete="name" className={campo} />
           </label>
         )}
         <label className="flex flex-col gap-1.5 text-sm font-medium">
           E-mail
-          <input name="email" type="email" defaultValue={estado?.campos?.email} required autoComplete="email" className={campo} />
+          <Input name="email" type="email" defaultValue={estado?.campos?.email} required autoComplete="email" className={campo} />
         </label>
         {modo !== "esqueci" && (
         <label className="flex flex-col gap-1.5 text-sm font-medium">
           Senha
-          <input
+          <Input
             name="senha"
             type="password"
             required
@@ -148,14 +150,14 @@ export function FormularioEntrar({
               <span>
                 WhatsApp <span className="font-normal text-muted">(opcional)</span>
               </span>
-              <input name="whatsapp" type="tel" defaultValue={estado?.campos?.whatsapp} inputMode="tel" autoComplete="tel" placeholder="(11) 90000-0000" className={campo} />
+              <Input name="whatsapp" type="tel" defaultValue={estado?.campos?.whatsapp} inputMode="tel" autoComplete="tel" placeholder="(11) 90000-0000" className={campo} />
             </label>
             <label className="flex items-start gap-2.5 text-sm text-muted">
-              <input name="avisos" type="checkbox" defaultChecked className="mt-0.5 h-4 w-4 accent-[var(--accent)]" />
+              <Checkbox name="avisos" defaultChecked className="mt-0.5" />
               Quero receber aviso quando sair simulado novo do meu concurso.
             </label>
             <label className="flex items-start gap-2.5 text-sm text-muted">
-              <input name="termos" type="checkbox" required className="mt-0.5 h-4 w-4 accent-[var(--accent)]" />
+              <Checkbox name="termos" required className="mt-0.5" />
               <span>
                 Li e aceito os{" "}
                 <a href="/termos" target="_blank" className="text-accent-text hover:underline">Termos de uso</a> e a{" "}
