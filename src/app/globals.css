@@ -221,3 +221,9 @@ body {
   .esqueleto { animation: none; }
 }
 
+
+/* Painel lateral: borda na cor das outras telas (o padrão do Tailwind 4 é a cor do texto). */
+[data-slot="sidebar-container"],
+[data-slot="sidebar-inner"] {
+  border-color: var(--line);
+}

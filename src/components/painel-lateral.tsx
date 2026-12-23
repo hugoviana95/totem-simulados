@@ -50,7 +50,7 @@ function Sigla({ sigla, className = "" }: { sigla: string; className?: string })
   return (
     <span
       aria-hidden="true"
-      className={`flex size-8 shrink-0 items-center justify-center rounded-md border border-line bg-surface text-[10px] leading-[1.05] font-bold text-fg ${className}`}
+      className={`flex size-8 shrink-0 items-center justify-center text-[11px] leading-[1.05] font-bold text-fg ${className}`}
     >
       <span className="line-clamp-2 text-center break-words">{sigla}</span>
     </span>
@@ -91,7 +91,7 @@ export function SeletorConcursoMenu({
       title={state === "collapsed" && !isMobile && !largo ? (atual ? `${atual.titulo} · trocar` : "Escolher concurso") : undefined}
       className="flex w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-lg border border-line bg-surface p-2 text-left outline-none hover:bg-line focus-visible:ring-2 focus-visible:ring-grafico group-data-[collapsible=icon]:size-10 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:p-1"
     >
-      {atual ? <Sigla sigla={atual.sigla} /> : <Plus aria-hidden="true" className="size-5 shrink-0 text-muted" />}
+      {atual ? <Sigla sigla={atual.sigla} className="hidden group-data-[collapsible=icon]:flex" /> : <Plus aria-hidden="true" className="hidden size-5 shrink-0 text-muted group-data-[collapsible=icon]:block" />}
       <span className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
         <span className="block truncate text-sm font-semibold text-fg">{atual ? atual.titulo : "Escolher concurso"}</span>
         {atual?.detalhe && <span className="block truncate text-xs text-muted tabular-nums">{atual.detalhe}</span>}
@@ -125,8 +125,7 @@ export function SeletorConcursoMenu({
               }}
               className="gap-2.5"
             >
-              <Sigla sigla={c.sigla} className="size-7" />
-              <span className="min-w-0 flex-1">
+                            <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm text-fg">{c.titulo}</span>
                 {c.detalhe && <span className="block truncate text-xs text-muted tabular-nums">{c.detalhe}</span>}
               </span>
@@ -222,7 +221,7 @@ export function PainelLateral({
             <SidebarMenu>{ESTUDO.map(item)}</SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
-        <SidebarSeparator className="mx-3 bg-line" />
+        <SidebarSeparator className="mx-4 w-auto bg-line" />
         <SidebarGroup>
           <SidebarGroupLabel className="text-muted">Conta</SidebarGroupLabel>
           <SidebarGroupContent>
