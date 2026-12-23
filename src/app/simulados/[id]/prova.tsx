@@ -693,7 +693,7 @@ export function Prova({
               type="button"
               onClick={alternarRevisao}
               aria-pressed={emRevisao}
-              className={`flex h-10 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg border px-3 text-sm font-medium sm:h-11 sm:flex-none sm:px-4 ${emRevisao ? "border-warn-fill/50 bg-warn-soft text-warn" : "border-line bg-surface text-fg hover:bg-line"}`}
+              className={`flex h-10 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg border px-3 text-sm font-medium sm:h-11 sm:flex-none sm:px-4 ${emRevisao ? "border-warn-fill/50 bg-warn-soft text-warn" : "border-botao-borda bg-botao text-fg hover:bg-botao-hover"}`}
             >
               <span aria-hidden="true" className={`h-2 w-2 flex-none rounded-full ${emRevisao ? "bg-warn-fill" : "border border-current"}`} />
               <span className="truncate">{emRevisao ? "Marcada para revisar" : "Marcar para revisar"}</span>

@@ -89,7 +89,7 @@ export function SeletorConcursoMenu({
       type="button"
       aria-label={atual ? `Concurso: ${atual.titulo}. Trocar` : "Escolher concurso"}
       title={state === "collapsed" && !isMobile && !largo ? (atual ? `${atual.titulo} · trocar` : "Escolher concurso") : undefined}
-      className="flex w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-lg border border-line bg-surface p-2 text-left outline-none hover:bg-line focus-visible:ring-2 focus-visible:ring-grafico group-data-[collapsible=icon]:size-10 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:p-1"
+      className="flex w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-lg border border-botao-borda bg-botao p-2 text-left outline-none hover:bg-botao-hover focus-visible:ring-2 focus-visible:ring-grafico group-data-[collapsible=icon]:size-10 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:p-1"
     >
       {atual ? <Sigla sigla={atual.sigla} className="hidden group-data-[collapsible=icon]:flex" /> : <Plus aria-hidden="true" className="hidden size-5 shrink-0 text-muted group-data-[collapsible=icon]:block" />}
       <span className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">

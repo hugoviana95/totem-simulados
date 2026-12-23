@@ -218,7 +218,7 @@ export function Resultado({
                       </div>
                       <span
                         aria-hidden="true"
-                        className="flex h-9 w-9 flex-none items-center justify-center rounded-lg border border-line bg-surface text-fg transition-colors group-hover:bg-line"
+                        className="flex h-9 w-9 flex-none items-center justify-center rounded-lg border border-botao-borda bg-botao text-fg transition-colors group-hover:bg-botao-hover"
                       >
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 transition-transform group-open:rotate-180">
                           <path d="M6 9l6 6 6-6" />
