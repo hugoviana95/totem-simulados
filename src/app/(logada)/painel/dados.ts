@@ -1,3 +1,4 @@
+import { aprovado, regraDoSimulado } from "@/lib/aprovacao";
 import "server-only";
 import { exigirUsuario } from "@/lib/auth";
 import { cliente, simuladosDoBanco } from "@/lib/banco";
@@ -16,6 +17,8 @@ export type ItemMeu = {
   extra?: { acao: string; href: string };
   /** Download do caderno em PDF (só para quem tem acesso). */
   pdf?: string;
+  /** Etiqueta aprovado/reprovado da última tentativa, com o critério usado. */
+  situacao?: { aprovado: boolean; criterio: string };
 };
 
 export type DadosPainel = {
@@ -91,7 +94,25 @@ export async function dadosDoBanco(): Promise<DadosPainel | null> {
     const s = porId.get(id);
     return s ? `${s.concursoCurto} · ${s.titulo}` : id;
   };
-  const entregues = (tentativas ?? []).filter((t) => t.entregue_em) as { simulado_id: string; nota: number; entregue_em: string }[];
+  const entregues = (tentativas ?? []).filter((t) => t.entregue_em) as { id: string; simulado_id: string; nota: number; entregue_em: string }[];
+
+  // Etiqueta aprovado/reprovado: última tentativa entregue de cada simulado que tem regra.
+  const ultimaPorSimulado = new Map(entregues.map((t) => [t.simulado_id, t]));
+  const comRegra = [...ultimaPorSimulado.values()].filter((t) => regraDoSimulado(t.simulado_id));
+  const situacao = new Map<string, boolean>();
+  if (comRegra.length) {
+    const [{ data: qs }, { data: rs }] = await Promise.all([
+      db.from("questoes").select("id, simulado_id, prova, disciplina_id").in("simulado_id", comRegra.map((t) => t.simulado_id)),
+      db.from("respostas").select("tentativa_id, questao_id").in("tentativa_id", comRegra.map((t) => t.id)).eq("correta", true),
+    ]);
+    for (const t of comRegra) {
+      const questoes = (qs ?? [])
+        .filter((q) => q.simulado_id === t.simulado_id)
+        .map((q) => ({ id: q.id as string, prova: q.prova as string | null, disciplina: q.disciplina_id as string }));
+      const corretas = new Set((rs ?? []).filter((r) => r.tentativa_id === t.id).map((r) => r.questao_id as string));
+      if (questoes.length) situacao.set(t.simulado_id, aprovado(regraDoSimulado(t.simulado_id)!, questoes, corretas));
+    }
+  }
   const ultima = entregues.at(-1);
   const penultima = entregues.at(-2);
   const origem = new Map((acessos ?? []).map((a) => [a.simulado_id as string, a.origem as string]));
@@ -107,6 +128,7 @@ export async function dadosDoBanco(): Promise<DadosPainel | null> {
         chave: s.id,
         nome,
         meta: `${Math.round(Number(ultimaDoSimulado.nota))}% de acertos`,
+        situacao: situacao.has(s.id) ? { aprovado: situacao.get(s.id)!, criterio: regraDoSimulado(s.id)!.criterio } : undefined,
         acao: "Ver resultado",
         href: `/simulados/${s.id}/resultado`,
         primario: false,

@@ -1,6 +1,7 @@
 import { EsqueletoLista } from "@/components/carregando";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Badge } from "@/components/shadcn/badge";
 import { Suspense } from "react";
 import { BotaoPdf } from "@/components/botao-pdf";
 import { IconeComecar, IconeComprar, IconeRefazer, IconeResultado } from "@/components/icones";
@@ -36,6 +37,14 @@ async function Conteudo() {
               <div className="flex min-w-0 flex-col gap-1">
                 <span className="line-clamp-2 text-base font-semibold">{e.nome}</span>
                 <span className="text-sm text-muted tabular-nums">{e.meta}</span>
+                {e.situacao && (
+                  <span className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted">
+                    <Badge variant="outline" className={e.situacao.aprovado ? "border-ok/40 text-ok" : "border-warn/40 text-warn"}>
+                      {e.situacao.aprovado ? "Aprovado" : "Reprovado"}
+                    </Badge>
+                    {e.situacao.criterio}
+                  </span>
+                )}
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <BotaoLink href={e.href} tamanho="sm" title={e.acao}>
