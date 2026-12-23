@@ -21,6 +21,7 @@ Site de simulados para concursos públicos de qualquer área (não só carreiras
 - Toda mudança de esquema vira arquivo em `supabase/migrations/` (`AAAAMMDDHHMMSS_nome.sql`), no mesmo PR do código que a usa.
 - Migração destrutiva (apagar tabela, coluna ou dados) **pede confirmação do Hugo** antes de ser aplicada no Supabase.
 - Há um só projeto Supabase para produção e testes: aplicar uma migração afeta os dois sites.
+- A documentação do banco fica em `docs/banco-de-dados.md`: toda migração atualiza esse arquivo no mesmo PR.
 
 ## Dados e páginas
 
