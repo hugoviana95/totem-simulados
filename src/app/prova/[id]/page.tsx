@@ -38,7 +38,9 @@ export async function generateMetadata({ params }: PageProps<"/prova/[id]">): Pr
   const d = await dados(id);
   if (!d) return { title: "Concurso não encontrado", robots: { index: false } };
   const titulo = `Simulados ${d.edital.orgaoCurto} ${d.edital.cargo}`;
-  const descricao = `Simulados para ${d.edital.orgao} (${d.edital.cargo}) no estilo da banca ${d.edital.banca || "do edital"}, com o primeiro simulado grátis, gabarito comentado e desempenho por matéria.`;
+  const descricao = d.edital.simulados.length
+    ? `Simulados para ${d.edital.orgao} (${d.edital.cargo}) no estilo da banca ${d.edital.banca || "do edital"}, com o primeiro simulado grátis, gabarito comentado e desempenho por matéria.`
+    : `${d.edital.orgao} (${d.edital.cargo}): simulados em desenvolvimento no estilo da banca ${d.edital.banca || "do edital"}.`;
   return {
     title: titulo,
     description: descricao,
