@@ -265,9 +265,17 @@ async function Conteudo() {
               {base && base.materias.length > 0 ? (
                 <ul className="flex flex-col">
                   {base.materias.map((m) => (
-                    <li key={m.nome} className="flex justify-between gap-3 border-t border-line py-2.5 text-sm">
-                      <span className="truncate">{m.nome}</span>
-                      <span className="text-muted tabular-nums">{m.questoes} questões</span>
+                    <li key={m.nome} className="flex flex-col gap-1.5 border-t border-line py-2.5 text-sm">
+                      <span className="flex justify-between gap-3">
+                        <span className="truncate">{m.nome}</span>
+                        <span className="text-muted tabular-nums">{m.questoes} questões</span>
+                      </span>
+                      <span className="h-1.5 rounded-full bg-line">
+                        <span
+                          className="block h-full rounded-full bg-grafico"
+                          style={{ width: `${(m.questoes / Math.max(1, ...base.materias.map((x) => x.questoes))) * 100}%` }}
+                        />
+                      </span>
                     </li>
                   ))}
                 </ul>
