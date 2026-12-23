@@ -82,7 +82,7 @@ async function Conteudo() {
       titulo = `${pronto.titulo} está pronto.`;
       principal = { texto: `Começar ${pronto.titulo}`, href: `/simulados/${pronto.id}` };
     } else if (exemplo) {
-      titulo = "Descubra seu nível em 1 hora.";
+      titulo = "Descubra seu nível com o simulado grátis.";
       principal = { texto: "Fazer o teste grátis", href: `/simulados/${exemplo.id}` };
       detalhe = "Teste de carreiras policiais com correção na hora e desempenho por matéria.";
       if (venda) secundario = { texto: `Ver simulados da ${edital.orgaoCurto}`, href: `/simulados?cargo=${edital.id}` };
