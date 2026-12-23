@@ -125,7 +125,7 @@ async function Conteudo() {
     else if (!prox) detalhe = "Refazer ajuda a fixar o que você errou. Avisamos quando sair simulado novo.";
   }
 
-  // Trilha: no máximo 4 passos de largura igual (sem rolagem); o aluno novo começa pelo teste grátis.
+  // Trilha: no máximo 4 passos de largura igual (sem rolagem); o aluno novo começa pelo Simulado 1 grátis.
   type Etapa = { id: string; titulo: string; sub: string; estado: "feito" | "pronto" | "venda" | "prova" | "mais" | "edital"; numero?: number; rotulo?: string; atual?: boolean; fase?: "pre-edital" | "pos-edital" };
   const proximoId = (pronto ?? venda)?.id;
   const etapas: Etapa[] = [
@@ -156,8 +156,8 @@ async function Conteudo() {
 
   const novoNoConcurso = !ultima && !passos.some((p) => p.estado === "pronto");
 
-  // Lista: simulados do concurso que o aluno tem, mais o teste grátis se já fez.
-  const lista = d.meus.filter((m) => idsConcurso.has(m.chave) || porId.get(m.chave)?.exemplo);
+  // Lista: simulados do concurso que o aluno tem.
+  const lista = d.meus.filter((m) => idsConcurso.has(m.chave));
   const tempos = d.porMateria.filter((m) => m.tempoMedioSeg != null);
   const tempoMedio = tempos.length ? tempos.reduce((t, m) => t + m.tempoMedioSeg!, 0) / tempos.length : null;
   const maisLenta = [...tempos].sort((a, b) => b.tempoMedioSeg! - a.tempoMedioSeg!)[0];
@@ -288,7 +288,7 @@ async function Conteudo() {
               const s = porId.get(m.chave);
               return (
                 <li key={m.chave} className="flex items-center gap-3 border-t border-line py-3">
-                  <span className="min-w-0 flex-1 truncate">{s?.exemplo ? "Teste grátis" : (s?.titulo ?? m.nome)}</span>
+                  <span className="min-w-0 flex-1 truncate">{s?.titulo ?? m.nome}</span>
                   <span className="text-sm text-muted tabular-nums">{e ? `${e.nota}% · ${dataCurta(e.data)}` : m.meta}</span>
                   {e ? (
                     <>

@@ -4,7 +4,7 @@ import { catalogo } from "@/lib/catalogo";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 
 /**
- * Quem escolheu o concurso na /prova e clicou em "Fazer o teste grátis" volta aqui depois do cadastro ou login:
+ * Quem escolheu o concurso na /prova e clicou em "Fazer o Simulado 1 grátis" volta aqui depois do cadastro ou login:
  * grava o concurso na conta (RPC confere o usuário) e vai para o painel, já montado com esse concurso (sem passar pela /comecar).
  */
 export async function GET(req: NextRequest, { params }: RouteContext<"/comecar/[id]">) {

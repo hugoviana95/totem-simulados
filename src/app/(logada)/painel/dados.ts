@@ -131,8 +131,9 @@ export async function dadosDoBanco(): Promise<DadosPainel | null> {
   // "Meus simulados" = os que o aluno já liberou, começou ou fez. O resto o aluno acha em /simulados.
   // Inclui o grátis (todos têm acesso) e, para o admin, todos os simulados (ele acessa qualquer um).
   const comecados = new Set([...origem.keys(), ...(tentativas ?? []).map((t) => t.simulado_id as string)]);
+  // O simulado de exemplo genérico saiu do produto: nunca aparece, nem para quem já o fez.
   const temAcessoA = (s: Simulado) =>
-    comecados.has(s.id) || (s.status === "gratis" && !s.exemplo) || (usuario.papel === "admin" && !s.exemplo);
+    !s.exemplo && (comecados.has(s.id) || s.status === "gratis" || usuario.papel === "admin");
   const meus: ItemMeu[] = simulados.filter(temAcessoA).map((s) => {
     const nome = `${s.titulo} · ${s.concursoCurto}`;
     const ultimaDoSimulado = [...entregues].reverse().find((t) => t.simulado_id === s.id);
