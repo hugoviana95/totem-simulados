@@ -126,7 +126,7 @@ async function Conteudo() {
   }
 
   // Trilha: no máximo 4 passos de largura igual (sem rolagem); o aluno novo começa pelo teste grátis.
-  type Etapa = { id: string; titulo: string; sub: string; estado: "feito" | "pronto" | "venda" | "prova" | "mais"; numero?: number; rotulo?: string; atual?: boolean; fase?: "pre-edital" | "pos-edital" };
+  type Etapa = { id: string; titulo: string; sub: string; estado: "feito" | "pronto" | "venda" | "prova" | "mais" | "edital"; numero?: number; rotulo?: string; atual?: boolean; fase?: "pre-edital" | "pos-edital" };
   const proximoId = (pronto ?? venda)?.id;
   const etapas: Etapa[] = [
     ...passos.map((p) => ({
@@ -140,11 +140,19 @@ async function Conteudo() {
   ].map((e, i) => ({ ...e, numero: i + 1 }));
   const MAX = 3;
   const sobra = etapas.length - MAX;
-  const trilha: Etapa[] = [
+  const trilhaBase: Etapa[] = [
     ...etapas.slice(0, sobra > 0 ? MAX - 1 : MAX),
     ...(sobra > 0 ? [{ id: "mais", titulo: "", sub: "", estado: "mais" as const, rotulo: `+${sobra + 1}` }] : []),
     { id: "prova", titulo: "Prova", sub: prazo ? prazo.curta : "a definir", estado: "prova" as const },
   ];
+  // Divisor "Edital": pré-edital antes, pós-edital depois (sem edital ainda, todos ficam antes dele).
+  const posPrimeiro = trilhaBase.findIndex((e) => e.fase === "pos-edital");
+  const temPre = trilhaBase.some((e) => e.fase === "pre-edital");
+  const ondeEdital = posPrimeiro >= 0 ? posPrimeiro : temPre ? trilhaBase.length - 1 : -1;
+  const trilha: Etapa[] =
+    ondeEdital >= 0 && (temPre || posPrimeiro >= 0)
+      ? [...trilhaBase.slice(0, ondeEdital), { id: "edital", titulo: "Edital", sub: posPrimeiro >= 0 ? "publicado" : "a sair", estado: "edital" as const }, ...trilhaBase.slice(ondeEdital)]
+      : trilhaBase;
 
   const novoNoConcurso = !ultima && !passos.some((p) => p.estado === "pronto");
 
@@ -187,6 +195,8 @@ async function Conteudo() {
                     className={`flex size-9 flex-none items-center justify-center rounded-full text-sm font-semibold tabular-nums ${
                       p.estado === "prova"
                         ? "border border-dashed border-muted text-muted"
+                        : p.estado === "edital"
+                          ? "size-6 border border-tag text-[10px] text-tag"
                         : p.estado === "feito"
                           ? "bg-grafico text-white"
                           : p.atual
@@ -194,7 +204,7 @@ async function Conteudo() {
                             : "border border-line text-muted"
                     }`}
                   >
-                    {p.estado === "prova" ? "⚑" : p.estado === "feito" ? "✓" : p.estado === "mais" ? p.rotulo : p.numero}
+                    {p.estado === "prova" ? "⚑" : p.estado === "edital" ? "§" : p.estado === "feito" ? "✓" : p.estado === "mais" ? p.rotulo : p.numero}
                   </span>
                   <span className={`h-0.5 flex-1 ${i === trilha.length - 1 ? "invisible" : trilha[i + 1]?.estado === "feito" ? "bg-grafico" : "bg-line"}`} />
                 </div>
