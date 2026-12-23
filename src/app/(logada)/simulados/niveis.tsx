@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowLeftRight } from "lucide-react";
+import { Button } from "@/components/shadcn/button";
 import type { ReactNode } from "react";
 import type { ItemBusca } from "@/lib/busca-simulados";
 import type { Carreira } from "@/lib/dados";
@@ -269,9 +271,12 @@ export function SimuladosDoOrgao({
           </div>
         </div>
         {carreira && carreira.orgaos.length > 1 && (
-          <Link href={`/simulados?carreira=${carreira.id}`} className="mt-1 flex-none text-sm font-medium whitespace-nowrap text-accent-text hover:underline">
-            Trocar órgão
-          </Link>
+          <Button asChild variant="outline" size="sm" className="flex-none">
+            <Link href={`/simulados?carreira=${carreira.id}`} aria-label="Trocar órgão">
+              <ArrowLeftRight aria-hidden="true" className="size-4" />
+              <span className="hidden sm:inline">Trocar órgão</span>
+            </Link>
+          </Button>
         )}
       </div>
 
