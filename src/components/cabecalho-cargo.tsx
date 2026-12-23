@@ -1,7 +1,6 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { Badge } from "@/components/shadcn/badge";
-import { Button } from "@/components/shadcn/button";
+import { BotaoEstudar } from "@/components/botao-estudar";
 import { Card } from "@/components/shadcn/card";
 import { EM_DESENVOLVIMENTO, type StatusCertame } from "@/lib/dados";
 
@@ -43,14 +42,14 @@ export function EtiquetaStatus({ cargo }: { cargo: Pick<Cargo, "status" | "situa
 export function CabecalhoCargo({
   cargo,
   titulo,
-  href,
+  cargoId,
   rotuloAcao = "Estudar para este concurso",
   simulados,
   extra,
 }: {
   cargo: Cargo;
   titulo?: ReactNode;
-  href?: string;
+  cargoId?: string;
   rotuloAcao?: string;
   simulados?: number;
   extra?: ReactNode;
@@ -81,16 +80,9 @@ export function CabecalhoCargo({
           ))}
         </p>
       )}
-      {(href || simulados != null || extra) && (
+      {(cargoId || simulados != null || extra) && (
         <div className="mt-2 flex flex-wrap items-center gap-3">
-          {href && (
-            <Button asChild variant="outline" size="sm">
-              {/* Sem prefetch: o link grava o concurso na conta, só com clique. */}
-              <Link href={href} prefetch={false}>
-                {rotuloAcao}
-              </Link>
-            </Button>
-          )}
+          {cargoId && <BotaoEstudar cargo={cargoId} rotulo={rotuloAcao} />}
           {simulados != null && (
             <span className="text-sm text-muted tabular-nums">
               {simulados > 0 ? `${simulados} ${simulados === 1 ? "simulado" : "simulados"}` : EM_DESENVOLVIMENTO}

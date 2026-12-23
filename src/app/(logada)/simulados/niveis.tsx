@@ -282,7 +282,7 @@ export function SimuladosDoOrgao({
       ) : (
         itens.map((v) => (
           <section key={v.id} className="flex flex-col gap-3" aria-label={`${v.orgaoCurto} · ${v.cargo}`}>
-            <CabecalhoCargo cargo={v} href={`/comecar/${v.id}`} simulados={v.simulados.length} />
+            <CabecalhoCargo cargo={v} cargoId={v.id} simulados={v.simulados.length} />
             {v.simulados.length > 0 && <ListaSimulados simulados={v.simulados} />}
           </section>
         ))
