@@ -237,3 +237,12 @@ body {
 [data-slot="sidebar-inner"] {
   border-color: var(--line);
 }
+
+/* Avisos (Sonner) com efeito de vidro: fundo translúcido + desfoque. Sem suporte ao desfoque, fundo sólido. */
+[data-sonner-toast] {
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-sonner-toaster] { --normal-bg: var(--surface) !important; }
+}
