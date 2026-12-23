@@ -31,6 +31,7 @@ const VAZIO: Catalogo = { editais: [], carreiras: [], simulados: [], exemplo: nu
 type LinhaCargo = {
   id: string;
   nome: string;
+  vagas: number | null;
   data_prova: string | null;
   formato: string | null;
   visivel: boolean;
@@ -74,7 +75,7 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
     db
       .from("cargos")
       .select(
-        "id, nome, data_prova, formato, visivel, concursos!inner ( orgao, orgao_curto, orgaos ( nome_curto ), uf, situacao, inscricoes_ate, visivel, previa, status, orgao_id, bancas ( nome ) )",
+        "id, nome, vagas, data_prova, formato, visivel, concursos!inner ( orgao, orgao_curto, orgaos ( nome_curto ), uf, situacao, inscricoes_ate, visivel, previa, status, orgao_id, bancas ( nome ) )",
       ),
     db.from("simulados").select(`cargo_id, ${COLUNAS_SIMULADO}`).order("criado_em"),
     db.rpc("participantes_simulados"),
@@ -142,6 +143,7 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
         simulados: porCargo.get(g.id) ?? [],
         orgaoId: g.concursos.orgao_id ?? undefined,
         status: g.concursos.status ?? undefined,
+        vagas: g.vagas ?? undefined,
       }),
     );
 

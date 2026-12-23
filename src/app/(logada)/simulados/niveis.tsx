@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { BotaoLink } from "@/components/ui";
 import type { ItemBusca } from "@/lib/busca-simulados";
 import type { Carreira } from "@/lib/dados";
 import { CabecalhoCargo } from "@/components/cabecalho-cargo";
@@ -283,16 +282,8 @@ export function SimuladosDoOrgao({
       ) : (
         itens.map((v) => (
           <section key={v.id} className="flex flex-col gap-3" aria-label={`${v.orgaoCurto} · ${v.cargo}`}>
-            <CabecalhoCargo
-              cargo={v}
-              acao={
-                /* Grava o concurso na conta e abre o painel montado com ele. */
-                <BotaoLink href={`/comecar/${v.id}`} prefetch={false} tamanho="sm">
-                  Estudar para este concurso
-                </BotaoLink>
-              }
-            />
-            <ListaSimulados simulados={v.simulados} />
+            <CabecalhoCargo cargo={v} href={`/comecar/${v.id}`} simulados={v.simulados.length} />
+            {v.simulados.length > 0 && <ListaSimulados simulados={v.simulados} />}
           </section>
         ))
       )}
