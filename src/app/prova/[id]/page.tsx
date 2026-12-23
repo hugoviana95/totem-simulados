@@ -1,3 +1,4 @@
+import { diasAte } from "@/lib/datas";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -48,16 +49,10 @@ export async function generateMetadata({ params }: PageProps<"/prova/[id]">): Pr
 
 const agora = () => Date.now();
 
-function iso(br: string) {
-  const m = br.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-  return m ? Date.UTC(+m[3], +m[2] - 1, +m[1]) : null;
-}
-
 /** "Faltam N dias" depende do relógio: fica num pedaço calculado por requisição. */
 async function Faltam({ data }: { data: string }) {
   await io();
-  const t = iso(data);
-  const dias = t == null ? null : Math.ceil((t - agora()) / 86_400_000);
+  const dias = diasAte(data, agora());
   if (dias == null || dias < 0) return <>Prepare-se para a prova</>;
   return <>{dias === 0 ? "A prova é hoje" : `Faltam ${dias} ${dias === 1 ? "dia" : "dias"}`}</>;
 }
