@@ -8,7 +8,7 @@ import { buscar, indice } from "@/lib/busca-concurso";
 import { PedidoInclusao } from "./pedido-inclusao";
 import { MenuCarreiras, carreiraInicial, noFiltro, resumirOrgaos } from "./menu-carreiras";
 import { BotaoLink, Etiqueta } from "./ui";
-import { RANKING_MINIMO, RANKING_VISIVEL, formatarPreco, type Carreira, type Edital, type Simulado } from "@/lib/dados";
+import { RANKING_MINIMO, RANKING_VISIVEL, formatarPreco, textoInscricoes, type Carreira, type Edital, type Simulado } from "@/lib/dados";
 
 const CHAVE = "totem:edital";
 
@@ -142,7 +142,7 @@ export function EscolhaEdital({
                     <EtiquetaStatus cargo={e} />
                   </span>
                   <span className="font-mono text-sm text-muted">
-                    {[e.banca, e.uf, e.inscricoesAte ? `inscrições até ${e.inscricoesAte}` : null].filter(Boolean).join(" · ")}
+                    {[e.banca, e.uf, textoInscricoes(e)].filter(Boolean).join(" · ")}
                   </span>
                 </span>
                 {qtd > 0 ? (
@@ -174,7 +174,7 @@ export function EscolhaEdital({
                     <EtiquetaStatus cargo={e} />
                   </span>
                   <span className="font-mono text-sm text-muted">
-                    {[e.banca, e.uf, e.inscricoesAte ? `inscrições até ${e.inscricoesAte}` : null].filter(Boolean).join(" · ")}
+                    {[e.banca, e.uf, textoInscricoes(e)].filter(Boolean).join(" · ")}
                   </span>
                 </span>
                 {qtd > 0 ? (

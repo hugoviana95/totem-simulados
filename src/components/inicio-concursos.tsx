@@ -12,7 +12,7 @@ import { Label } from "@/components/shadcn/label";
 import { Separator } from "@/components/shadcn/separator";
 import { ToggleGroup, ToggleGroupItem } from "@/components/shadcn/toggle-group";
 import { buscar, indice } from "@/lib/busca-concurso";
-import type { Carreira, Edital } from "@/lib/dados";
+import { textoInscricoes, type Carreira, type Edital } from "@/lib/dados";
 import { carreiraInicial, noFiltro, resumirOrgaos } from "./menu-carreiras";
 import { PedidoInclusao } from "./pedido-inclusao";
 
@@ -26,7 +26,7 @@ function Bandeira({ uf }: { uf: string }) {
 }
 
 function detalhe(e: Edital) {
-  const insc = e.inscricoesAte ? `inscrições até ${e.inscricoesAte.slice(0, 5)}` : e.situacao === "encerrado" ? "inscrições encerradas" : null;
+  const insc = textoInscricoes(e);
   return [e.banca || "Banca a definir", e.uf, insc].filter(Boolean).join(" · ");
 }
 
