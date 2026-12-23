@@ -5,7 +5,7 @@ import { criarClienteServidor } from "@/lib/supabase/servidor";
 
 /**
  * Quem escolheu o concurso na /prova e clicou em "Fazer o teste grátis" volta aqui depois do cadastro ou login:
- * grava o concurso na conta (RPC confere o usuário) e vai direto para o teste grátis, sem passar pela /comecar.
+ * grava o concurso na conta (RPC confere o usuário) e vai para o painel, já montado com esse concurso (sem passar pela /comecar).
  */
 export async function GET(req: NextRequest, { params }: RouteContext<"/comecar/[id]">) {
   const { id } = await params;
@@ -16,11 +16,11 @@ export async function GET(req: NextRequest, { params }: RouteContext<"/comecar/[
     url.search = `?cadastro=1&proximo=${encodeURIComponent(`/comecar/${id}`)}`;
     return NextResponse.redirect(url);
   }
-  const { editais, exemplo } = await catalogo();
+  const { editais } = await catalogo();
   if (editais.some((e) => e.id === id)) {
     const supabase = await criarClienteServidor();
     await supabase.rpc("definir_cargo_alvo", { p_cargo: id });
   }
-  url.pathname = exemplo ? `/simulados/${exemplo.id}` : "/painel";
+  url.pathname = "/painel";
   return NextResponse.redirect(url);
 }

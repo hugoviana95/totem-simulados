@@ -123,18 +123,16 @@ export function InicioConcursos({ editais, carreiras }: { editais: Edital[]; car
                     href={`/prova/${e.id}`}
                     className="group relative flex items-center gap-3.5 px-4 py-3.5 outline-none hover:bg-line focus-visible:bg-line focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:px-5"
                   >
-                    <span className="flex size-11 flex-none items-center justify-center rounded-lg border border-line bg-bg text-center text-[11px] leading-tight font-bold">{e.orgaoCurto}</span>
                     <span className="flex min-w-0 flex-1 flex-col">
-                      <span className="truncate font-semibold">{e.cargo}</span>
+                      <span className="font-semibold">{e.orgaoCurto} · {e.cargo}</span>
                       <span className="line-clamp-2 text-sm text-muted">{detalhe(e)}</span>
                     </span>
-                    {e.situacao === "previsto" ? (
-                      <Badge className="flex-none border-transparent bg-tag-soft text-tag-text">pré-edital</Badge>
-                    ) : (
-                      <Badge variant="outline" className="hidden flex-none border-line text-fg tabular-nums sm:inline-flex">
+                    <span className="flex flex-none flex-col items-end gap-1 sm:flex-row sm:items-center">
+                      {e.situacao === "previsto" && <Badge className="border-transparent bg-tag-soft text-tag-text">pré-edital</Badge>}
+                      <Badge variant="outline" className="border-line text-fg tabular-nums">
                         {qtd > 0 ? `${qtd} ${qtd === 1 ? "simulado" : "simulados"}` : "em breve"}
                       </Badge>
-                    )}
+                    </span>
                     <ChevronRight aria-hidden="true" className="size-4 flex-none text-muted" />
                   </Link>
                 </div>

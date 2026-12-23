@@ -97,7 +97,6 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
           </Link>
 
           <div className="flex items-center gap-4">
-            <span className="flex size-16 flex-none items-center justify-center rounded-xl border border-dashed border-line text-xs font-bold">{e.orgaoCurto}</span>
             <div className="flex min-w-0 flex-col gap-1">
               <h1 className="text-2xl leading-tight font-bold tracking-tight sm:text-[32px]">{nome(e)}</h1>
               <p className="text-sm text-muted tabular-nums sm:text-base">{info.join(" · ")}</p>

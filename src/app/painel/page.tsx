@@ -163,9 +163,6 @@ async function Conteudo() {
       {/* Certame */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-center gap-4">
-          <span className="flex size-14 flex-none items-center justify-center rounded-xl border border-line bg-surface text-sm font-bold sm:size-16">
-            {edital.orgaoCurto}
-          </span>
           <div className="min-w-0">
             <h1 className="text-2xl leading-tight font-bold tracking-tight sm:text-[32px]">
               {edital.orgaoCurto} · {edital.cargo}
