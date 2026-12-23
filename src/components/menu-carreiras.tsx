@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import type { Carreira } from "@/lib/dados";
 
 /** O que o menu precisa saber de cada edital/vaga para marcar os órgãos. */
@@ -59,13 +58,11 @@ export function MenuCarreiras({
   aoEscolherOrgao: (id: string | null) => void;
 }) {
   const atual = carreiras.find((c) => c.id === carreira) ?? carreiras[0];
-  const [verTodos, setVerTodos] = useState(false);
   const ativo = (id: string) => {
     const r = resumo.get(id);
     return (r?.simulados ?? 0) > 0 || !!r?.aberto || id === orgao;
   };
-  const visiveis = verTodos ? atual.orgaos : atual.orgaos.filter((o) => ativo(o.id));
-  const escondidos = atual.orgaos.filter((o) => !ativo(o.id)).length;
+  const visiveis = atual.orgaos.filter((o) => ativo(o.id));
   if (!atual) return null;
   return (
     <div className="flex flex-col gap-4">
@@ -118,15 +115,6 @@ export function MenuCarreiras({
           );
         })}
       </div>
-      {escondidos > 0 && (
-        <button
-          type="button"
-          onClick={() => setVerTodos((v) => !v)}
-          className="w-fit cursor-pointer rounded-lg border border-line bg-surface px-3 py-2 text-sm font-medium text-fg hover:bg-line"
-        >
-          {verTodos ? "Esconder órgãos sem edital" : `Ver todos os órgãos (${escondidos} sem edital)`}
-        </button>
-      )}
     </div>
   );
 }

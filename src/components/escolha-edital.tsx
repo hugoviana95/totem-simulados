@@ -1,6 +1,10 @@
 "use client";
 
+import { Input } from "@/components/shadcn/input";
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { buscar, indice } from "@/lib/busca-concurso";
+import { PedidoInclusao } from "./pedido-inclusao";
 import { MenuCarreiras, carreiraInicial, noFiltro, resumirOrgaos } from "./menu-carreiras";
 import { BotaoLink, Etiqueta } from "./ui";
 import { RANKING_MINIMO, RANKING_VISIVEL, formatarPreco, type Carreira, type Edital, type Simulado } from "@/lib/dados";
@@ -9,7 +13,7 @@ const CHAVE = "totem:edital";
 
 const SITUACAO: Record<Edital["situacao"], string> = {
   aberto: "edital aberto",
-  previsto: "edital previsto",
+  previsto: "pré-edital",
   encerrado: "edital encerrado",
 };
 
@@ -23,11 +27,14 @@ export function EscolhaEdital({
   carreiras = [],
   simulados: todos,
   precoAvulso,
+  direto = false,
 }: {
   editais: Edital[];
   carreiras?: Carreira[];
   simulados: Simulado[];
   precoAvulso: number | null;
+  /** Página inicial: cada concurso é um link para a página dele (/prova/<cargo>), sem o quadro de resumo. */
+  direto?: boolean;
 }) {
   const [busca, setBusca] = useState("");
   const [escolhido, setEscolhido] = useState<string>(editais[0]?.id ?? "");
@@ -70,23 +77,21 @@ export function EscolhaEdital({
     } catch {}
   }
 
+  const indices = useMemo(() => editais.map((e) => indice(e)), [editais]);
+  // Com busca, procura em todos os concursos (sigla, nome, estado, carreira, erros de digitação); sem busca, o filtro escolhido.
   const lista = useMemo(() => {
-    const t = busca
-      .trim()
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/\p{Diacritic}/gu, "");
-    const daCarreira = editais.filter((e) => noFiltro(e.orgaoId, carreira, orgao));
-    if (!t) return daCarreira;
-    return daCarreira.filter((e) =>
-      [e.orgao, e.orgaoCurto, e.cargo, e.banca, e.uf]
-        .join(" ")
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/\p{Diacritic}/gu, "")
-        .includes(t),
-    );
-  }, [busca, editais, carreira, orgao]);
+    const t = busca.trim();
+    if (t) return buscar(t, indices).map((i) => editais[i]);
+    return editais.filter((e) => noFiltro(e.orgaoId, carreira, orgao));
+  }, [busca, editais, indices, carreira, orgao]);
+
+  // Sem busca, mostra só os 4 primeiros (prova mais próxima), mais o escolhido se ficou de fora.
+  // Assim a página inicial não cresce com o catálogo; o resto aparece na busca e na página Simulados.
+  const DESTAQUES = 4;
+  const visiveis = busca.trim()
+    ? lista
+    : lista.filter((e, i) => i < DESTAQUES || e.id === escolhido);
+  const escondidos = lista.length - visiveis.length;
 
   const edital = editais.find((e) => e.id === escolhido) ?? editais[0];
   if (!edital)
@@ -101,6 +106,7 @@ export function EscolhaEdital({
 
   return (
     <div className="flex flex-col gap-6">
+      <h2 className="text-2xl font-bold tracking-tight">Para qual concurso você está estudando?</h2>
       {carreiras.length > 0 && (
         <MenuCarreiras
           carreiras={carreiras}
@@ -115,8 +121,8 @@ export function EscolhaEdital({
       {/* Lista de editais */}
       <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-3">
         <label className="flex flex-col gap-2">
-          <span className="text-sm font-medium">Para qual concurso você está estudando?</span>
-          <input
+          <span className="text-sm font-medium">Buscar concurso</span>
+          <Input
             type="search"
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
@@ -127,10 +133,29 @@ export function EscolhaEdital({
 
         <fieldset className="flex max-h-[460px] flex-col gap-2 overflow-y-auto pr-1">
           <legend className="sr-only">Editais disponíveis</legend>
-          {lista.map((e) => {
+          {visiveis.map((e) => {
             const on = e.id === escolhido;
             const qtd = e.simulados.length;
             return (
+              direto ? (
+                <Link key={e.id} href={`/prova/${e.id}`} className="flex items-center gap-4 rounded-xl border border-line bg-surface p-4 hover:border-muted">
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="font-semibold">
+                    {e.orgaoCurto} · {e.cargo}
+                  </span>
+                  <span className="font-mono text-sm text-muted">
+                    {[e.banca, e.uf, e.inscricoesAte ? `inscrições até ${e.inscricoesAte}` : SITUACAO[e.situacao]].filter(Boolean).join(" · ")}
+                  </span>
+                </span>
+                {qtd > 0 ? (
+                  <span className="flex-none font-mono text-xs text-muted">
+                    {qtd} {qtd === 1 ? "simulado" : "simulados"}
+                  </span>
+                ) : (
+                  <Etiqueta tom="warn">SIMULADO EM BREVE</Etiqueta>
+                )}
+              </Link>
+              ) : (
               <label
                 key={e.id}
                 className={`flex cursor-pointer items-center gap-4 rounded-xl border p-4 ${on ? "border-accent bg-accent-soft" : "border-line bg-surface hover:border-muted"}`}
@@ -148,7 +173,7 @@ export function EscolhaEdital({
                     {e.orgaoCurto} · {e.cargo}
                   </span>
                   <span className="font-mono text-sm text-muted">
-                    {e.banca} · {e.uf} · {e.inscricoesAte ? `inscrições até ${e.inscricoesAte}` : SITUACAO[e.situacao]}
+                    {[e.banca, e.uf, e.inscricoesAte ? `inscrições até ${e.inscricoesAte}` : SITUACAO[e.situacao]].filter(Boolean).join(" · ")}
                   </span>
                 </span>
                 {qtd > 0 ? (
@@ -159,27 +184,34 @@ export function EscolhaEdital({
                   <Etiqueta tom="warn">SIMULADO EM BREVE</Etiqueta>
                 )}
               </label>
+              )
             );
           })}
-          {lista.length === 0 && (
-            <p className="rounded-xl border border-dashed border-line p-4 text-sm text-muted">
-              {orgaoEscolhido && !busca.trim() ? (
-                <>
-                  Ainda não temos edital da <strong className="text-fg">{orgaoEscolhido.sigla}</strong> ({orgaoEscolhido.nome}).{" "}
-                </>
-              ) : (
-                "Ainda não temos esse concurso. "
-              )}
-              <a href="/entrar?cadastro=1" className="text-accent-text underline underline-offset-2">
-                Crie sua conta e peça o seu
-              </a>{" "}
-              que a gente avisa quando sair.
+          {escondidos > 0 && (
+            <p className="px-1 text-sm text-muted">
+              Mais {escondidos} {escondidos === 1 ? "concurso" : "concursos"}: use a busca acima.
             </p>
           )}
+          {lista.length === 0 && (
+            <div className="flex flex-col gap-2">
+              <p className="rounded-xl border border-dashed border-line p-4 text-sm text-muted">
+                {orgaoEscolhido && !busca.trim() ? (
+                  <>
+                    Ainda não temos edital da <strong className="text-fg">{orgaoEscolhido.sigla}</strong> ({orgaoEscolhido.nome}).
+                  </>
+                ) : (
+                  "Ainda não temos esse concurso."
+                )}
+              </p>
+              <PedidoInclusao sugestao={busca.trim() || orgaoEscolhido?.nome || ""} pergunta="" texto="Solicite a inclusão dele" />
+            </div>
+          )}
         </fieldset>
+        {lista.length > 0 && <PedidoInclusao sugestao={busca.trim()} />}
       </div>
 
       {/* Resumo do edital escolhido */}
+      {!direto && (
       <section
         aria-live="polite"
         aria-label={`Resumo: ${edital.orgao}, ${edital.cargo}`}
@@ -217,7 +249,7 @@ export function EscolhaEdital({
           </div>
           {cortes.length > 0 && (
             <div className="col-span-2 flex flex-col gap-0.5">
-              <dt className="text-muted">Nota de corte da objetiva nas últimas provas</dt>
+              <dt className="text-muted">Nota de corte da objetiva na última prova</dt>
               <dd className="font-mono">
                 {cortes
                   .map((c) => `${c.ano}: ${c.nota.toLocaleString("pt-BR")}/${c.maximo}`)
@@ -229,7 +261,7 @@ export function EscolhaEdital({
 
         {simulados.length > 0 ? (
           <div className="flex flex-col gap-3">
-            <BotaoLink href={`/entrar?cadastro=1&proximo=${encodeURIComponent(`/simulados?cargo=${edital.id}`)}`} tamanho="lg">
+            <BotaoLink href={`/prova/${edital.id}`} tamanho="lg">
               {`Ver simulados de ${edital.orgaoCurto}`}
             </BotaoLink>
             <a href={`/concursos/${edital.id}`} className="text-sm text-muted underline hover:text-fg">
@@ -249,6 +281,7 @@ export function EscolhaEdital({
           </div>
         )}
       </section>
+      )}
     </div>
     </div>
   );

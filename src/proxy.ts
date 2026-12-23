@@ -3,6 +3,8 @@ import { NextResponse, type NextRequest } from "next/server";
 
 /** Rotas que exigem login. */
 const PROTEGIDAS = ["/painel", "/comprar", "/simulados", "/admin", "/conta"];
+/** Exceções abertas a todos: o catálogo (/simulados) é público; a prova e o resultado (/simulados/...) não. */
+const PUBLICAS = ["/simulados"];
 
 /**
  * Renova a sessão do Supabase a cada requisição (grava os cookies novos)
@@ -34,7 +36,8 @@ export async function proxy(request: NextRequest) {
   const logado = Boolean(data?.claims?.sub);
 
   const { pathname, search } = request.nextUrl;
-  const protegida = PROTEGIDAS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+  const protegida =
+    !PUBLICAS.includes(pathname) && PROTEGIDAS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
   if (protegida && !logado) {
     const destino = request.nextUrl.clone();
     destino.pathname = "/entrar";

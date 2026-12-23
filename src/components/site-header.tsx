@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { getUsuario } from "@/lib/auth";
-import { MenuUsuario } from "./app-header";
 import { EMAIL_CONTATO } from "@/lib/contato";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
@@ -11,33 +10,36 @@ function BotaoEntrar() {
   return (
     <>
       <ThemeToggle />
-      <Link href="/entrar" className="rounded-lg border border-line px-4 py-[11px] font-medium hover:bg-surface">
+      <Link href="/entrar" className="rounded-lg border border-botao-borda bg-botao px-4 py-[11px] font-medium hover:bg-botao-hover">
         Entrar
       </Link>
     </>
   );
 }
 
-/** Sem login: tema + Entrar à direita. Logado: nada aqui (o menu fica à esquerda da logo). */
+/** Sem login: tema + Entrar à direita. Logado: tema + Meu painel (o menu da conta fica no painel lateral). */
 async function EntrarOuNada() {
   const usuario = await getUsuario();
-  return usuario ? null : <BotaoEntrar />;
+  if (!usuario) return <BotaoEntrar />;
+  return (
+    <>
+      <ThemeToggle />
+      <Link href="/painel" className="rounded-lg border border-botao-borda bg-botao px-4 py-[11px] font-medium hover:bg-botao-hover">
+        Meu painel
+      </Link>
+    </>
+  );
 }
 
+/** Cabeçalho de quem não está logado: logo, tema e Entrar (sem link para "Todas as carreiras", pedido do Hugo). */
 export function SiteHeader() {
   return (
     <header className="border-b border-line">
       <Container className="flex flex-wrap items-center justify-between gap-4 py-4">
         <div className="flex items-center gap-2">
-          <Suspense fallback={null}>
-            <MenuUsuario />
-          </Suspense>
           <Logo />
         </div>
         <nav aria-label="Principal" className="flex flex-wrap items-center gap-2 text-sm">
-          <Link href="/#como" className="hidden px-3 py-2.5 text-muted hover:text-fg sm:inline">Como funciona</Link>
-          <Link href="/#simulados" className="hidden px-3 py-2.5 text-muted hover:text-fg sm:inline">Simulados</Link>
-          <Link href="/#precos" className="hidden px-3 py-2.5 text-muted hover:text-fg sm:inline">Preços</Link>
           <Suspense fallback={<BotaoEntrar />}>
             <EntrarOuNada />
           </Suspense>
@@ -62,7 +64,7 @@ export function SiteFooter({ semAviso = false }: { semAviso?: boolean } = {}) {
           </span>
         </span>
         <span className="flex flex-col gap-1 sm:items-end">
-          <span className="flex gap-3">
+          <span className="flex flex-wrap gap-x-3 gap-y-1 whitespace-nowrap">
             <Link href="/concursos" className="hover:text-fg hover:underline">Concursos</Link>
             <a href="/termos" className="hover:text-fg hover:underline">Termos de uso</a>
             <a href="/privacidade" className="hover:text-fg hover:underline">Política de privacidade</a>

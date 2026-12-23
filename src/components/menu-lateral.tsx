@@ -8,7 +8,7 @@ type Item = { href: string; rotulo: string };
 
 const PRINCIPAIS: Item[] = [
   { href: "/painel", rotulo: "Meu painel" },
-  { href: "/simulados", rotulo: "Simulados" },
+  { href: "/simulados", rotulo: "Todas as carreiras" },
   { href: "/conta", rotulo: "Minha conta" },
 ];
 const AJUDA: Item[] = [

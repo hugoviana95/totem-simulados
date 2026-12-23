@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is([data-theme="dark"] *, :root:not([data-theme="light"]) *));
+
 /* Visual sóbrio em tons de preto (referência: site da Claude). Cores fortes ficam para as etiquetas
    (--tag) e para os estados (acerto, atenção, erro). */
 :root,
@@ -14,6 +16,7 @@
   --accent-soft: #f5f4ef14;
   --ink: #141413; /* texto sobre botões e etiquetas cheias */
   --grafico: #2c67c5; /* azul dos gráficos (pedido do Hugo) */
+  --grafico-texto: #7fa8f0; /* azul para texto sobre fundo escuro (contraste) */
   --tag: #8b5cf6; /* roxo: só etiquetas e destaques pequenos */
   --tag-soft: #8b5cf626;
   --tag-text: #c4b5fd;
@@ -25,20 +28,25 @@
   --warn-soft: #f59e0b1f;
   --danger: #f87171; /* vermelho: erro e ação destrutiva */
   --danger-soft: #f871711f;
+  /* Botões: um degrau acima dos blocos, com borda visível (contraste pedido pelo Hugo). */
+  --botao: #2c2b29;
+  --botao-borda: #45443f;
+  --botao-hover: #363532;
   color-scheme: dark;
 }
 
 [data-theme="light"] {
   --bg: #f0eee6;
   --surface: #ffffff;
-  --line: #e6e4dc;
+  --line: #d8d4c8;
   --fg: #141413;
-  --muted: #5e5d59;
+  --muted: #55534e;
   --accent: #141413; /* ações: botão preto sobre fundo claro */
   --accent-text: #141413;
   --accent-soft: #1414130d;
   --ink: #faf9f5;
   --grafico: #2c67c5;
+  --grafico-texto: #2c67c5;
   --tag: #7c3aed;
   --tag-soft: #7c3aed1a;
   --tag-text: #6d28d9;
@@ -50,12 +58,18 @@
   --warn-soft: #f59e0b26;
   --danger: #b91c1c;
   --danger-soft: #b91c1c14;
+  --botao: #f7f5ef;
+  --botao-borda: #bcb7a9;
+  --botao-hover: #e8e4d9;
   color-scheme: light;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-botao: var(--botao);
+  --color-botao-borda: var(--botao-borda);
+  --color-botao-hover: var(--botao-hover);
   --color-line: var(--line);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
@@ -73,11 +87,37 @@
   --color-ink: var(--ink); /* texto sobre botões e etiquetas cheias */
   --color-tag: var(--tag);
   --color-grafico: var(--grafico);
+  --color-grafico-texto: var(--grafico-texto);
   --color-tag-soft: var(--tag-soft);
   --color-tag-text: var(--tag-text);
+  /* Nomes do shadcn/ui ligados às cores do site (components/shadcn). */
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--fg);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--grafico);
+  --color-primary: var(--fg);
+  --color-primary-foreground: var(--bg);
+  --color-secondary: var(--surface);
+  --color-secondary-foreground: var(--fg);
+  --color-accent-foreground: var(--fg);
+  --color-destructive: var(--danger);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--fg);
   --font-sans: var(--font-inter);
   /* Sem fonte monoespaçada: os textos "mono" usam a Inter com números de largura fixa. */
   --font-mono: var(--font-inter);
+  /* Painel lateral da área logada (Sidebar do shadcn). */
+  --color-sidebar: var(--bg);
+  --color-sidebar-foreground: var(--fg);
+  --color-sidebar-primary: var(--fg);
+  --color-sidebar-primary-foreground: var(--bg);
+  --color-sidebar-accent: var(--surface);
+  --color-sidebar-accent-foreground: var(--fg);
+  --color-sidebar-border: var(--line);
+  --color-sidebar-ring: var(--grafico);
 }
 
 html {
@@ -191,3 +231,9 @@ body {
   .esqueleto { animation: none; }
 }
 
+
+/* Painel lateral: borda na cor das outras telas (o padrão do Tailwind 4 é a cor do texto). */
+[data-slot="sidebar-container"],
+[data-slot="sidebar-inner"] {
+  border-color: var(--line);
+}

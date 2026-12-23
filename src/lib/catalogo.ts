@@ -1,3 +1,4 @@
+import { hojeBrasilia } from "@/lib/datas";
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { cacheLife, cacheTag } from "next/cache";
@@ -92,19 +93,29 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
   );
   const todas = simulados.data as unknown as (LinhaSimulado & { cargo_id: string })[];
   // O simulado de exemplo não pertence a nenhum concurso da lista: sai daqui e vai para `exemplo`.
-  const linhaExemplo = todas.find((l) => l.exemplo) ?? null;
   const linhas = todas.filter((l) => !l.exemplo);
   const cargosDeExemplo = new Set(todas.filter((l) => l.exemplo).map((l) => l.cargo_id));
 
   const porCargo = new Map<string, string[]>();
   linhas.forEach((l) => porCargo.set(l.cargo_id, [...(porCargo.get(l.cargo_id) ?? []), l.id]));
 
-  // Primeiro os cargos com simulado; depois os "em breve", pelo prazo de inscrição mais próximo.
+  // Primeiro os cargos com simulado; depois os "em breve". Dentro de cada grupo, vem antes quem tem prova
+  // marcada daqui para a frente, depois quem ainda está com inscrições abertas; inscrições encerradas
+  // e prova sem data vão para o fim. Assim a página não abre num concurso que já fechou.
+  const soPreEdital = (cargo: string) => {
+    const ls = linhas.filter((l) => l.cargo_id === cargo);
+    return ls.length > 0 && ls.every((l) => l.fase === "pre-edital");
+  };
+  const hoje = hojeBrasilia(Date.now());
+  const etapa = (g: LinhaCargo) =>
+    g.data_prova && g.data_prova >= hoje ? 0 : g.concursos.inscricoes_ate && g.concursos.inscricoes_ate >= hoje ? 1 : 2;
   const editais = (cargos.data as unknown as LinhaCargo[])
     .filter((g) => !cargosDeExemplo.has(g.id) && (porCargo.has(g.id) || (g.visivel && g.concursos.visivel)))
     .sort(
       (a, b) =>
         Number(porCargo.has(b.id)) - Number(porCargo.has(a.id)) ||
+        etapa(a) - etapa(b) ||
+        (a.data_prova ?? "9999").localeCompare(b.data_prova ?? "9999") ||
         (a.concursos.inscricoes_ate ?? "9999").localeCompare(b.concursos.inscricoes_ate ?? "9999") ||
         a.concursos.orgao_curto.localeCompare(b.concursos.orgao_curto, "pt-BR") ||
         a.nome.localeCompare(b.nome, "pt-BR"),
@@ -117,7 +128,8 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
         cargo: g.nome,
         banca: g.concursos.bancas?.nome ?? "",
         uf: g.concursos.uf ?? "",
-        situacao: g.concursos.situacao,
+        // Concurso só com simulados pré-edital ainda não tem edital: aparece como "pré-edital", não "aberto".
+        situacao: soPreEdital(g.id) ? "previsto" : g.concursos.situacao,
         dataProva: data(g.data_prova),
         inscricoesAte: g.concursos.inscricoes_ate ? data(g.concursos.inscricoes_ate) : undefined,
         formato: g.formato ?? "a definir",
@@ -153,7 +165,8 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
       const s = paraSimulado(l, qtd.get(l.id) ?? 0);
       return comNota(s.dataProva === "[DATA]" ? { ...s, dataProva: "a definir" } : s);
     }),
-    exemplo: linhaExemplo ? paraSimulado(linhaExemplo, qtd.get(linhaExemplo.id) ?? 0) : null,
+    // Hugo (22/12): o teste genérico saiu; o grátis agora é o 1º simulado do cargo escolhido (resgatar_primeiro_gratis).
+    exemplo: null,
     precoAvulso: precos.length ? Math.min(...precos) / 100 : null,
   };
 }

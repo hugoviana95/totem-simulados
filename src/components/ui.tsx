@@ -2,18 +2,22 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { ConteudoBotao } from "./carregando";
 import { ConteudoLink } from "./conteudo-link";
+import { buttonVariants } from "./shadcn/button";
+import { Card } from "./shadcn/card";
+import { Badge } from "./shadcn/badge";
+import { cn } from "@/lib/utils";
 
 export { ConteudoBotao, Girando } from "./carregando";
 
 type Variante = "primario" | "secundario" | "fantasma";
 
 const base =
-  "relative inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer";
+  "relative inline-flex items-center justify-center gap-2 rounded-lg font-medium whitespace-nowrap transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer";
 const variantes: Record<Variante, string> = {
   // Todos iguais (pedido do Hugo, 22/12): borda fina, fundo de bloco e cinza no hover.
-  primario: "border border-line bg-surface text-fg hover:bg-line",
-  secundario: "border border-line bg-surface text-fg hover:bg-line",
-  fantasma: "border border-line bg-surface text-fg hover:bg-line",
+  primario: "border border-botao-borda bg-botao text-fg hover:bg-botao-hover",
+  secundario: "border border-botao-borda bg-botao text-fg hover:bg-botao-hover",
+  fantasma: "border border-botao-borda bg-botao text-fg hover:bg-botao-hover",
 };
 const tamanhos = {
   sm: "h-8 px-3 text-sm",
@@ -21,8 +25,9 @@ const tamanhos = {
   lg: "h-10 px-4 text-sm sm:h-11 sm:px-5 sm:text-base",
 };
 
+/** Botões do site = Button do shadcn (variante outline, com as cores --botao) nos tamanhos do site. */
 export function botaoClasses(variante: Variante = "primario", tamanho: keyof typeof tamanhos = "md") {
-  return `${base} ${variantes[variante]} ${tamanhos[tamanho]}`;
+  return cn(buttonVariants({ variant: "outline" }), base, variantes[variante], tamanhos[tamanho]);
 }
 
 /**
@@ -84,8 +89,9 @@ export function Botao({
   );
 }
 
+/** Bloco do site = Card do shadcn, sem o espaçamento interno padrão (cada tela define o seu). */
 export function Cartao({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-xl border border-line bg-surface ${className}`}>{children}</div>;
+  return <Card className={cn("block gap-0 rounded-xl border-line bg-surface py-0 shadow-none", className)}>{children}</Card>;
 }
 
 export function Etiqueta({
@@ -102,9 +108,9 @@ export function Etiqueta({
     accent: "bg-tag-soft text-tag-text",
   };
   return (
-    <span className={`inline-flex items-center rounded-full px-2.5 py-1 font-mono text-xs font-semibold ${cores[tom]}`}>
+    <Badge variant="outline" className={cn("rounded-full border-transparent px-2.5 py-1 font-mono text-xs font-semibold", cores[tom])}>
       {children}
-    </span>
+    </Badge>
   );
 }
 

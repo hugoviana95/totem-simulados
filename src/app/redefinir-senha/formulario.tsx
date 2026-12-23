@@ -1,5 +1,6 @@
 "use client";
 
+import { Input } from "@/components/shadcn/input";
 import { useActionState } from "react";
 import { Botao } from "@/components/ui";
 import { redefinirSenha } from "./acoes";
@@ -17,11 +18,11 @@ export function FormularioRedefinir() {
       </div>
       <label className="flex flex-col gap-1.5 text-sm font-medium">
         Senha nova
-        <input name="senha" type="password" required minLength={8} autoComplete="new-password" className={campo} />
+        <Input name="senha" type="password" required minLength={8} autoComplete="new-password" className={campo} />
       </label>
       <label className="flex flex-col gap-1.5 text-sm font-medium">
         Repita a senha
-        <input name="confirmar" type="password" required minLength={8} autoComplete="new-password" className={campo} />
+        <Input name="confirmar" type="password" required minLength={8} autoComplete="new-password" className={campo} />
       </label>
       {estado?.erro && (
         <p role="alert" className="rounded-lg bg-danger-soft px-3.5 py-2.5 text-sm text-danger">{estado.erro}</p>

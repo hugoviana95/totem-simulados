@@ -1,0 +1,76 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { Suspense } from "react";
+import { Container } from "@/components/ui";
+import { exigirUsuario } from "@/lib/auth";
+import { cliente, temAcesso } from "@/lib/banco";
+import { catalogo } from "@/lib/catalogo";
+import { getSimulado } from "@/lib/dados";
+import { Checkout } from "./checkout";
+import { mercadoPagoConfigurado } from "@/lib/mercadopago";
+import { EMAIL_CONTATO } from "@/lib/contato";
+
+export const metadata: Metadata = { title: "Comprar simulado" };
+
+/** Compra do acesso a um simulado: /comprar?simulado=<id>. */
+async function CheckoutDoSimulado({ searchParams }: Pick<PageProps<"/comprar">, "searchParams">) {
+  const [{ simulado: param }, { simulados }] = await Promise.all([searchParams, catalogo()]);
+  const id = typeof param === "string" ? param : "";
+  const db = await cliente();
+  // Com banco, o simulado e o preço vêm do catálogo; sem banco (prévia), dos dados de exemplo.
+  const simulado = db ? simulados.find((s) => s.id === id) : getSimulado(id);
+
+  if (!simulado || simulado.status === "em-breve" || simulado.preco == null) {
+    return (
+      <p className="text-muted">
+        Escolha o simulado que quer comprar em{" "}
+        <Link href="/simulados" className="text-accent-text underline">
+          Simulados
+        </Link>
+        .
+      </p>
+    );
+  }
+  if (simulado.status === "gratis") redirect(`/simulados/${simulado.id}`);
+  if (db) {
+    const usuario = await exigirUsuario(`/comprar?simulado=${simulado.id}`);
+    if (await temAcesso(db, usuario.id, simulado.id)) redirect(`/simulados/${simulado.id}`);
+  }
+
+  return (
+    <Checkout
+      disponivel={mercadoPagoConfigurado()}
+      simulado={{
+        id: simulado.id,
+        nome: `${simulado.concursoCurto} · ${simulado.titulo}`,
+        detalhe: [simulado.banca, `${simulado.materias.reduce((a, m) => a + m.questoes, 0)} questões`].filter(Boolean).join(" · "),
+        preco: simulado.preco,
+      }}
+    />
+  );
+}
+
+export default function ComprarPage({ searchParams }: PageProps<"/comprar">) {
+  return (
+    <>
+      <main>
+        <Container className="flex flex-col gap-6 pt-10 pb-16">
+          <div className="flex flex-col gap-1.5">
+            <h1 className="text-[32px] font-bold tracking-tight">Comprar simulado</h1>
+            <p className="text-muted">Pague uma vez e o simulado fica na sua conta. Refaça quantas vezes quiser.</p>
+            <p className="text-sm text-muted">
+              Dúvidas sobre o pagamento?{" "}
+              <a href={`mailto:${EMAIL_CONTATO}`} className="text-accent-text hover:underline">
+                {EMAIL_CONTATO}
+              </a>
+            </p>
+          </div>
+          <Suspense fallback={<p className="text-muted">Carregando…</p>}>
+            <CheckoutDoSimulado searchParams={searchParams} />
+          </Suspense>
+        </Container>
+      </main>
+    </>
+  );
+}

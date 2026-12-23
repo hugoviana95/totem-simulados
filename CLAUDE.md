@@ -21,6 +21,7 @@ Site de simulados para concursos públicos de qualquer área (não só carreiras
 - Toda mudança de esquema vira arquivo em `supabase/migrations/` (`AAAAMMDDHHMMSS_nome.sql`), no mesmo PR do código que a usa.
 - Migração destrutiva (apagar tabela, coluna ou dados) **pede confirmação do Hugo** antes de ser aplicada no Supabase.
 - Há um só projeto Supabase para produção e testes: aplicar uma migração afeta os dois sites.
+- A documentação do banco fica em `docs/banco-de-dados.md`: toda migração atualiza esse arquivo no mesmo PR.
 
 ## Dados e páginas
 
@@ -32,6 +33,7 @@ Site de simulados para concursos públicos de qualquer área (não só carreiras
 - Supabase no servidor: use `criarClienteServidor()` (`src/lib/supabase/servidor.ts`). Ele faz `await io()` antes de criar o cliente; mantenha isso, senão o `cacheComponents` acusa erro de `Date.now`.
 - Rotas protegidas (`/painel`, `/comprar`, `/simulados/*`, `/admin`, `/conta`) ficam em `src/proxy.ts`.
 - Visual: cores em `src/app/globals.css`. Site em tons de preto (botões e logo neutros, referência: site da Claude); cor só nas etiquetas (`--tag`, roxo), gráficos (`--grafico`, #2C67C5) e estados (lima positivo, âmbar atenção). Modo claro e escuro, fonte Inter (nada de fonte mono; números com `tabular-nums`). Botões todos iguais (borda fina, fundo de bloco, `hover:bg-line`); no celular, botões com ícone claro mostram só o ícone (prop `icone`).
+- Interface sempre com os componentes do shadcn/ui (`src/components/shadcn`, alias `@/components/shadcn`); só crie componente próprio quando o shadcn não tiver um equivalente.
 - Todo botão que dispara algo demorado (download, pagamento, envio, salvar, publicar) mostra a animação de carregamento (`carregando` do `Botao`) e fica desativado até a ação começar ou terminar. Se falhar, volta a funcionar e mostra uma mensagem de erro clara.
 
 ## Idioma
