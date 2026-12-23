@@ -1,15 +1,13 @@
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { cookies } from "next/headers";
-import { ArrowLeft } from "lucide-react";
 import { SidebarInset, SidebarProvider } from "@/components/shadcn/sidebar";
-import { BotaoPainel, ItemSair, PainelLateral, SeletorConcursoMenu } from "./painel-lateral";
+import { BarraCelular, ItemSair, PainelLateral, TopoConteudo } from "./painel-lateral";
 import { SiteFooter, SiteHeader } from "./site-header";
 import { concursosDoAluno } from "@/lib/concurso-aluno";
 import type { Passo } from "./caminho";
 import { ThemeToggle } from "./theme-toggle";
 import { BotaoEnviar } from "./botao-enviar";
-import { Container } from "./ui";
 import { MenuLateral } from "./menu-lateral";
 import { getUsuario } from "@/lib/auth";
 import { EMAIL_CONTATO } from "@/lib/contato";
@@ -44,20 +42,63 @@ export async function MenuUsuario({ semEntrar = false }: { semEntrar?: boolean }
   );
 }
 
-function Voltar({ caminho }: { caminho?: Passo[] }) {
-  // Subpáginas (admin, resultado...): link para a página de cima. O painel e as páginas do menu não precisam.
-  const anteriores = (caminho ?? []).slice(0, -1).filter((p) => p.href);
-  const alvo = anteriores.at(-1);
-  if (!alvo || (caminho ?? []).length < 3) return null;
+async function PainelDados() {
+  const usuario = await getUsuario();
+  if (!usuario) return null;
+  const { atual, lista } = await concursosDoAluno(usuario.id);
   return (
-    <Link href={alvo.href!} className="inline-flex items-center gap-1.5 rounded-lg px-2 py-2 text-sm text-muted hover:bg-line hover:text-fg">
-      <ArrowLeft aria-hidden="true" className="size-4" />
-      Voltar
-    </Link>
+    <>
+      <PainelLateral
+        usuario={{ nome: usuario.nome, email: usuario.email, admin: usuario.papel === "admin" }}
+        atual={atual}
+        lista={lista}
+        contato={EMAIL_CONTATO}
+        sair={<ItemSair acao={sair} />}
+      />
+      <BarraCelular atual={atual} lista={lista} />
+    </>
   );
 }
 
-async function Moldura({ caminho, recolhido, children }: { caminho?: Passo[]; recolhido: boolean; children: ReactNode }) {
+/** Lugar do painel enquanto os dados do aluno chegam: o conteúdo já aparece na posição certa. */
+function EsqueletoPainel({ aberto }: { aberto: boolean }) {
+  return (
+    <>
+      <div aria-hidden="true" className={`hidden shrink-0 border-r border-line md:block ${aberto ? "w-[15.5rem]" : "w-14"}`} />
+      <div aria-hidden="true" className="fixed inset-x-0 top-0 z-30 h-14 border-b border-line bg-bg md:hidden" />
+    </>
+  );
+}
+
+async function Provedor({ recolhido = false, children }: { recolhido?: boolean; children: ReactNode }) {
+  const salvo = (await cookies()).get("sidebar_state")?.value;
+  const aberto = recolhido ? false : salvo !== "false";
+  return (
+    <SidebarProvider defaultOpen={aberto}>
+      <Suspense fallback={<EsqueletoPainel aberto={aberto} />}>
+        <PainelDados />
+      </Suspense>
+      <SidebarInset className="min-w-0 bg-bg pt-14 md:pt-0">
+        <TopoConteudo />
+        {children}
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}
+
+/**
+ * Layout da área logada: o painel lateral fica montado e só o conteúdo troca ao navegar.
+ * Usado no layout de app/(logada) (painel, conta, admin, comprar, começar).
+ */
+export function LayoutAreaLogada({ children }: { children: ReactNode }) {
+  return (
+    <Suspense fallback={null}>
+      <Provedor>{children}</Provedor>
+    </Suspense>
+  );
+}
+
+async function Moldura({ recolhido, children }: { recolhido: boolean; children: ReactNode }) {
   const usuario = await getUsuario();
   // Páginas abertas ao público com este layout (o catálogo /simulados): visitante vê o cabeçalho do site.
   if (!usuario)
@@ -68,55 +109,14 @@ async function Moldura({ caminho, recolhido, children }: { caminho?: Passo[]; re
         <SiteFooter />
       </>
     );
-  const [{ atual, lista }, biscoitos] = await Promise.all([concursosDoAluno(usuario.id), cookies()]);
-  const salvo = biscoitos.get("sidebar_state")?.value;
-  const aberto = recolhido ? false : salvo !== "false";
-  const titulo = caminho && caminho.length === 1 ? caminho[0].rotulo : null;
-  return (
-    <SidebarProvider defaultOpen={aberto}>
-      <PainelLateral
-        usuario={{ nome: usuario.nome, email: usuario.email, admin: usuario.papel === "admin" }}
-        atual={atual}
-        lista={lista}
-        contato={EMAIL_CONTATO}
-        sair={<ItemSair acao={sair} />}
-      />
-      <SidebarInset className="min-w-0 bg-bg">
-        {/* Celular: botão do menu e o concurso em largura total. */}
-        <div className="sticky top-0 z-20 flex items-center gap-2 border-b border-line bg-bg px-3 py-2 md:hidden">
-          <BotaoPainel />
-          <div className="min-w-0 flex-1">
-            <SeletorConcursoMenu atual={atual} lista={lista} largo />
-          </div>
-        </div>
-        <Container className="hidden items-center gap-2 pt-4 md:flex">
-          <BotaoPainel />
-          <Voltar caminho={caminho} />
-          {titulo && <span className="text-sm font-medium text-muted">{titulo}</span>}
-        </Container>
-        <div className="md:hidden">
-          {(caminho ?? []).length >= 3 && (
-            <Container className="pt-3">
-              <Voltar caminho={caminho} />
-            </Container>
-          )}
-        </div>
-        {children}
-      </SidebarInset>
-    </SidebarProvider>
-  );
+  return <Provedor recolhido={recolhido}>{children}</Provedor>;
 }
 
-/**
- * Área logada: painel lateral (concurso no topo, navegação e conta) e o conteúdo da página ao lado.
- * O caminho só serve para o link "Voltar" das subpáginas e o título do painel.
- */
-export function AreaLogada({ caminho, recolhido = false, children }: { caminho?: Passo[]; recolhido?: boolean; children: ReactNode }) {
+/** Mesma área logada para páginas fora de app/(logada) (/simulados, resultado, antes da prova). */
+export function AreaLogada({ recolhido = false, children }: { caminho?: Passo[]; recolhido?: boolean; children: ReactNode }) {
   return (
     <Suspense fallback={<div className="min-h-svh" />}>
-      <Moldura caminho={caminho} recolhido={recolhido}>
-        {children}
-      </Moldura>
+      <Moldura recolhido={recolhido}>{children}</Moldura>
     </Suspense>
   );
 }

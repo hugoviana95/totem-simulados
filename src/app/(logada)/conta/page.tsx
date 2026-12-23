@@ -2,7 +2,6 @@ import { EsqueletoLista } from "@/components/carregando";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
-import { AreaLogada } from "@/components/app-header";
 import { Cartao, Container } from "@/components/ui";
 import { exigirUsuario } from "@/lib/auth";
 import { formatarPreco } from "@/lib/dados";
@@ -109,7 +108,6 @@ async function Conteudo() {
 export default function ContaPage() {
   return (
     <>
-      <AreaLogada caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: "Minha conta" }]}>
       <main>
         <Container className="py-10">
           <div className="mx-auto max-w-[720px]">
@@ -119,7 +117,6 @@ export default function ContaPage() {
           </div>
         </Container>
       </main>
-    </AreaLogada>
     </>
   );
 }

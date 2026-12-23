@@ -2,7 +2,6 @@ import { EsqueletoLista } from "@/components/carregando";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { AreaLogada } from "@/components/app-header";
 import { BotaoPdf } from "@/components/botao-pdf";
 import { IconeComecar, IconeComprar, IconeRefazer, IconeResultado } from "@/components/icones";
 import { BotaoLink, Container } from "@/components/ui";
@@ -63,7 +62,6 @@ async function Conteudo() {
 export default function MeusSimuladosPage() {
   return (
     <>
-      <AreaLogada caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: "Meus simulados" }]}>
       <main>
         <Container className="flex flex-col gap-6 pt-10 pb-16">
           <h1 className="text-[32px] font-bold tracking-tight">Meus simulados</h1>
@@ -72,7 +70,6 @@ export default function MeusSimuladosPage() {
           </Suspense>
         </Container>
       </main>
-    </AreaLogada>
     </>
   );
 }

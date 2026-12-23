@@ -2,7 +2,6 @@ import { EsqueletoLista } from "@/components/carregando";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { AreaLogada } from "@/components/app-header";
 import { GraficoEvolucao } from "@/components/grafico-evolucao";
 import { Cartao, Container } from "@/components/ui";
 import { dadosDeExemplo, dadosDoBanco, tempoCurto } from "../dados";
@@ -104,7 +103,6 @@ async function Conteudo() {
 export default function DesempenhoPage() {
   return (
     <>
-      <AreaLogada caminho={[{ rotulo: "Meu painel", href: "/painel" }, { rotulo: "Desempenho" }]}>
       <main>
         <Container className="flex flex-col gap-6 pt-10 pb-16">
           <h1 className="text-[32px] font-bold tracking-tight">Desempenho</h1>
@@ -113,7 +111,6 @@ export default function DesempenhoPage() {
           </Suspense>
         </Container>
       </main>
-    </AreaLogada>
     </>
   );
 }
