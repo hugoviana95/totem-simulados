@@ -13,8 +13,11 @@ import { AcoesQuestao, Filtros } from "./controles";
 export const metadata: Metadata = { title: "Banco de questões" };
 
 const POR_PAGINA = 20;
-const STATUS: { valor: Curadoria; rotulo: string }[] = [
+// "nao-conferida" = aprovada sem ninguém ter conferido (aprovação em lote de 23/12, curadoria_por vazio).
+type Aba = Curadoria | "nao-conferida";
+const STATUS: { valor: Aba; rotulo: string }[] = [
   { valor: "pendente", rotulo: "Pendentes" },
+  { valor: "nao-conferida", rotulo: "Não conferidas" },
   { valor: "aprovada", rotulo: "Aprovadas" },
   { valor: "excluida", rotulo: "Excluídas" },
 ];
@@ -31,6 +34,7 @@ type Linha = {
   topico: string | null;
   origem: { banca?: string; concurso?: string; cargo?: string; autoria?: string } | null;
   curadoria: Curadoria;
+  curadoria_por: string | null;
   simulado_id: string;
   disciplinas: { nome: string } | null;
   assuntos: { codigo: string; nome: string } | null;
@@ -48,7 +52,7 @@ async function Conteudo({ searchParams }: { searchParams: Promise<Params> }) {
   const db = criarClienteAdmin();
   if (!db) return <p className="text-sm text-warn">Falta a SUPABASE_SECRET_KEY no servidor.</p>;
 
-  const status = (um(sp.status) || "pendente") as Curadoria;
+  const status = (um(sp.status) || "pendente") as Aba;
   const disciplina = um(sp.disciplina);
   const dificuldade = um(sp.dificuldade);
   const simulado = um(sp.simulado);
@@ -57,10 +61,11 @@ async function Conteudo({ searchParams }: { searchParams: Promise<Params> }) {
   let consulta = db
     .from("questoes")
     .select(
-      "id, numero, prova, enunciado, gabarito, comentario, dificuldade, topico, origem, curadoria, simulado_id, disciplinas(nome), assuntos(codigo, nome), textos_base(titulo, conteudo), simulados!questoes_simulado_id_fkey(titulo, publicado), alternativas(letra, texto, justificativa)",
+      "id, numero, prova, enunciado, gabarito, comentario, dificuldade, topico, origem, curadoria, curadoria_por, simulado_id, disciplinas(nome), assuntos(codigo, nome), textos_base(titulo, conteudo), simulados!questoes_simulado_id_fkey(titulo, publicado), alternativas(letra, texto, justificativa)",
       { count: "exact" },
     )
-    .eq("curadoria", status);
+    .eq("curadoria", status === "nao-conferida" ? "aprovada" : status);
+  if (status === "nao-conferida") consulta = consulta.is("curadoria_por", null);
   if (disciplina) consulta = consulta.eq("disciplina_id", disciplina);
   if (dificuldade) consulta = consulta.eq("dificuldade", dificuldade);
   if (simulado) consulta = consulta.eq("simulado_id", simulado);
@@ -69,7 +74,10 @@ async function Conteudo({ searchParams }: { searchParams: Promise<Params> }) {
     consulta.order("simulado_id").order("numero").range((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA - 1),
     db.from("disciplinas").select("id, nome").order("nome"),
     db.from("simulados").select("id, titulo").order("id"),
-    ...STATUS.map((s) => db.from("questoes").select("id", { count: "exact", head: true }).eq("curadoria", s.valor)),
+    ...STATUS.map((s) => {
+      const q = db.from("questoes").select("id", { count: "exact", head: true }).eq("curadoria", s.valor === "nao-conferida" ? "aprovada" : s.valor);
+      return s.valor === "nao-conferida" ? q.is("curadoria_por", null) : q;
+    }),
   ]);
   if (error) return <p className="text-sm text-warn">Erro ao ler as questões: {error.message}. A migração de curadoria já foi aplicada?</p>;
   const lista = (data ?? []) as unknown as Linha[];
@@ -158,7 +166,7 @@ async function Conteudo({ searchParams }: { searchParams: Promise<Params> }) {
                   Origem: {[q.origem.concurso, q.origem.cargo, q.origem.autoria].filter(Boolean).join(" · ")}
                 </p>
               )}
-              <AcoesQuestao id={q.id} status={q.curadoria} publicada={Boolean(q.simulados?.publicado)} />
+              <AcoesQuestao id={q.id} status={q.curadoria} conferida={q.curadoria !== "aprovada" || q.curadoria_por != null} publicada={Boolean(q.simulados?.publicado)} />
             </Cartao>
           </li>
         ))}

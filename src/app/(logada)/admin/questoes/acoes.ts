@@ -14,7 +14,7 @@ export async function curarQuestao(id: string, status: Curadoria): Promise<{ err
   if (!db) return { erro: "Falta a SUPABASE_SECRET_KEY no servidor." };
   const { error } = await db
     .from("questoes")
-    .update({ curadoria: status, curadoria_em: new Date().toISOString(), curadoria_por: admin.id })
+    .update({ curadoria: status, curadoria_em: new Date().toISOString(), curadoria_por: admin.id, curadoria_nota: null })
     .eq("id", id);
   if (error) return { erro: `Não foi possível salvar: ${error.message}` };
   refresh();
