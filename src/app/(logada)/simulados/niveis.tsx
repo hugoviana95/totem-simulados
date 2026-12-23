@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowLeftRight } from "lucide-react";
+import { Button } from "@/components/shadcn/button";
 import type { ReactNode } from "react";
-import { BotaoLink, Cartao, Etiqueta } from "@/components/ui";
 import type { ItemBusca } from "@/lib/busca-simulados";
 import type { Carreira } from "@/lib/dados";
+import { CabecalhoCargo } from "@/components/cabecalho-cargo";
 import { ListaSimulados } from "./vaga";
 
 /**
@@ -260,18 +262,21 @@ export function SimuladosDoOrgao({
 }) {
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="flex items-center gap-4">
-          <Bandeira uf={orgao.uf} tamanho={80} className="h-14 w-20 flex-none rounded-lg border border-line" />
-          <div className="flex flex-col gap-0.5">
-            <h1 className="text-[32px] leading-tight font-bold tracking-tight">{orgao.sigla}</h1>
-            <p className="text-muted">{orgao.nome}</p>
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+          <Bandeira uf={orgao.uf} tamanho={80} className="h-10 w-14 flex-none rounded-md border border-line sm:h-14 sm:w-20 sm:rounded-lg" />
+          <div className="flex min-w-0 flex-col gap-0.5">
+            <h1 className="text-2xl leading-tight font-bold tracking-tight sm:text-[32px]">{orgao.sigla}</h1>
+            <p className="text-sm text-muted sm:text-base">{orgao.nome}</p>
           </div>
         </div>
         {carreira && carreira.orgaos.length > 1 && (
-          <Link href={`/simulados?carreira=${carreira.id}`} className="text-sm font-medium text-accent-text hover:underline">
-            Trocar órgão
-          </Link>
+          <Button asChild variant="outline" size="sm" className="flex-none">
+            <Link href={`/simulados?carreira=${carreira.id}`} aria-label="Trocar órgão">
+              <ArrowLeftRight aria-hidden="true" className="size-4" />
+              <span className="hidden sm:inline">Trocar órgão</span>
+            </Link>
+          </Button>
         )}
       </div>
 
@@ -282,25 +287,8 @@ export function SimuladosDoOrgao({
       ) : (
         itens.map((v) => (
           <section key={v.id} className="flex flex-col gap-3" aria-label={`${v.orgaoCurto} · ${v.cargo}`}>
-            <Cartao className="flex flex-wrap items-start justify-between gap-3 p-5">
-              <div className="flex flex-col gap-1">
-                <span className="text-xs tracking-[0.06em] text-muted uppercase">{[v.banca, v.uf].filter(Boolean).join(" · ")}</span>
-                <h2 className="text-xl font-semibold">{v.cargo}</h2>
-                <span className="text-sm text-muted">Prova: {v.dataProva}</span>
-              </div>
-              <div className="flex flex-col items-end gap-2">
-                {v.situacao === "aberto" ? (
-                  <Etiqueta tom="ok">EDITAL ABERTO</Etiqueta>
-                ) : v.situacao === "previsto" ? (
-                  <Etiqueta tom="warn">PREVISTO</Etiqueta>
-                ) : null}
-                {/* Grava o concurso na conta e abre o painel montado com ele. */}
-                <BotaoLink href={`/comecar/${v.id}`} prefetch={false} tamanho="sm">
-                  Estudar para este concurso
-                </BotaoLink>
-              </div>
-            </Cartao>
-            <ListaSimulados simulados={v.simulados} />
+            <CabecalhoCargo cargo={v} cargoId={v.id} simulados={v.simulados.length} />
+            {v.simulados.length > 0 && <ListaSimulados simulados={v.simulados} />}
           </section>
         ))
       )}

@@ -11,7 +11,7 @@ import { Label } from "@/components/shadcn/label";
 import { Separator } from "@/components/shadcn/separator";
 import { ToggleGroup, ToggleGroupItem } from "@/components/shadcn/toggle-group";
 import { buscar, indice } from "@/lib/busca-concurso";
-import type { Carreira, Edital } from "@/lib/dados";
+import { rotuloStatus, type Carreira, type Edital } from "@/lib/dados";
 import { carreiraInicial, noFiltro, resumirOrgaos } from "./menu-carreiras";
 import { PedidoInclusao } from "./pedido-inclusao";
 
@@ -128,9 +128,9 @@ export function InicioConcursos({ editais, carreiras }: { editais: Edital[]; car
                       <span className="line-clamp-2 text-sm text-muted">{detalhe(e)}</span>
                     </span>
                     <span className="flex flex-none flex-col items-end gap-1 sm:flex-row sm:items-center">
-                      {e.situacao === "previsto" && <Badge className="border-transparent bg-tag-soft text-tag-text">pré-edital</Badge>}
+                      {e.status !== "edital_publicado" && <Badge className="border-transparent bg-tag-soft text-tag-text">{rotuloStatus(e)}</Badge>}
                       <Badge variant="outline" className="border-line text-fg tabular-nums">
-                        {qtd > 0 ? `${qtd} ${qtd === 1 ? "simulado" : "simulados"}` : "em breve"}
+                        {qtd > 0 ? `${qtd} ${qtd === 1 ? "simulado" : "simulados"}` : "em desenvolvimento"}
                       </Badge>
                     </span>
                     <ChevronRight aria-hidden="true" className="size-4 flex-none text-muted" />

@@ -107,7 +107,7 @@ export function Entrada({ opcoes }: { opcoes: Opcao[] }) {
                       {o.orgaoCurto} · {o.cargo}
                     </span>
                     <span className="text-sm text-muted tabular-nums">
-                      {[o.dataProva !== "a definir" ? `prova ${o.dataProva.slice(0, 5)}` : "prova a definir", o.banca || null, o.temSimulado ? null : "simulado em breve"]
+                      {[o.dataProva !== "a definir" ? `prova ${o.dataProva.slice(0, 5)}` : "prova a definir", o.banca || null, o.temSimulado ? null : "simulados em desenvolvimento"]
                         .filter(Boolean)
                         .join(" · ")}
                     </span>
