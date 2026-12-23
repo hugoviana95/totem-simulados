@@ -102,7 +102,6 @@ export function Entrada({ opcoes, exemplo }: { opcoes: Opcao[]; exemplo: Exemplo
                   className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3.5 ${on ? "border-grafico bg-grafico/10" : "border-line bg-surface hover:border-muted"}`}
                 >
                   <input type="radio" name="concurso" className="sr-only" checked={on} onChange={() => setEscolhido(o.id)} />
-                  <span className="flex size-11 flex-none items-center justify-center rounded-lg border border-line text-[11px] font-bold">{o.orgaoCurto}</span>
                   <span className="flex min-w-0 flex-col">
                     <span className="truncate font-semibold">
                       {o.orgaoCurto} · {o.cargo}

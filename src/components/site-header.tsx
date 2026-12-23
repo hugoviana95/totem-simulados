@@ -61,7 +61,7 @@ export function SiteFooter({ semAviso = false }: { semAviso?: boolean } = {}) {
           </span>
         </span>
         <span className="flex flex-col gap-1 sm:items-end">
-          <span className="flex gap-3">
+          <span className="flex flex-wrap gap-x-3 gap-y-1 whitespace-nowrap">
             <Link href="/concursos" className="hover:text-fg hover:underline">Concursos</Link>
             <a href="/termos" className="hover:text-fg hover:underline">Termos de uso</a>
             <a href="/privacidade" className="hover:text-fg hover:underline">Política de privacidade</a>
