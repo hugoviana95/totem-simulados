@@ -38,9 +38,9 @@
 [data-theme="light"] {
   --bg: #f0eee6;
   --surface: #ffffff;
-  --line: #e6e4dc;
+  --line: #d8d4c8;
   --fg: #141413;
-  --muted: #5e5d59;
+  --muted: #55534e;
   --accent: #141413; /* ações: botão preto sobre fundo claro */
   --accent-text: #141413;
   --accent-soft: #1414130d;
@@ -58,9 +58,9 @@
   --warn-soft: #f59e0b26;
   --danger: #b91c1c;
   --danger-soft: #b91c1c14;
-  --botao: #ffffff;
-  --botao-borda: #d2cfc5;
-  --botao-hover: #ebe8df;
+  --botao: #f7f5ef;
+  --botao-borda: #bcb7a9;
+  --botao-hover: #e8e4d9;
   color-scheme: light;
 }
 
