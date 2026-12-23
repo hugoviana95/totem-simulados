@@ -326,6 +326,7 @@ export type Edital = {
   orgaoId?: string;
   /** Status do certame (concursos.status): só estes 3 valores. */
   status?: StatusCertame;
+  vagas?: number;
 };
 
 export type StatusCertame = "autorizado" | "banca_contratada" | "edital_publicado";
