@@ -324,7 +324,22 @@ export type Edital = {
   inscricoesAte?: string; // dd/mm/aaaa
   /** Órgão do edital (ex.: "pcpe"), para o menu de carreiras. */
   orgaoId?: string;
+  /** Status do certame (concursos.status): só estes 3 valores. */
+  status?: StatusCertame;
 };
+
+export type StatusCertame = "autorizado" | "banca_contratada" | "edital_publicado";
+export const STATUS_CERTAME: Record<StatusCertame, string> = {
+  autorizado: "Concurso autorizado",
+  banca_contratada: "Banca contratada",
+  edital_publicado: "Edital publicado",
+};
+/** Rótulo do status do certame; sem status, cai no texto antigo da situação. */
+export function rotuloStatus(e: Pick<Edital, "status" | "situacao">) {
+  return e.status ? STATUS_CERTAME[e.status] : e.situacao === "previsto" ? "Pré-edital" : "Edital publicado";
+}
+/** Aviso para certame sem simulado ainda. */
+export const EM_DESENVOLVIMENTO = "Simulados em desenvolvimento";
 
 /** Carreira (PM, Bombeiros, PC...) com todos os órgãos dela, tenham edital ou não. */
 export type Carreira = {

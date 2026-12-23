@@ -7,15 +7,9 @@ import { buscar, indice } from "@/lib/busca-concurso";
 import { PedidoInclusao } from "./pedido-inclusao";
 import { MenuCarreiras, carreiraInicial, noFiltro, resumirOrgaos } from "./menu-carreiras";
 import { BotaoLink, Etiqueta } from "./ui";
-import { RANKING_MINIMO, RANKING_VISIVEL, formatarPreco, type Carreira, type Edital, type Simulado } from "@/lib/dados";
+import { RANKING_MINIMO, RANKING_VISIVEL, formatarPreco, rotuloStatus, type Carreira, type Edital, type Simulado } from "@/lib/dados";
 
 const CHAVE = "totem:edital";
-
-const SITUACAO: Record<Edital["situacao"], string> = {
-  aberto: "edital aberto",
-  previsto: "pré-edital",
-  encerrado: "edital encerrado",
-};
 
 /**
  * Primeiro passo do site: o aluno diz para qual edital está estudando.
@@ -144,7 +138,7 @@ export function EscolhaEdital({
                     {e.orgaoCurto} · {e.cargo}
                   </span>
                   <span className="font-mono text-sm text-muted">
-                    {[e.banca, e.uf, e.inscricoesAte ? `inscrições até ${e.inscricoesAte}` : SITUACAO[e.situacao]].filter(Boolean).join(" · ")}
+                    {[e.banca, e.uf, e.inscricoesAte ? `inscrições até ${e.inscricoesAte}` : rotuloStatus(e)].filter(Boolean).join(" · ")}
                   </span>
                 </span>
                 {qtd > 0 ? (
@@ -173,7 +167,7 @@ export function EscolhaEdital({
                     {e.orgaoCurto} · {e.cargo}
                   </span>
                   <span className="font-mono text-sm text-muted">
-                    {[e.banca, e.uf, e.inscricoesAte ? `inscrições até ${e.inscricoesAte}` : SITUACAO[e.situacao]].filter(Boolean).join(" · ")}
+                    {[e.banca, e.uf, e.inscricoesAte ? `inscrições até ${e.inscricoesAte}` : rotuloStatus(e)].filter(Boolean).join(" · ")}
                   </span>
                 </span>
                 {qtd > 0 ? (
@@ -241,7 +235,7 @@ export function EscolhaEdital({
           )}
           <div className="flex flex-col gap-0.5">
             <dt className="text-muted">Simulados</dt>
-            <dd className="font-mono">{simulados.length > 0 ? simulados.length : "em breve"}</dd>
+            <dd className="font-mono">{simulados.length > 0 ? simulados.length : "em desenvolvimento"}</dd>
           </div>
           <div className="col-span-2 flex flex-col gap-0.5">
             <dt className="text-muted">Formato</dt>

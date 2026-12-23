@@ -18,6 +18,7 @@ export type ItemBusca = {
   banca: string;
   uf: string;
   situacao: "aberto" | "previsto" | "encerrado";
+  status?: import("./dados").StatusCertame;
   dataProva: string;
   simulados: { id: string; titulo: string; estado: EstadoSimulado; nota?: number; preco?: number; fase?: Simulado["fase"]; avaliacao?: Simulado["avaliacao"] }[];
 };
@@ -66,6 +67,7 @@ export async function buscaDeSimulados(): Promise<{
       banca: e.banca,
       uf: e.uf,
       situacao: e.situacao,
+      status: e.status,
       dataProva: e.dataProva,
       simulados: e.simulados
         .map((id) => porId.get(id))
