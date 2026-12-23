@@ -28,7 +28,7 @@ O login usa o Supabase. Sem as chaves no `.env.local`, o site abre em modo prév
    ela é criada com uma senha provisória mostrada uma única vez no terminal; troque-a em “Esqueci minha senha”.
 
 - Quem é admin fica na coluna `papel` da tabela `perfis`. O aluno não consegue mudar o próprio papel (RLS + permissão por coluna).
-- Áreas que exigem login: `/painel`, `/comprar`, `/simulados/*` (prova e resultado), `/conta` e `/admin` (só admin). O catálogo `/simulados` é público: a conta só é pedida ao começar ou comprar, e o login volta para o simulado escolhido. A regra fica em `src/proxy.ts`.
+- Áreas que exigem login: `/painel`, `/comprar`, `/simulados/*` (prova e resultado), `/caderno`, `/conta` e `/admin` (só admin). O catálogo `/simulados` é público: a conta só é pedida ao começar ou comprar, e o login volta para o simulado escolhido. A regra fica em `src/proxy.ts`.
 - Para rodar um Supabase local (precisa de Docker): `npx supabase start`, e use a URL e as chaves que ele mostrar.
 
 ## Telas
@@ -47,6 +47,7 @@ O login usa o Supabase. Sem as chaves no `.env.local`, o site abre em modo prév
 | `/painel` | Área do aluno: seletor "Meu concurso" (perfis.cargo_alvo, RPC `definir_cargo_alvo`; sem escolha, vale o concurso do último simulado comprado/feito ou o escolhido na página inicial), uma ação principal e três quadros (meus simulados, desempenho, disponíveis), sempre do concurso do aluno |
 | `/painel/simulados` | Lista dos simulados do aluno (resultado, refazer, começar, PDF) |
 | `/painel/desempenho` | Nota, evolução, acertos e tempo por matéria |
+| `/caderno` | Caderno de erros do concurso escolhido: anotação (regra + diagnóstico), revisão espaçada 24h/7/30 dias e arquivo |
 | `/concursos`, `/concursos/<cargo>` | Públicas (SEO): lista de concursos e página de cada cargo com simulados, preço, matérias e nota de corte; entram no sitemap |
 | `/conta` | Minha conta: nome, WhatsApp e avisos; troca de e-mail (com confirmação) e de senha; compras pagas; excluir a conta (apaga o usuário; pedidos ficam com usuario_id nulo) |
 | `/termos` e `/privacidade` | Termos de uso e Política de privacidade (LGPD). Links no rodapé; o cadastro exige marcar o aceite. O responsável aparece de forma genérica (sem nome/CPF) até haver CNPJ |
