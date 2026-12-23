@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { exigirUsuario } from "@/lib/auth";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 
@@ -12,4 +13,12 @@ export async function definirConcurso(cargo: string | null): Promise<{ erro?: st
   if (error) return { erro: "Não conseguimos salvar o concurso. Tente de novo." };
   revalidatePath("/painel");
   return {};
+}
+
+/** "Estudar para este concurso": grava o concurso e abre o painel já montado com ele (layout e seletor inclusos). */
+export async function estudarConcurso(cargo: string): Promise<{ erro?: string }> {
+  const r = await definirConcurso(cargo);
+  if (r.erro) return r;
+  revalidatePath("/", "layout");
+  redirect("/painel");
 }

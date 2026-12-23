@@ -38,7 +38,7 @@ export function SimuladosDaVaga({ vaga }: { vaga: ItemBusca }) {
       <CabecalhoCargo
         cargo={vaga}
         titulo={`${vaga.orgao} · ${vaga.cargo}`}
-        href={`/comecar/${vaga.id}`}
+        cargoId={vaga.id}
         simulados={vaga.simulados.length}
         extra={
           <Link
