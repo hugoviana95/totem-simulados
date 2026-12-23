@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { getUsuario } from "@/lib/auth";
-import { MenuUsuario } from "./app-header";
 import { EMAIL_CONTATO } from "@/lib/contato";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
@@ -18,10 +17,18 @@ function BotaoEntrar() {
   );
 }
 
-/** Sem login: tema + Entrar à direita. Logado: nada aqui (o menu fica à esquerda da logo). */
+/** Sem login: tema + Entrar à direita. Logado: tema + Meu painel (o menu da conta fica no painel lateral). */
 async function EntrarOuNada() {
   const usuario = await getUsuario();
-  return usuario ? null : <BotaoEntrar />;
+  if (!usuario) return <BotaoEntrar />;
+  return (
+    <>
+      <ThemeToggle />
+      <Link href="/painel" className="rounded-lg border border-botao-borda bg-botao px-4 py-[11px] font-medium hover:bg-botao-hover">
+        Meu painel
+      </Link>
+    </>
+  );
 }
 
 /** semCarreiras: tira o link "Todas as carreiras" (página inicial, que já tem a escolha do concurso). */
@@ -30,9 +37,6 @@ export function SiteHeader({ semCarreiras = false }: { semCarreiras?: boolean } 
     <header className="border-b border-line">
       <Container className="flex flex-wrap items-center justify-between gap-4 py-4">
         <div className="flex items-center gap-2">
-          <Suspense fallback={null}>
-            <MenuUsuario semEntrar />
-          </Suspense>
           <Logo />
         </div>
         <nav aria-label="Principal" className="flex flex-wrap items-center gap-2 text-sm">
