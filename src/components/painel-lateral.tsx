@@ -118,7 +118,7 @@ export function SeletorConcursoMenu({
           ))}
           {lista.length > 0 && <DropdownMenuSeparator className="bg-line" />}
           <DropdownMenuItem asChild className="gap-2.5">
-            <Link href="/comecar" onClick={(e) => aoNavegar?.(e, "/comecar")}>
+            <Link href="/simulados" onClick={(e) => aoNavegar?.(e, "/simulados")}>
               <Plus aria-hidden="true" className="size-4" />
               Adicionar concurso
             </Link>

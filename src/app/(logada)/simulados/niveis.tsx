@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Cartao, Etiqueta } from "@/components/ui";
+import { BotaoLink, Cartao, Etiqueta } from "@/components/ui";
 import type { ItemBusca } from "@/lib/busca-simulados";
 import type { Carreira } from "@/lib/dados";
 import { ListaSimulados } from "./vaga";
@@ -288,11 +288,17 @@ export function SimuladosDoOrgao({
                 <h2 className="text-xl font-semibold">{v.cargo}</h2>
                 <span className="text-sm text-muted">Prova: {v.dataProva}</span>
               </div>
-              {v.situacao === "aberto" ? (
-                <Etiqueta tom="ok">EDITAL ABERTO</Etiqueta>
-              ) : v.situacao === "previsto" ? (
-                <Etiqueta tom="warn">PREVISTO</Etiqueta>
-              ) : null}
+              <div className="flex flex-col items-end gap-2">
+                {v.situacao === "aberto" ? (
+                  <Etiqueta tom="ok">EDITAL ABERTO</Etiqueta>
+                ) : v.situacao === "previsto" ? (
+                  <Etiqueta tom="warn">PREVISTO</Etiqueta>
+                ) : null}
+                {/* Grava o concurso na conta e abre o painel montado com ele. */}
+                <BotaoLink href={`/comecar/${v.id}`} prefetch={false} tamanho="sm">
+                  Estudar para este concurso
+                </BotaoLink>
+              </div>
             </Cartao>
             <ListaSimulados simulados={v.simulados} />
           </section>
