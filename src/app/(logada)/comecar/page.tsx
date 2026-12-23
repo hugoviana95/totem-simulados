@@ -16,6 +16,8 @@ async function Conteudo() {
   const opcoes = editais.map((e) => ({
     id: e.id,
     orgaoCurto: e.orgaoCurto,
+    orgao: e.orgao,
+    orgaoId: e.orgaoId,
     cargo: e.cargo,
     banca: e.banca,
     uf: e.uf,
