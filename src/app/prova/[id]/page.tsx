@@ -78,9 +78,9 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
     questoes ? `${questoes} questões` : null,
   ].filter(Boolean);
   const trilha = [
-    ...(exemplo ? [{ t: `${exemplo.titulo} grátis`, s: `${qExemplo} questões` }] : []),
-    ...lista.slice(1, 3).map((s) => ({ t: s.titulo, s: `${s.materias.reduce((t, m) => t + m.questoes, 0)} questões` })),
-    { t: "Prova", s: e.dataProva !== "a definir" ? e.dataProva.slice(0, 5) : "a definir" },
+    ...(exemplo ? [{ t: `${exemplo.titulo} grátis`, s: `${qExemplo} questões`, f: exemplo.fase }] : []),
+    ...lista.slice(1, 3).map((s) => ({ t: s.titulo, s: `${s.materias.reduce((t, m) => t + m.questoes, 0)} questões`, f: s.fase })),
+    { t: "Prova", s: e.dataProva !== "a definir" ? e.dataProva.slice(0, 5) : "a definir", f: undefined },
   ];
 
   return (
@@ -128,6 +128,12 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
                     {p.t}
                     <br />
                     <span className="text-muted tabular-nums">{p.s}</span>
+                    {p.f && (
+                      <>
+                        <br />
+                        <span className="text-[10px] text-tag">{p.f === "pre-edital" ? "pré-edital" : "pós-edital"}</span>
+                      </>
+                    )}
                   </span>
                 </li>
               ))}
