@@ -119,8 +119,10 @@ export async function dadosDoBanco(): Promise<DadosPainel | null> {
   const feitosIds = new Set(entregues.map((t) => t.simulado_id));
 
   // "Meus simulados" = os que o aluno já liberou, começou ou fez. O resto o aluno acha em /simulados.
+  // Inclui o grátis (todos têm acesso) e, para o admin, todos os simulados (ele acessa qualquer um).
   const comecados = new Set([...origem.keys(), ...(tentativas ?? []).map((t) => t.simulado_id as string)]);
-  const meus: ItemMeu[] = simulados.filter((s) => comecados.has(s.id)).map((s) => {
+  const temAcessoA = (s: Simulado) => comecados.has(s.id) || s.status === "gratis" || usuario.papel === "admin";
+  const meus: ItemMeu[] = simulados.filter(temAcessoA).map((s) => {
     const nome = `${s.titulo} · ${s.concursoCurto}`;
     const ultimaDoSimulado = [...entregues].reverse().find((t) => t.simulado_id === s.id);
     if (ultimaDoSimulado)
@@ -135,7 +137,7 @@ export async function dadosDoBanco(): Promise<DadosPainel | null> {
         extra: { acao: "Refazer", href: `/simulados/${s.id}` },
         pdf: `/simulados/${s.id}/pdf`,
       };
-    if (origem.has(s.id) || s.status === "gratis")
+    if (origem.has(s.id) || s.status === "gratis" || usuario.papel === "admin")
       return { chave: s.id, nome, meta: s.status === "gratis" ? "grátis" : "liberado", acao: "Começar", href: `/simulados/${s.id}`, primario: true, pdf: `/simulados/${s.id}/pdf` };
     return { chave: s.id, nome, meta: formatarPreco(s.preco ?? null), acao: "Comprar", href: `/comprar?simulado=${s.id}`, primario: false };
   });
