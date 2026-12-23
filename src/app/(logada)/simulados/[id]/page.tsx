@@ -71,7 +71,10 @@ async function Conteudo({
       const { error } = await db.rpc("liberar_simulado", { p_simulado: id });
       if (error) throw error;
     } else {
-      redirect(`/comprar?simulado=${id}`); // pago e não comprado: página Comprar simulado
+      // O 1º simulado do cargo é o grátis da conta (um por conta); senão, página Comprar simulado.
+      const { data: liberado, error } = await db.rpc("resgatar_primeiro_gratis", { p_simulado: id });
+      if (error) throw error;
+      if (!liberado) redirect(`/comprar?simulado=${id}`);
     }
   }
 

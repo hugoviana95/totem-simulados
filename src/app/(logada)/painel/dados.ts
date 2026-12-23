@@ -31,6 +31,8 @@ export type DadosPainel = {
   meus: ItemMeu[];
   /** Simulado de exemplo grátis, só enquanto o aluno ainda não o começou. */
   simuladoExemplo: Simulado | null;
+  /** Ids dos simulados que a conta ainda pode fazer de graça (1º de cada cargo, só se o grátis não foi usado). */
+  primeiroGratis: string[];
   /** Simulados à venda que o aluno ainda não tem (os primeiros; o resto em /simulados). */
   disponiveis: Simulado[];
   /** Concurso (cargo) do aluno: o salvo na conta ou, sem ele, o do último simulado comprado/feito. */
@@ -58,6 +60,7 @@ export function dadosDeExemplo(): DadosPainel {
       { chave: "1", nome: `${ultimo.titulo} · ${ultimo.concursoCurto}`, meta: `${aluno.ultimaNota}% de acertos`, acao: "Ver resultado", href: `/simulados/${ultimo.id}/resultado`, primario: false },
     ],
     simuladoExemplo: null,
+    primeiroGratis: [],
     disponiveis: [],
     cargoAlvo: null,
     cargoSalvo: false,
@@ -88,6 +91,9 @@ export async function dadosDoBanco(): Promise<DadosPainel | null> {
     catalogo(),
     db.from("perfis").select("cargo_alvo").eq("id", usuario.id).maybeSingle(),
   ]);
+  // Um simulado grátis por conta: o 1º simulado do cargo escolhido (resgatado ao abrir o simulado).
+  const { data: gratisLivre } = await db.rpc("gratis_disponivel");
+  const primeiros = new Set(gratisLivre ? editais.map((e) => e.simulados[0]).filter(Boolean) : []);
 
   const porId = new Map(simulados.map((s) => [s.id, s]));
   const rotulo = (id: string) => {
@@ -121,7 +127,8 @@ export async function dadosDoBanco(): Promise<DadosPainel | null> {
   // "Meus simulados" = os que o aluno já liberou, começou ou fez. O resto o aluno acha em /simulados.
   // Inclui o grátis (todos têm acesso) e, para o admin, todos os simulados (ele acessa qualquer um).
   const comecados = new Set([...origem.keys(), ...(tentativas ?? []).map((t) => t.simulado_id as string)]);
-  const temAcessoA = (s: Simulado) => comecados.has(s.id) || s.status === "gratis" || usuario.papel === "admin";
+  const temAcessoA = (s: Simulado) =>
+    comecados.has(s.id) || (s.status === "gratis" && !s.exemplo) || (usuario.papel === "admin" && !s.exemplo);
   const meus: ItemMeu[] = simulados.filter(temAcessoA).map((s) => {
     const nome = `${s.titulo} · ${s.concursoCurto}`;
     const ultimaDoSimulado = [...entregues].reverse().find((t) => t.simulado_id === s.id);
@@ -139,6 +146,7 @@ export async function dadosDoBanco(): Promise<DadosPainel | null> {
       };
     if (origem.has(s.id) || s.status === "gratis" || usuario.papel === "admin")
       return { chave: s.id, nome, meta: s.status === "gratis" ? "grátis" : "liberado", acao: "Começar", href: `/simulados/${s.id}`, primario: true, pdf: `/simulados/${s.id}/pdf` };
+    if (primeiros.has(s.id)) return { chave: s.id, nome, meta: "grátis", acao: "Começar", href: `/simulados/${s.id}`, primario: true };
     return { chave: s.id, nome, meta: formatarPreco(s.preco ?? null), acao: "Comprar", href: `/comprar?simulado=${s.id}`, primario: false };
   });
 
@@ -173,7 +181,8 @@ export async function dadosDoBanco(): Promise<DadosPainel | null> {
       tempoMedioSeg: m.tempo_medio_seg == null ? null : Number(m.tempo_medio_seg),
     })),
     meus,
-    simuladoExemplo: simulados.find((s) => s.exemplo && !comecados.has(s.id)) ?? null,
+    simuladoExemplo: null,
+    primeiroGratis: [...primeiros],
     disponiveis: simulados.filter((s) => !s.exemplo && !comecados.has(s.id) && s.status !== "em-breve"),
     cargoAlvo,
     cargoSalvo: Boolean(salvo),
