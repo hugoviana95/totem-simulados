@@ -1,3 +1,4 @@
+import { hojeBrasilia } from "@/lib/datas";
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { cacheLife, cacheTag } from "next/cache";
@@ -106,7 +107,7 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
     const ls = linhas.filter((l) => l.cargo_id === cargo);
     return ls.length > 0 && ls.every((l) => l.fase === "pre-edital");
   };
-  const hoje = new Date().toISOString().slice(0, 10);
+  const hoje = hojeBrasilia(Date.now());
   const etapa = (g: LinhaCargo) =>
     g.data_prova && g.data_prova >= hoje ? 0 : g.concursos.inscricoes_ate && g.concursos.inscricoes_ate >= hoje ? 1 : 2;
   const editais = (cargos.data as unknown as LinhaCargo[])

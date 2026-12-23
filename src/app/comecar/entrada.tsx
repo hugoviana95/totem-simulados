@@ -5,17 +5,16 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Botao } from "@/components/ui";
 import { definirConcurso } from "../painel/acoes";
+import { diasAte } from "@/lib/datas";
 
 type Opcao = { id: string; orgaoCurto: string; cargo: string; banca: string; uf: string; dataProva: string; temSimulado: boolean };
 type Exemplo = { id: string; questoes: number; duracaoMin: number } | null;
 
 const normalizar = (t: string) => t.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
 
-function diasAte(data: string) {
-  const m = data.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-  if (!m) return null;
-  const dias = Math.ceil((Date.UTC(+m[3], +m[2] - 1, +m[1]) - Date.now()) / 86_400_000);
-  return dias >= 0 ? dias : null;
+function diasAteProva(data: string) {
+  const dias = diasAte(data, Date.now());
+  return dias != null && dias >= 0 ? dias : null;
 }
 
 /** Passos 1 e 2 da entrada guiada. O passo 3 (antes de começar) e o 4 (resultado) são as telas do simulado. */
@@ -56,7 +55,7 @@ export function Entrada({ opcoes, exemplo }: { opcoes: Opcao[]; exemplo: Exemplo
       const r = await definirConcurso(escolhido);
       if (r.erro) setErro(r.erro);
       else {
-        setDias(sel ? diasAte(sel.dataProva) : null);
+        setDias(sel ? diasAteProva(sel.dataProva) : null);
         setPasso(2);
       }
     });

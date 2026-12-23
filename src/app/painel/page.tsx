@@ -1,3 +1,4 @@
+import { diasAte, diaMesBrasilia } from "@/lib/datas";
 import { redirect } from "next/navigation";
 import { EsqueletoLista } from "@/components/carregando";
 import type { Metadata } from "next";
@@ -18,17 +19,15 @@ export const metadata: Metadata = { title: "Área do aluno" };
 const PRINCIPAL =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-fg px-5 py-2.5 text-center text-base font-semibold text-bg transition-opacity hover:opacity-90";
 
-function diasAte(e: Edital | undefined) {
+const agora = () => Date.now();
+
+function prazoDaProva(e: Edital | undefined) {
   const m = e?.dataProva.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-  if (!m) return null;
-  const dias = Math.ceil((Date.UTC(+m[3], +m[2] - 1, +m[1]) - Date.now()) / 86_400_000);
-  return dias >= 0 ? { dias, curta: `${m[1]}/${m[2]}`, longa: e!.dataProva } : null;
+  const dias = e ? diasAte(e.dataProva, agora()) : null;
+  return m && dias != null && dias >= 0 ? { dias, curta: `${m[1]}/${m[2]}`, longa: e!.dataProva } : null;
 }
 
-const dataCurta = (iso: string) => {
-  const d = new Date(iso);
-  return `${String(d.getUTCDate()).padStart(2, "0")}/${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
-};
+const dataCurta = diaMesBrasilia;
 
 type Passo = { id: string; titulo: string; estado: "feito" | "pronto" | "venda"; nota?: number; preco?: number };
 
@@ -71,7 +70,7 @@ async function Conteudo() {
   const anterior = notas.at(-2);
   const pronto = passos.find((p) => p.estado === "pronto");
   const venda = passos.find((p) => p.estado === "venda");
-  const prazo = diasAte(edital);
+  const prazo = prazoDaProva(edital);
   const base = doConcurso[0];
   const questoes = base?.materias.reduce((t, m) => t + m.questoes, 0) ?? 0;
   const exemplo = d.simuladoExemplo;
