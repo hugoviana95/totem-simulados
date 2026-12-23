@@ -1,0 +1,96 @@
+# Banco de dados (Supabase)
+
+Documento de referência do banco do Totem. Gerado a partir do banco real em 23/12/2026 (projeto único, usado pela produção e pelos testes). **Atualize este arquivo no mesmo PR de toda migração.**
+
+## Regras gerais
+
+- Toda tabela tem RLS. O navegador só lê; nenhuma escrita direta. Escritas passam por funções (RPC) que conferem o usuário logado, ou pelo servidor com a chave secreta (páginas do admin, webhook do Pix, importação).
+- `questoes.gabarito`, `questoes.comentario` e `alternativas.justificativa` não saem pela API antes da entrega; só por `correcao_tentativa`.
+- Nota e duração da prova são calculadas no servidor com o relógio do banco.
+- Esquema `privado`: funções auxiliares, não expostas pela API.
+
+## Tabelas
+
+### Catálogo (leitura pública)
+
+| Tabela | Para que serve | Colunas principais |
+|---|---|---|
+| `carreiras` | Grupos do menu (PM, bombeiros, PC, penal, PF, PRF) | id, nome, ordem |
+| `orgaos` | Órgãos (id = sigla minúscula: pcpe, pmesp…) | id, sigla, nome, uf, carreira_id → carreiras |
+| `bancas` | Bancas organizadoras | id, nome |
+| `concursos` | Um edital (ou um "pré-edital") | id, orgao, orgao_curto, banca_id → bancas, orgao_id → orgaos, uf, ano, edital, situacao, visivel, inscricoes_ate |
+| `cargos` | Cargo dentro do concurso (id = concurso-cargo) | id, concurso_id → concursos, nome, vagas, data_prova, formato, visivel |
+| `notas_corte` | Notas de corte de anos anteriores | cargo_id → cargos, ano, nota, maximo, desconto_por_erro, criterio, fonte |
+| `disciplinas` | Lista oficial de matérias (nome único, sem duplicata) | id, nome, apelidos[] |
+| `assuntos` | Itens do edital por concurso | concurso_id → concursos, disciplina_id → disciplinas, codigo, item_edital, nome |
+
+### Simulados e questões
+
+| Tabela | Para que serve | Colunas principais |
+|---|---|---|
+| `simulados` | Um simulado vendido | id, concurso_id, cargo_id, titulo, duracao_min, gratis, publicado, preco_centavos, fase (pre-edital/pos-edital), exemplo, detalhes |
+| `questoes` | Banco de questões | id, simulado_id (simulado de origem), disciplina_id, assunto_id, dificuldade, habilidade, formato, contexto, texto_base_id, enunciado, gabarito*, comentario*, origem, curadoria (pendente/aprovada/excluida), curadoria_em/por/nota |
+| `simulado_questoes` | Quais questões estão em cada simulado e em que ordem (uma questão pode estar em vários) | simulado_id, questao_id → questoes, numero, prova |
+| `alternativas` | Alternativas A–E | questao_id → questoes, letra, texto, justificativa* |
+| `textos_base` | Textos de apoio | id, simulado_id, titulo, conteudo, fonte |
+| `receitas` | Receita de montagem por cargo (só admin, sem acesso pela API) | cargo_id → cargos, banca, uf, itens (disciplina × dificuldade × quantidade) |
+
+\* só depois da entrega, por `correcao_tentativa`.
+
+Leitura: simulado publicado é visível a todos; questões, alternativas, textos e ligações só para quem tem acesso ao simulado (`privado.tem_acesso`) ou é admin.
+
+### Alunos e vendas (cada um vê só o seu; admin vê tudo)
+
+| Tabela | Para que serve | Colunas principais |
+|---|---|---|
+| `perfis` | Um por usuário do Auth | id → auth.users, email, nome, whatsapp, aceita_avisos, papel (aluno/admin), cargo_alvo → cargos |
+| `acessos` | Quem pode fazer qual simulado | usuario_id, simulado_id, origem (gratis/compra/cortesia) |
+| `pedidos` | Compras por Pix (Mercado Pago) | usuario_id, simulado_id, valor_centavos, status, mp_pagamento_id, pix_copia_e_cola, pago_em |
+| `tentativas` | Cada vez que o aluno faz um simulado | usuario_id, simulado_id, iniciada_em, entregue_em, duracao_seg, acertos, erros, em_branco, nota |
+| `respostas` | Resposta por questão | tentativa_id, questao_id, letra, revisar, tempo_seg, correta |
+| `avaliacoes` | 1 a 5 estrelas por aluno e simulado | simulado_id, usuario_id, estrelas, comentario |
+| `erros_reportados` | Erro em questão apontado pelo aluno | questao_id, usuario_id, tipo, descricao, resolvido |
+| `pedidos_inclusao` | "Solicite a inclusão" de concurso (visitantes) | orgao, cargo, uf, origem, resolvido |
+
+Visão: `desempenho_disciplinas` (acertos por matéria do aluno). Tabela técnica: `_import_tmp` (importação em partes; deve ficar vazia).
+
+## Ligações (chaves estrangeiras)
+
+- carreiras ← orgaos ← concursos → bancas; concursos ← cargos ← notas_corte, receitas
+- concursos/cargos ← simulados ← acessos, tentativas, avaliacoes, pedidos, textos_base
+- simulados ← questoes (origem) e simulados ← simulado_questoes → questoes
+- questoes ← alternativas, respostas, erros_reportados; questoes → disciplinas, assuntos, textos_base
+- perfis ← acessos, tentativas, avaliacoes, erros_reportados, pedidos; tentativas ← respostas
+- Apagar um simulado apaga em cascata acessos, tentativas, avaliações, textos e questões de origem.
+- **Atenção:** como há dois caminhos entre `questoes` e `simulados`, consultas aninhadas precisam do nome da chave: `simulados!questoes_simulado_id_fkey(...)`.
+
+## Funções (RPC)
+
+| Função | Quem chama | O que faz |
+|---|---|---|
+| `liberar_simulado(p_simulado)` | aluno | Libera simulado grátis |
+| `gratis_disponivel()` | aluno | Diz se o aluno ainda tem o 1º simulado grátis |
+| `resgatar_primeiro_gratis(p_simulado)` | aluno | Usa o 1º grátis da conta (simulado 1 do cargo) |
+| `iniciar_tentativa(p_simulado)` | aluno | Abre tentativa (confere acesso) |
+| `salvar_respostas(p_tentativa, p_respostas)` | aluno | Grava respostas e tempo |
+| `entregar_tentativa(p_tentativa)` | aluno | Fecha, corrige e calcula a nota no servidor |
+| `descartar_tentativa(p_tentativa)` | aluno | Apaga tentativa não entregue |
+| `correcao_tentativa(p_tentativa)` | aluno | Devolve gabarito e comentários após a entrega |
+| `avaliar_simulado(...)` | aluno | Grava avaliação |
+| `reportar_erro(...)` | aluno que entregou | Reporta erro em questão |
+| `definir_cargo_alvo(p_cargo)` | aluno | Escolhe o concurso do painel |
+| `pedir_inclusao(...)` | qualquer um | Pede concurso novo |
+| `medias_avaliacoes()` | público | Médias com 5+ avaliações |
+| `participantes_simulados()` | público | Contagem de participantes |
+| `resolver_erro`, `resolver_pedido_inclusao` | admin | Marcar como resolvido |
+| `importar_simulado(p_arquivo, p_publicar)` | só servidor | Importa JSON `totem-simulado@2` |
+| `resolver_disciplina(p_id, p_nome)` | só servidor | Troca apelido pelo id oficial |
+| `normalizar_nome(p)` | interna | Normaliza nomes para comparação |
+| `criar_perfil_novo_usuario()` | gatilho | Cria perfil ao cadastrar |
+
+Esquema `privado`: `eh_admin()`, `tem_acesso(p_simulado)`, `eh_primeiro_do_cargo(p_simulado)`, `ligar_questao_origem()` (gatilho que cria a ligação em `simulado_questoes` ao inserir questão).
+
+## Como manter
+
+1. Toda migração em `supabase/migrations/` atualiza este arquivo no mesmo PR.
+2. Para conferir com o banco real: `information_schema.columns`, `pg_constraint` (contype='f'), `pg_policies` e `pg_proc` dos esquemas `public` e `privado`.
