@@ -1,5 +1,9 @@
 "use client";
 
+import { Checkbox } from "@/components/shadcn/checkbox";
+import { Input } from "@/components/shadcn/input";
+import { Seletor } from "@/components/seletor";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/shadcn/table";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { MenuCarreiras, carreiraInicial, noFiltro, resumirOrgaos } from "@/components/menu-carreiras";
@@ -81,7 +85,7 @@ export function TabelaSimulados({ lista, carreiras = [] }: { lista: Linha[]; car
       {carreiras.length > 0 && (
         <div className="flex flex-col gap-3">
           <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={todas} onChange={(e) => setTodas(e.target.checked)} className="h-4 w-4" />
+            <Checkbox checked={todas} onCheckedChange={(v) => setTodas(v === true)} />
             Mostrar todas as carreiras
           </label>
           {!todas && (
@@ -102,7 +106,7 @@ export function TabelaSimulados({ lista, carreiras = [] }: { lista: Linha[]; car
       <div className="flex flex-wrap items-end gap-2">
         <label className="flex flex-[1_1_240px] flex-col gap-1.5 text-sm font-medium">
           Buscar simulado
-          <input
+          <Input
             type="search"
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
@@ -110,63 +114,36 @@ export function TabelaSimulados({ lista, carreiras = [] }: { lista: Linha[]; car
             className={`${seletor} font-normal`}
           />
         </label>
-        <select
-          value={situacao}
-          onChange={(e) => setSituacao(e.target.value)}
-          aria-label="Situação"
-          className={seletor}
-        >
-          <option value="">Publicados e rascunhos</option>
-          <option value="publicado">Publicados</option>
-          <option value="rascunho">Rascunhos</option>
-        </select>
-        <select
-          value={tipo}
-          onChange={(e) => setTipo(e.target.value)}
-          aria-label="Preço"
-          className={seletor}
-        >
-          <option value="">Grátis e pagos</option>
-          <option value="pago">Pagos</option>
-          <option value="gratis">Grátis</option>
-        </select>
-        <select
-          value={fase}
-          onChange={(e) => setFase(e.target.value)}
-          aria-label="Fase"
-          className={seletor}
-        >
-          <option value="">Pré e pós-edital</option>
-          <option value="pre-edital">Pré-edital</option>
-          <option value="pos-edital">Pós-edital</option>
-        </select>
+        <Seletor value={situacao} onChange={setSituacao} rotulo="Situação" opcoes={[{ valor: "", rotulo: "Publicados e rascunhos" }, { valor: "publicado", rotulo: "Publicados" }, { valor: "rascunho", rotulo: "Rascunhos" }]} className={seletor} />
+        <Seletor value={tipo} onChange={setTipo} rotulo="Preço" opcoes={[{ valor: "", rotulo: "Grátis e pagos" }, { valor: "pago", rotulo: "Pagos" }, { valor: "gratis", rotulo: "Grátis" }]} className={seletor} />
+        <Seletor value={fase} onChange={setFase} rotulo="Fase" opcoes={[{ valor: "", rotulo: "Pré e pós-edital" }, { valor: "pre-edital", rotulo: "Pré-edital" }, { valor: "pos-edital", rotulo: "Pós-edital" }]} className={seletor} />
       </div>
       <p className="-mt-3 text-sm text-muted tabular-nums">
         {filtrada.length} de {lista.length} simulados
       </p>
       <Cartao className="overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <thead className="border-b border-line text-muted">
-            <tr>
-              <th className="px-4 py-2 font-medium">Simulado</th>
-              <th className="px-4 py-2 font-medium">Situação</th>
-              <th className="px-4 py-2 font-medium">Atualizado em</th>
-              <th className="px-4 py-2 font-medium">Ações</th>
-            </tr>
-          </thead>
-          <tbody>
+        <Table className="w-full text-left text-sm">
+          <TableHeader className="border-b border-line text-muted">
+            <TableRow>
+              <TableHead className="px-4 py-2 font-medium">Simulado</TableHead>
+              <TableHead className="px-4 py-2 font-medium">Situação</TableHead>
+              <TableHead className="px-4 py-2 font-medium">Atualizado em</TableHead>
+              <TableHead className="px-4 py-2 font-medium">Ações</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
             {filtrada.map((s) => (
-              <tr
+              <TableRow
                 key={s.id}
                 className="border-b border-line transition-colors last:border-0 hover:bg-accent-soft"
               >
-                <td className="px-4 py-2">
+                <TableCell className="px-4 py-2">
                   <span className="block">
                     {s.concursos?.orgao_curto} · {s.cargos?.nome} · {s.titulo}
                   </span>
                   <span className="text-xs text-muted">{s.id}</span>
-                </td>
-                <td className="px-4 py-2">
+                </TableCell>
+                <TableCell className="px-4 py-2">
                   <span className="flex flex-wrap gap-1.5">
                     <Etiqueta tom={s.publicado ? "ok" : "warn"}>
                       {s.publicado ? "PUBLICADO" : "RASCUNHO"}
@@ -175,13 +152,13 @@ export function TabelaSimulados({ lista, carreiras = [] }: { lista: Linha[]; car
                     <EtiquetaFase fase={s.fase} />
                     {s.exemplo && <Etiqueta tom="accent">EXEMPLO</Etiqueta>}
                   </span>
-                </td>
-                <td className="px-4 py-2 text-muted tabular-nums">
+                </TableCell>
+                <TableCell className="px-4 py-2 text-muted tabular-nums">
                   {s.atualizado_em
                     ? data.format(new Date(s.atualizado_em))
                     : "—"}
-                </td>
-                <td className="px-4 py-2">
+                </TableCell>
+                <TableCell className="px-4 py-2">
                   <span className="flex items-center gap-3 whitespace-nowrap">
                     <form action={alternarPublicacao}>
                       <input type="hidden" name="id" value={s.id} />
@@ -199,11 +176,11 @@ export function TabelaSimulados({ lista, carreiras = [] }: { lista: Linha[]; car
                       Liberar / acessos
                     </Link>
                   </span>
-                </td>
-              </tr>
+                </TableCell>
+              </TableRow>
             ))}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       </Cartao>
     </>
   );

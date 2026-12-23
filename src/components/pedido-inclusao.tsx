@@ -1,5 +1,6 @@
 "use client";
 
+import { Input } from "@/components/shadcn/input";
 import { useActionState, useState } from "react";
 import { pedirInclusao, type EstadoPedido } from "@/app/pedido/acoes";
 import { Botao } from "./ui";
@@ -27,20 +28,20 @@ export function PedidoInclusao({ sugestao = "", pergunta = "Não achou seu concu
       <p className="text-sm font-medium">Qual concurso você quer no Totem?</p>
       <label className="flex flex-col gap-1.5 text-sm">
         Órgão ou concurso
-        <input name="orgao" required minLength={2} maxLength={120} defaultValue={sugestao} placeholder="Ex.: Polícia Militar do Ceará" className={campo} />
+        <Input name="orgao" required minLength={2} maxLength={120} defaultValue={sugestao} placeholder="Ex.: Polícia Militar do Ceará" className={campo} />
       </label>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <label className="flex flex-col gap-1.5 text-sm">
           Cargo <span className="text-muted">(opcional)</span>
-          <input name="cargo" maxLength={120} placeholder="Ex.: Soldado" className={campo} />
+          <Input name="cargo" maxLength={120} placeholder="Ex.: Soldado" className={campo} />
         </label>
         <label className="flex flex-col gap-1.5 text-sm">
           Estado <span className="text-muted">(opcional)</span>
-          <input name="uf" maxLength={40} placeholder="Ex.: CE" className={campo} />
+          <Input name="uf" maxLength={40} placeholder="Ex.: CE" className={campo} />
         </label>
       </div>
       {/* Armadilha para robôs: escondida de pessoas e leitores de tela. */}
-      <input name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+      <Input name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       {estado.erro && <p className="text-sm text-danger">{estado.erro}</p>}
       <div className="flex gap-2">
         <Botao type="submit" carregando={enviando}>Enviar pedido</Botao>

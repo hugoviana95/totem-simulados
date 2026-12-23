@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
+import { Seletor } from "@/components/seletor";
 import { useRouter } from "next/navigation";
 import { Girando } from "@/components/ui";
 import { definirConcurso } from "./acoes";
@@ -12,10 +13,7 @@ export function SeletorConcurso({ opcoes, atual, abrir = false, compacto = false
   const router = useRouter();
   const [pendente, iniciar] = useTransition();
   const [erro, setErro] = useState<string | null>(null);
-  const ref = useRef<HTMLSelectElement>(null);
-  useEffect(() => {
-    if (abrir) ref.current?.focus();
-  }, [abrir]);
+  void abrir;
 
   return (
     <div className="flex flex-col gap-1.5">
@@ -23,13 +21,13 @@ export function SeletorConcurso({ opcoes, atual, abrir = false, compacto = false
         {compacto ? "Trocar concurso" : "Meu concurso"}
       </label>
       <div className="flex items-center gap-2">
-        <select
+        <Seletor
           id="meu-concurso"
-          ref={ref}
           value={atual ?? ""}
           disabled={pendente}
-          onChange={(e) => {
-            const v = e.target.value || null;
+          rotulo={compacto ? "Trocar concurso" : "Meu concurso"}
+          onChange={(valor) => {
+            const v = valor || null;
             setErro(null);
             iniciar(async () => {
               const r = await definirConcurso(v);
@@ -37,15 +35,9 @@ export function SeletorConcurso({ opcoes, atual, abrir = false, compacto = false
               else router.refresh();
             });
           }}
-          className={`h-11 w-full rounded-lg border border-line bg-surface px-3 text-base text-fg focus:border-accent focus:outline-none disabled:opacity-60 ${compacto ? "sm:w-56" : "sm:w-auto sm:min-w-[320px]"}`}
-        >
-          <option value="">{compacto ? "Trocar concurso" : "Escolha seu concurso…"}</option>
-          {opcoes.map((o) => (
-            <option key={o.id} value={o.id}>
-              {o.rotulo}
-            </option>
-          ))}
-        </select>
+          opcoes={[{ valor: "", rotulo: compacto ? "Trocar concurso" : "Escolha seu concurso…" }, ...opcoes.map((o) => ({ valor: o.id, rotulo: o.rotulo }))]}
+          className={compacto ? "sm:w-56" : "sm:w-auto sm:min-w-[320px]"}
+        />
         {pendente && <Girando />}
       </div>
       {erro && <p className="text-sm text-danger">{erro}</p>}

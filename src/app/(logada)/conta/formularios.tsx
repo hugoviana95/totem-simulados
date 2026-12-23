@@ -1,5 +1,7 @@
 "use client";
 
+import { Checkbox } from "@/components/shadcn/checkbox";
+import { Input } from "@/components/shadcn/input";
 import { useActionState } from "react";
 import { Botao } from "@/components/ui";
 import { excluirConta, salvarDados, trocarEmail, trocarSenha, type EstadoConta } from "./acoes";
@@ -19,14 +21,14 @@ export function FormDados({ nome, whatsapp, avisos }: { nome: string; whatsapp: 
     <form action={acao} className="flex flex-col gap-4">
       <label className="flex flex-col gap-1.5 text-sm font-medium">
         Nome
-        <input name="nome" defaultValue={nome} required minLength={2} maxLength={80} autoComplete="name" className={campo} />
+        <Input name="nome" defaultValue={nome} required minLength={2} maxLength={80} autoComplete="name" className={campo} />
       </label>
       <label className="flex flex-col gap-1.5 text-sm font-medium">
         WhatsApp <span className="font-normal text-muted">(opcional)</span>
-        <input name="whatsapp" defaultValue={whatsapp} inputMode="tel" autoComplete="tel" placeholder="(81) 90000-0000" className={campo} />
+        <Input name="whatsapp" defaultValue={whatsapp} inputMode="tel" autoComplete="tel" placeholder="(81) 90000-0000" className={campo} />
       </label>
       <label className="flex items-center gap-2.5 text-sm">
-        <input name="avisos" type="checkbox" defaultChecked={avisos} className="h-4 w-4" />
+        <Checkbox name="avisos" defaultChecked={avisos} />
         Quero receber avisos de simulados novos e editais
       </label>
       <Aviso estado={estado} />
@@ -46,7 +48,7 @@ export function FormEmail({ email }: { email: string }) {
       </p>
       <label className="flex flex-col gap-1.5 text-sm font-medium">
         E-mail novo
-        <input name="email" type="email" required autoComplete="email" className={campo} />
+        <Input name="email" type="email" required autoComplete="email" className={campo} />
       </label>
       <Aviso estado={estado} />
       <Botao type="submit" variante="secundario" carregando={enviando} className="w-fit">
@@ -62,11 +64,11 @@ export function FormSenha() {
     <form action={acao} className="flex flex-col gap-4">
       <label className="flex flex-col gap-1.5 text-sm font-medium">
         Senha nova
-        <input name="senha" type="password" required minLength={8} autoComplete="new-password" className={campo} />
+        <Input name="senha" type="password" required minLength={8} autoComplete="new-password" className={campo} />
       </label>
       <label className="flex flex-col gap-1.5 text-sm font-medium">
         Repita a senha
-        <input name="confirmar" type="password" required minLength={8} autoComplete="new-password" className={campo} />
+        <Input name="confirmar" type="password" required minLength={8} autoComplete="new-password" className={campo} />
       </label>
       <Aviso estado={estado} />
       <Botao type="submit" variante="secundario" carregando={enviando} className="w-fit">
@@ -90,7 +92,7 @@ export function FormExcluir() {
       >
         <label className="flex flex-col gap-1.5 text-sm font-medium">
           Para confirmar, digite EXCLUIR
-          <input name="confirmacao" required autoComplete="off" className={campo} />
+          <Input name="confirmacao" required autoComplete="off" className={campo} />
         </label>
         <Aviso estado={estado} />
         <div>

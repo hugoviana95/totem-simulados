@@ -1,3 +1,4 @@
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/shadcn/table";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -161,26 +162,26 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
             <section className="flex flex-col gap-4" aria-labelledby="materias">
               <h2 id="materias" className="text-xl font-semibold">Matérias da prova objetiva</h2>
               <Cartao className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
-                  <thead className="border-b border-line text-muted">
-                    <tr>
-                      <th className="px-5 py-2.5 font-medium">Matéria</th>
-                      <th className="px-5 py-2.5 text-right font-medium">Questões</th>
-                    </tr>
-                  </thead>
-                  <tbody>
+                <Table className="w-full text-left text-sm">
+                  <TableHeader className="border-b border-line text-muted">
+                    <TableRow>
+                      <TableHead className="px-5 py-2.5 font-medium">Matéria</TableHead>
+                      <TableHead className="px-5 py-2.5 text-right font-medium">Questões</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
                     {materias.map((m) => (
-                      <tr key={m.nome} className="border-b border-line last:border-0">
-                        <td className="px-5 py-2.5">{m.nome}</td>
-                        <td className="px-5 py-2.5 text-right tabular-nums">{m.questoes}</td>
-                      </tr>
+                      <TableRow key={m.nome} className="border-b border-line last:border-0">
+                        <TableCell className="px-5 py-2.5">{m.nome}</TableCell>
+                        <TableCell className="px-5 py-2.5 text-right tabular-nums">{m.questoes}</TableCell>
+                      </TableRow>
                     ))}
-                    <tr>
-                      <td className="px-5 py-2.5 font-medium">Total</td>
-                      <td className="px-5 py-2.5 text-right font-medium tabular-nums">{questoes}</td>
-                    </tr>
-                  </tbody>
-                </table>
+                    <TableRow>
+                      <TableCell className="px-5 py-2.5 font-medium">Total</TableCell>
+                      <TableCell className="px-5 py-2.5 text-right font-medium tabular-nums">{questoes}</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
               </Cartao>
             </section>
           )}

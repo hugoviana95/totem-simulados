@@ -7,6 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { IconeAvancar, IconeVoltar } from "@/components/icones";
 import { LogoMark } from "@/components/logo";
 import { BotaoPainel, useSaida } from "@/components/painel-lateral";
+import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from "@/components/shadcn/alert-dialog";
 import { useSidebar } from "@/components/shadcn/sidebar";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { sair } from "@/app/entrar/acoes";
@@ -78,7 +79,7 @@ export function Prova({
   const tentativaRef = useRef<Tentativa | null>(null);
   const [atual, setAtual] = useState(0);
   const [agora, setAgora] = useState<number | null>(null);
-  const dialogo = useRef<HTMLDialogElement>(null);
+  const [entregarAberto, setEntregarAberto] = useState(false);
   // Altura do cabeçalho fixo, para a barra de anotações grudar logo abaixo dele.
   const cabecalho = useRef<HTMLElement>(null);
   const [alturaCabecalho, setAlturaCabecalho] = useState(0);
@@ -90,7 +91,7 @@ export function Prova({
     return () => obs.disconnect();
   }, []);
   // Confirmação de saída: voltar do navegador ou links para fora no meio da prova.
-  const dialogoSair = useRef<HTMLDialogElement>(null);
+  const [sairAberto, setSairAberto] = useState(false);
   const destinoSaida = useRef<"voltar" | string>("voltar");
   const saidaLiberada = useRef(false);
   // Tentativa descartada ao sair: nada mais é salvo (nem no navegador, nem no banco).
@@ -212,7 +213,7 @@ export function Prova({
       if (saidaLiberada.current) return;
       window.history.pushState(null, "", window.location.href);
       destinoSaida.current = "voltar";
-      if (!dialogoSair.current?.open) dialogoSair.current?.showModal();
+      setSairAberto(true);
     };
     const aoFecharAba = (e: BeforeUnloadEvent) => {
       if (saidaLiberada.current) return;
@@ -241,7 +242,7 @@ export function Prova({
   function pedirSaida(e: React.MouseEvent, href: string) {
     e.preventDefault();
     destinoSaida.current = href;
-    dialogoSair.current?.showModal();
+    setSairAberto(true);
   }
 
   // O painel lateral fica no layout: durante a prova ele começa recolhido e pergunta antes de sair.
@@ -306,7 +307,7 @@ export function Prova({
     // Fecha o modal antes de sair: a página anterior fica guardada oculta e o diálogo aberto bloquearia cliques no resultado.
     saidaLiberada.current = true;
     apagarAnotacoes(simulado.id);
-    dialogo.current?.close();
+    setEntregarAberto(false);
     atualizar((t) => ({ ...t, entregueEm: Date.now() }));
     router.push(`/simulados/${simulado.id}/resultado`);
   }, [atualizar, registrarTempo, router, simulado.id, banco, paraSalvar]);
@@ -542,7 +543,7 @@ export function Prova({
               className="px-3 sm:px-4"
               onClick={() => {
                 destinoSaida.current = "/painel";
-                dialogoSair.current?.showModal();
+                setSairAberto(true);
               }}
             >
               {/* No celular, só o ícone (porta de saída), para caber ao lado do cronômetro e do Entregar. */}
@@ -551,7 +552,7 @@ export function Prova({
               </svg>
               <span className="hidden sm:inline">Abandonar</span>
             </Botao>
-            <Botao onClick={() => dialogo.current?.showModal()}>Entregar</Botao>
+            <Botao onClick={() => setEntregarAberto(true)}>Entregar</Botao>
           </div>
         </div>
         <div className="h-[3px] bg-line" aria-hidden="true">
@@ -759,14 +760,10 @@ export function Prova({
       </main>
       </div>
 
-      <dialog
-        ref={dialogo}
-        aria-labelledby="titulo-entregar"
-        className="m-auto w-[min(440px,calc(100vw-48px))] rounded-[14px] border border-line bg-surface p-0 text-fg backdrop:bg-black/60"
-      >
-        <div className="flex flex-col gap-4 p-6">
-          <h2 id="titulo-entregar" className="text-xl font-bold">Entregar o simulado?</h2>
-          <p className="text-base leading-relaxed text-muted">
+      <AlertDialog open={entregarAberto} onOpenChange={(v) => !entregando && setEntregarAberto(v)}>
+        <AlertDialogContent className="w-[min(440px,calc(100vw-48px))] gap-4 rounded-[14px] border-line bg-surface p-6 text-fg sm:max-w-[440px]">
+          <AlertDialogTitle className="text-xl font-bold">Entregar o simulado?</AlertDialogTitle>
+          <AlertDialogDescription className="text-base leading-relaxed text-muted">
             Você respondeu <strong className="text-fg">{respondidas} de {total}</strong> questões
             {total - respondidas > 0 && (
               <>
@@ -775,36 +772,32 @@ export function Prova({
             )}
             {revisar.length > 0 && <>, com {revisar.length} marcada(s) para revisar</>}. Depois de entregar, não dá para
             mudar as respostas.
-          </p>
+          </AlertDialogDescription>
           {erroEntrega && (
             <p role="alert" className="text-sm text-danger">
               {erroEntrega}
             </p>
           )}
           <div className="flex flex-wrap justify-end gap-2.5">
-            <Botao variante="secundario" onClick={() => dialogo.current?.close()}>Continuar a prova</Botao>
+            <Botao variante="secundario" onClick={() => setEntregarAberto(false)}>Continuar a prova</Botao>
             <Botao onClick={entregar} carregando={entregando}>Entregar agora</Botao>
           </div>
-        </div>
-      </dialog>
+        </AlertDialogContent>
+      </AlertDialog>
 
-      <dialog
-        ref={dialogoSair}
-        aria-labelledby="titulo-sair"
-        className="m-auto w-[min(440px,calc(100vw-48px))] rounded-[14px] border border-line bg-surface p-0 text-fg backdrop:bg-black/60"
-      >
-        <div className="flex flex-col gap-4 p-6">
-          <h2 id="titulo-sair" className="text-xl font-bold">Abandonar a prova?</h2>
-          <p className="text-base leading-relaxed text-muted">
+      <AlertDialog open={sairAberto} onOpenChange={(v) => !saindo && setSairAberto(v)}>
+        <AlertDialogContent className="w-[min(440px,calc(100vw-48px))] gap-4 rounded-[14px] border-line bg-surface p-6 text-fg sm:max-w-[440px]">
+          <AlertDialogTitle className="text-xl font-bold">Abandonar a prova?</AlertDialogTitle>
+          <AlertDialogDescription className="text-base leading-relaxed text-muted">
             Se você abandonar agora, <strong className="text-fg">tudo será perdido</strong>: as respostas e o tempo desta
             tentativa são apagados e o simulado recomeça do zero na próxima vez.
-          </p>
+          </AlertDialogDescription>
           <div className="flex flex-wrap justify-end gap-2.5">
             <Botao variante="secundario" onClick={() => void confirmarSaida()} carregando={saindo}>Abandonar e perder tudo</Botao>
-            <Botao onClick={() => dialogoSair.current?.close()} disabled={saindo} autoFocus>Continuar a prova</Botao>
+            <Botao onClick={() => setSairAberto(false)} disabled={saindo} autoFocus>Continuar a prova</Botao>
           </div>
-        </div>
-      </dialog>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
   return tela;

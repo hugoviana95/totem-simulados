@@ -1,5 +1,6 @@
 "use client";
 
+import { Input } from "@/components/shadcn/input";
 import { useActionState } from "react";
 import { liberarAcesso, type ResultadoLiberacao } from "../acoes";
 
@@ -12,7 +13,7 @@ export function LiberarAcesso({ simulado }: { simulado: string }) {
         E-mail da conta do aluno
       </label>
       <div className="flex flex-wrap gap-2">
-        <input
+        <Input
           id="email"
           name="email"
           type="email"
