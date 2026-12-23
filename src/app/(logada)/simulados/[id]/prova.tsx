@@ -6,14 +6,10 @@ import { rastrear } from "@/lib/pixel";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { IconeAvancar, IconeVoltar } from "@/components/icones";
 import { LogoMark } from "@/components/logo";
-import { BotaoPainel, PainelLateral } from "@/components/painel-lateral";
-import { SidebarInset, SidebarProvider } from "@/components/shadcn/sidebar";
-import { DropdownMenuItem } from "@/components/shadcn/dropdown-menu";
-import { LogOut } from "lucide-react";
-import type { ConcursoMenu } from "@/lib/concurso-aluno";
+import { BotaoPainel, useSaida } from "@/components/painel-lateral";
+import { useSidebar } from "@/components/shadcn/sidebar";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { sair } from "@/app/entrar/acoes";
-import { EMAIL_CONTATO } from "@/lib/contato";
 import { Botao } from "@/components/ui";
 import type { Letra, Questao, Simulado } from "@/lib/dados";
 import { anotacoesVazias, apagarAnotacoes, juntarTrecho, lerAnotacoes, salvarAnotacoes, type Anotacoes } from "@/lib/anotacoes";
@@ -47,13 +43,11 @@ export function Prova({
   questoes,
   banco,
   usuario,
-  concursos,
 }: {
   simulado: Simulado;
   questoes: QuestaoProva[];
   banco?: ProvaBanco;
   usuario?: UsuarioMenu;
-  concursos?: { atual: ConcursoMenu | null; lista: ConcursoMenu[] };
 }) {
   const router = useRouter();
   const total = questoes.length;
@@ -249,6 +243,25 @@ export function Prova({
     destinoSaida.current = href;
     dialogoSair.current?.showModal();
   }
+
+  // O painel lateral fica no layout: durante a prova ele começa recolhido e pergunta antes de sair.
+  const { definir } = useSaida();
+  const painel = useSidebar();
+  useEffect(() => {
+    if (!usuario) return;
+    definir(pedirSaida); // só usa refs: a primeira versão serve para a prova toda
+    return () => definir(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [usuario]);
+  const recolher = useRef({ feito: false, antes: true });
+  useEffect(() => {
+    if (!usuario || recolher.current.feito) return;
+    recolher.current = { feito: true, antes: painel.open };
+    painel.setOpen(false);
+    const r = recolher.current;
+    return () => painel.setOpen(r.antes);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [usuario]);
 
   /** Sair no meio da prova descarta a tentativa: na volta, o simulado recomeça do zero. */
   async function confirmarSaida() {
@@ -794,23 +807,5 @@ export function Prova({
       </dialog>
     </div>
   );
-  if (!usuario) return tela;
-  return (
-    <SidebarProvider defaultOpen={false}>
-      <PainelLateral
-        usuario={usuario}
-        atual={concursos?.atual ?? null}
-        lista={concursos?.lista ?? []}
-        contato={EMAIL_CONTATO}
-        aoNavegar={pedirSaida}
-        sair={
-          <DropdownMenuItem onSelect={(e) => pedirSaida(e as unknown as React.MouseEvent, "sair")}>
-            <LogOut aria-hidden="true" className="size-4" />
-            Sair
-          </DropdownMenuItem>
-        }
-      />
-      <SidebarInset className="min-w-0 bg-bg">{tela}</SidebarInset>
-    </SidebarProvider>
-  );
+  return tela;
 }

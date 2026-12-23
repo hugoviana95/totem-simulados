@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState, useTransition, type MouseEvent, type ReactNode } from "react";
+import { createContext, useContext, useState, useTransition, type MouseEvent, type ReactNode } from "react";
 import { ArrowLeft, BarChart3, Check, ChevronsUpDown, FileText, Home, LayoutGrid, LogOut, Mail, Moon, Plus, Settings, Sun, UserRound } from "lucide-react";
 import {
   Sidebar,
@@ -12,6 +12,8 @@ import {
   SidebarGroupContent,
   SidebarGroupLabel,
   SidebarHeader,
+  SidebarInset,
+  SidebarProvider,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -184,6 +186,8 @@ export function PainelLateral({
 }) {
   const caminho = usePathname();
   const { setOpenMobile } = useSidebar();
+  const { saida } = useSaida();
+  const navegar = aoNavegar ?? saida ?? undefined;
   const ativo = (href: string) => caminho === href || (href !== "/painel" && caminho.startsWith(href + "/"));
   const conta = [
     { href: "/conta", rotulo: "Minha conta", icone: UserRound },
@@ -198,7 +202,7 @@ export function PainelLateral({
           href={i.href}
           aria-current={ativo(i.href) ? "page" : undefined}
           onClick={(e) => {
-            aoNavegar?.(e, i.href);
+            navegar?.(e, i.href);
             if (!e.defaultPrevented) setOpenMobile(false);
           }}
         >
@@ -212,7 +216,7 @@ export function PainelLateral({
   return (
     <Sidebar collapsible="icon" aria-label="Menu">
       <SidebarHeader className="p-3 group-data-[collapsible=icon]:px-2">
-        <SeletorConcursoMenu atual={atual} lista={lista} aoNavegar={aoNavegar} />
+        <SeletorConcursoMenu atual={atual} lista={lista} aoNavegar={navegar} />
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
@@ -268,7 +272,7 @@ export function PainelLateral({
                   ["/privacidade", "Política de privacidade"],
                 ].map(([href, rotulo]) => (
                   <DropdownMenuItem key={href} asChild>
-                    <Link href={href} onClick={(e) => aoNavegar?.(e, href)}>
+                    <Link href={href} onClick={(e) => navegar?.(e, href)}>
                       {rotulo}
                     </Link>
                   </DropdownMenuItem>
@@ -303,9 +307,16 @@ function TextoSair() {
 
 /** Item "Sair" do menu do usuário: envia o formulário de sair e mostra o carregamento até terminar. */
 export function ItemSair({ acao }: { acao: () => Promise<void> }) {
+  const { saida } = useSaida();
   return (
     <FormSair acao={acao}>
-      <DropdownMenuItem asChild onSelect={(e) => e.preventDefault()}>
+      <DropdownMenuItem
+        asChild
+        onSelect={(e) => e.preventDefault()}
+        onClick={(e) => {
+          if (saida) saida(e, "sair"); // na prova: confirma antes (e a própria prova faz o sair)
+        }}
+      >
         <button type="submit" className="w-full cursor-pointer">
           <TextoSair />
         </button>
@@ -346,8 +357,66 @@ export function BarraCelular({ atual, lista }: { atual: ConcursoMenu | null; lis
     <div className="fixed inset-x-0 top-0 z-30 flex h-14 items-center gap-2 border-b border-line bg-bg px-3 md:hidden">
       <BotaoPainel />
       <div className="min-w-0 flex-1">
-        <SeletorConcursoMenu atual={atual} lista={lista} largo />
+        <SeletorCelular atual={atual} lista={lista} />
       </div>
     </div>
+  );
+}
+
+function SeletorCelular({ atual, lista }: { atual: ConcursoMenu | null; lista: ConcursoMenu[] }) {
+  const { saida } = useSaida();
+  return <SeletorConcursoMenu atual={atual} lista={lista} aoNavegar={saida ?? undefined} largo />;
+}
+
+/** A prova registra aqui a confirmação de saída: o painel (que fica no layout) pergunta antes de navegar. */
+const SaidaContexto = createContext<{ saida: AoNavegar | null; definir: (f: AoNavegar | null) => void }>({
+  saida: null,
+  definir: () => {},
+});
+export const useSaida = () => useContext(SaidaContexto);
+
+/**
+ * Moldura da área logada no navegador: o painel lateral (já renderizado no servidor) fica montado
+ * entre as páginas e só o conteúdo troca. Visitante vê o cabeçalho e o rodapé do site.
+ */
+export function MolduraCliente({
+  aluno,
+  aberto,
+  lateral,
+  topo,
+  rodape,
+  children,
+}: {
+  aluno: boolean;
+  aberto: boolean;
+  lateral?: ReactNode;
+  topo?: ReactNode;
+  rodape?: ReactNode;
+  children: ReactNode;
+}) {
+  const caminho = usePathname();
+  const [saida, setSaida] = useState<{ f: AoNavegar | null }>({ f: null });
+  const contexto = { saida: saida.f, definir: (f: AoNavegar | null) => setSaida({ f }) };
+  if (!aluno) {
+    // A prova de quem não entrou (prévia) ocupa a tela toda, sem o cabeçalho do site.
+    if (/^\/simulados\/[^/]+$/.test(caminho)) return <>{children}</>;
+    return (
+      <>
+        {topo}
+        {children}
+        {rodape}
+      </>
+    );
+  }
+  return (
+    <SaidaContexto.Provider value={contexto}>
+      <SidebarProvider defaultOpen={aberto}>
+        {lateral}
+        <SidebarInset className="min-w-0 bg-bg pt-14 md:pt-0">
+          {!/^\/simulados\/[^/]+$/.test(caminho) && <TopoConteudo />}
+          {children}
+        </SidebarInset>
+      </SidebarProvider>
+    </SaidaContexto.Provider>
   );
 }

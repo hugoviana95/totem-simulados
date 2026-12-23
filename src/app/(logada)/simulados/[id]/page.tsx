@@ -15,7 +15,6 @@ import {
 import { getQuestoes, getSimulado } from "@/lib/dados";
 import { Avisos } from "./avisos";
 import { Prova } from "./prova";
-import { concursosDoAluno } from "@/lib/concurso-aluno";
 
 export async function generateMetadata({ params }: PageProps<"/simulados/[id]">): Promise<Metadata> {
   const { id } = await params;
@@ -108,7 +107,6 @@ async function Conteudo({
       }))}
       banco={{ tentativaId: linha.id, tentativa }}
       usuario={{ nome: usuario.nome, email: usuario.email, admin: usuario.papel === "admin" }}
-      concursos={await concursosDoAluno(usuario.id)}
     />
   );
 }
