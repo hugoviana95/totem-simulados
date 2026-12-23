@@ -70,7 +70,6 @@ async function Conteudo() {
   const venda = passos.find((p) => p.estado === "venda");
   const prazo = prazoDaProva(edital);
   const base = doConcurso[0];
-  const questoes = base?.materias.reduce((t, m) => t + m.questoes, 0) ?? 0;
   const exemplo = d.simuladoExemplo;
 
   // Frase e botões, conforme a situação.
@@ -157,25 +156,7 @@ async function Conteudo() {
 
   return (
     <>
-      {/* Certame */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex min-w-0 items-center gap-4">
-          <div className="min-w-0">
-            <h1 className="text-2xl leading-tight font-bold tracking-tight sm:text-[32px]">
-              {edital.orgaoCurto} · {edital.cargo}
-            </h1>
-            <p className="text-sm text-muted tabular-nums sm:text-base">
-              {[
-                prazo ? `Prova em ${prazo.longa}` : "Prova sem data marcada",
-                edital.banca,
-                questoes ? `${questoes} questões` : null,
-              ]
-                .filter(Boolean)
-                .join(" · ")}
-            </p>
-          </div>
-        </div>
-      </div>
+      <h1 className="sr-only">{edital.orgaoCurto} · {edital.cargo}</h1>
 
       {/* Jornada */}
       <Cartao className="flex flex-col gap-6 p-5 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
