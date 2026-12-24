@@ -169,7 +169,7 @@ export function ArtigoNoticia({
             href={n.fonteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-fit items-start gap-1 font-medium text-accent-text hover:underline"
+            className="inline-flex w-fit items-start gap-1 font-medium text-grafico-texto hover:underline"
           >
             <ArrowUpRight className="mt-0.5 size-4 flex-none" aria-hidden />
             {n.fonteNome}
