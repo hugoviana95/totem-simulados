@@ -15,6 +15,7 @@ import { getUsuario } from "@/lib/auth";
 import { concursosDoAluno } from "@/lib/concurso-aluno";
 import {
   noticiasPublicadas,
+  partesDataNoticia,
   rascunhosDoAdmin,
   type Noticia,
 } from "@/lib/noticias";
