@@ -25,7 +25,7 @@ export function FiltroConcurso({ opcoes, atual }: { opcoes: { id: string; nome: 
       className="-mx-1 flex w-auto max-w-full justify-start gap-2 overflow-x-auto px-1 pb-1 shadow-none"
     >
       <ToggleGroupItem value="todos" asChild className={pilula}>
-        <Link href="/noticias" scroll={false}>Todos</Link>
+        <Link href="/noticias?concurso=todos" scroll={false}>Todos</Link>
       </ToggleGroupItem>
       {visiveis.map((o) => (
         <ToggleGroupItem key={o.id} value={o.id} asChild className={pilula}>
