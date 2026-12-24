@@ -2,7 +2,7 @@ import Link from "next/link";
 import { textoInscricoes } from "@/lib/dados";
 import { dataBR, faseAtual, proximoEvento, type ConcursoCronograma, type Evento } from "@/lib/cronograma";
 import type { Noticia } from "@/lib/noticias";
-import { SITE_NOME } from "@/lib/site";
+import { SITE_NOME, SITE_URL } from "@/lib/site";
 import { LegendaCronograma, LinhaCronograma, textoFaltam } from "./cronograma";
 import { CartaoNoticia } from "./cartao-noticia";
 import { botaoClasses, Cartao } from "./ui";
@@ -35,7 +35,8 @@ function jsonLdEventos(c: ConcursoCronograma, eventos: Evento[]) {
       "@type": "Event",
       name: `${e.titulo} · concurso ${nomeConcurso(c)}`,
       startDate: e.data,
-      ...(e.dataFim ? { endDate: e.dataFim } : {}),
+      endDate: e.dataFim ?? e.data,
+      image: `${SITE_URL}/opengraph-image`,
       eventStatus: "https://schema.org/EventScheduled",
       eventAttendanceMode: e.tipo === "prova" ? "https://schema.org/OfflineEventAttendanceMode" : "https://schema.org/OnlineEventAttendanceMode",
       location:
