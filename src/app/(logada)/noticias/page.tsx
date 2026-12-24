@@ -1,91 +1,80 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { CartaoNoticia } from "@/components/cartao-noticia";
-import { FiltroConcurso, GradeNoticias } from "@/components/noticias-lista";
+import { LegendaCronograma, LinhaCronograma } from "@/components/cronograma";
+import { FiltroConcurso } from "@/components/noticias-lista";
 import { Skeleton } from "@/components/shadcn/skeleton";
 import { Cartao, Container } from "@/components/ui";
-import { catalogo } from "@/lib/catalogo";
 import { getUsuario } from "@/lib/auth";
 import { concursosDoAluno } from "@/lib/concurso-aluno";
-import {
-  noticiasPublicadas,
-  rascunhosDoAdmin,
-  type Noticia,
-} from "@/lib/noticias";
+import { concursosDoCronograma, diasEntre, eventosVisiveis, hojeSP, type ConcursoCronograma } from "@/lib/cronograma";
+import { noticiasPublicadas, rascunhosDoAdmin } from "@/lib/noticias";
 
 export const metadata: Metadata = {
-  title: "Notícias de concursos",
+  title: "Cronograma e notícias de concursos",
   description:
-    "Novidades dos concursos que têm simulado no Totem: editais, datas de prova, vagas e salários, sempre com link para a fonte oficial.",
+    "Cronograma dos concursos que têm simulado no Totem: edital, inscrições, prova e próximas etapas, com a fonte de cada data, e as últimas notícias.",
   alternates: { canonical: "/noticias" },
-  openGraph: { title: "Notícias de concursos", url: "/noticias" },
+  openGraph: { title: "Cronograma e notícias de concursos", url: "/noticias" },
 };
 
-/** Concursos com simulado no banco, por órgão, para as pílulas do filtro. */
-async function opcoesFiltro() {
-  const { editais } = await catalogo();
-  const vistos = new Map<string, string>();
-  for (const e of editais)
-    if (e.simulados.length && e.orgaoId && !vistos.has(e.orgaoId))
-      vistos.set(e.orgaoId, e.orgaoCurto);
-  return [...vistos].map(([id, nome]) => ({ id, nome }));
-}
-
-/** Órgão do certame escolhido no painel (mesma escolha do seletor), ou "" sem login ou sem escolha. */
-async function orgaoDoAluno() {
+/** Concurso (do cronograma) do certame escolhido no painel, ou "" sem login ou sem escolha. */
+async function concursoDoAluno(lista: ConcursoCronograma[]) {
   const usuario = await getUsuario();
   if (!usuario) return "";
-  const [{ atual }, { editais }] = await Promise.all([
-    concursosDoAluno(usuario.id),
-    catalogo(),
-  ]);
-  return (atual && editais.find((e) => e.id === atual.id)?.orgaoId) || "";
+  const { atual } = await concursosDoAluno(usuario.id);
+  return (atual && lista.find((c) => c.cargos.some((e) => e.id === atual.id))?.id) || "";
 }
 
-const cartoes = (lista: Noticia[]) =>
-  lista.map((n) => (
-    <li key={n.slug}>
-      <CartaoNoticia n={n} />
-    </li>
-  ));
-
 /**
- * Filtro: o da URL vale mais (?concurso=pcpe, ou ?concurso=todos para ver tudo);
- * sem ele, quem está logado abre no órgão do certame escolhido no painel; os outros veem Todos.
+ * ?concurso=todos mostra todos; ?concurso=<concurso ou órgão> (links antigos) abre o cronograma dele;
+ * sem nada, quem está logado vai direto para o cronograma do certame escolhido.
  */
-async function Lista({
-  searchParams,
-}: {
-  searchParams: PageProps<"/noticias">["searchParams"];
-}) {
+async function Lista({ searchParams }: { searchParams: PageProps<"/noticias">["searchParams"] }) {
   const sp = await searchParams;
   const daUrl = typeof sp.concurso === "string" ? sp.concurso : "";
-  const [todas, opcoes, doAluno] = await Promise.all([
-    noticiasPublicadas(),
-    opcoesFiltro(),
-    daUrl ? "" : orgaoDoAluno(),
-  ]);
-  const escolhido = daUrl === "todos" ? "" : daUrl || doAluno;
-  const concurso = opcoes.some((o) => o.id === escolhido) ? escolhido : "";
-  const nome = opcoes.find((o) => o.id === concurso)?.nome;
-  const lista = concurso ? todas.filter((n) => n.orgaoId === concurso) : todas;
-  const outras = concurso ? todas.filter((n) => n.orgaoId !== concurso) : [];
+  const lista = await concursosDoCronograma();
+  const destino =
+    daUrl === "todos"
+      ? ""
+      : daUrl
+        ? lista.find((c) => c.id === daUrl || c.orgaoId === daUrl)?.id
+        : await concursoDoAluno(lista);
+  if (destino) redirect(`/noticias/cronograma/${destino}`);
+
+  const hoje = await hojeSP();
+  const [eventos, noticias] = await Promise.all([eventosVisiveis(), noticiasPublicadas()]);
+  const janela = eventos.filter((e) => {
+    const d = diasEntre(hoje, e.dataFim ?? e.data);
+    return d >= -60 && d <= 90;
+  });
   return (
     <>
-      {opcoes.length > 0 && <FiltroConcurso opcoes={opcoes} atual={concurso} />}
-      {lista.length ? (
-        <GradeNoticias cartoes={cartoes(lista)} />
-      ) : !todas.length ? (
-        <Cartao className="p-6 text-muted">
-          As primeiras notícias estão a caminho.
-        </Cartao>
+      {lista.length > 0 && (
+        <FiltroConcurso opcoes={lista.map((c) => ({ id: c.id, nome: c.orgaoCurto, href: `/noticias/cronograma/${c.id}` }))} atual="" />
+      )}
+      {janela.length ? (
+        <>
+          <LegendaCronograma />
+          <LinhaCronograma eventos={janela} hoje={hoje} mostrarOrgao />
+        </>
       ) : (
-        <div className="flex flex-col gap-4">
-          <p className="text-muted">
-            Ainda não há notícias sobre {nome}. Veja as dos outros concursos:
-          </p>
-          <GradeNoticias cartoes={cartoes(outras)} />
-        </div>
+        <Cartao className="max-w-[880px] p-6 text-muted">As primeiras datas estão a caminho. Escolha um concurso acima para ver o que já saiu.</Cartao>
+      )}
+      {noticias.length > 0 && (
+        <section aria-labelledby="ultimas" className="flex flex-col gap-4 pt-4">
+          <h2 id="ultimas" className="text-xl font-semibold">
+            Últimas notícias
+          </h2>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {noticias.map((n) => (
+              <li key={n.slug}>
+                <CartaoNoticia n={n} />
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
     </>
   );
@@ -128,11 +117,9 @@ function CarregandoLista() {
           <Skeleton key={i} className="h-9 w-20 rounded-full" />
         ))}
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {[0, 1, 2].map((i) => (
-          <Skeleton key={i} className="h-48 rounded-xl" />
-        ))}
-      </div>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <Skeleton key={i} className="h-12 w-full max-w-[880px]" />
+      ))}
     </div>
   );
 }
@@ -143,11 +130,10 @@ export default function NoticiasPage({ searchParams }: PageProps<"/noticias">) {
       <Container className="flex flex-col gap-6 pt-10 pb-16">
         <div className="flex flex-col gap-1.5">
           <h1 className="text-[32px] leading-tight font-bold tracking-tight">
-            Notícias de concursos
+            Cronograma dos concursos
           </h1>
           <p className="max-w-[70ch] text-muted">
-            Novidades dos concursos que têm simulado no Totem, sempre com link
-            para a fonte oficial.
+            O que aconteceu e o que vem por aí. Cada ponto mostra de onde veio: fonte oficial ou imprensa.
           </p>
         </div>
         <Suspense fallback={<CarregandoLista />}>

@@ -13,7 +13,8 @@ const pilula =
 const VISIVEIS = 6;
 
 /** Filtro por concurso em pílulas que são links (/noticias?concurso=pcpe), para o Google indexar cada filtro. */
-export function FiltroConcurso({ opcoes, atual }: { opcoes: { id: string; nome: string }[]; atual: string }) {
+export function FiltroConcurso({ opcoes, atual }: { opcoes: { id: string; nome: string; href?: string }[]; atual: string }) {
+  const link = (o: { id: string; href?: string }) => o.href ?? `/noticias?concurso=${o.id}`;
   const visiveis = opcoes.slice(0, VISIVEIS);
   const resto = opcoes.slice(VISIVEIS);
   const atualNoResto = resto.find((o) => o.id === atual);
@@ -29,7 +30,7 @@ export function FiltroConcurso({ opcoes, atual }: { opcoes: { id: string; nome: 
       </ToggleGroupItem>
       {visiveis.map((o) => (
         <ToggleGroupItem key={o.id} value={o.id} asChild className={pilula}>
-          <Link href={`/noticias?concurso=${o.id}`} scroll={false}>{o.nome}</Link>
+          <Link href={link(o)} scroll={false}>{o.nome}</Link>
         </ToggleGroupItem>
       ))}
       {resto.length > 0 && (
@@ -43,7 +44,7 @@ export function FiltroConcurso({ opcoes, atual }: { opcoes: { id: string; nome: 
           <DropdownMenuContent align="start">
             {resto.map((o) => (
               <DropdownMenuItem key={o.id} asChild>
-                <Link href={`/noticias?concurso=${o.id}`} scroll={false}>{o.nome}</Link>
+                <Link href={link(o)} scroll={false}>{o.nome}</Link>
               </DropdownMenuItem>
             ))}
           </DropdownMenuContent>

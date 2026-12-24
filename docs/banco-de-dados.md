@@ -31,6 +31,10 @@ Documento de referência do banco do Totem. Gerado a partir do banco real em 23/
 |---|---|---|
 | `noticias` | Notícias de /noticias. RLS: duas políticas, publicadas para todos e rascunhos só para o admin logado (anon não executa privado.eh_admin(), então não junte as duas numa só). Sem escrita pelo navegador | slug (chave), concurso_id → concursos, cargo_id → cargos (botão do simulado e guia), cargos_rotulo, titulo, resumo ("Em resumo" e description), corpo_md (Markdown simples), fonte_url, fonte_nome, publicada, publicada_em, atualizada_em |
 
+| `eventos_concurso` | Cronograma de cada concurso (/noticias e /noticias/cronograma/<concurso>). Datas do fato, não da nossa publicação. RLS: duas políticas, publicados para todos e não publicados só para o admin. Sem escrita pelo navegador | id, concurso_id → concursos, data, data_fim (intervalo), precisao ('dia' ou 'mes'), situacao ('marcado' = no edital ou na fonte; 'previsto' = sem data oficial; "aconteceu" é calculado quando a data passa), tipo (edital, inscricao_inicio, inscricao_fim, prova, outro), titulo, origem ('oficial' ou 'imprensa'; imprensa exige veiculo), fonte_url (https), fonte_nome, noticia_slug → noticias, publicado, criado_em |
+
+Para publicar eventos (só com o ok do Hugo): `update eventos_concurso set publicado = true where concurso_id = '...'`. Aparece em 1 a 2 minutos; o concurso entra no sitemap e passa a ser indexado.
+
 Para publicar (só com o ok do Hugo): `update noticias set publicada = true, publicada_em = now(), atualizada_em = now() where slug = '...'`. Aparece no site em 1 a 2 minutos.
 
 ### Simulados e questões
