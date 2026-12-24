@@ -12,8 +12,7 @@ type Guia = { id: string; orgaoCurto: string; cargo: string };
 
 const PRINCIPAL = "!border-fg !bg-fg font-semibold !text-bg hover:!bg-fg/90";
 
-function Relacionadas({ lista, guia }: { lista: Noticia[]; guia?: Guia }) {
-  if (!lista.length && !guia) return null;
+function Relacionadas({ n, lista, guia }: { n: Noticia; lista: Noticia[]; guia?: Guia }) {
   return (
     <aside aria-labelledby="relacionadas" className="flex flex-col gap-3">
       <h2 id="relacionadas" className="text-sm font-medium text-muted">
@@ -25,6 +24,15 @@ function Relacionadas({ lista, guia }: { lista: Noticia[]; guia?: Guia }) {
             <CartaoNoticia n={x} />
           </li>
         ))}
+        <li>
+          <Cartao className="transition-colors hover:bg-line/40">
+            <Link href={`/noticias/cronograma/${n.concursoId}`} className="flex flex-col gap-3 p-6">
+              <Etiqueta tom="accent">{n.orgaoCurto}</Etiqueta>
+              <span className="text-lg leading-snug font-semibold">Cronograma do concurso {n.orgaoCurto}</span>
+              <span className="text-sm text-muted">Edital, inscrições, prova e próximas etapas.</span>
+            </Link>
+          </Cartao>
+        </li>
         {guia && (
           <li>
             <Cartao className="transition-colors hover:bg-line/40">
@@ -197,7 +205,7 @@ export function ArtigoNoticia({
           </Cartao>
         )}
       </article>
-      <Relacionadas lista={relacionadas} guia={guia} />
+      <Relacionadas n={n} lista={relacionadas} guia={guia} />
     </div>
   );
 }

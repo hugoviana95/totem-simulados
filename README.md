@@ -49,7 +49,7 @@ O login usa o Supabase. Sem as chaves no `.env.local`, o site abre em modo prév
 | `/painel/desempenho` | Nota, evolução, acertos e tempo por matéria |
 | `/caderno` | Caderno de erros do concurso escolhido: anotação (regra + diagnóstico), revisão espaçada 24h/7/30 dias e arquivo |
 | `/concursos`, `/concursos/<cargo>` | Públicas (SEO): lista de concursos e página de cada cargo com simulados, preço, matérias e nota de corte; entram no sitemap |
-| `/noticias`, `/noticias/<slug>` | Públicas (SEO): notícias dos concursos com simulado (tabela `noticias`), filtro por órgão, fonte oficial e JSON-LD NewsArticle; só as publicadas entram no sitemap. Rascunhos aparecem só para o admin logado |
+| `/noticias`, `/noticias/cronograma/<concurso>`, `/noticias/<slug>` | Públicas (SEO): cronograma dos concursos (tabela `eventos_concurso`; uma página por concurso, com fase atual, próximo passo e JSON-LD Event; sem data publicada fica fora do Google), logado abre no certame escolhido; notícias (tabela `noticias`), fonte oficial e JSON-LD NewsArticle; só as publicadas entram no sitemap. Rascunhos aparecem só para o admin logado |
 | `/conta` | Minha conta: nome, WhatsApp e avisos; troca de e-mail (com confirmação) e de senha; compras pagas; excluir a conta (apaga o usuário; pedidos ficam com usuario_id nulo) |
 | `/termos` e `/privacidade` | Termos de uso e Política de privacidade (LGPD). Links no rodapé; o cadastro exige marcar o aceite. O responsável aparece de forma genérica (sem nome/CPF) até haver CNPJ |
 | `/comprar` | Página "Comprar simulado": resumo e Pix do Mercado Pago (QR Code e copia e cola), que libera o simulado sozinho quando o pagamento cai. Simulado pago não comprado em `/simulados/<id>` cai direto aqui (`?simulado=pcpe-2026-agente-2`) |
