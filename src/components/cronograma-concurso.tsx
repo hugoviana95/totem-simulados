@@ -75,7 +75,7 @@ export function CronogramaConcurso({ c, eventos, hoje, noticias }: { c: Concurso
   return (
     <>
       {ld.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />}
-      <p className="max-w-[70ch]">{resumo(c)}</p>
+      <p className="max-w-[880px]">{resumo(c)}</p>
 
       {eventos.length ? (
         <>

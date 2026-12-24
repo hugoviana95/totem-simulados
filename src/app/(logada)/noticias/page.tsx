@@ -132,7 +132,7 @@ export default function NoticiasPage({ searchParams }: PageProps<"/noticias">) {
           <h1 className="text-[32px] leading-tight font-bold tracking-tight">
             Cronograma dos concursos
           </h1>
-          <p className="max-w-[70ch] text-muted">
+          <p className="text-muted">
             O que aconteceu e o que vem por aí. Cada ponto mostra de onde veio: fonte oficial ou imprensa.
           </p>
         </div>
