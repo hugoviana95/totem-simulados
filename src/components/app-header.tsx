@@ -8,6 +8,7 @@ import { ThemeToggle } from "./theme-toggle";
 import { BotaoEnviar } from "./botao-enviar";
 import { MenuLateral } from "./menu-lateral";
 import { getUsuario } from "@/lib/auth";
+import { criarClienteServidor } from "@/lib/supabase/servidor";
 import { EMAIL_CONTATO } from "@/lib/contato";
 import { sair } from "@/app/entrar/acoes";
 import { FormSair } from "@/components/form-sair";
@@ -44,9 +45,12 @@ async function PainelDados() {
   const usuario = await getUsuario();
   if (!usuario) return null;
   const { atual, lista } = await concursosDoAluno(usuario.id);
+  const db = await criarClienteServidor();
+  const { data: pendentes } = await db.rpc("caderno_pendentes", { p_cargo: atual?.id ?? null }).maybeSingle();
   return (
     <>
       <PainelLateral
+        revisoesHoje={(pendentes as { hoje: number } | null)?.hoje ?? 0}
         usuario={{ nome: usuario.nome, email: usuario.email, admin: usuario.papel === "admin" }}
         contato={EMAIL_CONTATO}
         sair={<ItemSair acao={sair} />}

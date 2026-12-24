@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 /** Rotas que exigem login. */
-const PROTEGIDAS = ["/painel", "/comprar", "/simulados", "/admin", "/conta"];
+const PROTEGIDAS = ["/painel", "/comprar", "/simulados", "/admin", "/conta", "/caderno"];
 /** Exceções abertas a todos: o catálogo (/simulados) é público; a prova e o resultado (/simulados/...) não. */
 const PUBLICAS = ["/simulados"];
 

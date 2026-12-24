@@ -40,6 +40,15 @@ Documento de referência do banco do Totem. Gerado a partir do banco real em 23/
 
 Leitura: simulado publicado é visível a todos; questões, alternativas, textos e ligações só para quem tem acesso ao simulado (`privado.tem_acesso`) ou é admin.
 
+### Caderno de erros (cada um vê só o seu; escrita só por RPC)
+
+| Tabela | Para que serve | Colunas principais |
+|---|---|---|
+| `caderno_itens` | Anotação e revisão espaçada por aluno e questão | usuario_id, questao_id (chave), regra, diagnostico (conteudo/atencao/pegadinha/cansaco), etapa (0=24h, 1=7d, 2=30d), proxima_revisao, arquivada_em, ciclo_desde |
+| `caderno_revisoes` | Cada resposta dada na revisão (não entra em nota nem ranking) | usuario_id, questao_id, letra, correta, versao_questao, respondida_em |
+
+`respostas.versao_questao` guarda o hash da questão quando a letra foi salva (gatilho `gravar_versao_resposta`), para o caderno saber se a questão foi reescrita depois.
+
 ### Alunos e vendas (cada um vê só o seu; admin vê tudo)
 
 | Tabela | Para que serve | Colunas principais |
@@ -66,6 +75,8 @@ Visão: `desempenho_disciplinas` (acertos por matéria do aluno). Tabela técnic
 - **Atenção:** não crie outra chave estrangeira entre uma tabela de ligação e `simulados`/`questoes` sem conferir as consultas aninhadas (o PostgREST recusa quando há dois caminhos). Apagar um simulado apaga suas ligações por gatilho.
 
 ## Funções (RPC)
+
+- Caderno de erros: `caderno_erros(p_cargo)`, `caderno_pendentes(p_cargo)`, `caderno_questao(p_questao)` (sem gabarito), `responder_revisao(p_questao, p_letra)`, `caderno_correcao(p_questao)`, `salvar_caderno(p_questao, p_regra, p_diagnostico)`, `arquivar_item(p_questao, p_arquivar, p_reiniciar)`. Só aceitam questão errada ou em branco em tentativa entregue do próprio aluno.
 
 | Função | Quem chama | O que faz |
 |---|---|---|

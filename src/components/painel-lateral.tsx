@@ -4,7 +4,7 @@ import Link from "next/link";
 import { EtiquetaStatus } from "@/components/etiqueta-status";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useState, useTransition, type MouseEvent, type ReactNode } from "react";
-import { ArrowLeft, BarChart3, Check, ChevronsUpDown, FileText, Home, LayoutGrid, LogOut, Mail, Moon, Plus, Settings, Sun, UserRound } from "lucide-react";
+import { ArrowLeft, BarChart3, Check, ChevronsUpDown, FileText, Home, LayoutGrid, LogOut, Mail, Moon, NotebookPen, Plus, Settings, Sun, UserRound } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -16,6 +16,7 @@ import {
   SidebarInset,
   SidebarProvider,
   SidebarMenu,
+  SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarSeparator,
@@ -45,6 +46,7 @@ type AoNavegar = (e: MouseEvent, href: string) => void;
 const ESTUDO = [
   { href: "/painel", rotulo: "Meu painel", icone: Home },
   { href: "/painel/simulados", rotulo: "Meus simulados", icone: FileText },
+  { href: "/caderno", rotulo: "Caderno de erros", icone: NotebookPen },
   { href: "/painel/desempenho", rotulo: "Desempenho", icone: BarChart3 },
   { href: "/simulados", rotulo: "Todas as carreiras", icone: LayoutGrid },
 ];
@@ -157,9 +159,12 @@ export function PainelLateral({
   contato,
   sair,
   aoNavegar,
+  revisoesHoje = 0,
 }: {
   usuario: UsuarioMenu;
   contato: string;
+  /** Questões do caderno de erros que vencem hoje (atrasadas incluídas): número no item do menu. */
+  revisoesHoje?: number;
   /** Formulário de sair (servidor) ou, na prova, um botão que confirma antes. */
   sair: ReactNode;
   aoNavegar?: AoNavegar;
@@ -180,6 +185,7 @@ export function PainelLateral({
       <SidebarMenuButton asChild isActive={ativo(i.href)} tooltip={i.rotulo}>
         <Link
           href={i.href}
+          className="relative"
           aria-current={ativo(i.href) ? "page" : undefined}
           onClick={(e) => {
             navegar?.(e, i.href);
@@ -188,8 +194,16 @@ export function PainelLateral({
         >
           <i.icone aria-hidden="true" />
           <span>{i.rotulo}</span>
+          {i.href === "/caderno" && revisoesHoje > 0 && (
+            <span aria-hidden="true" className="absolute top-1.5 right-1.5 hidden size-2 rounded-full bg-grafico group-data-[collapsible=icon]:block" />
+          )}
         </Link>
       </SidebarMenuButton>
+      {i.href === "/caderno" && revisoesHoje > 0 && (
+        <SidebarMenuBadge className="bg-grafico text-white peer-hover/menu-button:text-white peer-data-[active=true]/menu-button:text-white" aria-label={`${revisoesHoje} para revisar hoje`}>
+          {revisoesHoje}
+        </SidebarMenuBadge>
+      )}
     </SidebarMenuItem>
   );
 
@@ -342,6 +356,7 @@ const TITULOS: [RegExp, string][] = [
   [/^\/painel$/, "Meu painel"],
   [/^\/painel\/simulados/, "Meus simulados"],
   [/^\/painel\/desempenho/, "Desempenho"],
+  [/^\/caderno/, "Caderno de erros"],
   [/^\/simulados\/[^/]+\/resultado/, "Resultado"],
   [/^\/simulados\/[^/]+$/, "Simulado"],
   [/^\/simulados/, "Todas as carreiras"],
