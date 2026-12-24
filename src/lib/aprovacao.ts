@@ -11,6 +11,13 @@ export type Regra = {
   criterio: string;
   /** Peso por prova (P1, P2...). Sem peso = 1. */
   pesos?: Record<string, number>;
+  /** Peso por disciplina (id), quando o edital dá valor por matéria. Vale sobre o peso da prova. */
+  pesosDisciplina?: Record<string, number>;
+  /**
+   * Junta disciplinas que o edital trata como uma só matéria (id → nome da matéria),
+   * para a regra de não zerar. Ex.: história e geografia = "História e Geografia do Acre".
+   */
+  materias?: Record<string, string>;
   /** Fração mínima dos pontos totais. */
   minTotal: number;
   /** Fração mínima dos pontos em cada prova. */
@@ -25,9 +32,10 @@ export type QuestaoRegra = { id: string; prova: string | null; disciplina: strin
 
 /** true = aprovado, false = reprovado. `corretas` = ids das questões acertadas na tentativa. */
 export function aprovado(regra: Regra, questoes: QuestaoRegra[], corretas: Set<string>): boolean {
-  const peso = (p: string | null) => regra.pesos?.[p ?? ""] ?? 1;
+  const peso = (q: QuestaoRegra) => regra.pesosDisciplina?.[q.disciplina] ?? regra.pesos?.[q.prova ?? ""] ?? 1;
+  const materia = (d: string) => regra.materias?.[d] ?? d;
   const somar = (lista: QuestaoRegra[]) =>
-    lista.reduce((a, q) => ({ max: a.max + peso(q.prova), pts: a.pts + (corretas.has(q.id) ? peso(q.prova) : 0) }), { max: 0, pts: 0 });
+    lista.reduce((a, q) => ({ max: a.max + peso(q), pts: a.pts + (corretas.has(q.id) ? peso(q) : 0) }), { max: 0, pts: 0 });
   const total = somar(questoes);
   if (total.max === 0 || total.pts < regra.minTotal * total.max - 1e-9) return false;
   const provas = [...new Set(questoes.map((q) => q.prova ?? ""))];
@@ -40,8 +48,8 @@ export function aprovado(regra: Regra, questoes: QuestaoRegra[], corretas: Set<s
     const minAc = regra.minAcertosProva?.[p];
     if (minAc != null && daProva.filter((q) => corretas.has(q.id)).length < minAc) return false;
     if (regra.semZerar === true || regra.semZerar?.includes(p)) {
-      for (const d of new Set(daProva.map((q) => q.disciplina)))
-        if (!daProva.some((q) => q.disciplina === d && corretas.has(q.id))) return false;
+      for (const m of new Set(daProva.map((q) => materia(q.disciplina))))
+        if (!daProva.some((q) => materia(q.disciplina) === m && corretas.has(q.id))) return false;
     }
   }
   return true;
