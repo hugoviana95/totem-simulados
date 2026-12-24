@@ -377,9 +377,11 @@ function Item({
   return (
     <li>
       <Cartao className="flex flex-col gap-3 p-5">
-        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-          <Origem item={item} />
-          {etiqueta}
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <Origem item={item} />
+          </div>
+          {etiqueta && <div className="shrink-0 [&>*]:whitespace-nowrap">{etiqueta}</div>}
         </div>
         <h2 className="text-base font-semibold">{item.gancho || "Questão sem tópico"}</h2>
 
