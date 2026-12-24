@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 import { catalogo } from "@/lib/catalogo";
+import { concursosComCronograma } from "@/lib/cronograma";
 import { noticiasPublicadas } from "@/lib/noticias";
 import { SITE_URL } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [{ editais }, noticias] = await Promise.all([catalogo(), noticiasPublicadas()]);
+  const [{ editais }, noticias, cronogramas] = await Promise.all([catalogo(), noticiasPublicadas(), concursosComCronograma()]);
   return [
     { url: SITE_URL, changeFrequency: "daily", priority: 1 },
     { url: `${SITE_URL}/concursos`, changeFrequency: "daily", priority: 0.9 },
@@ -14,6 +15,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: e.simulados.length ? 0.8 : 0.5,
     })),
     { url: `${SITE_URL}/noticias`, changeFrequency: "daily", priority: 0.8 },
+    ...cronogramas.map((id) => ({
+      url: `${SITE_URL}/noticias/cronograma/${id}`,
+      changeFrequency: "daily" as const,
+      priority: 0.8,
+    })),
     ...noticias.map((n) => ({
       url: `${SITE_URL}/noticias/${n.slug}`,
       lastModified: n.atualizadaEm,
