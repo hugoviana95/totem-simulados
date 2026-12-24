@@ -5,7 +5,13 @@ import { FiltroConcurso, GradeNoticias } from "@/components/noticias-lista";
 import { Skeleton } from "@/components/shadcn/skeleton";
 import { Cartao, Container } from "@/components/ui";
 import { catalogo } from "@/lib/catalogo";
-import { noticiasPublicadas, rascunhosDoAdmin } from "@/lib/noticias";
+import { getUsuario } from "@/lib/auth";
+import { concursosDoAluno } from "@/lib/concurso-aluno";
+import {
+  noticiasPublicadas,
+  rascunhosDoAdmin,
+  type Noticia,
+} from "@/lib/noticias";
 
 export const metadata: Metadata = {
   title: "Notícias de concursos",
@@ -25,40 +31,61 @@ async function opcoesFiltro() {
   return [...vistos].map(([id, nome]) => ({ id, nome }));
 }
 
+/** Órgão do certame escolhido no painel (mesma escolha do seletor), ou "" sem login ou sem escolha. */
+async function orgaoDoAluno() {
+  const usuario = await getUsuario();
+  if (!usuario) return "";
+  const [{ atual }, { editais }] = await Promise.all([
+    concursosDoAluno(usuario.id),
+    catalogo(),
+  ]);
+  return (atual && editais.find((e) => e.id === atual.id)?.orgaoId) || "";
+}
+
+const cartoes = (lista: Noticia[]) =>
+  lista.map((n) => (
+    <li key={n.slug}>
+      <CartaoNoticia n={n} />
+    </li>
+  ));
+
+/**
+ * Filtro: o da URL vale mais (?concurso=pcpe, ou ?concurso=todos para ver tudo);
+ * sem ele, quem está logado abre no órgão do certame escolhido no painel; os outros veem Todos.
+ */
 async function Lista({
   searchParams,
 }: {
   searchParams: PageProps<"/noticias">["searchParams"];
 }) {
   const sp = await searchParams;
-  const concurso = typeof sp.concurso === "string" ? sp.concurso : "";
-  const [todas, opcoes] = await Promise.all([
+  const daUrl = typeof sp.concurso === "string" ? sp.concurso : "";
+  const [todas, opcoes, doAluno] = await Promise.all([
     noticiasPublicadas(),
     opcoesFiltro(),
+    daUrl ? "" : orgaoDoAluno(),
   ]);
+  const escolhido = daUrl === "todos" ? "" : daUrl || doAluno;
+  const concurso = opcoes.some((o) => o.id === escolhido) ? escolhido : "";
+  const nome = opcoes.find((o) => o.id === concurso)?.nome;
   const lista = concurso ? todas.filter((n) => n.orgaoId === concurso) : todas;
+  const outras = concurso ? todas.filter((n) => n.orgaoId !== concurso) : [];
   return (
     <>
-      {opcoes.length > 0 && (
-        <FiltroConcurso
-          opcoes={opcoes}
-          atual={opcoes.some((o) => o.id === concurso) ? concurso : ""}
-        />
-      )}
+      {opcoes.length > 0 && <FiltroConcurso opcoes={opcoes} atual={concurso} />}
       {lista.length ? (
-        <GradeNoticias
-          cartoes={lista.map((n) => (
-            <li key={n.slug}>
-              <CartaoNoticia n={n} />
-            </li>
-          ))}
-        />
-      ) : (
+        <GradeNoticias cartoes={cartoes(lista)} />
+      ) : !todas.length ? (
         <Cartao className="p-6 text-muted">
-          {concurso
-            ? "Ainda não há notícias deste concurso. Veja as dos outros em Todos."
-            : "As primeiras notícias estão a caminho."}
+          As primeiras notícias estão a caminho.
         </Cartao>
+      ) : (
+        <div className="flex flex-col gap-4">
+          <p className="text-muted">
+            Ainda não há notícias sobre {nome}. Veja as dos outros concursos:
+          </p>
+          <GradeNoticias cartoes={cartoes(outras)} />
+        </div>
       )}
     </>
   );
