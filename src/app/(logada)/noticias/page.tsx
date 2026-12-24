@@ -43,7 +43,7 @@ async function Lista({ searchParams }: { searchParams: PageProps<"/noticias">["s
         : await concursoDoAluno(lista);
   if (destino) redirect(`/noticias/cronograma/${destino}`);
 
-  const hoje = hojeSP();
+  const hoje = await hojeSP();
   const [eventos, noticias] = await Promise.all([eventosVisiveis(), noticiasPublicadas()]);
   const janela = eventos.filter((e) => {
     const d = diasEntre(hoje, e.dataFim ?? e.data);

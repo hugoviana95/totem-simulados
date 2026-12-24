@@ -1,6 +1,7 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { cacheLife, cacheTag } from "next/cache";
+import { connection } from "next/server";
 import { catalogo } from "./catalogo";
 import { hojeBrasilia } from "./datas";
 import type { Edital } from "./dados";
@@ -132,8 +133,9 @@ export async function concursosDoCronograma(): Promise<ConcursoCronograma[]> {
   return [...porConcurso.values()];
 }
 
-/** Hoje em São Paulo ("AAAA-MM-DD"), lido na hora da visita. */
-export function hojeSP() {
+/** Hoje em São Paulo ("AAAA-MM-DD"), lido na hora da visita (connection() tira do prerender). */
+export async function hojeSP() {
+  await connection();
   return hojeBrasilia(Date.now());
 }
 

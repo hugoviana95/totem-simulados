@@ -45,7 +45,7 @@ async function Corpo({ params }: { params: PageProps<"/noticias/cronograma/[conc
   const [lista, eventos, noticias] = await Promise.all([concursosDoCronograma(), eventosVisiveis(id), noticiasPublicadas()]);
   const c = lista.find((x) => x.id === id);
   if (!c) notFound();
-  const hoje = hojeSP();
+  const hoje = await hojeSP();
   return (
     <>
       <FiltroConcurso
