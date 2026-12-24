@@ -54,7 +54,7 @@ async function Corpo({ params }: { params: PageProps<"/noticias/cronograma/[conc
       />
       <div className="flex flex-col gap-1.5">
         <h1 className="text-[32px] leading-tight font-bold tracking-tight">Cronograma do concurso {nomeConcurso(c)}</h1>
-        <p className="max-w-[70ch] text-muted">Datas do Diário Oficial e da banca. Previsões da imprensa aparecem marcadas.</p>
+        <p className="text-muted">Datas do Diário Oficial e da banca. Previsões da imprensa aparecem marcadas.</p>
       </div>
       <CronogramaConcurso c={c} eventos={eventos} hoje={hoje} noticias={noticias.filter((n) => n.concursoId === c.id)} />
     </>
