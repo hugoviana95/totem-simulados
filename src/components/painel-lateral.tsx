@@ -4,7 +4,7 @@ import Link from "next/link";
 import { EtiquetaStatus } from "@/components/etiqueta-status";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useState, useTransition, type MouseEvent, type ReactNode } from "react";
-import { ArrowLeft, BarChart3, Check, ChevronsUpDown, FileText, Home, LayoutGrid, LogOut, Mail, Moon, NotebookPen, Plus, Settings, Sun, UserRound } from "lucide-react";
+import { ArrowLeft, BarChart3, Check, ChevronsUpDown, FileText, Home, LayoutGrid, LogOut, Mail, Moon, Newspaper, NotebookPen, Plus, Settings, Sun, UserRound } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -49,6 +49,7 @@ const ESTUDO = [
   { href: "/caderno", rotulo: "Caderno de erros", icone: NotebookPen },
   { href: "/painel/desempenho", rotulo: "Desempenho", icone: BarChart3 },
   { href: "/simulados", rotulo: "Todas as carreiras", icone: LayoutGrid },
+  { href: "/noticias", rotulo: "Notícias", icone: Newspaper },
 ];
 
 /** Seletor do concurso: o aluno vê o concurso atual e troca por outro dele ou escolhe um novo. */
@@ -360,6 +361,7 @@ const TITULOS: [RegExp, string][] = [
   [/^\/simulados\/[^/]+\/resultado/, "Resultado"],
   [/^\/simulados\/[^/]+$/, "Simulado"],
   [/^\/simulados/, "Todas as carreiras"],
+  [/^\/noticias/, "Notícias"],
   [/^\/conta/, "Minha conta"],
   [/^\/admin/, "Administração"],
   [/^\/comprar/, "Comprar simulado"],
