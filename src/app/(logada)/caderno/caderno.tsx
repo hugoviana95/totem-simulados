@@ -153,7 +153,7 @@ export function Caderno({ itensIniciais, hoje }: { itensIniciais: ItemCaderno[];
                 variant="outline"
                 size="sm"
                 aria-pressed={diag === d.id}
-                className={diag === d.id ? "bg-line" : ""}
+                className={diag === d.id ? "!border-grafico !bg-grafico/15 text-fg" : ""}
                 onClick={() => setDiag(diag === d.id ? TODOS : d.id)}
               >
                 {d.nome} <span className="font-semibold tabular-nums">{d.total}</span>
