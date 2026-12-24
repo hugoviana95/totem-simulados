@@ -19,7 +19,7 @@ function inline(texto: string, chave: string): ReactNode[] {
     else if (m[2] != null) partes.push(<em key={k}>{inline(m[2], k)}</em>);
     else
       partes.push(
-        <a key={k} href={m[4]} target="_blank" rel="noopener noreferrer" className="font-medium text-accent-text underline">
+        <a key={k} href={m[4]} target="_blank" rel="noopener noreferrer" className="font-medium text-grafico-texto underline">
           {m[3]}
         </a>,
       );
