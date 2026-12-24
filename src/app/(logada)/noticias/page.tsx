@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CartaoNoticia } from "@/components/cartao-noticia";
-import { FiltroConcurso, GradeNoticias } from "@/components/noticias-lista";
+import {
+  LinhaDoTempo,
+  LinhaDoTempoCarregando,
+  type ItemLinha,
+} from "@/components/linha-do-tempo";
+import { FiltroConcurso } from "@/components/noticias-lista";
+import Link from "next/link";
 import { Skeleton } from "@/components/shadcn/skeleton";
-import { Cartao, Container } from "@/components/ui";
+import { botaoClasses, Cartao, Container } from "@/components/ui";
 import { catalogo } from "@/lib/catalogo";
 import { getUsuario } from "@/lib/auth";
 import { concursosDoAluno } from "@/lib/concurso-aluno";
@@ -31,6 +37,12 @@ async function opcoesFiltro() {
   return [...vistos].map(([id, nome]) => ({ id, nome }));
 }
 
+/** Cargo com simulado do órgão (para o botão do Simulado 1). */
+async function simuladoDoOrgao(orgaoId: string) {
+  const { editais } = await catalogo();
+  return editais.find((e) => e.orgaoId === orgaoId && e.simulados.length)?.id;
+}
+
 /** Órgão do certame escolhido no painel (mesma escolha do seletor), ou "" sem login ou sem escolha. */
 async function orgaoDoAluno() {
   const usuario = await getUsuario();
@@ -42,12 +54,46 @@ async function orgaoDoAluno() {
   return (atual && editais.find((e) => e.id === atual.id)?.orgaoId) || "";
 }
 
-const cartoes = (lista: Noticia[]) =>
-  lista.map((n) => (
-    <li key={n.slug}>
-      <CartaoNoticia n={n} />
-    </li>
-  ));
+const itens = (lista: Noticia[]): ItemLinha[] =>
+  lista.map((n) => ({
+    slug: n.slug,
+    orgaoCurto: n.orgaoCurto,
+    titulo: n.titulo,
+    resumo: n.resumo,
+    publicadaEm: n.publicadaEm,
+    ...partesDataNoticia(n.publicadaEm ?? n.atualizadaEm),
+  }));
+
+/** Concurso filtrado sem notícia: aviso com os dois caminhos (todas as notícias ou o simulado). */
+function SemNoticias({ nome, simulado }: { nome: string; simulado?: string }) {
+  return (
+    <div className="flex max-w-[880px] flex-col gap-3 rounded-xl border border-dashed border-line p-6 sm:p-8">
+      <h2 className="text-lg font-semibold">
+        Ainda não há notícias sobre {nome}
+      </h2>
+      <p className="max-w-[60ch] text-muted">
+        Publicamos só o que sai nos sites oficiais do órgão e da banca. Enquanto
+        isso, você pode treinar com o simulado grátis.
+      </p>
+      <div className="flex flex-wrap gap-3 pt-1">
+        <Link
+          href="/noticias?concurso=todos"
+          className={botaoClasses("secundario")}
+        >
+          Ver todas as notícias
+        </Link>
+        {simulado && (
+          <Link
+            href={`/prova/${simulado}`}
+            className={botaoClasses("secundario")}
+          >
+            Fazer simulado de {nome}
+          </Link>
+        )}
+      </div>
+    </div>
+  );
+}
 
 /**
  * Filtro: o da URL vale mais (?concurso=pcpe, ou ?concurso=todos para ver tudo);
@@ -70,22 +116,25 @@ async function Lista({
   const nome = opcoes.find((o) => o.id === concurso)?.nome;
   const lista = concurso ? todas.filter((n) => n.orgaoId === concurso) : todas;
   const outras = concurso ? todas.filter((n) => n.orgaoId !== concurso) : [];
+  const simulado =
+    concurso && !lista.length ? await simuladoDoOrgao(concurso) : undefined;
   return (
     <>
       {opcoes.length > 0 && <FiltroConcurso opcoes={opcoes} atual={concurso} />}
       {lista.length ? (
-        <GradeNoticias cartoes={cartoes(lista)} />
+        <LinhaDoTempo itens={itens(lista)} />
       ) : !todas.length ? (
         <Cartao className="p-6 text-muted">
           As primeiras notícias estão a caminho.
         </Cartao>
       ) : (
-        <div className="flex flex-col gap-4">
-          <p className="text-muted">
-            Ainda não há notícias sobre {nome}. Veja as dos outros concursos:
-          </p>
-          <GradeNoticias cartoes={cartoes(outras)} />
-        </div>
+        <>
+          <SemNoticias nome={nome ?? ""} simulado={simulado} />
+          <h2 className="pt-4 text-xl font-semibold">
+            Notícias dos outros concursos
+          </h2>
+          <LinhaDoTempo itens={itens(outras)} />
+        </>
       )}
     </>
   );
@@ -128,11 +177,7 @@ function CarregandoLista() {
           <Skeleton key={i} className="h-9 w-20 rounded-full" />
         ))}
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {[0, 1, 2].map((i) => (
-          <Skeleton key={i} className="h-48 rounded-xl" />
-        ))}
-      </div>
+      <LinhaDoTempoCarregando />
     </div>
   );
 }

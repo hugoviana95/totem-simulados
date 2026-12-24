@@ -110,3 +110,11 @@ export function dataHoraNoticia(iso: string) {
   const hora = d.toLocaleTimeString("pt-BR", { timeZone: FUSO, hour: "2-digit", minute: "2-digit" });
   return `${dataNoticia(iso)} às ${hora}`;
 }
+
+const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
+/** { dia: "24 dez", ano: "2026" } no fuso de São Paulo, para a linha do tempo. */
+export function partesDataNoticia(iso: string) {
+  const [d, m, a] = dataNoticia(iso).split("/");
+  return { dia: `${Number(d)} ${MESES[Number(m) - 1]}`, ano: a };
+}
