@@ -40,6 +40,10 @@ export function SiteHeader() {
           <Logo />
         </div>
         <nav aria-label="Principal" className="flex flex-wrap items-center gap-2 text-sm">
+          {/* No celular não cabe ao lado da logo: lá o link fica no rodapé. */}
+          <Link href="/noticias" className="px-2 py-[11px] font-medium text-muted hover:text-fg max-sm:hidden">
+            Notícias
+          </Link>
           <Suspense fallback={<BotaoEntrar />}>
             <EntrarOuNada />
           </Suspense>
@@ -66,6 +70,7 @@ export function SiteFooter({ semAviso = false }: { semAviso?: boolean } = {}) {
         <span className="flex flex-col gap-1 sm:items-end">
           <span className="flex flex-wrap gap-x-3 gap-y-1 whitespace-nowrap">
             <Link href="/concursos" className="hover:text-fg hover:underline">Concursos</Link>
+            <Link href="/noticias" className="hover:text-fg hover:underline">Notícias</Link>
             <a href="/termos" className="hover:text-fg hover:underline">Termos de uso</a>
             <a href="/privacidade" className="hover:text-fg hover:underline">Política de privacidade</a>
           </span>

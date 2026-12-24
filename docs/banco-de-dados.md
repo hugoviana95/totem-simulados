@@ -19,11 +19,19 @@ Documento de referência do banco do Totem. Gerado a partir do banco real em 23/
 | `orgaos` | Órgãos (id = sigla minúscula: pcpe, pmesp…). **Fonte do nome do órgão no site** | id, sigla, nome, nome_curto (como o site mostra: "PM SP", "Polícia Penal PE"), uf, carreira_id → carreiras |
 | `bancas` | Bancas organizadoras | id, nome |
 | `concursos` | Um edital (ou um "pré-edital") | id, orgao, orgao_curto (reserva, só sem orgao_id), banca_id → bancas, orgao_id → orgaos, uf, ano, edital, situacao (antigo, ainda lido pela produção), status (só autorizado / banca_contratada / edital_publicado), visivel (aparece na produção), previa (aparece na testes antes de o Hugo liberar), inscricoes_ate |
-| `cargos` | Cargo dentro do concurso (id = concurso-cargo) | id, concurso_id → concursos, nome, vagas, vagas_detalhe, data_prova, formato, visivel, salario, escolaridade, taxa_inscricao, requisitos (text[]), regra_aprovacao (jsonb da etiqueta Aprovado/Reprovado) |
+| `cargos` | Cargo dentro do concurso (id = concurso-cargo) | id, concurso_id → concursos, nome, vagas, vagas_detalhe, data_prova, formato, visivel, salario, escolaridade, taxa_inscricao, requisitos (text[]), regra_aprovacao (jsonb da etiqueta Aprovado/Reprovado: minTotal, pesos por prova, pesosDisciplina por matéria, materias para juntar disciplinas, semZerar...; tipo Regra em src/lib/aprovacao.ts) |
 | `guias` | Texto do guia /concursos/<cargo> (um por cargo) | cargo_id → cargos (chave), resumo, etapas (text[]), edital_nome, edital_data, edital_url, edital_pdf |
 | `notas_corte` | Notas de corte de anos anteriores | cargo_id → cargos, ano, nota, maximo, desconto_por_erro, criterio, fonte |
 | `disciplinas` | Lista oficial de matérias (nome único, sem duplicata) | id, nome, apelidos[] |
 | `assuntos` | Itens do edital por concurso | concurso_id → concursos, disciplina_id → disciplinas, codigo, item_edital, nome |
+
+### Notícias (públicas só quando publicadas)
+
+| Tabela | Para que serve | Colunas principais |
+|---|---|---|
+| `noticias` | Notícias de /noticias. RLS: duas políticas, publicadas para todos e rascunhos só para o admin logado (anon não executa privado.eh_admin(), então não junte as duas numa só). Sem escrita pelo navegador | slug (chave), concurso_id → concursos, cargo_id → cargos (botão do simulado e guia), cargos_rotulo, titulo, resumo ("Em resumo" e description), corpo_md (Markdown simples), fonte_url, fonte_nome, publicada, publicada_em, atualizada_em |
+
+Para publicar (só com o ok do Hugo): `update noticias set publicada = true, publicada_em = now(), atualizada_em = now() where slug = '...'`. Aparece no site em 1 a 2 minutos.
 
 ### Simulados e questões
 
