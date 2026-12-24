@@ -43,6 +43,27 @@ export async function generateMetadata({ params }: PageProps<"/concursos/[id]">)
   };
 }
 
+/**
+ * Produto digital: não tem frete, e a devolução segue os Termos (item 5: 7 dias, reembolso integral).
+ * Sem isso o Google marca as páginas como "indexada, mas com problemas" (listagem de produto).
+ */
+const OFERTA_DIGITAL = {
+  shippingDetails: {
+    "@type": "OfferShippingDetails",
+    doesNotShip: true,
+    shippingDestination: { "@type": "DefinedRegion", addressCountry: "BR" },
+  },
+  hasMerchantReturnPolicy: {
+    "@type": "MerchantReturnPolicy",
+    applicableCountry: "BR",
+    returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+    merchantReturnDays: 7,
+    returnFees: "https://schema.org/FreeReturn",
+    refundType: "https://schema.org/FullRefund",
+    merchantReturnLink: `${SITE_URL}/termos`,
+  },
+};
+
 export default async function ConcursoPage({ params }: PageProps<"/concursos/[id]">) {
   const { id } = await params;
   const d = await dados(id);
@@ -54,6 +75,8 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
   const g = await guiaDoCargo(e.id);
   const cadastro = (proximo: string) => `/entrar?cadastro=1&proximo=${encodeURIComponent(proximo)}`;
 
+  const descricaoSimulado = (n: number) =>
+    `Simulado ${n ? `de ${n} questões ` : ""}para ${titulo(e)}${e.banca ? `, no estilo da banca ${e.banca}` : ""}, com gabarito comentado e correção na hora.`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -64,10 +87,13 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
       item: {
         "@type": "Product",
         name: `${titulo(e)} · ${s.titulo}`,
+        description: descricaoSimulado(s.materias?.reduce((t, m) => t + m.questoes, 0) ?? 0),
+        image: `${SITE_URL}/opengraph-image`,
+        sku: s.id,
         brand: { "@type": "Brand", name: SITE_NOME },
         ...(s.avaliacao ? { aggregateRating: { "@type": "AggregateRating", ratingValue: s.avaliacao.media, reviewCount: s.avaliacao.total } } : {}),
         ...(s.preco != null
-          ? { offers: { "@type": "Offer", price: s.preco.toFixed(2), priceCurrency: "BRL", availability: "https://schema.org/InStock", url: `${SITE_URL}/concursos/${e.id}` } }
+          ? { offers: { "@type": "Offer", price: s.preco.toFixed(2), priceCurrency: "BRL", availability: "https://schema.org/InStock", url: `${SITE_URL}/concursos/${e.id}`, ...OFERTA_DIGITAL } }
           : {}),
       },
     })),
