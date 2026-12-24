@@ -35,7 +35,7 @@ export function LegendaCronograma() {
   return (
     <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted" aria-label="Legenda">
       <li className="flex items-center gap-2"><Ponto s="aconteceu" className="ring-0" />Aconteceu</li>
-      <li className="flex items-center gap-2"><Ponto s="marcado" className="ring-0" />Data marcada no edital</li>
+      <li className="flex items-center gap-2"><Ponto s="marcado" className="ring-0" />Data marcada</li>
       <li className="flex items-center gap-2"><Ponto s="previsto" className="ring-0" />Previsto</li>
     </ul>
   );
@@ -83,7 +83,11 @@ function Item({ e, hoje, mostrarOrgao, primeiro, ultimo }: { e: Evento; hoje: st
   const futuro = s !== "aconteceu";
   const frase = (
     <span className={cn("flex flex-wrap items-center gap-x-2 gap-y-1 text-base", s === "previsto" && "text-muted")}>
-      {mostrarOrgao && <Etiqueta tom="accent">{e.orgaoCurto}</Etiqueta>}
+      {mostrarOrgao && (
+        <span className="max-sm:w-full">
+          <Etiqueta tom="accent">{e.orgaoCurto}</Etiqueta>
+        </span>
+      )}
       <span>{e.titulo}</span>
       {s !== "aconteceu" && <Etiqueta>{s === "previsto" ? "PREVISTO" : "MARCADO"}</Etiqueta>}
       {!e.publicado && <Etiqueta tom="warn">NÃO PUBLICADO</Etiqueta>}
