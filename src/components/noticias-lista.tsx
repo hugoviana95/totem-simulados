@@ -35,7 +35,7 @@ export function FiltroConcurso({ opcoes, atual }: { opcoes: { id: string; nome: 
       {resto.length > 0 && (
         <DropdownMenu>
           <DropdownMenuTrigger
-            className={`${pilula} inline-flex items-center gap-1 rounded-full border ${atualNoResto ? "!border-fg bg-fg text-bg hover:bg-fg hover:text-bg" : ""}`}
+            className={`${pilula} inline-flex items-center gap-1 rounded-full border data-[state=open]:bg-botao-hover ${atualNoResto ? "!border-fg !bg-fg !text-bg hover:!bg-fg/90 data-[state=open]:!bg-fg/90" : ""}`}
           >
             {atualNoResto?.nome ?? "Mais"}
             <ChevronDown className="size-4" aria-hidden />
