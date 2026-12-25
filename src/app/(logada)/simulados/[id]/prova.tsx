@@ -16,7 +16,7 @@ import { sair } from "@/app/entrar/acoes";
 import { Botao } from "@/components/ui";
 import type { Letra, Questao, Simulado } from "@/lib/dados";
 import { anotacoesVazias, apagarAnotacoes, juntarTrecho, lerAnotacoes, salvarAnotacoes, type Anotacoes } from "@/lib/anotacoes";
-import { apagarTentativa, lerTentativa, salvarTentativa, type Tentativa } from "@/lib/tentativa";
+import { apagarTentativa, apagarTentativasAntigas, lerTentativa, salvarTentativa, type Tentativa } from "@/lib/tentativa";
 import { BarraFerramentas, CamadaCaneta, TextoGrifavel, trechosDaSelecao, type Ferramenta } from "./anotacoes";
 import { descartarTentativa, entregarTentativa, salvarRespostas, type RespostaParaSalvar } from "./acoes";
 
@@ -104,6 +104,9 @@ export function Prova({
   const tentativaBanco = useRef(banco?.tentativaId ?? null);
   // Cronometragem por questão: soma o tempo da questão na tela enquanto a aba está visível.
   const questaoNaTela = useRef(questoes[0].numero);
+  /** Cópia da tentativa no navegador: com banco, uma por tentativa, para não perder nada ao recarregar ou sem internet. */
+  const chaveLocal = banco ? `${simulado.id}:${banco.tentativaId}` : simulado.id;
+  const atualRef = useRef(0);
   const ultimoRegistro = useRef<number | null>(null);
   // Anotações (grifos, alternativas riscadas e caneta): só no navegador, por tentativa.
   const [ferramenta, setFerramenta] = useState<Ferramenta>(null);
@@ -137,12 +140,12 @@ export function Prova({
       setTentativa((anterior) => {
         if (!anterior) return anterior;
         const nova = fn(anterior);
-        if (!banco && !descartada.current) salvarTentativa(simulado.id, nova);
+        if (!descartada.current) salvarTentativa(chaveLocal, { ...nova, atual: atualRef.current });
         tentativaRef.current = nova;
         return nova;
       });
     },
-    [simulado.id, banco],
+    [chaveLocal],
   );
 
   /** Monta a lista de respostas para o banco (todas as questões com resposta, revisão ou tempo). */
@@ -172,8 +175,19 @@ export function Prova({
   // Carrega (ou começa) a tentativa salva no navegador.
   useEffect(() => {
     let t: Tentativa;
+    let local: Tentativa | null = null;
     if (banco) {
+      // Recarregou no meio da prova: o servidor devolve a mesma tentativa (início pelo relógio do banco).
+      // A cópia do navegador tem o que foi marcado até o último segundo, mesmo sem internet.
+      apagarTentativasAntigas(simulado.id, chaveLocal);
+      local = lerTentativa(chaveLocal);
       t = banco.tentativa;
+      if (local && !local.entregueEm) {
+        const tempos = { ...t.tempos };
+        for (const [n, ms] of Object.entries(local.tempos ?? {})) tempos[Number(n)] = Math.max(tempos[Number(n)] ?? 0, ms);
+        t = { ...t, respostas: local.respostas, revisar: local.revisar, tempos };
+      }
+      salvarTentativa(chaveLocal, { ...t, atual: local?.atual ?? 0 });
     } else {
       const salva = lerTentativa(simulado.id);
       t = salva && !salva.entregueEm ? salva : { inicio: Date.now(), respostas: {}, revisar: [] };
@@ -181,8 +195,12 @@ export function Prova({
     }
     tentativaRef.current = t;
     chaveAnotacoes.current = banco ? banco.tentativaId : String(t.inicio);
+    const volta = Math.min(questoes.length - 1, Math.max(0, local?.atual ?? 0));
+    atualRef.current = volta;
+    questaoNaTela.current = questoes[volta].numero;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- estado só existe no navegador
     setTentativa(t);
+    setAtual(volta);
     setAnotacoes(lerAnotacoes(simulado.id, chaveAnotacoes.current));
     setAgora(Date.now());
     ultimoRegistro.current = document.hidden ? null : Date.now();
@@ -192,9 +210,12 @@ export function Prova({
     }, 1000);
     // Com banco: salva de tempos em tempos e quando a aba fica oculta.
     const salvarNoBanco = () => {
-      if (banco && !descartada.current) void salvarRespostas(banco.tentativaId, paraSalvar());
+      if (banco && !descartada.current) salvarRespostas(banco.tentativaId, paraSalvar()).catch(() => {});
     };
+    salvarAgora.current = salvarNoBanco;
+    if (local) salvarNoBanco(); // leva ao banco o que ficou só no navegador
     const autosave = banco ? setInterval(salvarNoBanco, SALVAR_A_CADA_MS) : undefined;
+    window.addEventListener("online", salvarNoBanco);
     const aoMudarVisibilidade = () => {
       if (document.hidden) {
         registrarTempo();
@@ -206,17 +227,37 @@ export function Prova({
       clearInterval(relogio);
       clearInterval(autosave);
       document.removeEventListener("visibilitychange", aoMudarVisibilidade);
+      window.removeEventListener("online", salvarNoBanco);
     };
-  }, [simulado.id, registrarTempo, banco, paraSalvar]);
+  }, [simulado.id, registrarTempo, banco, paraSalvar, chaveLocal, questoes]);
 
-  // Bloqueio contra sair sem querer: o botão Voltar abre a confirmação e fechar/recarregar a aba pede confirmação do navegador.
+  // Salva no banco logo depois de marcar (não espera o salvamento automático).
+  const salvarAgora = useRef<() => void>(() => {});
+  const espera = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const salvarLogo = useCallback(() => {
+    if (espera.current) clearTimeout(espera.current);
+    espera.current = setTimeout(() => salvarAgora.current(), 600);
+  }, []);
+  const paraSalvarRef = useRef(paraSalvar);
   useEffect(() => {
-    // Tira o ?iniciar=1 do endereço: recarregar a página volta para os avisos (e a tentativa é descartada).
-    const url = new URL(window.location.href);
-    if (url.searchParams.has("iniciar")) {
-      url.searchParams.delete("iniciar");
-      window.history.replaceState(window.history.state, "", url);
-    }
+    paraSalvarRef.current = paraSalvar;
+  }, [paraSalvar]);
+
+  // Sem "puxar para atualizar" na tela da prova (celular).
+  useEffect(() => {
+    const html = document.documentElement;
+    const antes = [html.style.overscrollBehaviorY, document.body.style.overscrollBehaviorY];
+    html.style.overscrollBehaviorY = "contain";
+    document.body.style.overscrollBehaviorY = "contain";
+    return () => {
+      html.style.overscrollBehaviorY = antes[0];
+      document.body.style.overscrollBehaviorY = antes[1];
+    };
+  }, []);
+
+  // Bloqueio contra sair sem querer: o botão Voltar abre a confirmação e fechar a aba pede confirmação do navegador.
+  // Recarregar a página NÃO descarta: o endereço mantém ?iniciar=1 e a prova volta na mesma tentativa.
+  useEffect(() => {
     // Entrada extra no histórico: o Voltar consome ela e fica na prova.
     window.history.pushState(null, "", window.location.href);
     const aoVoltar = () => {
@@ -229,14 +270,11 @@ export function Prova({
       if (saidaLiberada.current) return;
       e.preventDefault();
     };
-    // Página fechada ou recarregada (depois do aviso do navegador): descarta a tentativa, como o botão Sair.
+    // Página fechada ou recarregada: manda as respostas ao banco (o navegador já guardou uma cópia).
     const aoFecharPagina = () => {
-      if (saidaLiberada.current) return;
-      saidaLiberada.current = true;
-      descartada.current = true;
-      apagarAnotacoes(idSimulado.current);
-      apagarTentativa(idSimulado.current);
-      if (tentativaBanco.current) navigator.sendBeacon(`/simulados/${idSimulado.current}/descartar`, tentativaBanco.current);
+      if (saidaLiberada.current || descartada.current || !tentativaBanco.current) return;
+      const corpo = JSON.stringify({ tentativa: tentativaBanco.current, respostas: paraSalvarRef.current() });
+      navigator.sendBeacon(`/simulados/${idSimulado.current}/salvar`, new Blob([corpo], { type: "application/json" }));
     };
     window.addEventListener("popstate", aoVoltar);
     window.addEventListener("beforeunload", aoFecharAba);
@@ -282,7 +320,7 @@ export function Prova({
     descartada.current = true;
     ultimoRegistro.current = null;
     apagarAnotacoes(simulado.id);
-    apagarTentativa(simulado.id);
+    apagarTentativa(chaveLocal);
     if (banco) {
       try {
         await descartarTentativa(banco.tentativaId);
@@ -317,10 +355,11 @@ export function Prova({
     // Fecha o modal antes de sair: a página anterior fica guardada oculta e o diálogo aberto bloquearia cliques no resultado.
     saidaLiberada.current = true;
     apagarAnotacoes(simulado.id);
+    if (banco) apagarTentativa(chaveLocal);
     setEntregarAberto(false);
     atualizar((t) => ({ ...t, entregueEm: Date.now() }));
     router.push(`/simulados/${simulado.id}/resultado`);
-  }, [atualizar, registrarTempo, router, simulado.id, banco, paraSalvar]);
+  }, [atualizar, registrarTempo, router, simulado.id, banco, paraSalvar, chaveLocal]);
 
   // Cronômetro crescente: mede quanto o aluno levou no simulado inteiro.
   const decorrido = tentativa && agora ? Math.max(0, Math.round(((tentativa.entregueEm ?? agora) - tentativa.inicio) / 1000)) : 0;
@@ -330,6 +369,8 @@ export function Prova({
     const destino = Math.min(total - 1, Math.max(0, i));
     registrarTempo();
     questaoNaTela.current = questoes[destino].numero;
+    atualRef.current = destino;
+    if (tentativaRef.current && !descartada.current) salvarTentativa(chaveLocal, { ...tentativaRef.current, atual: destino });
     setAtual(destino);
     enunciadoRef.current?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -349,6 +390,7 @@ export function Prova({
       else r[q.numero] = letra;
       return { ...t, respostas: r };
     });
+    salvarLogo();
   }
 
   /** Altera as anotações e guarda no navegador. */
@@ -507,6 +549,7 @@ export function Prova({
       ...t,
       revisar: t.revisar.includes(q.numero) ? t.revisar.filter((n) => n !== q.numero) : [...t.revisar, q.numero],
     }));
+    salvarLogo();
   }
 
   const tela = (

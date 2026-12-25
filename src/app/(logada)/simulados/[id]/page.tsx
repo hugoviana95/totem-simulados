@@ -81,7 +81,7 @@ async function Conteudo({
   const questoes = await questoesDoBanco(db, id);
   if (questoes.length === 0) notFound();
   // Sem ?iniciar=1: tela de avisos. Uma tentativa aberta aqui foi abandonada e é descartada.
-  // A prova tira o ?iniciar=1 do endereço ao abrir, então recarregar a página também cai aqui.
+  // Com ?iniciar=1 (o endereço da prova), recarregar a página retoma a mesma tentativa.
   if (!iniciar) {
     await descartarTentativasAbertas(db, usuario.id, id);
     return (

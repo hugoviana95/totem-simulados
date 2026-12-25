@@ -11,6 +11,8 @@ export type Tentativa = {
   /** ms gastos em cada questão (número → ms), só com a aba visível. */
   tempos?: Record<number, number>;
   entregueEm?: number;
+  /** Índice da questão na tela (para voltar nela ao recarregar a página). */
+  atual?: number;
 };
 
 const chave = (id: string) => `totem:tentativa:${id}`;
@@ -42,4 +44,15 @@ export function formatarSegundos(ms: number) {
   const m = Math.floor(seg / 60);
   const s = seg % 60;
   return m ? `${m}min ${String(s).padStart(2, "0")}s` : `${s}s`;
+}
+
+/** Apaga as cópias locais de tentativas antigas do simulado (com banco, a chave é "<simulado>:<tentativa>"). */
+export function apagarTentativasAntigas(simuladoId: string, manter: string) {
+  try {
+    const prefixo = chave(`${simuladoId}:`);
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(prefixo) && k !== chave(manter)) localStorage.removeItem(k);
+    }
+  } catch {}
 }
