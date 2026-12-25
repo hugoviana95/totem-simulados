@@ -28,7 +28,7 @@ O login usa o Supabase. Sem as chaves no `.env.local`, o site abre em modo prév
    ela é criada com uma senha provisória mostrada uma única vez no terminal; troque-a em “Esqueci minha senha”.
 
 - Quem é admin fica na coluna `papel` da tabela `perfis`. O aluno não consegue mudar o próprio papel (RLS + permissão por coluna).
-- Áreas que exigem login: `/painel`, `/comprar`, `/simulados/*` (prova e resultado), `/caderno`, `/conta` e `/admin` (só admin). O catálogo `/simulados` é público: a conta só é pedida ao começar ou comprar, e o login volta para o simulado escolhido. A regra fica em `src/proxy.ts`.
+- Áreas que exigem login: `/painel`, `/comprar`, `/simulados/*` (prova e resultado), `/caderno`, `/conta` e `/admin` (só admin). O catálogo `/simulados` é público: a conta só é pedida ao começar ou comprar, e o login volta para o simulado escolhido. Quem já entrou e abre a página inicial (`/`) ou `/entrar` vai direto para o `/painel`. A regra fica em `src/proxy.ts`.
 - Para rodar um Supabase local (precisa de Docker): `npx supabase start`, e use a URL e as chaves que ele mostrar.
 
 ## Telas
