@@ -38,6 +38,8 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title: SITE_NOME, description: SITE_DESCRICAO },
   robots: { index: true, follow: true },
+  // Verificação do domínio na Meta (Business Manager); a Meta lê esta tag no <head> da página inicial.
+  verification: { other: { "facebook-domain-verification": "la83ty1cdmc5tr3xcl3e44r38ftava" } },
 };
 
 // Lê o tema salvo antes da primeira pintura (padrão: escuro).
