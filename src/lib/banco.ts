@@ -207,6 +207,18 @@ export async function descartarTentativasAbertas(db: Db, usuarioId: string, simu
   }
 }
 
+/** Há tentativa aberta deste simulado começada há menos de `minutos` (relógio do banco no início)? */
+export async function temTentativaNoTempo(db: Db, usuarioId: string, simuladoId: string, minutos: number) {
+  const { data } = await db
+    .from("tentativas")
+    .select("iniciada_em")
+    .eq("usuario_id", usuarioId)
+    .eq("simulado_id", simuladoId)
+    .is("entregue_em", null)
+    .maybeSingle();
+  return Boolean(data && Date.now() - Date.parse(data.iniciada_em) < minutos * 60_000);
+}
+
 /** Abre (ou retoma) a tentativa em andamento do aluno. */
 export async function iniciarTentativa(db: Db, simuladoId: string) {
   const { data, error } = await db.rpc("iniciar_tentativa", { p_simulado: simuladoId });

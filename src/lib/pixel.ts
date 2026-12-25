@@ -12,13 +12,25 @@ export const COOKIE_EVENTO = "totem_evento";
 type Fbq = (acao: string, ...args: unknown[]) => void;
 
 /** Dispara um evento no pixel. Tenta de novo por alguns segundos enquanto o pixel carrega. */
-export function rastrear(evento: string, dados?: Record<string, unknown>, personalizado = false, tentativa = 0) {
+export function rastrear(evento: string, dados?: Record<string, unknown>, personalizado = false, idEvento?: string, tentativa = 0) {
   const fbq = (window as unknown as { fbq?: Fbq }).fbq;
   if (fbq) {
     const acao = personalizado ? "trackCustom" : "track";
+    // eventID: a Meta junta envios repetidos do mesmo evento (e, no futuro, o da API de Conversões).
+    if (idEvento) return fbq(acao, evento, dados ?? {}, { eventID: idEvento });
     // Sem dados, chama só com o nome do evento (o fbevents não espera null).
     return dados ? fbq(acao, evento, dados) : fbq(acao, evento);
   }
   // O pixel carrega depois da página: espera um pouco e tenta de novo.
-  if (tentativa < 5) setTimeout(() => rastrear(evento, dados, personalizado, tentativa + 1), 1000);
+  if (tentativa < 5) setTimeout(() => rastrear(evento, dados, personalizado, idEvento, tentativa + 1), 1000);
+}
+
+/** Dispara o evento só uma vez neste navegador para a mesma chave (ex.: um cadastro, uma tentativa). */
+export function rastrearUmaVez(chave: string, evento: string, dados?: Record<string, unknown>, personalizado = false) {
+  try {
+    const k = `totem:pixel:${chave}`;
+    if (localStorage.getItem(k)) return;
+    localStorage.setItem(k, "1");
+  } catch {}
+  rastrear(evento, dados, personalizado, chave);
 }

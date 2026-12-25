@@ -25,9 +25,11 @@ export async function GET(request: NextRequest) {
 
   if (!ok) return NextResponse.redirect(`${origin}/entrar?erro=link`);
   const resposta = NextResponse.redirect(`${origin}${proximo}`);
-  // Conta criada há poucos minutos (confirmação de e-mail ou 1º login com Google): evento de cadastro no pixel.
+  // 1º login com Google (conta criada há poucos minutos): evento de cadastro no pixel.
+  // Cadastro por e-mail já contou ao enviar o formulário (o link pode abrir em outro navegador).
   if (tipo !== "recovery") {
     const { data } = await supabase.auth.getUser();
+    if (data.user?.app_metadata?.provider === "email") return resposta;
     const criada = data.user?.created_at ? Date.parse(data.user.created_at) : 0;
     if (Date.now() - criada < 15 * 60 * 1000) resposta.cookies.set(COOKIE_EVENTO, "cadastro", { path: "/", maxAge: 600 });
   }

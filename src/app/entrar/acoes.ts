@@ -10,6 +10,8 @@ export type EstadoForm =
   | {
       erro?: string;
       aviso?: string;
+      /** Conta nova criada agora (id do usuário): o navegador dispara o evento de cadastro do pixel. */
+      cadastroNovo?: string;
       /** O que a pessoa digitou (menos a senha), para não apagar o formulário após um erro. */
       campos?: Record<string, string>;
     }
@@ -82,8 +84,12 @@ export async function cadastrar(_: EstadoForm, form: FormData): Promise<EstadoFo
   });
   if (error) return { erro: traduzirErro(error.message), campos: camposDigitados(form) };
   if (!data.session) {
+    // O cadastro conta aqui, ao enviar o formulário: o link do e-mail muitas vezes abre em outro navegador
+    // (app de e-mail, celular), sem o pixel nem a sessão. E-mail já cadastrado volta sem identities.
+    const novo = data.user && (data.user.identities?.length ?? 0) > 0 ? data.user.id : undefined;
     return {
       aviso: `Enviamos um link de confirmação para ${email}. Abra o e-mail para ativar a conta.`,
+      cadastroNovo: novo,
       campos: camposDigitados(form),
     };
   }
