@@ -47,10 +47,12 @@ export async function proxy(request: NextRequest) {
     return redirecionar;
   }
 
-  if (pathname === "/entrar" && logado) {
+  // Quem já entrou não precisa da página inicial (guia de escolha do concurso) nem do login: vai ao painel.
+  // Visitante e Google continuam vendo a página inicial; os parâmetros (UTM) seguem junto para o painel.
+  if ((pathname === "/entrar" || pathname === "/") && logado) {
     const destino = request.nextUrl.clone();
     destino.pathname = "/painel";
-    destino.search = "";
+    if (pathname === "/entrar") destino.search = "";
     const redirecionar = NextResponse.redirect(destino);
     response.cookies.getAll().forEach((c) => redirecionar.cookies.set(c));
     return redirecionar;
