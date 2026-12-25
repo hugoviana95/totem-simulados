@@ -81,8 +81,18 @@ async function Conteudo({
   const questoes = await questoesDoBanco(db, id);
   if (questoes.length === 0) notFound();
   // Sem ?iniciar=1: tela de avisos. Uma tentativa aberta aqui foi abandonada e é descartada.
-  // A prova tira o ?iniciar=1 do endereço ao abrir, então recarregar a página também cai aqui.
+  // Com ?iniciar=1 (o endereço da prova), recarregar a página retoma a mesma tentativa.
   if (!iniciar) {
+    // Prova aberta ainda dentro do tempo (aba recarregada por uma versão antiga do site, ou fechada
+    // pelo celular): volta para ela em vez de apagar. Passado o tempo da prova, é abandono e descarta.
+    const { data: aberta } = await db
+      .from("tentativas")
+      .select("iniciada_em")
+      .eq("usuario_id", usuario.id)
+      .eq("simulado_id", id)
+      .is("entregue_em", null)
+      .maybeSingle();
+    if (aberta && Date.now() - Date.parse(aberta.iniciada_em) < (simulado.duracaoMin + 30) * 60_000) redirect(`/simulados/${id}?iniciar=1`);
     await descartarTentativasAbertas(db, usuario.id, id);
     return (
       <Avisos
