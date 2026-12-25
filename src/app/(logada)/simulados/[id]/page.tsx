@@ -11,6 +11,7 @@ import {
   simuladoDoBanco,
   temAcesso,
   descartarTentativasAbertas,
+  temTentativaNoTempo,
 } from "@/lib/banco";
 import { getQuestoes, getSimulado } from "@/lib/dados";
 import { Avisos } from "./avisos";
@@ -85,14 +86,7 @@ async function Conteudo({
   if (!iniciar) {
     // Prova aberta ainda dentro do tempo (aba recarregada por uma versão antiga do site, ou fechada
     // pelo celular): volta para ela em vez de apagar. Passado o tempo da prova, é abandono e descarta.
-    const { data: aberta } = await db
-      .from("tentativas")
-      .select("iniciada_em")
-      .eq("usuario_id", usuario.id)
-      .eq("simulado_id", id)
-      .is("entregue_em", null)
-      .maybeSingle();
-    if (aberta && Date.now() - Date.parse(aberta.iniciada_em) < (simulado.duracaoMin + 30) * 60_000) redirect(`/simulados/${id}?iniciar=1`);
+    if (await temTentativaNoTempo(db, usuario.id, id, simulado.duracaoMin + 30)) redirect(`/simulados/${id}?iniciar=1`);
     await descartarTentativasAbertas(db, usuario.id, id);
     return (
       <Avisos
@@ -105,6 +99,7 @@ async function Conteudo({
     );
   }
   const linha = await iniciarTentativa(db, id);
+  const { data: acesso } = await db.from("acessos").select("origem").eq("usuario_id", usuario.id).eq("simulado_id", id).maybeSingle();
   const tentativa = paraTentativa(linha, questoes);
 
   return (
@@ -120,6 +115,7 @@ async function Conteudo({
       }))}
       banco={{ tentativaId: linha.id, tentativa }}
       usuario={{ nome: usuario.nome, email: usuario.email, admin: usuario.papel === "admin" }}
+      gratis={acesso?.origem === "gratis"}
     />
   );
 }

@@ -7,6 +7,7 @@ import { Botao, botaoClasses, ConteudoBotao } from "@/components/ui";
 import { cadastrar, entrar, entrarComGoogle, esqueciSenha, type EstadoForm } from "./acoes";
 import { useFormStatus } from "react-dom";
 import { BotaoGoogle } from "./botao-google";
+import { rastrearUmaVez } from "@/lib/pixel";
 
 type Modo = "entrar" | "cadastro" | "esqueci";
 
@@ -39,6 +40,11 @@ export function FormularioEntrar({
     (anterior, form) => ACOES[modo](anterior, form),
     undefined,
   );
+  // Conta nova criada pelo formulário: evento de cadastro no pixel, uma vez por conta.
+  const cadastroNovo = estado?.cadastroNovo;
+  useEffect(() => {
+    if (cadastroNovo) rastrearUmaVez(`cadastro:${cadastroNovo}`, "CompleteRegistration");
+  }, [cadastroNovo]);
 
   return (
     <div className="flex w-full max-w-[420px] flex-col gap-6 rounded-[14px] border border-line bg-surface p-7">
