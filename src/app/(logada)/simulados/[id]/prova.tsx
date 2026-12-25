@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { rastrear } from "@/lib/pixel";
+import { rastrearUmaVez } from "@/lib/pixel";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { IconeAvancar, IconeVoltar } from "@/components/icones";
 import { LogoMark } from "@/components/logo";
@@ -46,21 +46,27 @@ export function Prova({
   questoes,
   banco,
   usuario,
+  gratis = false,
 }: {
   simulado: Simulado;
   questoes: QuestaoProva[];
   banco?: ProvaBanco;
   usuario?: UsuarioMenu;
+  /** Acesso de graça (1º simulado da conta): conta como simulado grátis no pixel. */
+  gratis?: boolean;
 }) {
   const router = useRouter();
   const total = questoes.length;
 
-  // Pixel: início do simulado grátis (o de exemplo), para medir os anúncios.
+  // Pixel: início do simulado grátis (o de exemplo ou o 1º grátis da conta), uma vez por tentativa
+  // (recarregar a página retoma a tentativa e não conta de novo).
+  const ehGratis = gratis || simulado.exemplo || simulado.status === "gratis";
+  const chaveTentativa = banco?.tentativaId ?? simulado.id;
   useEffect(() => {
-    if (simulado.exemplo || simulado.status === "gratis")
-      rastrear("ViewContent", { content_ids: [simulado.id], content_name: simulado.titulo, content_type: "simulado_gratis" });
-    if (simulado.exemplo || simulado.status === "gratis") rastrear("IniciouSimuladoGratis", { simulado: simulado.id }, true);
-  }, [simulado.exemplo, simulado.status, simulado.id, simulado.titulo]);
+    if (!ehGratis) return;
+    rastrearUmaVez(`ver:${chaveTentativa}`, "ViewContent", { content_ids: [simulado.id], content_name: simulado.titulo, content_type: "simulado_gratis" });
+    rastrearUmaVez(`gratis:${chaveTentativa}`, "IniciouSimuladoGratis", { simulado: simulado.id }, true);
+  }, [ehGratis, chaveTentativa, simulado.id, simulado.titulo]);
 
   // Blocos de matérias na ordem da prova, para dividir o cartão-resposta.
   const materias = useMemo(() => {
