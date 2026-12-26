@@ -6,8 +6,8 @@
 export const GOOGLE_ADS_ID = "AW-18655511175"; // ex.: "AW-123456789"
 export const GOOGLE_ADS_CADASTRO = "mQyHCIGN-tQdEIeF0r9F"; // rótulo da conversão, ex.: "AbC-D_efG-h12_34-567"
 /** Conversões secundárias (vazias = não envia): início do simulado grátis e compra com valor. */
-export const GOOGLE_ADS_SIMULADO = "";
-export const GOOGLE_ADS_COMPRA = "";
+export const GOOGLE_ADS_SIMULADO = "LIxFCLv_utUdEIeF0r9F";
+export const GOOGLE_ADS_COMPRA = "Q6A-CLj_utUdEIeF0r9F";
 
 /** Fila do gtag + config, no <head>. A tag guarda o gclid do anúncio num cookie próprio até o cadastro. */
 export const GTAG_SCRIPT = GOOGLE_ADS_ID
