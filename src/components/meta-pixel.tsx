@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { COOKIE_CONSENTIMENTO, COOKIE_EVENTO, rastrear } from "@/lib/pixel";
+import { COOKIE_CONSENTIMENTO, COOKIE_EVENTO, rastrear, registrarCadastro } from "@/lib/pixel";
 
 function lerCookie(nome: string) {
   return document.cookie.split("; ").find((c) => c.startsWith(`${nome}=`))?.split("=")[1];
@@ -31,7 +31,7 @@ export function MetaPixel() {
     const evento = lerCookie(COOKIE_EVENTO);
     if (evento) {
       document.cookie = `${COOKIE_EVENTO}=; path=/; max-age=0`;
-      if (evento === "cadastro") rastrear("CompleteRegistration");
+      if (evento === "cadastro") registrarCadastro();
     }
   }, [pathname]);
 

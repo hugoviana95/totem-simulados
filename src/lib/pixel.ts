@@ -9,6 +9,8 @@ export const COOKIE_CONSENTIMENTO = "totem_cookies";
 /** Cookie de uso único gravado pelo servidor para o navegador disparar um evento (ex.: "cadastro"). */
 export const COOKIE_EVENTO = "totem_evento";
 
+import { converterCadastroGoogle } from "./google-ads";
+
 type Fbq = (acao: string, ...args: unknown[]) => void;
 
 /** Dispara um evento no pixel. Tenta de novo por alguns segundos enquanto o pixel carrega. */
@@ -23,6 +25,19 @@ export function rastrear(evento: string, dados?: Record<string, unknown>, person
   }
   // O pixel carrega depois da página: espera um pouco e tenta de novo.
   if (tentativa < 5) setTimeout(() => rastrear(evento, dados, personalizado, idEvento, tentativa + 1), 1000);
+}
+
+/** Cadastro de conta nova: CompleteRegistration na Meta e a conversão "Cadastro" no Google Ads. */
+export function registrarCadastro(usuarioId?: string) {
+  if (usuarioId) {
+    try {
+      const k = `totem:pixel:cadastro:${usuarioId}`;
+      if (localStorage.getItem(k)) return;
+      localStorage.setItem(k, "1");
+    } catch {}
+  }
+  rastrear("CompleteRegistration", undefined, false, usuarioId ? `cadastro:${usuarioId}` : undefined);
+  converterCadastroGoogle(usuarioId);
 }
 
 /** Dispara o evento só uma vez neste navegador para a mesma chave (ex.: um cadastro, uma tentativa). */
