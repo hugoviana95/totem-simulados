@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { EtiquetaStatus } from "@/components/etiqueta-status";
-import { usePathname, useRouter } from "next/navigation";
-import { createContext, useContext, useState, useTransition, type MouseEvent, type ReactNode } from "react";
-import { ArrowLeft, BarChart3, Check, ChevronsUpDown, FileText, Home, LayoutGrid, LogOut, Mail, Moon, Newspaper, NotebookPen, Plus, Settings, Sun, UserRound } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { createContext, useContext, useState, type MouseEvent, type ReactNode } from "react";
+import { ArrowLeft, ArrowLeftRight, BarChart3, ChevronsUpDown, FileText, Home, LayoutGrid, LogOut, Mail, Moon, Newspaper, NotebookPen, Settings, Sun, UserRound } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -35,7 +35,6 @@ import { Avatar, AvatarFallback } from "@/components/shadcn/avatar";
 import { useFormStatus } from "react-dom";
 import { Girando } from "@/components/ui";
 import { FormSair } from "@/components/form-sair";
-import { definirConcurso } from "@/app/(logada)/painel/acoes";
 import type { ConcursoMenu } from "@/lib/concurso-aluno";
 
 export type UsuarioMenu = { nome: string; email: string; admin: boolean };
@@ -52,32 +51,16 @@ const ESTUDO = [
   { href: "/noticias", rotulo: "Notícias", icone: Newspaper },
 ];
 
-/** Seletor do concurso: o aluno vê o concurso atual e troca por outro dele ou escolhe um novo. */
+/** Seletor do concurso: o aluno tem um concurso só; trocar leva ao catálogo, onde ele escolhe outro. */
 export function SeletorConcursoMenu({
   atual,
-  lista,
   aoNavegar,
   largo = false,
 }: {
   atual: ConcursoMenu | null;
-  lista: ConcursoMenu[];
   aoNavegar?: AoNavegar;
   largo?: boolean;
 }) {
-  const router = useRouter();
-  const [pendente, iniciar] = useTransition();
-  const [erro, setErro] = useState<string | null>(null);
-
-  function trocar(id: string) {
-    if (id === atual?.id) return;
-    setErro(null);
-    iniciar(async () => {
-      const r = await definirConcurso(id);
-      if (r.erro) setErro(r.erro);
-      else router.refresh();
-    });
-  }
-
   const gatilho = (
     <button
       type="button"
@@ -85,53 +68,33 @@ export function SeletorConcursoMenu({
       className="flex max-w-full min-w-0 cursor-pointer items-center gap-1.5 rounded-md px-1 py-1 text-left outline-none hover:text-muted focus-visible:ring-2 focus-visible:ring-grafico"
     >
       <span className={`truncate font-semibold text-fg ${largo ? "text-sm" : "text-base"}`}>{atual ? atual.titulo : "Escolher concurso"}</span>
-      {pendente ? <Girando /> : <ChevronsUpDown aria-hidden="true" className="size-4 shrink-0 text-muted" />}
+      <ChevronsUpDown aria-hidden="true" className="size-4 shrink-0 text-muted" />
     </button>
   );
 
   return (
-    <div className="flex w-full min-w-0 flex-col gap-1">
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild disabled={pendente}>
-          {gatilho}
-        </DropdownMenuTrigger>
-        <DropdownMenuContent
-          side="bottom"
-          align="start"
-          className="min-w-64 border-line"
-        >
-          {lista.length > 0 && <DropdownMenuLabel className="text-xs text-muted">Meus concursos</DropdownMenuLabel>}
-          {lista.map((c) => (
-            <DropdownMenuItem
-              key={c.id}
-              onSelect={(e) => {
-                if (aoNavegar && c.id !== atual?.id) {
-                  // Na prova, trocar de concurso leva ao painel: passa pela confirmação de sair.
-                  aoNavegar(e as unknown as MouseEvent, "/painel");
-                  if (e.defaultPrevented) return;
-                }
-                trocar(c.id);
-              }}
-              className="gap-2.5"
-            >
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm text-fg">{c.titulo}</span>
-              </span>
-              <EtiquetaStatus cargo={c} />
-              {c.id === atual?.id && <Check aria-label="atual" className="size-4 text-fg" />}
-            </DropdownMenuItem>
-          ))}
-          {lista.length > 0 && <DropdownMenuSeparator className="bg-line" />}
-          <DropdownMenuItem asChild className="gap-2.5">
-            <Link href="/simulados" onClick={(e) => aoNavegar?.(e, "/simulados")}>
-              <Plus aria-hidden="true" className="size-4" />
-              Adicionar concurso
-            </Link>
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-      {erro && <p className="px-1 text-xs text-danger">{erro}</p>}
-    </div>
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>{gatilho}</DropdownMenuTrigger>
+      <DropdownMenuContent side="bottom" align="start" className="min-w-64 border-line">
+        {atual && (
+          <>
+            <DropdownMenuLabel className="text-xs font-normal text-muted">Meu concurso</DropdownMenuLabel>
+            <div className="flex items-center gap-2.5 px-2 pb-1.5">
+              <span className="min-w-0 flex-1 truncate text-sm text-fg">{atual.titulo}</span>
+              <EtiquetaStatus cargo={atual} />
+            </div>
+            <DropdownMenuSeparator className="bg-line" />
+          </>
+        )}
+        <DropdownMenuItem asChild className="gap-2.5">
+          {/* No catálogo, "Estudar para este concurso" troca o concurso da conta (compras, provas e caderno ficam guardados). */}
+          <Link href="/simulados" onClick={(e) => aoNavegar?.(e, "/simulados")}>
+            <ArrowLeftRight aria-hidden="true" className="size-4" />
+            {atual ? "Trocar concurso" : "Escolher concurso"}
+          </Link>
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 
@@ -348,9 +311,9 @@ export function TopoConteudo({ seletor }: { seletor?: ReactNode }) {
 }
 
 /** Seletor do concurso no topo do conteúdo (pergunta antes de sair, na prova). */
-export function SeletorTopo({ atual, lista }: { atual: ConcursoMenu | null; lista: ConcursoMenu[] }) {
+export function SeletorTopo({ atual }: { atual: ConcursoMenu | null }) {
   const { saida } = useSaida();
-  return <SeletorConcursoMenu atual={atual} lista={lista} aoNavegar={saida ?? undefined} />;
+  return <SeletorConcursoMenu atual={atual} aoNavegar={saida ?? undefined} />;
 }
 
 const TITULOS: [RegExp, string][] = [
@@ -372,20 +335,20 @@ function tituloDaPagina(caminho: string) {
 }
 
 /** Barra do celular: botão do menu e o concurso em largura total (fixa no topo). */
-export function BarraCelular({ atual, lista }: { atual: ConcursoMenu | null; lista: ConcursoMenu[] }) {
+export function BarraCelular({ atual }: { atual: ConcursoMenu | null }) {
   return (
     <div className="fixed inset-x-0 top-0 z-30 flex h-14 items-center gap-2 border-b border-line bg-bg px-3 md:hidden">
       <BotaoPainel celular />
       <div className="min-w-0 flex-1">
-        <SeletorCelular atual={atual} lista={lista} />
+        <SeletorCelular atual={atual} />
       </div>
     </div>
   );
 }
 
-function SeletorCelular({ atual, lista }: { atual: ConcursoMenu | null; lista: ConcursoMenu[] }) {
+function SeletorCelular({ atual }: { atual: ConcursoMenu | null }) {
   const { saida } = useSaida();
-  return <SeletorConcursoMenu atual={atual} lista={lista} aoNavegar={saida ?? undefined} largo />;
+  return <SeletorConcursoMenu atual={atual} aoNavegar={saida ?? undefined} largo />;
 }
 
 /** A prova registra aqui a confirmação de saída: o painel (que fica no layout) pergunta antes de navegar. */
