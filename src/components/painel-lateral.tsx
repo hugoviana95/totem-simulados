@@ -4,7 +4,7 @@ import Link from "next/link";
 import { EtiquetaStatus } from "@/components/etiqueta-status";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useState, type MouseEvent, type ReactNode } from "react";
-import { ArrowLeft, ArrowLeftRight, BarChart3, ChevronsUpDown, FileText, Home, LayoutGrid, LogOut, Mail, Moon, Newspaper, NotebookPen, Settings, Sun, UserRound } from "lucide-react";
+import { ArrowLeft, ArrowLeftRight, BarChart3, CalendarDays, ChevronsUpDown, FileText, Home, LayoutGrid, LogOut, Mail, Moon, NotebookPen, Settings, Sun, UserRound } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -49,7 +49,7 @@ const ESTUDO = [
   { href: "/caderno", rotulo: "Caderno de erros", icone: NotebookPen },
   { href: "/painel/desempenho", rotulo: "Desempenho", icone: BarChart3 },
   { href: "/simulados", rotulo: "Todas as carreiras", icone: LayoutGrid },
-  { href: "/noticias", rotulo: "Notícias", icone: Newspaper },
+  { href: "/noticias", rotulo: "Cronograma", icone: CalendarDays },
 ];
 
 /** Seletor do concurso: o aluno tem um concurso só; trocar leva ao catálogo, onde ele escolhe outro. */
@@ -327,7 +327,8 @@ const TITULOS: [RegExp, string][] = [
   [/^\/simulados\/[^/]+\/resultado/, "Resultado"],
   [/^\/simulados\/[^/]+$/, "Simulado"],
   [/^\/simulados/, "Todas as carreiras"],
-  [/^\/noticias/, "Notícias"],
+  [/^\/noticias\/(?!cronograma)[^/]+/, "Notícia"],
+  [/^\/noticias/, "Cronograma"],
   [/^\/conta/, "Minha conta"],
   [/^\/admin/, "Administração"],
   [/^\/comprar/, "Comprar simulado"],

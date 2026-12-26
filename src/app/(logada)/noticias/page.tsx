@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { CartaoNoticia } from "@/components/cartao-noticia";
-import { LegendaCronograma, LinhaCronograma } from "@/components/cronograma";
-import { FiltroConcurso } from "@/components/noticias-lista";
+import Link from "next/link";
+import { nomeConcurso } from "@/components/cronograma-concurso";
+import { Badge } from "@/components/shadcn/badge";
+import { RegistrarConcurso } from "@/components/seguir-concurso";
 import { Skeleton } from "@/components/shadcn/skeleton";
 import { Cartao, Container } from "@/components/ui";
 import { getUsuario } from "@/lib/auth";
 import { concursosDoAluno } from "@/lib/concurso-aluno";
-import { concursosDoCronograma, diasEntre, eventosVisiveis, hojeSP, type ConcursoCronograma } from "@/lib/cronograma";
+import { concursosDoCronograma, dataBR, eventosVisiveis, faseAtual, hojeSP, proximoEvento, type ConcursoCronograma } from "@/lib/cronograma";
 import { noticiasPublicadas, rascunhosDoAdmin } from "@/lib/noticias";
 
 export const metadata: Metadata = {
@@ -28,39 +30,58 @@ async function concursoDoAluno(lista: ConcursoCronograma[]) {
 }
 
 /**
- * ?concurso=todos mostra todos; ?concurso=<concurso ou órgão> (links antigos) abre o cronograma dele;
- * sem nada, quem está logado vai direto para o cronograma do certame escolhido.
+ * Escolha do concurso: cada um leva ao seu cronograma (/noticias/cronograma/<concurso>), link que o Google segue.
+ * Logado com concurso vai direto ao cronograma dele (com ?concurso=todos vê a escolha, com o seu primeiro).
+ * ?concurso=<concurso ou órgão> (links antigos) abre o cronograma dele.
  */
 async function Lista({ searchParams }: { searchParams: PageProps<"/noticias">["searchParams"] }) {
   const sp = await searchParams;
   const daUrl = typeof sp.concurso === "string" ? sp.concurso : "";
   const lista = await concursosDoCronograma();
-  const destino =
-    daUrl === "todos"
-      ? ""
-      : daUrl
-        ? lista.find((c) => c.id === daUrl || c.orgaoId === daUrl)?.id
-        : await concursoDoAluno(lista);
-  if (destino) redirect(`/noticias/cronograma/${destino}`);
+  const antigo = daUrl && daUrl !== "todos" ? lista.find((c) => c.id === daUrl || c.orgaoId === daUrl)?.id : undefined;
+  if (antigo) redirect(`/noticias/cronograma/${antigo}`);
+  // Logado com concurso escolhido vai direto ao cronograma dele; ?concurso=todos ("Todos os concursos") mostra a escolha.
+  const meu = await concursoDoAluno(lista);
+  if (meu && daUrl !== "todos") redirect(`/noticias/cronograma/${meu}`);
 
-  const hoje = await hojeSP();
-  const [eventos, noticias] = await Promise.all([eventosVisiveis(), noticiasPublicadas()]);
-  const janela = eventos.filter((e) => {
-    const d = diasEntre(hoje, e.dataFim ?? e.data);
-    return d >= -60 && d <= 90;
-  });
+  const [hoje, eventos, noticias] = await Promise.all([hojeSP(), eventosVisiveis(), noticiasPublicadas()]);
+  const ordenados = [...lista].sort((a, b) => Number(b.id === meu) - Number(a.id === meu));
   return (
     <>
-      {lista.length > 0 && (
-        <FiltroConcurso opcoes={lista.map((c) => ({ id: c.id, nome: c.orgaoCurto, href: `/noticias/cronograma/${c.id}` }))} atual="" />
-      )}
-      {janela.length ? (
-        <>
-          <LegendaCronograma />
-          <LinhaCronograma eventos={janela} hoje={hoje} mostrarOrgao />
-        </>
+      <RegistrarConcurso />
+      {ordenados.length > 0 ? (
+        <section aria-labelledby="escolha" className="flex flex-col gap-4">
+          <h2 id="escolha" className="text-xl font-semibold">Escolha o concurso</h2>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {ordenados.map((c) => {
+              const deste = eventos.filter((e) => e.concursoId === c.id);
+              const proximo = proximoEvento(deste, hoje);
+              return (
+                <li key={c.id}>
+                  <Link
+                    href={`/noticias/cronograma/${c.id}`}
+                    className="flex h-full flex-col gap-1.5 rounded-xl border border-line bg-surface p-4 transition-colors hover:bg-line focus-visible:ring-2 focus-visible:ring-grafico focus-visible:outline-none"
+                  >
+                    <span className="flex items-center justify-between gap-2">
+                      <span className="text-base font-semibold">{nomeConcurso(c)}</span>
+                      {c.id === meu && <Badge className="border-transparent bg-tag-soft text-tag-text">Seu concurso</Badge>}
+                    </span>
+                    <span className="text-sm text-muted">{c.cargos.map((e) => e.cargo).join(", ")}</span>
+                    <span className="text-sm tabular-nums">
+                      {deste.length === 0
+                        ? "Datas a caminho"
+                        : proximo
+                          ? `Próximo: ${proximo.titulo}${proximo.precisao === "dia" ? `, ${dataBR(proximo.data)}` : ""}`
+                          : faseAtual(deste, hoje)}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
       ) : (
-        <Cartao className="max-w-[880px] p-6 text-muted">As primeiras datas estão a caminho. Escolha um concurso acima para ver o que já saiu.</Cartao>
+        <Cartao className="max-w-[880px] p-6 text-muted">Os cronogramas estão a caminho.</Cartao>
       )}
       {noticias.length > 0 && (
         <section aria-labelledby="ultimas" className="flex flex-col gap-4 pt-4">
@@ -112,14 +133,12 @@ async function Rascunhos() {
 function CarregandoLista() {
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex gap-2">
-        {[0, 1, 2, 3].map((i) => (
-          <Skeleton key={i} className="h-9 w-20 rounded-full" />
+      <Skeleton className="h-7 w-48" />
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <Skeleton key={i} className="h-24 w-full rounded-xl" />
         ))}
       </div>
-      {[0, 1, 2, 3, 4].map((i) => (
-        <Skeleton key={i} className="h-12 w-full max-w-[880px]" />
-      ))}
     </div>
   );
 }
@@ -133,7 +152,7 @@ export default function NoticiasPage({ searchParams }: PageProps<"/noticias">) {
             Cronograma dos concursos
           </h1>
           <p className="text-muted">
-            O que aconteceu e o que vem por aí. Cada ponto mostra de onde veio: fonte oficial ou imprensa.
+            Escolha o concurso para ver as datas: edital, inscrições, prova e próximas etapas, com a fonte de cada uma.
           </p>
         </div>
         <Suspense fallback={<CarregandoLista />}>

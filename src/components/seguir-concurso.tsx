@@ -40,3 +40,15 @@ export function SeguirConcurso({ pagina, concursoDoCargo }: { pagina: string; co
   }, [escolhido, pagina, concursoDoCargo, router]);
   return null;
 }
+
+/** Na escolha de concurso (/noticias): registra o concurso atual como visto, para o cronograma escolhido em seguida não ser trocado. */
+export function RegistrarConcurso() {
+  const escolhido = useSyncExternalStore(assinar, () => atual, () => null);
+  useEffect(() => {
+    if (!escolhido) return;
+    try {
+      sessionStorage.setItem(CHAVE, escolhido);
+    } catch {}
+  }, [escolhido]);
+  return null;
+}
