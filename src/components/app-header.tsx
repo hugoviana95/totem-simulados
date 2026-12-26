@@ -44,7 +44,7 @@ export async function MenuUsuario({ semEntrar = false }: { semEntrar?: boolean }
 async function PainelDados() {
   const usuario = await getUsuario();
   if (!usuario) return null;
-  const { atual, lista } = await concursosDoAluno(usuario.id);
+  const { atual } = await concursosDoAluno(usuario.id);
   const db = await criarClienteServidor();
   const { data: pendentes } = await db.rpc("caderno_pendentes", { p_cargo: atual?.id ?? null }).maybeSingle();
   return (
@@ -55,7 +55,7 @@ async function PainelDados() {
         contato={EMAIL_CONTATO}
         sair={<ItemSair acao={sair} />}
       />
-      <BarraCelular atual={atual} lista={lista} />
+      <BarraCelular atual={atual} />
     </>
   );
 }
@@ -71,8 +71,8 @@ function EsqueletoPainel({ aberto }: { aberto: boolean }) {
 }
 
 async function SeletorDados({ usuarioId }: { usuarioId: string }) {
-  const { atual, lista } = await concursosDoAluno(usuarioId);
-  return <SeletorTopo atual={atual} lista={lista} />;
+  const { atual } = await concursosDoAluno(usuarioId);
+  return <SeletorTopo atual={atual} />;
 }
 
 async function Moldura({ children }: { children: ReactNode }) {
