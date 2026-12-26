@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { Botao, Cartao } from "@/components/ui";
-import { rastrear } from "@/lib/pixel";
+import { registrarCompra } from "@/lib/pixel";
 import { gerarPix, situacaoPedido, type Pix } from "./acoes";
 
 export type SimuladoAVenda = { id: string; nome: string; detalhe: string; preco: number };
@@ -28,7 +28,7 @@ export function Checkout({ simulado, disponivel }: { simulado: SimuladoAVenda; d
     const consulta = setInterval(async () => {
       if ((await situacaoPedido(ativo.pedido)) === "pago") {
         setPago(true);
-        rastrear("Purchase", { value: simulado.preco, currency: "BRL", content_ids: [simulado.id], content_type: "product" });
+        registrarCompra(ativo.pedido, simulado.id, simulado.preco);
         setTimeout(() => router.push(`/simulados/${simulado.id}`), 1500);
       }
     }, 5000);

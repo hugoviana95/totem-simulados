@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { rastrearUmaVez } from "@/lib/pixel";
+import { iniciouSimuladoGratis } from "@/lib/pixel";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { IconeAvancar, IconeVoltar } from "@/components/icones";
 import { LogoMark } from "@/components/logo";
@@ -64,8 +64,7 @@ export function Prova({
   const chaveTentativa = banco?.tentativaId ?? simulado.id;
   useEffect(() => {
     if (!ehGratis) return;
-    rastrearUmaVez(`ver:${chaveTentativa}`, "ViewContent", { content_ids: [simulado.id], content_name: simulado.titulo, content_type: "simulado_gratis" });
-    rastrearUmaVez(`gratis:${chaveTentativa}`, "IniciouSimuladoGratis", { simulado: simulado.id }, true);
+    iniciouSimuladoGratis(chaveTentativa, { id: simulado.id, titulo: simulado.titulo });
   }, [ehGratis, chaveTentativa, simulado.id, simulado.titulo]);
 
   // Blocos de matérias na ordem da prova, para dividir o cartão-resposta.

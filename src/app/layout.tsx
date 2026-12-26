@@ -4,6 +4,7 @@ import { ContagemVisitas } from "@/components/contagem-visitas";
 import Script from "next/script";
 import { PIXEL_ID, PIXEL_LIB, PIXEL_SCRIPT } from "@/lib/pixel";
 import { GTAG_LIB, GTAG_SCRIPT } from "@/lib/google-ads";
+import { GuardarOrigem } from "@/components/guardar-origem";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { SincronizarSessao } from "@/components/sincronizar-sessao";
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col font-sans">
         {children}
         <SincronizarSessao />
+        <GuardarOrigem />
         <ContagemVisitas />
         <Script src={PIXEL_LIB} strategy="afterInteractive" />
         {GTAG_LIB && <Script src={GTAG_LIB} strategy="afterInteractive" />}
