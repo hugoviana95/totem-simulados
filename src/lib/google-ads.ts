@@ -3,8 +3,8 @@
  * Os dois valores vêm da conta do Google Ads (Metas → Conversões → Cadastro → Configurar tag).
  * Vazios, nada é carregado nem enviado. São públicos: aparecem no código da página.
  */
-export const GOOGLE_ADS_ID = ""; // ex.: "AW-123456789"
-export const GOOGLE_ADS_CADASTRO = ""; // rótulo da conversão, ex.: "AbC-D_efG-h12_34-567"
+export const GOOGLE_ADS_ID = "AW-18655511175"; // ex.: "AW-123456789"
+export const GOOGLE_ADS_CADASTRO = "mQyHCIGN-tQdEIeF0r9F"; // rótulo da conversão, ex.: "AbC-D_efG-h12_34-567"
 
 /** Fila do gtag + config, no <head>. A tag guarda o gclid do anúncio num cookie próprio até o cadastro. */
 export const GTAG_SCRIPT = GOOGLE_ADS_ID
