@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { EtiquetaStatus } from "@/components/etiqueta-status";
 import { usePathname } from "next/navigation";
-import { createContext, useContext, useState, type MouseEvent, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { ArrowLeft, ArrowLeftRight, BarChart3, ChevronsUpDown, FileText, Home, LayoutGrid, LogOut, Mail, Moon, Newspaper, NotebookPen, Settings, Sun, UserRound } from "lucide-react";
 import {
   Sidebar,
@@ -36,6 +36,7 @@ import { useFormStatus } from "react-dom";
 import { Girando } from "@/components/ui";
 import { FormSair } from "@/components/form-sair";
 import type { ConcursoMenu } from "@/lib/concurso-aluno";
+import { definirConcursoAtual } from "@/components/seguir-concurso";
 
 export type UsuarioMenu = { nome: string; email: string; admin: boolean };
 
@@ -61,6 +62,8 @@ export function SeletorConcursoMenu({
   aoNavegar?: AoNavegar;
   largo?: boolean;
 }) {
+  // Avisa as páginas abertas (o cronograma) qual é o concurso escolhido agora.
+  useEffect(() => definirConcursoAtual(atual?.id ?? null), [atual?.id]);
   const gatilho = (
     <button
       type="button"

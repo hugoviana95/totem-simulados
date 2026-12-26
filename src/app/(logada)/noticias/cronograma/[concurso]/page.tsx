@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CronogramaConcurso, nomeConcurso } from "@/components/cronograma-concurso";
 import { FiltroConcurso } from "@/components/noticias-lista";
+import { SeguirConcurso } from "@/components/seguir-concurso";
 import { Skeleton } from "@/components/shadcn/skeleton";
 import { Container } from "@/components/ui";
 import { concursosComCronograma, concursosDoCronograma, eventosVisiveis, hojeSP } from "@/lib/cronograma";
@@ -48,6 +49,7 @@ async function Corpo({ params }: { params: PageProps<"/noticias/cronograma/[conc
   const hoje = await hojeSP();
   return (
     <>
+      <SeguirConcurso pagina={c.id} concursoDoCargo={Object.fromEntries(lista.flatMap((x) => x.cargos.map((e) => [e.id, x.id])))} />
       <FiltroConcurso
         opcoes={lista.map((x) => ({ id: x.id, nome: x.orgaoCurto, href: `/noticias/cronograma/${x.id}` }))}
         atual={c.id}
