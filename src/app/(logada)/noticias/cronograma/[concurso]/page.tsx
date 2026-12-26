@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CronogramaConcurso, nomeConcurso } from "@/components/cronograma-concurso";
-import { FiltroConcurso } from "@/components/noticias-lista";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import { Button } from "@/components/shadcn/button";
 import { SeguirConcurso } from "@/components/seguir-concurso";
 import { Skeleton } from "@/components/shadcn/skeleton";
 import { Container } from "@/components/ui";
@@ -50,10 +52,12 @@ async function Corpo({ params }: { params: PageProps<"/noticias/cronograma/[conc
   return (
     <>
       <SeguirConcurso pagina={c.id} concursoDoCargo={Object.fromEntries(lista.flatMap((x) => x.cargos.map((e) => [e.id, x.id])))} />
-      <FiltroConcurso
-        opcoes={lista.map((x) => ({ id: x.id, nome: x.orgaoCurto, href: `/noticias/cronograma/${x.id}` }))}
-        atual={c.id}
-      />
+      <Button asChild variant="ghost" size="sm" className="-ml-2 self-start text-muted">
+        <Link href="/noticias">
+          <ArrowLeft aria-hidden="true" />
+          Todos os concursos
+        </Link>
+      </Button>
       <div className="flex flex-col gap-1.5">
         <h1 className="text-[32px] leading-tight font-bold tracking-tight">Cronograma do concurso {nomeConcurso(c)}</h1>
         <p className="text-muted">Datas do Diário Oficial e da banca. Previsões da imprensa aparecem marcadas.</p>
@@ -66,11 +70,7 @@ async function Corpo({ params }: { params: PageProps<"/noticias/cronograma/[conc
 function Carregando() {
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex gap-2">
-        {[0, 1, 2, 3].map((i) => (
-          <Skeleton key={i} className="h-9 w-20 rounded-full" />
-        ))}
-      </div>
+      <Skeleton className="h-8 w-40" />
       <Skeleton className="h-9 w-2/3" />
       <Skeleton className="h-28 w-full max-w-[880px]" />
       {[0, 1, 2, 3].map((i) => (
