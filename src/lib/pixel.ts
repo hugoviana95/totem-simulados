@@ -9,7 +9,7 @@ export const COOKIE_CONSENTIMENTO = "totem_cookies";
 /** Cookie de uso único gravado pelo servidor para o navegador disparar um evento (ex.: "cadastro"). */
 export const COOKIE_EVENTO = "totem_evento";
 
-import { converterCadastroGoogle } from "./google-ads";
+import { converterCadastroGoogle, converterGoogle, GOOGLE_ADS_COMPRA, GOOGLE_ADS_SIMULADO } from "./google-ads";
 
 type Fbq = (acao: string, ...args: unknown[]) => void;
 
@@ -38,6 +38,25 @@ export function registrarCadastro(usuarioId?: string) {
   }
   rastrear("CompleteRegistration", undefined, false, usuarioId ? `cadastro:${usuarioId}` : undefined);
   converterCadastroGoogle(usuarioId);
+}
+
+/** Início do simulado grátis (uma vez por tentativa): ViewContent e IniciouSimuladoGratis na Meta, conversão no Google Ads. */
+export function iniciouSimuladoGratis(chaveTentativa: string, simulado: { id: string; titulo: string }) {
+  try {
+    const k = `totem:pixel:gratis-google:${chaveTentativa}`;
+    if (!localStorage.getItem(k)) {
+      localStorage.setItem(k, "1");
+      converterGoogle(GOOGLE_ADS_SIMULADO, { transaction_id: `gratis:${chaveTentativa}` });
+    }
+  } catch {}
+  rastrearUmaVez(`ver:${chaveTentativa}`, "ViewContent", { content_ids: [simulado.id], content_name: simulado.titulo, content_type: "simulado_gratis" });
+  rastrearUmaVez(`gratis:${chaveTentativa}`, "IniciouSimuladoGratis", { simulado: simulado.id }, true);
+}
+
+/** Compra paga: Purchase na Meta e conversão de compra (com valor) no Google Ads. */
+export function registrarCompra(pedido: string, simuladoId: string, valor: number) {
+  rastrear("Purchase", { value: valor, currency: "BRL", content_ids: [simuladoId], content_type: "product" }, false, `compra:${pedido}`);
+  converterGoogle(GOOGLE_ADS_COMPRA, { value: valor, currency: "BRL", transaction_id: pedido });
 }
 
 /** Dispara o evento só uma vez neste navegador para a mesma chave (ex.: um cadastro, uma tentativa). */

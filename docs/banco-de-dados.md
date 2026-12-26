@@ -72,6 +72,7 @@ Leitura: simulado publicado é visível a todos; questões, alternativas, textos
 | `respostas` | Resposta por questão | tentativa_id, questao_id, letra, revisar, tempo_seg, correta |
 | `avaliacoes` | 1 a 5 estrelas por aluno e simulado | simulado_id, usuario_id, estrelas, comentario |
 | `erros_reportados` | Erro em questão apontado pelo aluno | questao_id, usuario_id, tipo, descricao, resolvido |
+| `origens_conta` | De onde veio cada conta nova (1ª visita): só o admin lê; gravada pelo servidor no cadastro (e-mail, Google ou confirmação), sem sobrescrever | usuario_id → auth.users (apaga junto), utm_source, utm_medium, utm_campaign, utm_content, utm_term, gclid, fbclid, pagina_entrada, referencia, primeira_visita |
 | `pedidos_inclusao` | "Solicite a inclusão" de concurso (visitantes) | orgao, cargo, uf, origem, resolvido |
 
 Visão: `desempenho_disciplinas` (acertos por matéria do aluno). Tabela técnica: `_import_tmp` (importação em partes; deve ficar vazia).

@@ -1,6 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { COOKIE_GOOGLE, destinoSeguro, GOOGLE_CLIENT_ID } from "@/lib/google-oauth";
 import { COOKIE_EVENTO } from "@/lib/pixel";
+import { COOKIE_ORIGEM } from "@/lib/origem";
+import { registrarOrigem } from "@/lib/origem-servidor";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 
 /** Volta do Google: confere o state, troca o código (com PKCE e a chave secreta) e abre a sessão no Supabase. */
@@ -43,6 +45,9 @@ export async function GET(request: NextRequest) {
   const resposta = NextResponse.redirect(`${origin}${destinoSeguro(salvo.proximo)}`);
   resposta.cookies.delete({ name: COOKIE_GOOGLE, path: "/auth/google" });
   const criada = data.user.created_at ? Date.parse(data.user.created_at) : 0;
-  if (Date.now() - criada < 15 * 60 * 1000) resposta.cookies.set(COOKIE_EVENTO, "cadastro", { path: "/", maxAge: 600 });
+  if (Date.now() - criada < 15 * 60 * 1000) {
+    await registrarOrigem(data.user.id, request.cookies.get(COOKIE_ORIGEM)?.value);
+    resposta.cookies.set(COOKIE_EVENTO, "cadastro", { path: "/", maxAge: 600 });
+  }
   return resposta;
 }

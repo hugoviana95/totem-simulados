@@ -1,6 +1,8 @@
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
 import { COOKIE_EVENTO } from "@/lib/pixel";
+import { COOKIE_ORIGEM } from "@/lib/origem";
+import { registrarOrigem } from "@/lib/origem-servidor";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 
 /**
@@ -29,9 +31,12 @@ export async function GET(request: NextRequest) {
   // Cadastro por e-mail já contou ao enviar o formulário (o link pode abrir em outro navegador).
   if (tipo !== "recovery") {
     const { data } = await supabase.auth.getUser();
-    if (data.user?.app_metadata?.provider === "email") return resposta;
     const criada = data.user?.created_at ? Date.parse(data.user.created_at) : 0;
-    if (Date.now() - criada < 15 * 60 * 1000) resposta.cookies.set(COOKIE_EVENTO, "cadastro", { path: "/", maxAge: 600 });
+    const nova = data.user && Date.now() - criada < 15 * 60 * 1000;
+    // Origem: grava se o cadastro (e-mail ou Google) ainda não gravou; a gravação não sobrescreve.
+    if (data.user && Date.now() - criada < 24 * 60 * 60 * 1000) await registrarOrigem(data.user.id, request.cookies.get(COOKIE_ORIGEM)?.value);
+    if (data.user?.app_metadata?.provider === "email") return resposta;
+    if (nova) resposta.cookies.set(COOKIE_EVENTO, "cadastro", { path: "/", maxAge: 600 });
   }
   return resposta;
 }

@@ -1,5 +1,7 @@
 "use server";
 
+import { registrarOrigem } from "@/lib/origem-servidor";
+
 import { cookies, headers } from "next/headers";
 import { COOKIE_EVENTO } from "@/lib/pixel";
 import { redirect } from "next/navigation";
@@ -87,12 +89,14 @@ export async function cadastrar(_: EstadoForm, form: FormData): Promise<EstadoFo
     // O cadastro conta aqui, ao enviar o formulário: o link do e-mail muitas vezes abre em outro navegador
     // (app de e-mail, celular), sem o pixel nem a sessão. E-mail já cadastrado volta sem identities.
     const novo = data.user && (data.user.identities?.length ?? 0) > 0 ? data.user.id : undefined;
+    if (novo) await registrarOrigem(novo);
     return {
       aviso: `Enviamos um link de confirmação para ${email}. Abra o e-mail para ativar a conta.`,
       cadastroNovo: novo,
       campos: camposDigitados(form),
     };
   }
+  if (data.user) await registrarOrigem(data.user.id);
   (await cookies()).set(COOKIE_EVENTO, "cadastro", { path: "/", maxAge: 600 });
   redirect(destinoSeguro(form.get("proximo")));
 }
@@ -146,6 +150,7 @@ export async function entrarComTokenGoogle(token: string, nonce: string, proximo
   if (error || !data.user) return { erro: "Não foi possível entrar com o Google. Tente de novo." };
   const criada = data.user.created_at ? Date.parse(data.user.created_at) : 0;
   if (Date.now() - criada < 15 * 60 * 1000) {
+    await registrarOrigem(data.user.id);
     (await cookies()).set(COOKIE_EVENTO, "cadastro", { path: "/", maxAge: 600 });
   }
   redirect(destinoSeguro(proximo));
