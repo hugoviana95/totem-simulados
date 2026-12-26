@@ -53,7 +53,7 @@ async function Corpo({ params }: { params: PageProps<"/noticias/cronograma/[conc
     <>
       <SeguirConcurso pagina={c.id} concursoDoCargo={Object.fromEntries(lista.flatMap((x) => x.cargos.map((e) => [e.id, x.id])))} />
       <Button asChild variant="ghost" size="sm" className="-ml-2 self-start text-muted">
-        <Link href="/noticias">
+        <Link href="/noticias?concurso=todos">
           <ArrowLeft aria-hidden="true" />
           Todos os concursos
         </Link>

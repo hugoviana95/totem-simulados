@@ -31,7 +31,8 @@ async function concursoDoAluno(lista: ConcursoCronograma[]) {
 
 /**
  * Escolha do concurso: cada um leva ao seu cronograma (/noticias/cronograma/<concurso>), link que o Google segue.
- * Quem está logado vê o seu concurso primeiro. ?concurso=<concurso ou órgão> (links antigos) abre o cronograma dele.
+ * Logado com concurso vai direto ao cronograma dele (com ?concurso=todos vê a escolha, com o seu primeiro).
+ * ?concurso=<concurso ou órgão> (links antigos) abre o cronograma dele.
  */
 async function Lista({ searchParams }: { searchParams: PageProps<"/noticias">["searchParams"] }) {
   const sp = await searchParams;
@@ -39,8 +40,11 @@ async function Lista({ searchParams }: { searchParams: PageProps<"/noticias">["s
   const lista = await concursosDoCronograma();
   const antigo = daUrl && daUrl !== "todos" ? lista.find((c) => c.id === daUrl || c.orgaoId === daUrl)?.id : undefined;
   if (antigo) redirect(`/noticias/cronograma/${antigo}`);
+  // Logado com concurso escolhido vai direto ao cronograma dele; ?concurso=todos ("Todos os concursos") mostra a escolha.
+  const meu = await concursoDoAluno(lista);
+  if (meu && daUrl !== "todos") redirect(`/noticias/cronograma/${meu}`);
 
-  const [meu, hoje, eventos, noticias] = await Promise.all([concursoDoAluno(lista), hojeSP(), eventosVisiveis(), noticiasPublicadas()]);
+  const [hoje, eventos, noticias] = await Promise.all([hojeSP(), eventosVisiveis(), noticiasPublicadas()]);
   const ordenados = [...lista].sort((a, b) => Number(b.id === meu) - Number(a.id === meu));
   return (
     <>
