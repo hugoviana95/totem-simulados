@@ -3,6 +3,7 @@ import { MetaPixel } from "@/components/meta-pixel";
 import { ContagemVisitas } from "@/components/contagem-visitas";
 import Script from "next/script";
 import { PIXEL_ID, PIXEL_LIB, PIXEL_SCRIPT } from "@/lib/pixel";
+import { GTAG_LIB, GTAG_SCRIPT } from "@/lib/google-ads";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { SincronizarSessao } from "@/components/sincronizar-sessao";
@@ -57,6 +58,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* Pixel da Meta: código padrão no HTML, para o Pixel Helper e o Testar eventos acharem. */}
         <script dangerouslySetInnerHTML={{ __html: PIXEL_SCRIPT }} />
+        {/* Tag do Google Ads (só com o ID preenchido em lib/google-ads.ts). */}
+        {GTAG_SCRIPT && <script dangerouslySetInnerHTML={{ __html: GTAG_SCRIPT }} />}
         <noscript>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img height="1" width="1" style={{ display: "none" }} alt="" src={`https://www.facebook.com/tr?id=${PIXEL_ID}&ev=PageView&noscript=1`} />
@@ -67,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SincronizarSessao />
         <ContagemVisitas />
         <Script src={PIXEL_LIB} strategy="afterInteractive" />
+        {GTAG_LIB && <Script src={GTAG_LIB} strategy="afterInteractive" />}
         <Suspense fallback={null}>
           <MetaPixel />
         </Suspense>
