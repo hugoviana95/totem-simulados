@@ -31,7 +31,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   // Cores do design system: escuro #141413 / bloco #262624; claro #F0EEE6 / bloco #FFFFFF. Contraste AA nos textos secundários.
   const c =
     busca.get("tema") === "clara"
-      ? { fundo: "#F0EEE6", texto: "#141413", fraco: "#5E5D59", bloco: "#FFFFFF", borda: "#DEDCD1", tag: "#5B21B6", tagFundo: "#E6DEFB", link: "#2C67C5" }
+      ? { fundo: "#F0EEE6", texto: "#141413", fraco: "#55534E", bloco: "#FFFFFF", borda: "#D8D4C8", tag: "#6D28D9", tagFundo: "rgba(139,92,246,0.14)", link: "#2C67C5" }
       : { fundo: "#141413", texto: "#FFFFFF", fraco: "#A3A29E", bloco: "#262624", borda: "#31302E", tag: "#C4B5FD", tagFundo: "#2E2350", link: "#8FB1EC" };
   const etiqueta = [fim.orgaoCurto, fim.cargo, fim.simulado.titulo].filter(Boolean).join(" · ").toUpperCase();
   const porQuestao = fim.duracaoSeg != null && fim.total ? fim.duracaoSeg / fim.total : null;
@@ -57,7 +57,10 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
           </div>
         ) : (
           <div style={{ display: "flex", flexDirection: "column", marginTop: 72 }}>
-            <span style={{ fontSize: 130, fontWeight: 700, letterSpacing: -4, lineHeight: 1.05 }}>Simulado concluído.</span>
+            <span style={{ display: "flex", flexDirection: "column", fontSize: 130, fontWeight: 700, letterSpacing: -4, lineHeight: 1.05 }}>
+              <span>Simulado</span>
+              <span style={{ color: c.link }}>concluído.</span>
+            </span>
             <span style={{ fontSize: 48, marginTop: 32 }}>{`${fim.total} questões, prova inteira`}</span>
           </div>
         )}
