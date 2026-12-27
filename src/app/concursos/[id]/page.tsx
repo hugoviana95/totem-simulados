@@ -85,8 +85,6 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
     ["Data da prova", e.dataProva],
     ["Formato da prova", e.formato],
   ].filter(([, v]) => v);
-  // Texto e quadro lado a lado só quando os dois têm altura parecida; senão o quadro vai para baixo, na largura toda.
-  const lado = !!g && fatos.length <= 5 && g.resumo.length >= 300;
   const preEdital = lista.length > 0 && lista.every((s) => s.fase === "pre-edital");
   const cadastro = (proximo: string) => `/entrar?cadastro=1&proximo=${encodeURIComponent(proximo)}`;
 
@@ -154,11 +152,10 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
             </a>
           )}
 
-          {/* Texto e quadro lado a lado no computador; um embaixo do outro no celular. */}
-          <div className={`grid grid-cols-1 gap-6 ${lado ? "lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-8" : ""}`}>
-          {g && <p className="max-w-[70ch] leading-relaxed">{g.resumo}</p>}
+          {/* Ordem única em todos os concursos: texto, quadro de dados em grade, requisitos e etapas. */}
+          {g && <p className="max-w-[75ch] leading-relaxed">{g.resumo}</p>}
 
-          <Cartao className={`grid gap-5 p-6 text-sm ${lado ? "grid-cols-2 lg:grid-cols-1 lg:gap-4" : "grid-cols-[repeat(auto-fit,minmax(180px,1fr))]"}`}>
+          <Cartao className="grid grid-cols-2 gap-x-6 gap-y-5 p-6 text-sm lg:grid-cols-4">
             {fatos.map(([rotulo, valor]) => (
                 <div key={rotulo} className="flex flex-col gap-0.5">
                   <span className="text-muted">{rotulo}</span>
@@ -166,14 +163,13 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
                 </div>
               ))}
           </Cartao>
-          </div>
 
           {(g?.requisitos?.length || g?.etapas?.length) && (
             <div className={`grid gap-6 ${g?.requisitos?.length && g?.etapas?.length ? "md:grid-cols-2" : ""}`}>
               {g?.requisitos?.length ? (
                 <section className="flex flex-col gap-3" aria-labelledby="requisitos">
                   <h2 id="requisitos" className="text-xl font-semibold">Requisitos</h2>
-                  <Cartao className="p-6 text-sm">
+                  <Cartao className="flex-1 p-6 text-sm">
                     <ul className="flex list-disc flex-col gap-1.5 pl-5">
                       {g.requisitos.map((r) => <li key={r}>{r}</li>)}
                     </ul>
@@ -183,7 +179,7 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
               {g?.etapas?.length ? (
                 <section className="flex flex-col gap-3" aria-labelledby="etapas">
                   <h2 id="etapas" className="text-xl font-semibold">{preEdital ? "Etapas do último concurso" : "Etapas do concurso"}</h2>
-                  <Cartao className="p-6 text-sm">
+                  <Cartao className="flex-1 p-6 text-sm">
                     <ol className="flex list-decimal flex-col gap-1.5 pl-5">
                       {g.etapas.map((r) => <li key={r}>{r}</li>)}
                     </ol>
