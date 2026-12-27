@@ -180,9 +180,14 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
                 <div className={`flex flex-col gap-4 ${rola ? "lg:absolute lg:inset-0" : ""}`}>
                   <h2 id="materias" className="text-xl font-semibold">Matérias da prova objetiva</h2>
                   <Cartao className="flex min-h-0 flex-col overflow-hidden text-sm">
-                    <div className={`${linha} border-b border-line font-medium text-muted`} aria-hidden>
+                    <div
+                      className={`${linha} border-b border-line font-medium text-muted ${rola ? "" : "lg:grid-cols-[1fr_auto_1fr_auto] lg:gap-x-10"}`}
+                      aria-hidden
+                    >
                       <span>Matéria</span>
                       <span>Questões</span>
+                      {!rola && <span className="hidden lg:block">Matéria</span>}
+                      {!rola && <span className="hidden lg:block">Questões</span>}
                     </div>
                     <ScrollArea type="always" className="flex min-h-0 flex-col *:data-[slot=scroll-area-viewport]:max-h-full">
                       <Table className="w-full text-left text-sm">
@@ -192,9 +197,13 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
                             <TableHead>Questões</TableHead>
                           </TableRow>
                         </TableHeader>
-                        <TableBody>
+                        {/* Só matérias: no computador a lista ocupa duas colunas, para não esticar nem deixar vazio ao lado. */}
+                        <TableBody className={rola ? "" : "lg:grid lg:grid-cols-2 lg:gap-x-10 lg:px-5"}>
                           {materias.map((m) => (
-                            <TableRow key={m.nome} className="border-b border-line last:border-0">
+                            <TableRow
+                              key={m.nome}
+                              className={`border-b border-line last:border-0 ${rola ? "" : "lg:grid lg:grid-cols-[1fr_auto] lg:[&>td]:px-0 lg:[&:nth-last-child(2):nth-child(odd)]:border-0"}`}
+                            >
                               <TableCell className="py-2.5 pr-4 pl-5 whitespace-normal">{m.nome}</TableCell>
                               <TableCell className="py-2.5 pr-5 pl-4 text-right tabular-nums">{m.questoes}</TableCell>
                             </TableRow>
@@ -241,7 +250,7 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
                   <div className="flex flex-col gap-6">{lista}</div>
                 </div>
               );
-            if (temMat) return <div className="w-full lg:max-w-[calc(50%-12px)]">{materiasBloco}</div>;
+            if (temMat) return materiasBloco;
             return <div className={`grid gap-6 ${temReq && temEt ? "md:grid-cols-2" : ""}`}>{lista}</div>;
           })()}
 
