@@ -75,6 +75,18 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
   const materias = lista[0]?.materias ?? [];
   const questoes = materias.reduce((t, m) => t + m.questoes, 0);
   const [g, pacote] = await Promise.all([guiaDoCargo(e.id), pacoteDoCargo(e.id)]);
+  const fatos = [
+    ["Vagas", g?.vagas],
+    ["Salário inicial", g?.salario],
+    ["Escolaridade", g?.escolaridade],
+    ["Banca", e.banca || "a definir"],
+    ["Inscrições até", e.inscricoesAte],
+    ["Taxa de inscrição", g?.taxa],
+    ["Data da prova", e.dataProva],
+    ["Formato da prova", e.formato],
+  ].filter(([, v]) => v);
+  // Texto e quadro lado a lado só quando os dois têm altura parecida; senão o quadro vai para baixo, na largura toda.
+  const lado = !!g && fatos.length <= 5 && g.resumo.length >= 300;
   const preEdital = lista.length > 0 && lista.every((s) => s.fase === "pre-edital");
   const cadastro = (proximo: string) => `/entrar?cadastro=1&proximo=${encodeURIComponent(proximo)}`;
 
@@ -143,22 +155,11 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
           )}
 
           {/* Texto e quadro lado a lado no computador; um embaixo do outro no celular. */}
-          <div className={`grid grid-cols-1 gap-6 ${g ? "lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-8" : ""}`}>
+          <div className={`grid grid-cols-1 gap-6 ${lado ? "lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-8" : ""}`}>
           {g && <p className="max-w-[70ch] leading-relaxed">{g.resumo}</p>}
 
-          <Cartao className={`grid gap-5 p-6 text-sm ${g ? "grid-cols-2 lg:grid-cols-1 lg:gap-4" : "grid-cols-[repeat(auto-fit,minmax(180px,1fr))]"}`}>
-            {[
-              ["Vagas", g?.vagas],
-              ["Salário inicial", g?.salario],
-              ["Escolaridade", g?.escolaridade],
-              ["Banca", e.banca || "a definir"],
-              ["Inscrições até", e.inscricoesAte],
-              ["Taxa de inscrição", g?.taxa],
-              ["Data da prova", e.dataProva],
-              ["Formato da prova", e.formato],
-            ]
-              .filter(([, v]) => v)
-              .map(([rotulo, valor]) => (
+          <Cartao className={`grid gap-5 p-6 text-sm ${lado ? "grid-cols-2 lg:grid-cols-1 lg:gap-4" : "grid-cols-[repeat(auto-fit,minmax(180px,1fr))]"}`}>
+            {fatos.map(([rotulo, valor]) => (
                 <div key={rotulo} className="flex flex-col gap-0.5">
                   <span className="text-muted">{rotulo}</span>
                   <span className="font-medium tabular-nums">{valor}</span>
