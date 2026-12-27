@@ -7,7 +7,7 @@ import { Botao, botaoClasses, ConteudoBotao } from "@/components/ui";
 import { cadastrar, entrar, entrarComGoogle, esqueciSenha, type EstadoForm } from "./acoes";
 import { useFormStatus } from "react-dom";
 import { BotaoGoogle } from "./botao-google";
-import { registrarCadastro } from "@/lib/pixel";
+import { abriuCadastro, comecouCadastro, registrarCadastro } from "@/lib/pixel";
 
 type Modo = "entrar" | "cadastro" | "esqueci";
 
@@ -45,6 +45,10 @@ export function FormularioEntrar({
   useEffect(() => {
     if (cadastroNovo) registrarCadastro(cadastroNovo);
   }, [cadastroNovo]);
+  // Etapas antes do cadastro (uma vez por visita): abriu a tela de "Criar conta".
+  useEffect(() => {
+    if (modo === "cadastro") abriuCadastro();
+  }, [modo]);
 
   return (
     <div className="flex w-full max-w-[420px] flex-col gap-6 rounded-[14px] border border-line bg-surface p-7">
@@ -83,7 +87,10 @@ export function FormularioEntrar({
           {googleProprio ? (
             <a
               href={`/auth/google/inicio?proximo=${encodeURIComponent(proximo)}`}
-              onClick={() => setIndoGoogle(true)}
+              onClick={() => {
+                if (modo === "cadastro") comecouCadastro();
+                setIndoGoogle(true);
+              }}
               aria-disabled={indoGoogle || undefined}
               className={`${botaoClasses("secundario")} relative w-full ${indoGoogle ? "pointer-events-none" : ""}`}
             >
@@ -125,7 +132,7 @@ export function FormularioEntrar({
         </>
       )}
 
-      <form key={modo} action={acao} className="flex flex-col gap-4">
+      <form key={modo} action={acao} onInput={modo === "cadastro" ? comecouCadastro : undefined} className="flex flex-col gap-4">
         <input type="hidden" name="proximo" value={proximo} />
         {modo === "cadastro" && (
           <label className="flex flex-col gap-1.5 text-sm font-medium">
