@@ -50,6 +50,9 @@ export async function buscaDeSimulados(): Promise<{
     usuario ? db.from("acessos").select("simulado_id").eq("usuario_id", usuario.id) : vazio,
   ]);
 
+  // O 1º simulado de cada cargo é o grátis da conta (resgatar_primeiro_gratis): aparece como grátis para
+  // visitante e para quem ainda não usou o seu.
+  const gratisLivre = usuario ? Boolean((await db.rpc("gratis_disponivel")).data) : true;
   const porId = new Map(simulados.map((s) => [s.id, s]));
   const liberados = new Set((acessos ?? []).map((a) => a.simulado_id as string));
   const ultimaNota = new Map<string, number>();
@@ -80,7 +83,7 @@ export async function buscaDeSimulados(): Promise<{
             ? "feito"
             : liberados.has(s.id)
               ? "liberado"
-              : s.status === "gratis"
+              : s.status === "gratis" || (gratisLivre && s.id === e.simulados[0])
                 ? "gratis"
                 : "pago";
           return { id: s.id, titulo: s.titulo, estado, nota: ultimaNota.get(s.id), preco: s.preco, fase: s.fase, avaliacao: s.avaliacao };

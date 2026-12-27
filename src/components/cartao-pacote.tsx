@@ -32,11 +32,11 @@ export function CartaoPacote({
       </h2>
       <div className="flex flex-col gap-3 sm:flex-row">
         <div className={opcao}>
-          <div className="flex items-baseline justify-between gap-3">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
             <span className="font-medium">
               Pacote {pre ? "pré-edital" : "pós-edital"} · {pacote.simulados.length} simulados
             </span>
-            <span className="flex flex-none items-baseline gap-2">
+            <span className="flex flex-none items-baseline gap-2 tabular-nums">
               {economia > 0 && <span className="text-sm text-muted tabular-nums line-through">{formatarPreco(pacote.somaCentavos / 100)}</span>}
               <span className="text-xl font-semibold tabular-nums">{formatarPreco(precoCentavos / 100)}</span>
             </span>
@@ -51,7 +51,7 @@ export function CartaoPacote({
         </div>
         {avulso && (
           <div className={opcao}>
-            <div className="flex items-baseline justify-between gap-3">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
               <span className="font-medium">Um simulado</span>
               <span className="text-xl font-semibold tabular-nums">{formatarPreco(avulso.precoCentavos / 100)}</span>
             </div>
