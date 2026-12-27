@@ -16,7 +16,7 @@ function tempo(seg: number) {
 
 /**
  * Imagem do Stories (1080x1920) do resultado do próprio aluno: última tentativa entregue.
- * ?nota=0 troca a nota por "Simulado concluído". Sem nome nem e-mail.
+ * ?nota=0 troca a nota por "Simulado concluído"; ?tema=clara usa o fundo claro do design system. Sem nome nem e-mail.
  */
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -26,26 +26,32 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   if (!fim) return new Response("Simulado não entregue.", { status: 404 });
   const fonte = (n: string) => readFile(path.join(process.cwd(), "src/assets/fonts", n));
   const [regular, negrito] = await Promise.all([fonte("inter-latin-400-normal.woff"), fonte("inter-latin-700-normal.woff")]);
-  const comNota = new URL(req.url).searchParams.get("nota") !== "0";
+  const busca = new URL(req.url).searchParams;
+  const comNota = busca.get("nota") !== "0";
+  // Cores do design system: escuro #141413 / bloco #262624; claro #F0EEE6 / bloco #FFFFFF. Contraste AA nos textos secundários.
+  const c =
+    busca.get("tema") === "clara"
+      ? { fundo: "#F0EEE6", texto: "#141413", fraco: "#5E5D59", bloco: "#FFFFFF", borda: "#DEDCD1", tag: "#5B21B6", tagFundo: "#E6DEFB", link: "#2C67C5" }
+      : { fundo: "#141413", texto: "#FFFFFF", fraco: "#A3A29E", bloco: "#262624", borda: "#31302E", tag: "#C4B5FD", tagFundo: "#2E2350", link: "#8FB1EC" };
   const etiqueta = [fim.orgaoCurto, fim.cargo, fim.simulado.titulo].filter(Boolean).join(" · ").toUpperCase();
   const porQuestao = fim.duracaoSeg != null && fim.total ? fim.duracaoSeg / fim.total : null;
-  const bloco = { display: "flex", flexDirection: "column" as const, flex: 1, padding: "36px 36px", borderRadius: 28, background: "#262624", border: "2px solid #31302E" };
+  const bloco = { display: "flex", flexDirection: "column" as const, flex: 1, padding: "36px 36px", borderRadius: 28, background: c.bloco, border: `2px solid ${c.borda}` };
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#141413", color: "#FFFFFF", padding: "300px 96px 0", fontFamily: "Inter" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: c.fundo, color: c.texto, padding: "300px 96px 0", fontFamily: "Inter" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <svg width={60} height={60} viewBox={VIEWBOX}>
-            <path d={PIAO} fill="#FFFFFF" fillRule="evenodd" />
+            <path d={PIAO} fill={c.texto} fillRule="evenodd" />
           </svg>
           <span style={{ fontSize: 44, fontWeight: 700 }}>Totem Simulados</span>
         </div>
         <div style={{ display: "flex", marginTop: 64 }}>
-          <span style={{ fontSize: 34, fontWeight: 700, letterSpacing: 3, color: "#C4B5FD", background: "#2E2350", padding: "14px 22px", borderRadius: 12 }}>{etiqueta}</span>
+          <span style={{ fontSize: 34, fontWeight: 700, letterSpacing: 3, color: c.tag, background: c.tagFundo, padding: "14px 22px", borderRadius: 12 }}>{etiqueta}</span>
         </div>
         {comNota ? (
           <div style={{ display: "flex", flexDirection: "column", marginTop: 72 }}>
-            <span style={{ fontSize: 40, color: "#A3A29E" }}>Minha nota</span>
+            <span style={{ fontSize: 40, color: c.fraco }}>Minha nota</span>
             <span style={{ fontSize: 300, fontWeight: 700, letterSpacing: -12, lineHeight: 1 }}>{fim.nota}%</span>
             <span style={{ fontSize: 48, marginTop: 24 }}>{`${fim.acertos} de ${fim.total} questões`}</span>
           </div>
@@ -58,20 +64,20 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
         {fim.duracaoSeg != null && (
           <div style={{ display: "flex", gap: 24, marginTop: 100 }}>
             <div style={bloco}>
-              <span style={{ fontSize: 32, color: "#A3A29E" }}>Tempo de prova</span>
+              <span style={{ fontSize: 32, color: c.fraco }}>Tempo de prova</span>
               <span style={{ fontSize: 68, fontWeight: 700, marginTop: 12 }}>{tempo(fim.duracaoSeg)}</span>
             </div>
             {porQuestao != null && (
               <div style={bloco}>
-                <span style={{ fontSize: 32, color: "#A3A29E" }}>Por questão</span>
+                <span style={{ fontSize: 32, color: c.fraco }}>Por questão</span>
                 <span style={{ fontSize: 68, fontWeight: 700, marginTop: 12 }}>{tempo(porQuestao)}</span>
               </div>
             )}
           </div>
         )}
         <div style={{ display: "flex", flexDirection: "column", marginTop: 110 }}>
-          <span style={{ fontSize: 40, color: "#A3A29E" }}>Treinando com</span>
-          <span style={{ fontSize: 64, fontWeight: 700, color: "#8FB1EC" }}>@totemsimulados</span>
+          <span style={{ fontSize: 40, color: c.fraco }}>Treinando com</span>
+          <span style={{ fontSize: 64, fontWeight: 700, color: c.link }}>@totemsimulados</span>
         </div>
       </div>
     ),
