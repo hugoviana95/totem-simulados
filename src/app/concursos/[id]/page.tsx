@@ -9,6 +9,8 @@ import { catalogo } from "@/lib/catalogo";
 import { type Edital, type Simulado } from "@/lib/dados";
 import { SITE_NOME, SITE_URL } from "@/lib/site";
 import { guiaDoCargo } from "@/lib/guias";
+import { pacoteDoCargo } from "@/lib/pacotes";
+import { CartaoPacote } from "@/components/cartao-pacote";
 
 /** Página pública de um concurso/cargo: feita para o Google e para quem chega de anúncio ou link. */
 
@@ -72,7 +74,7 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
   const cortes = lista.find((s) => s.cortes?.length)?.cortes ?? [];
   const materias = lista[0]?.materias ?? [];
   const questoes = materias.reduce((t, m) => t + m.questoes, 0);
-  const g = await guiaDoCargo(e.id);
+  const [g, pacote] = await Promise.all([guiaDoCargo(e.id), pacoteDoCargo(e.id)]);
   const cadastro = (proximo: string) => `/entrar?cadastro=1&proximo=${encodeURIComponent(proximo)}`;
 
   const descricaoSimulado = (n: number) =>
@@ -252,6 +254,8 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
               {lista.length ? "Ver simulados deste concurso" : "Avise-me quando sair"}
             </BotaoLink>
           </section>
+
+          {pacote && <CartaoPacote pacote={pacote} posComPreCentavos={pacote.posComPreCentavos} />}
         </Container>
       </main>
       <SiteFooter />

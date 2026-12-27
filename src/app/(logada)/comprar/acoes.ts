@@ -4,6 +4,9 @@ import { headers } from "next/headers";
 import { exigirUsuario } from "@/lib/auth";
 import { buscarPagamento, confirmarPagamento, criarPagamentoPix, mercadoPagoConfigurado } from "@/lib/mercadopago";
 import { criarClienteAdmin } from "@/lib/supabase/admin";
+import { criarClienteServidor } from "@/lib/supabase/servidor";
+import type { FaseEdital } from "@/lib/dados";
+import { cotarPacote } from "@/lib/pacotes";
 
 export type Pix = { pedido: string; copiaECola: string; qrBase64: string | null; expiraEm: string } | { erro: string };
 
@@ -16,29 +19,30 @@ async function origem() {
   return `${proto}://${host}`;
 }
 
-/** Gera (ou reaproveita, se ainda vale) o Pix do aluno logado para um simulado pago. */
-export async function gerarPix(simuladoId: string): Promise<Pix> {
-  const usuario = await exigirUsuario(`/comprar?simulado=${simuladoId}`);
+type Usuario = Awaited<ReturnType<typeof exigirUsuario>>;
+type Item = {
+  /** Campos do pedido (avulso: simulado_id; pacote: tipo, cargo_id, fase, simulados_pacote). */
+  campos: Record<string, unknown>;
+  /** Filtro do pedido pendente que pode ser reaproveitado. */
+  filtro: Record<string, string>;
+  valorCentavos: number;
+  descricao: string;
+};
+
+/** Cria (ou reaproveita, se ainda vale e tem o mesmo valor) o pedido e o Pix. */
+async function pixDoItem(usuario: Usuario, item: Item): Promise<Pix> {
   const db = criarClienteAdmin();
   if (!db || !mercadoPagoConfigurado()) return { erro: "O pagamento ainda não está configurado." };
 
-  const { data: sim } = await db
-    .from("simulados")
-    .select("id, titulo, gratis, publicado, preco_centavos")
-    .eq("id", simuladoId)
-    .maybeSingle();
-  if (!sim || !sim.publicado || sim.gratis) return { erro: "Este simulado não está à venda." };
-
-  const { data: aberto } = await db
+  let busca = db
     .from("pedidos")
     .select("id, mp_pagamento_id, pix_copia_e_cola, pix_expira_em")
     .eq("usuario_id", usuario.id)
-    .eq("simulado_id", sim.id)
     .eq("status", "pendente")
-    .gt("pix_expira_em", new Date(Date.now() + 2 * 60_000).toISOString())
-    .order("criado_em", { ascending: false })
-    .limit(1)
-    .maybeSingle();
+    .eq("valor_centavos", item.valorCentavos)
+    .gt("pix_expira_em", new Date(Date.now() + 2 * 60_000).toISOString());
+  for (const [k, v] of Object.entries(item.filtro)) busca = busca.eq(k, v);
+  const { data: aberto } = await busca.order("criado_em", { ascending: false }).limit(1).maybeSingle();
   if (aberto?.mp_pagamento_id && aberto.pix_copia_e_cola) {
     const pg = await buscarPagamento(aberto.mp_pagamento_id);
     return {
@@ -52,7 +56,7 @@ export async function gerarPix(simuladoId: string): Promise<Pix> {
   const expiraEm = new Date(Date.now() + MINUTOS * 60_000);
   const { data: pedido, error } = await db
     .from("pedidos")
-    .insert({ usuario_id: usuario.id, simulado_id: sim.id, valor_centavos: sim.preco_centavos, status: "pendente", pix_expira_em: expiraEm.toISOString() })
+    .insert({ ...item.campos, usuario_id: usuario.id, valor_centavos: item.valorCentavos, status: "pendente", pix_expira_em: expiraEm.toISOString() })
     .select("id")
     .single();
   if (error || !pedido) return { erro: "Não foi possível criar o pedido. Tente de novo." };
@@ -60,8 +64,8 @@ export async function gerarPix(simuladoId: string): Promise<Pix> {
   try {
     const pg = await criarPagamentoPix({
       pedido: pedido.id,
-      valorCentavos: sim.preco_centavos,
-      descricao: `Totem Simulados · ${sim.titulo}`,
+      valorCentavos: item.valorCentavos,
+      descricao: item.descricao,
       email: usuario.email,
       notificacao: `${await origem()}/api/mercadopago`,
       expiraEm,
@@ -78,6 +82,46 @@ export async function gerarPix(simuladoId: string): Promise<Pix> {
     const motivo = e instanceof Error ? e.message.slice(0, 300) : String(e);
     return { erro: usuario.papel === "admin" ? `${base} (admin: ${motivo})` : base };
   }
+}
+
+/** Pix de um simulado avulso. */
+export async function gerarPix(simuladoId: string): Promise<Pix> {
+  const usuario = await exigirUsuario(`/comprar?simulado=${simuladoId}`);
+  const db = criarClienteAdmin();
+  if (!db) return { erro: "O pagamento ainda não está configurado." };
+  const { data: sim } = await db
+    .from("simulados")
+    .select("id, titulo, gratis, publicado, preco_centavos")
+    .eq("id", simuladoId)
+    .maybeSingle();
+  if (!sim || !sim.publicado || sim.gratis) return { erro: "Este simulado não está à venda." };
+  return pixDoItem(usuario, {
+    campos: { simulado_id: sim.id },
+    filtro: { simulado_id: sim.id },
+    valorCentavos: sim.preco_centavos,
+    descricao: `Totem Simulados · ${sim.titulo}`,
+  });
+}
+
+/** Pix de um pacote. O valor vem de cotarPacote (servidor), com o que o aluno já tem descontado. */
+export async function gerarPixPacote(cargoId: string, fase: FaseEdital): Promise<Pix> {
+  const usuario = await exigirUsuario(`/comprar?pacote=${cargoId}&fase=${fase}`);
+  const cotacao = await cotarPacote(usuario.id, cargoId, fase);
+  if (!cotacao) return { erro: "Este pacote não está à venda para a sua conta." };
+  return pixDoItem(usuario, {
+    campos: { tipo: "pacote", cargo_id: cargoId, fase, simulados_pacote: cotacao.pacote.simulados.map((s) => s.id) },
+    filtro: { tipo: "pacote", cargo_id: cargoId, fase },
+    valorCentavos: cotacao.precoCentavos,
+    descricao: `Totem Simulados · Pacote ${fase === "pre-edital" ? "pré" : "pós"}-edital (${cotacao.pacote.simulados.length} simulados)`,
+  });
+}
+
+/** "Quero mais um simulado deste concurso". */
+export async function pedirMaisSimulado(cargoId: string, fase: FaseEdital): Promise<{ ok: boolean }> {
+  await exigirUsuario();
+  const db = await criarClienteServidor();
+  const { error } = await db.rpc("pedir_mais_simulado", { p_cargo: cargoId, p_fase: fase });
+  return { ok: !error };
 }
 
 /** Situação do pedido do aluno logado. Confere no Mercado Pago, caso o aviso ainda não tenha chegado. */

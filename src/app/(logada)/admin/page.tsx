@@ -21,6 +21,12 @@ async function Conteudo() {
     .order("criado_em", { ascending: false })
     .limit(50);
   const lista = (perfis ?? []) as Perfil[];
+  // Pedidos de simulado extra ("Quero mais um simulado deste concurso"), por cargo e fase.
+  const { data: extras } = await supabase.from("pedidos_mais_simulados").select("cargo_id, fase");
+  const demanda = [...((extras ?? []) as { cargo_id: string; fase: string }[]).reduce((m, p) => {
+    const k = `${p.cargo_id} · ${p.fase}`;
+    return m.set(k, (m.get(k) ?? 0) + 1);
+  }, new Map<string, number>())].sort((a, b) => b[1] - a[1]);
 
   return (
     <>
@@ -47,6 +53,32 @@ async function Conteudo() {
           <span className="text-3xl font-bold tabular-nums">{lista.filter((p) => p.papel === "admin").length}</span>
         </Cartao>
       </div>
+
+      <section className="flex flex-col gap-3" aria-labelledby="extras">
+        <h2 id="extras" className="text-base font-semibold">Pedidos de simulado extra</h2>
+        {demanda.length ? (
+          <Cartao className="overflow-x-auto">
+            <Table className="w-full text-left text-sm">
+              <TableHeader className="border-b border-line text-muted">
+                <TableRow>
+                  <TableHead className="px-4 py-2 font-medium">Cargo e fase</TableHead>
+                  <TableHead className="px-4 py-2 text-right font-medium">Alunos</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {demanda.map(([k, n]) => (
+                  <TableRow key={k} className="border-b border-line last:border-0">
+                    <TableCell className="px-4 py-2">{k}</TableCell>
+                    <TableCell className="px-4 py-2 text-right tabular-nums">{n}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </Cartao>
+        ) : (
+          <p className="text-sm text-muted">Ninguém pediu ainda. O botão aparece no resultado para quem fez todos os simulados do pacote.</p>
+        )}
+      </section>
 
       <Cartao className="overflow-x-auto">
         <Table className="w-full text-left text-sm">

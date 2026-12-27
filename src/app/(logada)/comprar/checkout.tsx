@@ -4,16 +4,32 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { Botao, Cartao } from "@/components/ui";
 import { registrarCompra } from "@/lib/pixel";
-import { gerarPix, situacaoPedido, type Pix } from "./acoes";
+import type { FaseEdital } from "@/lib/dados";
+import { gerarPix, gerarPixPacote, situacaoPedido, type Pix } from "./acoes";
 
-export type SimuladoAVenda = { id: string; nome: string; detalhe: string; preco: number };
+/** O que está sendo comprado. chave vai para o Pixel; destino abre depois do pagamento. */
+export type ItemAVenda = {
+  chave: string;
+  titulo: string;
+  nome: string;
+  detalhe: string;
+  preco: number;
+  destino: string;
+  /** Detalhes do valor (ex.: soma dos avulsos e desconto), mostrados no resumo. */
+  linhas?: { nome: string; valor: number }[];
+  /** Lista do que vem junto (pacote). */
+  inclui?: string[];
+  aviso?: string;
+};
+export type Compra = { tipo: "simulado"; id: string } | { tipo: "pacote"; cargo: string; fase: FaseEdital };
 
 function formatarPreco(valor: number) {
   return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
 /** Resumo da compra e Pix do Mercado Pago (QR Code e copia e cola). Libera sozinho quando o pagamento cai. */
-export function Checkout({ simulado, disponivel }: { simulado: SimuladoAVenda; disponivel: boolean }) {
+export function Checkout({ item, compra, disponivel }: { item: ItemAVenda; compra: Compra; disponivel: boolean }) {
+  const gerar = () => (compra.tipo === "pacote" ? gerarPixPacote(compra.cargo, compra.fase) : gerarPix(compra.id));
   const router = useRouter();
   const [pix, setPix] = useState<Pix | null>(null);
   const [gerando, iniciar] = useTransition();
@@ -28,15 +44,15 @@ export function Checkout({ simulado, disponivel }: { simulado: SimuladoAVenda; d
     const consulta = setInterval(async () => {
       if ((await situacaoPedido(ativo.pedido)) === "pago") {
         setPago(true);
-        registrarCompra(ativo.pedido, simulado.id, simulado.preco);
-        setTimeout(() => router.push(`/simulados/${simulado.id}`), 1500);
+        registrarCompra(ativo.pedido, item.chave, item.preco);
+        setTimeout(() => router.push(item.destino), 1500);
       }
     }, 5000);
     return () => {
       clearInterval(relogio);
       clearInterval(consulta);
     };
-  }, [ativo, pago, router, simulado.id, simulado.preco]);
+  }, [ativo, pago, router, item.chave, item.preco, item.destino]);
 
   async function copiar() {
     if (!ativo) return;
@@ -54,21 +70,31 @@ export function Checkout({ simulado, disponivel }: { simulado: SimuladoAVenda; d
   return (
     <div className="flex flex-wrap items-start gap-6">
       <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-3">
-        <h2 className="text-base font-semibold">Simulado</h2>
-        <div className="flex items-center gap-4 rounded-xl border border-line bg-surface p-5">
-          <span className="flex flex-1 flex-col gap-0.5">
-            <span className="font-medium">{simulado.nome}</span>
-            <span className="text-sm text-muted">{simulado.detalhe}</span>
-          </span>
-          <span className="text-xl font-semibold tabular-nums">{formatarPreco(simulado.preco)}</span>
+        <h2 className="text-base font-semibold">{item.titulo}</h2>
+        <div className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-5">
+          <div className="flex items-center gap-4">
+            <span className="flex flex-1 flex-col gap-0.5">
+              <span className="font-medium">{item.nome}</span>
+              <span className="text-sm text-muted">{item.detalhe}</span>
+            </span>
+            <span className="text-xl font-semibold tabular-nums">{formatarPreco(item.preco)}</span>
+          </div>
+          {item.inclui && (
+            <ul className="flex flex-col gap-1 border-t border-line pt-4 text-sm">
+              {item.inclui.map((i) => (
+                <li key={i}>{i}</li>
+              ))}
+            </ul>
+          )}
         </div>
+        {item.aviso && <p className="text-sm text-muted">{item.aviso}</p>}
       </div>
 
       <Cartao className="flex min-w-0 flex-[1_1_340px] flex-col gap-5 p-6">
         {pago ? (
           <>
             <h2 className="text-base font-semibold text-ok">Pagamento confirmado</h2>
-            <p className="text-sm text-muted">O simulado já está na sua conta. Abrindo…</p>
+            <p className="text-sm text-muted">{compra.tipo === "pacote" ? "Os simulados já estão na sua conta. Abrindo…" : "O simulado já está na sua conta. Abrindo…"}</p>
           </>
         ) : ativo ? (
           <>
@@ -94,10 +120,10 @@ export function Checkout({ simulado, disponivel }: { simulado: SimuladoAVenda; d
               </Botao>
             </div>
             <p className="text-xs text-muted">
-              Assim que o pagamento cair, o simulado é liberado e esta página abre a prova. Pode levar alguns segundos.
+              Assim que o pagamento cair, {compra.tipo === "pacote" ? "os simulados são liberados e esta página abre a sua lista" : "o simulado é liberado e esta página abre a prova"}. Pode levar alguns segundos.
             </p>
             {restante === 0 && (
-              <Botao onClick={() => iniciar(async () => setPix(await gerarPix(simulado.id)))} carregando={gerando}>
+              <Botao onClick={() => iniciar(async () => setPix(await gerar()))} carregando={gerando}>
                 Gerar novo Pix
               </Botao>
             )}
@@ -105,12 +131,18 @@ export function Checkout({ simulado, disponivel }: { simulado: SimuladoAVenda; d
         ) : (
           <>
             <h2 className="text-base font-semibold">Resumo</h2>
+            {item.linhas?.map((l) => (
+              <div key={l.nome} className="flex justify-between text-sm text-muted">
+                <span>{l.nome}</span>
+                <span className="tabular-nums">{formatarPreco(l.valor)}</span>
+              </div>
+            ))}
             <div className="flex justify-between border-t border-line pt-4 text-xl font-semibold">
               <span>Total</span>
-              <span className="tabular-nums">{formatarPreco(simulado.preco)}</span>
+              <span className="tabular-nums">{formatarPreco(item.preco)}</span>
             </div>
             {disponivel ? (
-              <Botao tamanho="lg" carregando={gerando} onClick={() => iniciar(async () => setPix(await gerarPix(simulado.id)))}>
+              <Botao tamanho="lg" carregando={gerando} onClick={() => iniciar(async () => setPix(await gerar()))}>
                 {gerando ? "Gerando Pix…" : "Pagar com Pix"}
               </Botao>
             ) : (
