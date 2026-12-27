@@ -1,3 +1,4 @@
+import { ScrollArea } from "@/components/shadcn/scroll-area";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/shadcn/table";
 import { EtiquetaStatus } from "@/components/etiqueta-status";
 import type { Metadata } from "next";
@@ -164,8 +165,53 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
               ))}
           </Cartao>
 
-          {(g?.requisitos?.length || g?.etapas?.length) && (
-            <div className={`grid gap-6 ${g?.requisitos?.length && g?.etapas?.length ? "md:grid-cols-2" : ""}`}>
+          {/* Matérias à esquerda; requisitos e etapas empilhados à direita. Sem matérias, requisitos e etapas lado a lado. Só matérias, tabela estreita. */}
+          {(() => {
+            const temReq = Boolean(g?.requisitos?.length);
+            const temEt = Boolean(g?.etapas?.length);
+            const temMat = materias.length > 0;
+            if (!temReq && !temEt && !temMat) return null;
+            // Com coluna da direita, no computador a tabela fica da altura dela e rola por dentro (cabeçalho e total fixos).
+            // Todas as matérias continuam no HTML (SEO); no celular a lista aparece inteira.
+            const rola = temReq || temEt;
+            const linha = "grid grid-cols-[1fr_auto] gap-4 px-5 py-2.5";
+            const materiasBloco = temMat ? (
+              <section className={`flex flex-col gap-4 ${rola ? "lg:relative lg:min-h-[420px]" : ""}`} aria-labelledby="materias">
+                <div className={`flex flex-col gap-4 ${rola ? "lg:absolute lg:inset-0" : ""}`}>
+                  <h2 id="materias" className="text-xl font-semibold">Matérias da prova objetiva</h2>
+                  <Cartao className="flex min-h-0 flex-col overflow-hidden text-sm">
+                    <div className={`${linha} border-b border-line font-medium text-muted`} aria-hidden>
+                      <span>Matéria</span>
+                      <span>Questões</span>
+                    </div>
+                    <ScrollArea type="always" className="flex min-h-0 flex-col *:data-[slot=scroll-area-viewport]:max-h-full">
+                      <Table className="w-full text-left text-sm">
+                        <TableHeader className="sr-only">
+                          <TableRow>
+                            <TableHead>Matéria</TableHead>
+                            <TableHead>Questões</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {materias.map((m) => (
+                            <TableRow key={m.nome} className="border-b border-line last:border-0">
+                              <TableCell className="py-2.5 pr-4 pl-5 whitespace-normal">{m.nome}</TableCell>
+                              <TableCell className="py-2.5 pr-5 pl-4 text-right tabular-nums">{m.questoes}</TableCell>
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                      </Table>
+                    </ScrollArea>
+                    <div className={`${linha} border-t border-line font-medium`}>
+                      <span>Total</span>
+                      <span className="text-right tabular-nums">{questoes}</span>
+                    </div>
+                  </Cartao>
+                </div>
+              </section>
+            ) : null;
+            const lista = (
+              <>
               {g?.requisitos?.length ? (
                 <section className="flex flex-col gap-3" aria-labelledby="requisitos">
                   <h2 id="requisitos" className="text-xl font-semibold">Requisitos</h2>
@@ -186,36 +232,18 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
                   </Cartao>
                 </section>
               ) : null}
-            </div>
-          )}
-
-          {materias.length > 0 && (
-            <section className="flex flex-col gap-4" aria-labelledby="materias">
-              <h2 id="materias" className="text-xl font-semibold">Matérias da prova objetiva</h2>
-              <Cartao className="overflow-x-auto">
-                <Table className="w-full text-left text-sm">
-                  <TableHeader className="border-b border-line text-muted">
-                    <TableRow>
-                      <TableHead className="px-5 py-2.5 font-medium">Matéria</TableHead>
-                      <TableHead className="px-5 py-2.5 text-right font-medium">Questões</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {materias.map((m) => (
-                      <TableRow key={m.nome} className="border-b border-line last:border-0">
-                        <TableCell className="px-5 py-2.5">{m.nome}</TableCell>
-                        <TableCell className="px-5 py-2.5 text-right tabular-nums">{m.questoes}</TableCell>
-                      </TableRow>
-                    ))}
-                    <TableRow>
-                      <TableCell className="px-5 py-2.5 font-medium">Total</TableCell>
-                      <TableCell className="px-5 py-2.5 text-right font-medium tabular-nums">{questoes}</TableCell>
-                    </TableRow>
-                  </TableBody>
-                </Table>
-              </Cartao>
-            </section>
-          )}
+              </>
+            );
+            if (temMat && (temReq || temEt))
+              return (
+                <div className="grid items-start gap-6 lg:grid-cols-2">
+                  {materiasBloco}
+                  <div className="flex flex-col gap-6">{lista}</div>
+                </div>
+              );
+            if (temMat) return <div className="w-full lg:max-w-[calc(50%-12px)]">{materiasBloco}</div>;
+            return <div className={`grid gap-6 ${temReq && temEt ? "md:grid-cols-2" : ""}`}>{lista}</div>;
+          })()}
 
           {cortes.length > 0 && (
             <section className="flex flex-col gap-4" aria-labelledby="cortes">
