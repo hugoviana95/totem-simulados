@@ -363,7 +363,7 @@ export function Prova({
     if (banco) apagarTentativa(chaveLocal);
     setEntregarAberto(false);
     atualizar((t) => ({ ...t, entregueEm: Date.now() }));
-    router.push(`/simulados/${simulado.id}/resultado`);
+    router.push(banco ? `/simulados/${simulado.id}/fim` : `/simulados/${simulado.id}/resultado`);
   }, [atualizar, registrarTempo, router, simulado.id, banco, paraSalvar, chaveLocal]);
 
   // Cronômetro crescente: mede quanto o aluno levou no simulado inteiro.
