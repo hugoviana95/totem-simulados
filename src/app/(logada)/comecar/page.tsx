@@ -6,7 +6,7 @@ import { exigirUsuario } from "@/lib/auth";
 import { catalogo } from "@/lib/catalogo";
 import { Entrada } from "./entrada";
 
-export const metadata: Metadata = { title: "Começar" };
+export const metadata: Metadata = { title: "Começar", robots: { index: false } };
 
 /** Entrada guiada do aluno novo: escolhe o concurso, vê o que ganha e vai para o Simulado 1 grátis. */
 async function Conteudo() {
