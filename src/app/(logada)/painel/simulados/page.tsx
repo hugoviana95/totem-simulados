@@ -63,7 +63,7 @@ async function Conteudo() {
             </li>
           ))}
         </ul>
-        {d.cargoAlvo && d.meus.some((e) => e.acao === "Comprar") && <OfertaPacote cargoId={d.cargoAlvo} titulo="Simulados do seu concurso: escolha como comprar" />}
+        {d.cargoAlvo && d.meus.some((e) => e.acao === "Comprar") && <OfertaPacote cargoId={d.cargoAlvo} semAvulso />}
       </section>
   );
 }

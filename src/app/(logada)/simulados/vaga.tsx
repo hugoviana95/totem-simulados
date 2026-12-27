@@ -61,7 +61,7 @@ export function SimuladosDaVaga({ vaga }: { vaga: ItemBusca }) {
           <ListaSimulados simulados={vaga.simulados} />
         </section>
       )}
-      {vaga.simulados.some((s) => s.estado === "pago") && <OfertaPacote cargoId={vaga.id} />}
+      {vaga.simulados.some((s) => s.estado === "pago") && <OfertaPacote semAvulso cargoId={vaga.id} />}
     </div>
   );
 }

@@ -24,6 +24,8 @@ export type Pacote = {
   somaCentavos: number;
   /** Preço do pacote para quem não tem nada dele. */
   precoCentavos: number;
+  /** Desconto do pacote sobre a soma (config_vendas.desconto_pacote_pct). */
+  descontoPct: number;
 };
 
 const PADRAO: Config = { descontoPct: 10, posComPreCentavos: 1999, porPacote: 3 };
@@ -59,6 +61,7 @@ async function lerPacotes(db: SupabaseClient, cargoId: string): Promise<{ config
       simulados: lista.map((s) => ({ id: s.id, titulo: s.titulo, precoCentavos: s.preco_centavos })),
       somaCentavos: soma,
       precoCentavos: Math.round((soma * (100 - config.descontoPct)) / 100),
+      descontoPct: config.descontoPct,
     };
   };
   const pos = montar("pos-edital");
