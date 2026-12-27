@@ -155,26 +155,37 @@ body {
   }
 }
 
-/* Barra de rolagem fina para listas dentro de cartões (ex.: matérias no painel). */
-.rolagem {
+/* Barra de rolagem única no site todo (página, listas, janelas, painel lateral, prova): fina e discreta,
+   mas visível o bastante para mostrar que há mais conteúdo. Vale nos temas claro e escuro. */
+:root {
+  --rolagem: color-mix(in oklab, var(--muted) 45%, transparent);
+  --rolagem-ativa: color-mix(in oklab, var(--muted) 75%, transparent);
+}
+* {
   scrollbar-width: thin;
-  scrollbar-color: var(--line) transparent;
+  scrollbar-color: var(--rolagem) transparent;
 }
-.rolagem::-webkit-scrollbar {
-  width: 6px;
+/* Navegadores sem scrollbar-color (Safari) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
-.rolagem::-webkit-scrollbar-track {
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
   background: transparent;
 }
-.rolagem::-webkit-scrollbar-thumb {
-  background: var(--line);
+::-webkit-scrollbar-thumb {
+  background: var(--rolagem);
   border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--rolagem-ativa);
+  background-clip: padding-box;
 }
 .rolagem:hover {
-  scrollbar-color: var(--muted) transparent;
-}
-.rolagem:hover::-webkit-scrollbar-thumb {
-  background: var(--muted);
+  scrollbar-color: var(--rolagem-ativa) transparent;
 }
 
 /* Anotações na prova: marca-texto e caneta. */
