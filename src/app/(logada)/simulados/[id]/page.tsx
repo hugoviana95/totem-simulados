@@ -1,4 +1,5 @@
 import { EsqueletoProva } from "@/components/carregando";
+import { liberarParaAdmin } from "@/lib/acesso-admin";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -68,7 +69,9 @@ async function Conteudo({
   const db = (await cliente())!;
 
   if (!(await temAcesso(db, usuario.id, id))) {
-    if (simulado.status === "gratis") {
+    if (usuario.papel === "admin") {
+      if (!(await liberarParaAdmin(usuario.id, id))) throw new Error("Não foi possível liberar o simulado para o admin.");
+    } else if (simulado.status === "gratis") {
       const { error } = await db.rpc("liberar_simulado", { p_simulado: id });
       if (error) throw error;
     } else {
