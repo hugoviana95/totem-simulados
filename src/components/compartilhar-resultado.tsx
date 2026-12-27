@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/shadcn/dialog";
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "@/components/shadcn/drawer";
 import { Switch } from "@/components/shadcn/switch";
+import { ToggleGroup, ToggleGroupItem } from "@/components/shadcn/toggle-group";
 import { Botao } from "@/components/ui";
 import { ConteudoBotao } from "@/components/carregando";
 
@@ -44,10 +45,13 @@ export function CompartilharResultado({
   const [nota, setNota] = useState(notaInicial);
   const [gerando, setGerando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
-  const src = `/simulados/${simuladoId}/compartilhar?nota=${nota ? 1 : 0}`;
+  const [tema, setTema] = useState<"escura" | "clara">("escura");
+  const src = `/simulados/${simuladoId}/compartilhar?nota=${nota ? 1 : 0}${tema === "clara" ? "&tema=clara" : ""}`;
 
   function abrir() {
     setNota(notaInicial);
+    // Abre no tema que o aluno usa no site; ele pode trocar na hora.
+    setTema(document.documentElement.getAttribute("data-theme") === "light" ? "clara" : "escura");
     setErro(null);
     setAberto(true);
   }
@@ -82,10 +86,30 @@ export function CompartilharResultado({
 
   const previa = (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt="Prévia da imagem para os Stories" className="aspect-[9/16] w-full max-w-[220px] rounded-xl border border-line bg-[#141413]" />
+    <img src={src} alt="Prévia da imagem para os Stories" className={`aspect-[9/16] w-full max-w-[170px] lg:max-w-[220px] rounded-xl border border-line ${tema === "clara" ? "bg-[#F0EEE6]" : "bg-[#141413]"}`} />
   );
   const controles = (
     <div className="flex flex-col gap-4">
+      <div className="flex items-center justify-between gap-4">
+        <span className="text-sm font-medium">Fundo da imagem</span>
+        <ToggleGroup
+          type="single"
+          value={tema}
+          onValueChange={(v) => v && setTema(v as "escura" | "clara")}
+          className="rounded-lg border border-line bg-surface p-0.5 shadow-none"
+          aria-label="Fundo da imagem"
+        >
+          {(["escura", "clara"] as const).map((t) => (
+            <ToggleGroupItem
+              key={t}
+              value={t}
+              className="h-8 rounded-md! border-0 px-3 text-sm text-muted data-[state=on]:bg-fg data-[state=on]:text-bg"
+            >
+              {t === "escura" ? "Escura" : "Clara"}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+      </div>
       <label className="flex items-center justify-between gap-4 rounded-lg border border-line bg-surface p-4">
         <span className="flex flex-col gap-0.5">
           <span className="text-sm font-medium">Mostrar minha nota</span>
