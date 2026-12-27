@@ -7,8 +7,8 @@ import { cliente, resultadoDoBanco, simuladoDoBanco } from "@/lib/banco";
 import { getQuestoes, getSimulado } from "@/lib/dados";
 import { Resultado } from "./resultado";
 import { QueroMais } from "./quero-mais";
-import { CartaoPacote } from "@/components/cartao-pacote";
-import { cotarPacote, pacoteDoCargo, terminouPacote } from "@/lib/pacotes";
+import { OfertaPacote } from "@/components/oferta-pacote";
+import { pacoteDoCargo, terminouPacote } from "@/lib/pacotes";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /** Depois do resultado: oferta do pacote do concurso ou, para quem já fez o pacote todo, o pedido de simulado extra. */
@@ -22,16 +22,7 @@ async function Oferta({ db, usuarioId, simuladoId }: { db: SupabaseClient; usuar
     const { data: ja } = await db.from("pedidos_mais_simulados").select("cargo_id").eq("usuario_id", usuarioId).eq("cargo_id", cargo).eq("fase", pacote.fase).maybeSingle();
     return <QueroMais cargo={cargo} fase={pacote.fase} jaPediu={!!ja} />;
   }
-  const cotacao = await cotarPacote(usuarioId, cargo, pacote.fase);
-  if (!cotacao) return null;
-  return (
-    <CartaoPacote
-      pacote={pacote}
-      precoCentavos={cotacao.precoCentavos}
-      posComPreCentavos={pacote.posComPreCentavos}
-      titulo={`Continue treinando: pacote com ${pacote.simulados.length} simulados`}
-    />
-  );
+  return <OfertaPacote cargoId={cargo} titulo="Continue treinando" />;
 }
 
 export const metadata: Metadata = { title: "Resultado" };

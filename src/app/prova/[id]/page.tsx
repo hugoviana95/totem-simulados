@@ -1,5 +1,7 @@
 import { diasAte } from "@/lib/datas";
 import type { Metadata } from "next";
+import { CartaoPacote } from "@/components/cartao-pacote";
+import { pacoteDoCargo } from "@/lib/pacotes";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { io } from "next/cache";
@@ -64,6 +66,7 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
   const d = await dados(id);
   if (!d) notFound();
   const { edital: e, lista } = d;
+  const pacote = await pacoteDoCargo(e.id);
   // O grátis da conta é o 1º simulado deste concurso (o teste genérico saiu).
   const exemplo = lista[0] ?? null;
   const g = await guiaDoCargo(e.id);
@@ -185,6 +188,8 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
               <Link href={`/concursos/${e.id}`} className="text-sm text-muted underline hover:text-fg">Requisitos, etapas e edital</Link>
             </Cartao>
           </div>
+
+          {pacote && <CartaoPacote pacote={pacote} posComPreCentavos={pacote.posComPreCentavos} avulso={pacote.simulados[0]} />}
         </Container>
       </main>
       <SiteFooter />

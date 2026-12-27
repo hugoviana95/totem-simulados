@@ -9,6 +9,7 @@ import { IconeRefazer, IconeResultado } from "@/components/icones";
 import { BotaoLink, Cartao, Container } from "@/components/ui";
 import { formatarPreco, type Edital, type Simulado } from "@/lib/dados";
 import { SeletorConcurso } from "./concurso";
+import { OfertaPacote } from "@/components/oferta-pacote";
 import { dadosDeExemplo, dadosDoBanco, tempoCurto } from "./dados";
 
 export const metadata: Metadata = { title: "Área do aluno" };
@@ -224,6 +225,12 @@ async function Conteudo() {
           </ol>
         )}
       </Cartao>
+
+      {passos.some((p) => p.estado === "venda") && (
+        <Suspense fallback={null}>
+          <OfertaPacote cargoId={edital.id} titulo={`Simulados da ${edital.orgaoCurto}: escolha como comprar`} />
+        </Suspense>
+      )}
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {novoNoConcurso ? (

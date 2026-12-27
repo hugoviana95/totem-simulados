@@ -75,6 +75,7 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
   const materias = lista[0]?.materias ?? [];
   const questoes = materias.reduce((t, m) => t + m.questoes, 0);
   const [g, pacote] = await Promise.all([guiaDoCargo(e.id), pacoteDoCargo(e.id)]);
+  const preEdital = lista.length > 0 && lista.every((s) => s.fase === "pre-edital");
   const cadastro = (proximo: string) => `/entrar?cadastro=1&proximo=${encodeURIComponent(proximo)}`;
 
   const descricaoSimulado = (n: number) =>
@@ -123,7 +124,7 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
           </div>
 
           {g && (
-            <p className="w-fit rounded-lg border border-line px-3 py-2 text-sm">
+            <p className="rounded-lg border border-line px-4 py-3 text-sm">
               <span className="text-muted">Informações do </span>
               {g.edital.url ? (
                 <a href={g.edital.url} target="_blank" rel="noopener noreferrer" className="font-medium underline hover:text-fg">
@@ -141,9 +142,11 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
             </a>
           )}
 
-          {g && <p className="max-w-[70ch]">{g.resumo}</p>}
+          {/* Texto e quadro lado a lado no computador; um embaixo do outro no celular. */}
+          <div className={`grid grid-cols-1 gap-6 ${g ? "lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-8" : ""}`}>
+          {g && <p className="max-w-[70ch] leading-relaxed">{g.resumo}</p>}
 
-          <Cartao className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-5 p-6 text-sm">
+          <Cartao className={`grid gap-5 p-6 text-sm ${g ? "grid-cols-2 lg:grid-cols-1 lg:gap-4" : "grid-cols-[repeat(auto-fit,minmax(180px,1fr))]"}`}>
             {[
               ["Vagas", g?.vagas],
               ["Salário inicial", g?.salario],
@@ -162,9 +165,10 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
                 </div>
               ))}
           </Cartao>
+          </div>
 
           {(g?.requisitos?.length || g?.etapas?.length) && (
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className={`grid gap-6 ${g?.requisitos?.length && g?.etapas?.length ? "md:grid-cols-2" : ""}`}>
               {g?.requisitos?.length ? (
                 <section className="flex flex-col gap-3" aria-labelledby="requisitos">
                   <h2 id="requisitos" className="text-xl font-semibold">Requisitos</h2>
@@ -177,7 +181,7 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
               ) : null}
               {g?.etapas?.length ? (
                 <section className="flex flex-col gap-3" aria-labelledby="etapas">
-                  <h2 id="etapas" className="text-xl font-semibold">Etapas do concurso</h2>
+                  <h2 id="etapas" className="text-xl font-semibold">{preEdital ? "Etapas do último concurso" : "Etapas do concurso"}</h2>
                   <Cartao className="p-6 text-sm">
                     <ol className="flex list-decimal flex-col gap-1.5 pl-5">
                       {g.etapas.map((r) => <li key={r}>{r}</li>)}
@@ -255,7 +259,7 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
             </BotaoLink>
           </section>
 
-          {pacote && <CartaoPacote pacote={pacote} posComPreCentavos={pacote.posComPreCentavos} />}
+          {pacote && <CartaoPacote pacote={pacote} posComPreCentavos={pacote.posComPreCentavos} avulso={pacote.simulados[0]} />}
         </Container>
       </main>
       <SiteFooter />

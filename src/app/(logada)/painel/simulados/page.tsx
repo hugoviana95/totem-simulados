@@ -1,3 +1,4 @@
+import { OfertaPacote } from "@/components/oferta-pacote";
 import { EsqueletoLista } from "@/components/carregando";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -62,6 +63,7 @@ async function Conteudo() {
             </li>
           ))}
         </ul>
+        {d.cargoAlvo && d.meus.some((e) => e.acao === "Comprar") && <OfertaPacote cargoId={d.cargoAlvo} titulo="Simulados do seu concurso: escolha como comprar" />}
       </section>
   );
 }
