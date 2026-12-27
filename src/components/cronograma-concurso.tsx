@@ -7,6 +7,23 @@ import { LegendaCronograma, LinhaCronograma, textoFaltam } from "./cronograma";
 import { CartaoNoticia } from "./cartao-noticia";
 import { botaoClasses, Cartao } from "./ui";
 
+/** O concurso já tem simulado publicado? Sem simulado, o botão vira "Avise-me quando sair". */
+const temSimulado = (c: ConcursoCronograma) => c.cargos.some((x) => x.simulados.length > 0);
+const AVISE = `/entrar?cadastro=1&proximo=${encodeURIComponent("/painel")}`;
+
+/** Botão do simulado do concurso, ou "Avise-me quando sair" quando ainda não há simulado. */
+function BotaoSimulado({ c, texto }: { c: ConcursoCronograma; texto: string }) {
+  return temSimulado(c) ? (
+    <Link href={`/prova/${c.cargos[0].id}`} className={botaoClasses("secundario")}>
+      {texto}
+    </Link>
+  ) : (
+    <Link href={AVISE} className={botaoClasses("secundario")}>
+      Avise-me quando sair
+    </Link>
+  );
+}
+
 /** Título do concurso no cronograma: "PM SP 2027". */
 export const nomeConcurso = (c: ConcursoCronograma) => [c.orgaoCurto, c.ano].filter(Boolean).join(" ");
 
@@ -17,7 +34,7 @@ function resumo(c: ConcursoCronograma) {
   const lista = cargos.length > 1 ? `${cargos.slice(0, -1).join(", ")} e ${cargos.at(-1)}` : cargos[0];
   const partes = [
     `Concurso ${c.orgao} para ${lista}${e.banca ? `, com banca ${e.banca}` : ""}.`,
-    e.dataProva ? `Prova marcada para ${e.dataProva}.` : null,
+    e.dataProva && e.dataProva !== "a definir" ? `Prova marcada para ${e.dataProva}.` : "Data da prova ainda não definida.",
     (() => {
       const t = textoInscricoes(e);
       return t ? `${t.charAt(0).toUpperCase()}${t.slice(1)}.` : null;
@@ -54,15 +71,14 @@ export function SemEventos({ c }: { c: ConcursoCronograma }) {
     <div className="flex max-w-[880px] flex-col gap-3 rounded-xl border border-dashed border-line p-6 sm:p-8">
       <h2 className="text-lg font-semibold">Ainda não há datas do concurso {c.orgaoCurto}</h2>
       <p className="max-w-[60ch] text-muted">
-        Publicamos só o que sai nos sites oficiais do órgão e da banca, ou na imprensa, sempre com a fonte. Enquanto isso, você pode treinar com o simulado grátis.
+        Publicamos só o que sai nos sites oficiais do órgão e da banca, ou na imprensa, sempre com a fonte.
+        {temSimulado(c) ? " Enquanto isso, você pode treinar com o simulado grátis." : " O simulado deste concurso está em desenvolvimento."}
       </p>
       <div className="flex flex-wrap gap-3 pt-1">
         <Link href="/noticias?concurso=todos" className={botaoClasses("secundario")}>
           Ver o cronograma de todos
         </Link>
-        <Link href={`/prova/${c.cargos[0].id}`} className={botaoClasses("secundario")}>
-          Fazer simulado da {c.orgaoCurto}
-        </Link>
+        <BotaoSimulado c={c} texto={`Fazer simulado da ${c.orgaoCurto}`} />
       </div>
     </div>
   );
@@ -103,9 +119,7 @@ export function CronogramaConcurso({ c, eventos, hoje, noticias }: { c: Concurso
       )}
 
       <div className="flex flex-wrap gap-3">
-        <Link href={`/prova/${c.cargos[0].id}`} className={botaoClasses("secundario")}>
-          Fazer simulado grátis da {c.orgaoCurto}
-        </Link>
+        <BotaoSimulado c={c} texto={`Fazer simulado grátis da ${c.orgaoCurto}`} />
         {c.cargos.map((e) => (
           <Link key={e.id} href={`/concursos/${e.id}`} className={botaoClasses("secundario")}>
             Guia do concurso: {e.cargo}
