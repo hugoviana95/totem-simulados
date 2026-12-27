@@ -111,7 +111,7 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
                   ? `${exemplo.titulo} grátis: ${qExemplo} questões, com nota e correção na hora.`
                   : "Crie sua conta em 1 minuto e acompanhe os simulados deste concurso."}
               </p>
-              <LinkMarcandoConcurso concurso={e.id} href={CADASTRO} className="mt-2 inline-flex h-12 w-full items-center justify-center rounded-lg sm:w-auto sm:self-start bg-fg px-6 font-semibold text-bg hover:opacity-90">
+              <LinkMarcandoConcurso concurso={e.id} gratis={!!exemplo} href={CADASTRO} className="mt-2 inline-flex h-12 w-full items-center justify-center rounded-lg sm:w-auto sm:self-start bg-fg px-6 font-semibold text-bg hover:opacity-90">
                 {exemplo ? `Fazer o ${exemplo.titulo} grátis` : "Criar conta"}
               </LinkMarcandoConcurso>
             </div>
@@ -150,7 +150,7 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
                     <span className="min-w-0 truncate">{s.titulo}<span className="hidden sm:inline"> · {s.materias.reduce((t, m) => t + m.questoes, 0)} questões</span></span>
                     <span className="flex flex-none items-center gap-2">
                       {i === 0 ? <Etiqueta tom="accent">grátis</Etiqueta> : <span className="text-sm text-muted tabular-nums">{formatarPreco(s.preco ?? null)}</span>}
-                      <LinkMarcandoConcurso concurso={e.id} href={i === 0 ? CADASTRO : `/comprar?simulado=${s.id}`} className={botaoClasses("secundario", "sm")}>{i === 0 ? "Fazer" : "Ver"}</LinkMarcandoConcurso>
+                      <LinkMarcandoConcurso concurso={e.id} gratis={i === 0} href={i === 0 ? CADASTRO : `/comprar?simulado=${s.id}`} className={botaoClasses("secundario", "sm")}>{i === 0 ? "Fazer" : "Ver"}</LinkMarcandoConcurso>
                     </span>
                   </li>
                 ))}
