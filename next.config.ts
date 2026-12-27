@@ -5,7 +5,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   // Fontes do PDF do simulado (lidas com fs na rota /simulados/[id]/pdf) e pdfkit com seus arquivos .afm.
-  outputFileTracingIncludes: { "/simulados/[id]/pdf": ["./src/assets/fonts/**", "./node_modules/pdfkit/js/data/**"] },
+  outputFileTracingIncludes: {
+    "/simulados/[id]/pdf": ["./src/assets/fonts/**", "./node_modules/pdfkit/js/data/**"],
+    "/simulados/[id]/compartilhar": ["./src/assets/fonts/**"],
+  },
   serverExternalPackages: ["pdfkit"],
   experimental: {
     // Arquivos de simulado (JSON) enviados pela página /admin/simulados.

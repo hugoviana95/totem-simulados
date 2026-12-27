@@ -54,3 +54,11 @@ export function aprovado(regra: Regra, questoes: QuestaoRegra[], corretas: Set<s
   }
   return true;
 }
+
+/** Pontos da tentativa e mínimo do edital (minTotal), na escala da regra (com pesos). */
+export function placar(regra: Regra, questoes: QuestaoRegra[], corretas: Set<string>) {
+  const peso = (q: QuestaoRegra) => regra.pesosDisciplina?.[q.disciplina] ?? regra.pesos?.[q.prova ?? ""] ?? 1;
+  const max = questoes.reduce((t, q) => t + peso(q), 0);
+  const pontos = questoes.reduce((t, q) => t + (corretas.has(q.id) ? peso(q) : 0), 0);
+  return { pontos, max, minimo: Math.ceil(regra.minTotal * max - 1e-9) };
+}

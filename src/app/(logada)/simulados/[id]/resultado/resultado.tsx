@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { IconePainel, IconeRefazer } from "@/components/icones";
 import { BotaoLink, Cartao, Container } from "@/components/ui";
 import { CartaoRanking, ComparacaoCortes } from "@/components/desempenho";
@@ -22,6 +22,7 @@ export function Resultado({
   questoes,
   inicial,
   avaliacao,
+  acao,
 }: {
   simulado: Simulado;
   questoes: Questao[];
@@ -29,6 +30,8 @@ export function Resultado({
   inicial?: Tentativa | null;
   /** Só com banco: avaliação já feita (null = ainda não avaliou). Sem a prop, não mostra avaliação nem reporte. */
   avaliacao?: AvaliacaoInicial;
+  /** Ação ao lado do título (ex.: Compartilhar). */
+  acao?: ReactNode;
 }) {
   const comBanco = avaliacao !== undefined;
   const [tentativa, setTentativa] = useState<Tentativa | null | undefined>(inicial);
@@ -105,7 +108,10 @@ export function Resultado({
           <span className="font-mono text-xs tracking-[0.08em] text-muted uppercase">
             {simulado.concursoCurto} · {simulado.banca} · {simulado.titulo}
           </span>
-          <h1 className="text-[32px] font-bold tracking-tight">Seu resultado</h1>
+          <div className="flex items-center justify-between gap-3">
+            <h1 className="text-[32px] font-bold tracking-tight">Seu resultado</h1>
+            {acao}
+          </div>
         </div>
 
         <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">

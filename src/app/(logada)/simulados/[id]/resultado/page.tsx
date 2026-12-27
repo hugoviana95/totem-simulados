@@ -7,6 +7,8 @@ import { cliente, resultadoDoBanco, simuladoDoBanco } from "@/lib/banco";
 import { getQuestoes, getSimulado } from "@/lib/dados";
 import { Resultado } from "./resultado";
 import { QueroMais } from "./quero-mais";
+import { CompartilharResultado } from "@/components/compartilhar-resultado";
+import { dadosDoFim } from "@/lib/fim-simulado";
 import { OfertaPacote } from "@/components/oferta-pacote";
 import { pacoteDoCargo, terminouPacote } from "@/lib/pacotes";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -46,14 +48,16 @@ async function Conteudo({ params }: { params: PageProps<"/simulados/[id]/resulta
   const { simulado } = doBanco;
   const usuario = await exigirUsuario(`/simulados/${id}/resultado`);
   const db = (await cliente())!;
-  const [resultado, { data: av }] = await Promise.all([
+  const [resultado, { data: av }, fim] = await Promise.all([
     resultadoDoBanco(db, usuario.id, id),
     db.from("avaliacoes").select("estrelas, comentario").eq("simulado_id", id).eq("usuario_id", usuario.id).maybeSingle(),
+    dadosDoFim(usuario.id, id),
   ]);
   return (
     <>
       <Resultado simulado={simulado} questoes={resultado?.questoes ?? []} inicial={resultado?.tentativa ?? null}
         avaliacao={av ? { estrelas: av.estrelas, comentario: av.comentario ?? "" } : null}
+        acao={fim ? <CompartilharResultado simuladoId={id} notaInicial={fim.etiqueta?.aprovado ?? false} gatilho="botao" texto="Compartilhar" /> : undefined}
       />
       {resultado?.tentativa && (
         <Container className="pb-16">
