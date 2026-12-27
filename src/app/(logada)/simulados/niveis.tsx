@@ -7,6 +7,7 @@ import type { ItemBusca } from "@/lib/busca-simulados";
 import type { Carreira } from "@/lib/dados";
 import { CabecalhoCargo } from "@/components/cabecalho-cargo";
 import { ListaSimulados } from "./vaga";
+import { OfertaPacote } from "@/components/oferta-pacote";
 
 /**
  * Imagem de cada carreira: desenhos próprios e genéricos (nada de brasão ou logo oficial).
@@ -289,6 +290,7 @@ export function SimuladosDoOrgao({
           <section key={v.id} className="flex flex-col gap-3" aria-label={`${v.orgaoCurto} · ${v.cargo}`}>
             <CabecalhoCargo cargo={v} cargoId={v.id} simulados={v.simulados.length} />
             {v.simulados.length > 0 && <ListaSimulados simulados={v.simulados} />}
+            {v.simulados.some((s) => s.estado === "pago") && <OfertaPacote cargoId={v.id} />}
           </section>
         ))
       )}

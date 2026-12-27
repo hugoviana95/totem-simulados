@@ -11,7 +11,8 @@ import { Checkout } from "./checkout";
 import { mercadoPagoConfigurado } from "@/lib/mercadopago";
 import { EMAIL_CONTATO } from "@/lib/contato";
 import { cotarPacote } from "@/lib/pacotes";
-import type { FaseEdital } from "@/lib/dados";
+import { OfertaPacote } from "@/components/oferta-pacote";
+import { formatarPreco, type FaseEdital } from "@/lib/dados";
 
 export const metadata: Metadata = { title: "Comprar simulado" };
 
@@ -42,7 +43,9 @@ async function CheckoutDoPacote({ cargo, fase }: { cargo: string; fase: FaseEdit
     linhas.push({ nome: cotacao.temPacotePre ? "Desconto de quem tem o pacote pré-edital" : "Desconto do pacote", valor: -reais(pacote.somaCentavos - base) });
   if (cotacao.abatidoCentavos) linhas.push({ nome: "Já pago em simulados avulsos deste pacote", valor: -reais(cotacao.abatidoCentavos) });
   const tem = new Set(cotacao.jaTem);
+  const avulso = pacote.simulados.find((s) => !tem.has(s.id));
   return (
+    <>
     <Checkout
       disponivel={mercadoPagoConfigurado()}
       compra={{ tipo: "pacote", cargo, fase }}
@@ -61,11 +64,20 @@ async function CheckoutDoPacote({ cargo, fase }: { cargo: string; fase: FaseEdit
             : undefined,
       }}
     />
+    {avulso && (
+      <p className="text-sm text-muted">
+        Prefere comprar um só?{" "}
+        <Link href={`/comprar?simulado=${avulso.id}`} className="font-medium text-accent-text hover:underline">
+          {avulso.titulo} por {formatarPreco(avulso.precoCentavos / 100)}
+        </Link>
+      </p>
+    )}
+    </>
   );
 }
 
 async function CheckoutDoSimulado({ searchParams }: Pick<PageProps<"/comprar">, "searchParams">) {
-  const [{ simulado: param, pacote, fase }, { simulados }] = await Promise.all([searchParams, catalogo()]);
+  const [{ simulado: param, pacote, fase }, { simulados, editais }] = await Promise.all([searchParams, catalogo()]);
   if (typeof pacote === "string" && (fase === "pre-edital" || fase === "pos-edital")) return <CheckoutDoPacote cargo={pacote} fase={fase} />;
   const id = typeof param === "string" ? param : "";
   const db = await cliente();
@@ -89,10 +101,12 @@ async function CheckoutDoSimulado({ searchParams }: Pick<PageProps<"/comprar">, 
     if (await temAcesso(db, usuario.id, simulado.id)) redirect(`/simulados/${simulado.id}`);
   }
 
+  const cargo = editais.find((e) => e.simulados.includes(simulado.id))?.id;
   return (
-    <Checkout
-      disponivel={mercadoPagoConfigurado()}
-      compra={{ tipo: "simulado", id: simulado.id }}
+    <>
+      <Checkout
+        disponivel={mercadoPagoConfigurado()}
+        compra={{ tipo: "simulado", id: simulado.id }}
       item={{
         chave: simulado.id,
         titulo: "Simulado",
@@ -101,7 +115,9 @@ async function CheckoutDoSimulado({ searchParams }: Pick<PageProps<"/comprar">, 
         detalhe: [simulado.banca, `${simulado.materias.reduce((a, m) => a + m.questoes, 0)} questões`].filter(Boolean).join(" · "),
         preco: simulado.preco,
       }}
-    />
+      />
+      {cargo && <OfertaPacote cargoId={cargo} titulo="Ou leve o pacote" semAvulso />}
+    </>
   );
 }
 
