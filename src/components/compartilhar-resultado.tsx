@@ -86,7 +86,7 @@ export function CompartilharResultado({
 
   const previa = (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt="Prévia da imagem para os Stories" className={`aspect-[9/16] w-full max-w-[170px] lg:max-w-[220px] rounded-xl border border-line ${tema === "clara" ? "bg-[#F0EEE6]" : "bg-[#141413]"}`} />
+    <img src={src} alt="Prévia da imagem para os Stories" className={`aspect-[9/16] h-[min(30dvh,300px)] w-auto lg:h-auto lg:w-full lg:max-w-[220px] rounded-xl border border-line ${tema === "clara" ? "bg-[#F0EEE6]" : "bg-[#141413]"}`} />
   );
   const controles = (
     <div className="flex flex-col gap-4">
@@ -168,8 +168,8 @@ export function CompartilharResultado({
       ) : (
         <Drawer open={aberto} onOpenChange={setAberto}>
           <DrawerContent>
-            <div className="mx-auto flex w-full max-w-md flex-col gap-4 overflow-y-auto px-5 pb-6">
-              <DrawerHeader className="px-0 text-left">
+            <div className="mx-auto flex w-full max-w-md flex-col gap-3 overflow-y-auto px-5 pb-5">
+              <DrawerHeader className="px-0 pt-3 pb-1 text-left">
                 <DrawerTitle>Compartilhar no Instagram</DrawerTitle>
                 <DrawerDescription>Poste nos Stories e marque @totemsimulados.</DrawerDescription>
               </DrawerHeader>
