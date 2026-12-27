@@ -290,7 +290,7 @@ export function SimuladosDoOrgao({
           <section key={v.id} className="flex flex-col gap-3" aria-label={`${v.orgaoCurto} · ${v.cargo}`}>
             <CabecalhoCargo cargo={v} cargoId={v.id} simulados={v.simulados.length} />
             {v.simulados.length > 0 && <ListaSimulados simulados={v.simulados} />}
-            {v.simulados.some((s) => s.estado === "pago") && <OfertaPacote cargoId={v.id} />}
+            {v.simulados.some((s) => s.estado === "pago") && <OfertaPacote semAvulso cargoId={v.id} />}
           </section>
         ))
       )}

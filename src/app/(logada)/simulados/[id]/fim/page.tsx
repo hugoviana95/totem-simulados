@@ -82,7 +82,7 @@ async function ProximoPasso({ usuarioId, fim }: { usuarioId: string; fim: Fim })
                 Levar os {pacote.simulados.length} · <span className="tabular-nums">{formatarPreco(cotacao.precoCentavos / 100)}</span>
               </span>
               {economia > 0 && (
-                <Badge className="flex-none bg-tag-soft text-tag">economize {formatarPreco(economia / 100).replace(",00", "")}</Badge>
+                <Badge className="flex-none bg-tag-soft text-tag">{cotacao!.precoCentavos === pacote!.precoCentavos ? `${pacote!.descontoPct}% de desconto` : `economize ${formatarPreco(economia / 100).replace(",00", "")}`}</Badge>
               )}
             </Link>
           )}
