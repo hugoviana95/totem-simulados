@@ -6,6 +6,33 @@ import { exigirUsuario } from "@/lib/auth";
 import { cliente, resultadoDoBanco, simuladoDoBanco } from "@/lib/banco";
 import { getQuestoes, getSimulado } from "@/lib/dados";
 import { Resultado } from "./resultado";
+import { QueroMais } from "./quero-mais";
+import { CartaoPacote } from "@/components/cartao-pacote";
+import { cotarPacote, pacoteDoCargo, terminouPacote } from "@/lib/pacotes";
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+/** Depois do resultado: oferta do pacote do concurso ou, para quem já fez o pacote todo, o pedido de simulado extra. */
+async function Oferta({ db, usuarioId, simuladoId }: { db: SupabaseClient; usuarioId: string; simuladoId: string }) {
+  const { data: sim } = await db.from("simulados").select("cargo_id").eq("id", simuladoId).maybeSingle();
+  const cargo = sim?.cargo_id as string | null;
+  if (!cargo) return null;
+  const pacote = await pacoteDoCargo(cargo);
+  if (!pacote) return null;
+  if (await terminouPacote(usuarioId, pacote)) {
+    const { data: ja } = await db.from("pedidos_mais_simulados").select("cargo_id").eq("usuario_id", usuarioId).eq("cargo_id", cargo).eq("fase", pacote.fase).maybeSingle();
+    return <QueroMais cargo={cargo} fase={pacote.fase} jaPediu={!!ja} />;
+  }
+  const cotacao = await cotarPacote(usuarioId, cargo, pacote.fase);
+  if (!cotacao) return null;
+  return (
+    <CartaoPacote
+      pacote={pacote}
+      precoCentavos={cotacao.precoCentavos}
+      posComPreCentavos={pacote.posComPreCentavos}
+      titulo={`Continue treinando: pacote com ${pacote.simulados.length} simulados`}
+    />
+  );
+}
 
 export const metadata: Metadata = { title: "Resultado" };
 
@@ -37,6 +64,13 @@ async function Conteudo({ params }: { params: PageProps<"/simulados/[id]/resulta
       <Resultado simulado={simulado} questoes={resultado?.questoes ?? []} inicial={resultado?.tentativa ?? null}
         avaliacao={av ? { estrelas: av.estrelas, comentario: av.comentario ?? "" } : null}
       />
+      {resultado?.tentativa && (
+        <Container className="pb-16">
+          <Suspense fallback={null}>
+            <Oferta db={db} usuarioId={usuario.id} simuladoId={id} />
+          </Suspense>
+        </Container>
+      )}
     </>
   );
 }

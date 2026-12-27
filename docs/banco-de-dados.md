@@ -67,7 +67,9 @@ Leitura: simulado publicado é visível a todos; questões, alternativas, textos
 |---|---|---|
 | `perfis` | Um por usuário do Auth | id → auth.users, email, nome, whatsapp, aceita_avisos, papel (aluno/admin), cargo_alvo → cargos |
 | `acessos` | Quem pode fazer qual simulado | usuario_id, simulado_id, origem (gratis/compra/cortesia) |
-| `pedidos` | Compras por Pix (Mercado Pago) | usuario_id, simulado_id, valor_centavos, status, mp_pagamento_id, pix_copia_e_cola, pago_em |
+| `pedidos` | Compras por Pix (Mercado Pago). `tipo` avulso (um simulado) ou pacote (cargo_id + fase + simulados_pacote, simulado_id nulo); o pagamento libera todos os da lista | usuario_id, tipo, simulado_id, cargo_id, fase, simulados_pacote, valor_centavos, status, mp_pagamento_id, pix_copia_e_cola, pago_em |
+| `config_vendas` | Preços do pacote (uma linha, todos leem; muda sem deploy) | desconto_pacote_pct (10), preco_pos_com_pre_centavos (1999), simulados_por_pacote (3) |
+| `pedidos_mais_simulados` | "Quero mais um simulado deste concurso" (um por aluno, cargo e fase; RPC `pedir_mais_simulado`) | usuario_id, cargo_id, fase, criado_em |
 | `tentativas` | Cada vez que o aluno faz um simulado | usuario_id, simulado_id, iniciada_em, entregue_em, duracao_seg, acertos, erros, em_branco, nota |
 | `respostas` | Resposta por questão | tentativa_id, questao_id, letra, revisar, tempo_seg, correta |
 | `avaliacoes` | 1 a 5 estrelas por aluno e simulado | simulado_id, usuario_id, estrelas, comentario |
@@ -105,6 +107,7 @@ Visão: `desempenho_disciplinas` (acertos por matéria do aluno). Tabela técnic
 | `reportar_erro(...)` | aluno que entregou | Reporta erro em questão |
 | `definir_cargo_alvo(p_cargo)` | aluno | Escolhe o concurso do painel |
 | `pedir_inclusao(...)` | qualquer um | Pede concurso novo |
+| `pedir_mais_simulado(p_cargo, p_fase)` | aluno | Registra "quero mais um simulado deste concurso" |
 | `medias_avaliacoes()` | público | Médias com 5+ avaliações |
 | `participantes_simulados()` | público | Contagem de participantes |
 | `resolver_erro`, `resolver_pedido_inclusao` | admin | Marcar como resolvido |

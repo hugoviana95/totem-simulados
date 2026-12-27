@@ -22,7 +22,7 @@ function Secao({ titulo, descricao, children }: { titulo: string; descricao?: st
   );
 }
 
-type Compra = { id: string; valor_centavos: number; pago_em: string | null; simulados: { id: string; titulo: string } | null };
+type Compra = { id: string; valor_centavos: number; pago_em: string | null; tipo: string; fase: string | null; simulados_pacote: string[] | null; simulados: { id: string; titulo: string } | null };
 
 async function Conteudo() {
   const usuario = await exigirUsuario("/conta");
@@ -32,7 +32,7 @@ async function Conteudo() {
     supabase.auth.getUser(),
     supabase
       .from("pedidos")
-      .select("id, valor_centavos, pago_em, simulados(id, titulo)")
+      .select("id, valor_centavos, pago_em, tipo, fase, simulados_pacote, simulados(id, titulo)")
       .eq("usuario_id", usuario.id)
       .eq("status", "pago")
       .order("pago_em", { ascending: false }),
@@ -74,6 +74,10 @@ async function Conteudo() {
                   {c.simulados ? (
                     <Link href={`/simulados/${c.simulados.id}`} className="font-medium hover:underline">
                       {c.simulados.titulo}
+                    </Link>
+                  ) : c.tipo === "pacote" ? (
+                    <Link href="/painel/simulados" className="font-medium hover:underline">
+                      Pacote {c.fase === "pos-edital" ? "pós" : "pré"}-edital ({c.simulados_pacote?.length ?? 0} simulados)
                     </Link>
                   ) : (
                     <span className="font-medium">Simulado</span>
