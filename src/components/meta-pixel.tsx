@@ -46,13 +46,13 @@ export function MetaPixel() {
         <div
           role="dialog"
           aria-label="Aviso de cookies"
-          className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-[640px] flex-col gap-3 rounded-xl border border-line bg-surface p-4 text-sm shadow-lg sm:flex-row sm:items-center"
+          className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-[640px] flex-row items-center gap-3 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm shadow-lg"
         >
           <p className="flex-1 text-muted">
-            Usamos cookies para melhorar sua experiência e medir nossos anúncios.{" "}
+            Usamos cookies.{" "}
             <Link href="/privacidade" className="underline hover:text-fg">Saiba mais</Link>
           </p>
-          <button onClick={() => escolher("sim")} className="self-end rounded-lg border border-botao-borda bg-botao px-4 py-1.5 font-medium hover:bg-botao-hover sm:self-auto">
+          <button onClick={() => escolher("sim")} className="flex-none rounded-lg border border-botao-borda bg-botao px-4 py-1.5 font-medium hover:bg-botao-hover">
             Ok
           </button>
         </div>
