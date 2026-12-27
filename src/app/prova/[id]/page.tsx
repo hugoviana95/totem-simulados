@@ -1,5 +1,4 @@
 import { diasAte } from "@/lib/datas";
-import { EtiquetaStatus } from "@/components/etiqueta-status";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -91,13 +90,6 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
       <SiteHeader />
       <main>
         <Container className="flex flex-col gap-6 pt-8 pb-16">
-          <Link href="/" className="flex h-14 items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 text-base hover:border-muted">
-            <span className="flex min-w-0 items-center gap-2">
-              <span className="truncate">{nome(e)}</span>
-              <EtiquetaStatus cargo={e} />
-            </span>
-            <span className="text-sm text-muted">Trocar</span>
-          </Link>
 
           <div className="flex items-center gap-4">
             <div className="flex min-w-0 flex-col gap-1">
@@ -116,10 +108,10 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
               <h2 className="text-[28px] leading-tight font-bold tracking-tight sm:text-[36px]">Descubra seu nível antes da prova.</h2>
               <p className="text-base text-muted">
                 {exemplo
-                  ? `Seu primeiro simulado é grátis: o ${exemplo.titulo}, com ${qExemplo} questões, nota e correção na hora. Leva 1 minuto para criar a conta.`
+                  ? `${exemplo.titulo} grátis: ${qExemplo} questões, com nota e correção na hora.`
                   : "Crie sua conta em 1 minuto e acompanhe os simulados deste concurso."}
               </p>
-              <LinkMarcandoConcurso concurso={e.id} href={CADASTRO} className="mt-2 inline-flex h-12 items-center justify-center self-start rounded-lg bg-fg px-6 font-semibold text-bg hover:opacity-90">
+              <LinkMarcandoConcurso concurso={e.id} href={CADASTRO} className="mt-2 inline-flex h-12 w-full items-center justify-center rounded-lg sm:w-auto sm:self-start bg-fg px-6 font-semibold text-bg hover:opacity-90">
                 {exemplo ? `Fazer o ${exemplo.titulo} grátis` : "Criar conta"}
               </LinkMarcandoConcurso>
             </div>
