@@ -27,6 +27,7 @@ export default function PrivacidadePage() {
         <li><strong>Dados técnicos:</strong> cookies essenciais de sessão (para manter você logado e lembrar o tema claro ou escuro) e registros técnicos de acesso, como endereço IP e data, exigidos pelo Marco Civil da Internet.</li>
         <li><strong>Cookies de anúncios:</strong> usamos o Pixel da Meta (Facebook e Instagram) e a tag do Google Ads para medir nossos anúncios: visitas às páginas, toque no botão do simulado grátis, abertura e início do preenchimento do cadastro (sem o que você digita), cadastro, início do simulado grátis e compras (valor e simulado). Também guardamos, junto da sua conta, de onde veio a sua primeira visita (o anúncio ou site que trouxe você e a página de entrada), só para sabermos quais anúncios funcionam. Você pode bloquear esses cookies nas configurações do navegador, em facebook.com/adpreferences ou em adssettings.google.com.</li>
         <li><strong>Contagem de visitas:</strong> usamos o Web Analytics da Vercel para saber quantas pessoas visitam o site, quais páginas abrem e de onde vêm (site de origem, país, tipo de aparelho e navegador). Ele não usa cookies e não identifica você: os dados são agregados.</li>
+        <li><strong>Google Analytics:</strong> usamos o Google Analytics, pela mesma tag do Google Ads, para entender como o site é usado: páginas visitadas, de onde veio a visita, tempo no site, tipo de aparelho e região aproximada. Ele usa cookies do Google e mostra os dados para nós em relatórios agregados. Você pode bloquear esses cookies nas configurações do navegador ou com o complemento de desativação do Google Analytics (tools.google.com/dlpage/gaoptout).</li>
       </ul>
 
       <h2>3. Para que usamos e com que base legal</h2>
@@ -43,7 +44,7 @@ export default function PrivacidadePage() {
         <li><strong>Supabase:</strong> banco de dados e login (servidores no Brasil).</li>
         <li><strong>Vercel:</strong> hospedagem do site e contagem de visitas.</li>
         <li><strong>Mercado Pago:</strong> processamento dos pagamentos por Pix.</li>
-        <li><strong>Google:</strong> quando você escolhe entrar com o Google.</li>
+        <li><strong>Google:</strong> quando você escolhe entrar com o Google, e para medir anúncios e visitas (Google Ads e Google Analytics).</li>
         <li><strong>Resend:</strong> envio dos e-mails do site, como confirmação de cadastro e troca de senha.</li>
       </ul>
       <p>
