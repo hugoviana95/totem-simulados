@@ -7,7 +7,7 @@ export const metadata: Metadata = { alternates: { canonical: "/privacidade" }, t
 export default function PrivacidadePage() {
   const email = <a href={`mailto:${EMAIL_CONTATO}`}>{EMAIL_CONTATO}</a>;
   return (
-    <PaginaLegal titulo="Política de privacidade" atualizado="26 de dezembro de 2026">
+    <PaginaLegal titulo="Política de privacidade" atualizado="27 de dezembro de 2026">
       <p>
         Esta política explica quais dados pessoais o Totem Simulados coleta, para que eles são usados e quais são os
         seus direitos, de acordo com a Lei Geral de Proteção de Dados (Lei 13.709/2018, LGPD).
@@ -25,7 +25,7 @@ export default function PrivacidadePage() {
         <li><strong>Uso dos simulados:</strong> respostas, notas, tempo de prova e por questão, e simulados liberados na conta.</li>
         <li><strong>Compras:</strong> simulado comprado, valor, data e a identificação do pagamento no Mercado Pago. Não recebemos nem guardamos dados bancários.</li>
         <li><strong>Dados técnicos:</strong> cookies essenciais de sessão (para manter você logado e lembrar o tema claro ou escuro) e registros técnicos de acesso, como endereço IP e data, exigidos pelo Marco Civil da Internet.</li>
-        <li><strong>Cookies de anúncios:</strong> usamos o Pixel da Meta (Facebook e Instagram) e a tag do Google Ads para medir nossos anúncios: visitas às páginas, cadastro, início do simulado grátis e compras (valor e simulado). Também guardamos, junto da sua conta, de onde veio a sua primeira visita (o anúncio ou site que trouxe você e a página de entrada), só para sabermos quais anúncios funcionam. Você pode bloquear esses cookies nas configurações do navegador, em facebook.com/adpreferences ou em adssettings.google.com.</li>
+        <li><strong>Cookies de anúncios:</strong> usamos o Pixel da Meta (Facebook e Instagram) e a tag do Google Ads para medir nossos anúncios: visitas às páginas, toque no botão do simulado grátis, abertura e início do preenchimento do cadastro (sem o que você digita), cadastro, início do simulado grátis e compras (valor e simulado). Também guardamos, junto da sua conta, de onde veio a sua primeira visita (o anúncio ou site que trouxe você e a página de entrada), só para sabermos quais anúncios funcionam. Você pode bloquear esses cookies nas configurações do navegador, em facebook.com/adpreferences ou em adssettings.google.com.</li>
         <li><strong>Contagem de visitas:</strong> usamos o Web Analytics da Vercel para saber quantas pessoas visitam o site, quais páginas abrem e de onde vêm (site de origem, país, tipo de aparelho e navegador). Ele não usa cookies e não identifica você: os dados são agregados.</li>
       </ul>
 

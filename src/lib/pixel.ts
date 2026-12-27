@@ -9,7 +9,15 @@ export const COOKIE_CONSENTIMENTO = "totem_cookies";
 /** Cookie de uso único gravado pelo servidor para o navegador disparar um evento (ex.: "cadastro"). */
 export const COOKIE_EVENTO = "totem_evento";
 
-import { converterCadastroGoogle, converterGoogle, GOOGLE_ADS_COMPRA, GOOGLE_ADS_SIMULADO } from "./google-ads";
+import {
+  converterCadastroGoogle,
+  converterGoogle,
+  GOOGLE_ADS_ABRIU_CADASTRO,
+  GOOGLE_ADS_CLIQUE_GRATIS,
+  GOOGLE_ADS_COMECOU_CADASTRO,
+  GOOGLE_ADS_COMPRA,
+  GOOGLE_ADS_SIMULADO,
+} from "./google-ads";
 
 type Fbq = (acao: string, ...args: unknown[]) => void;
 
@@ -58,6 +66,28 @@ export function registrarCompra(pedido: string, simuladoId: string, valor: numbe
   rastrear("Purchase", { value: valor, currency: "BRL", content_ids: [simuladoId], content_type: "product" }, false, `compra:${pedido}`);
   converterGoogle(GOOGLE_ADS_COMPRA, { value: valor, currency: "BRL", transaction_id: pedido });
 }
+
+/**
+ * Etapa antes do cadastro, uma vez por visita (aba): evento personalizado na Meta e conversão no Google Ads.
+ * Nunca envia o que a pessoa digita: só o fato de a etapa ter acontecido.
+ */
+function etapaDoCadastro(chave: string, evento: string, rotuloGoogle: string, dados?: Record<string, unknown>) {
+  try {
+    const k = `totem:etapa:${chave}`;
+    if (sessionStorage.getItem(k)) return;
+    sessionStorage.setItem(k, "1");
+  } catch {}
+  rastrear(evento, dados, true);
+  converterGoogle(rotuloGoogle);
+}
+
+/** Tocou em "Fazer o Simulado 1 grátis" (página do concurso). */
+export const clicouSimuladoGratis = (concurso: string) =>
+  etapaDoCadastro("clique-gratis", "ClicouSimuladoGratis", GOOGLE_ADS_CLIQUE_GRATIS, { concurso });
+/** Abriu a tela de cadastro (/entrar no modo "Criar conta"). */
+export const abriuCadastro = () => etapaDoCadastro("abriu-cadastro", "AbriuCadastro", GOOGLE_ADS_ABRIU_CADASTRO);
+/** Começou a preencher o cadastro (primeiro campo digitado ou toque em "Criar conta com Google"). */
+export const comecouCadastro = () => etapaDoCadastro("comecou-cadastro", "ComecouCadastro", GOOGLE_ADS_COMECOU_CADASTRO);
 
 /** Dispara o evento só uma vez neste navegador para a mesma chave (ex.: um cadastro, uma tentativa). */
 export function rastrearUmaVez(chave: string, evento: string, dados?: Record<string, unknown>, personalizado = false) {
