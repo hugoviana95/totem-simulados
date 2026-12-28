@@ -110,6 +110,22 @@ function nomeSimulado(titulo: string | null, cargo: string | null) {
   return [cargo, titulo].filter(Boolean).join(" · ") || "Simulado removido";
 }
 
+type Tentativa = Dados["tentativas"][number];
+const totalQuestoes = (t: Tentativa) => (t.acertos ?? 0) + (t.erros ?? 0) + (t.em_branco ?? 0);
+
+/** "4 de 60 (7%)". A nota guardada é o percentual de acertos sobre o total da prova. */
+function resultado(t: Tentativa) {
+  if (!t.entregue_em || t.acertos == null) return "—";
+  return `${t.acertos} de ${totalQuestoes(t)} (${Math.round(Number(t.nota ?? 0))}%)`;
+}
+
+/** "10 de 60" quando deixou questões em branco; "todas" quando respondeu tudo. */
+function respondeu(t: Tentativa) {
+  if (!t.entregue_em || t.acertos == null) return "—";
+  const total = totalQuestoes(t);
+  return t.em_branco ? `${total - t.em_branco} de ${total}` : "Todas";
+}
+
 function duracao(seg: number | null) {
   if (seg == null) return "—";
   const h = Math.floor(seg / 3600);
@@ -343,7 +359,7 @@ export function FichaAluno({ d }: { d: Dados }) {
       <Secao
         id="tentativas"
         titulo="Tentativas"
-        descricao={`Todas as provas abertas, entregues ou não. Sair pelo botão apaga a tentativa, então essas não aparecem.${notas.length ? ` Nota média das entregues: ${Math.round(notas.reduce((a, b) => a + b, 0) / notas.length)}.` : ""}`}
+        descricao={`Todas as provas abertas, entregues ou não. Sair pelo botão apaga a tentativa, então essas não aparecem.${notas.length ? ` Acerto médio das entregues: ${Math.round(notas.reduce((a, b) => a + b, 0) / notas.length)}%.` : ""}`}
       >
         {d.tentativas.length ? (
           <Tabela
@@ -352,10 +368,9 @@ export function FichaAluno({ d }: { d: Dados }) {
               { nome: "Início" },
               { nome: "Entrega" },
               { nome: "Duração", direita: true },
-              { nome: "Acertos", direita: true },
+              { nome: "Acertos" },
+              { nome: "Respondeu" },
               { nome: "Erros", direita: true },
-              { nome: "Em branco", direita: true },
-              { nome: "Nota", direita: true },
               { nome: "Mínimo do edital" },
             ]}
           >
@@ -369,12 +384,9 @@ export function FichaAluno({ d }: { d: Dados }) {
                     {t.entregue_em ? quando(t.entregue_em) : <Etiqueta tom="warn">Não entregou</Etiqueta>}
                   </TableCell>
                   <TableCell className={`${celula} text-right tabular-nums`}>{duracao(t.duracao_seg)}</TableCell>
-                  <TableCell className={`${celula} text-right tabular-nums`}>{t.acertos ?? "—"}</TableCell>
+                  <TableCell className={`${celula} font-medium tabular-nums`}>{resultado(t)}</TableCell>
+                  <TableCell className={`${celula} tabular-nums`}>{respondeu(t)}</TableCell>
                   <TableCell className={`${celula} text-right tabular-nums`}>{t.erros ?? "—"}</TableCell>
-                  <TableCell className={`${celula} text-right tabular-nums`}>{t.em_branco ?? "—"}</TableCell>
-                  <TableCell className={`${celula} text-right font-medium tabular-nums`}>
-                    {t.nota == null ? "—" : Math.round(Number(t.nota))}
-                  </TableCell>
                   <TableCell className={celula}>
                     {e ? (
                       <span className="inline-flex items-center gap-2">
