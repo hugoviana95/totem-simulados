@@ -12,6 +12,8 @@ export type Usuario = {
   email: string;
   nome: string;
   papel: Papel;
+  /** Nível de verificação da sessão: "aal2" depois do código do aplicativo autenticador. */
+  aal: string;
 };
 
 /**
@@ -38,6 +40,7 @@ export const getUsuario = cache(async (): Promise<Usuario | null> => {
     email: claims.email ?? "",
     nome: perfil?.nome || (claims.user_metadata?.nome as string | undefined) || "",
     papel: perfil?.papel === "admin" ? "admin" : "aluno",
+    aal: typeof claims.aal === "string" ? claims.aal : "aal1",
   };
 });
 
@@ -48,9 +51,23 @@ export async function exigirUsuario(voltarPara = "/painel"): Promise<Usuario> {
   return usuario;
 }
 
-/** Exige papel de administrador; aluno logado volta para o painel. */
-export async function exigirAdmin(): Promise<Usuario> {
-  const usuario = await exigirUsuario("/admin");
+/** Admin que já digitou o código do aplicativo autenticador nesta sessão (duas etapas). */
+export function adminVerificado(usuario: Usuario | null): boolean {
+  return usuario?.papel === "admin" && usuario.aal === "aal2";
+}
+
+/** Endereço da tela do código, voltando depois para `proximo`. */
+export function enderecoVerificacao(proximo = "/admin") {
+  return `/admin/verificar?proximo=${encodeURIComponent(proximo)}`;
+}
+
+/**
+ * Exige papel de administrador com as duas etapas: aluno logado volta para o painel,
+ * e admin sem o código nesta sessão vai para /admin/verificar.
+ */
+export async function exigirAdmin(voltarPara = "/admin"): Promise<Usuario> {
+  const usuario = await exigirUsuario(voltarPara);
   if (usuario.papel !== "admin") redirect("/painel");
+  if (usuario.aal !== "aal2") redirect(enderecoVerificacao(voltarPara));
   return usuario;
 }

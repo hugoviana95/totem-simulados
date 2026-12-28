@@ -17,7 +17,7 @@ const ORIGEM: Record<string, string> = { gratis: "GRÁTIS", compra: "COMPRA", co
 type Acesso = { usuario_id: string; origem: string; criado_em: string; perfis: { nome: string | null; email: string | null } | null };
 
 async function Conteudo({ searchParams }: { searchParams: Promise<{ id?: string }> }) {
-  await exigirAdmin();
+  await exigirAdmin("/admin/simulados/acessos");
   const { id = "" } = await searchParams;
   const db = criarClienteAdmin();
   if (!db) return <p className="text-sm text-muted">Falta a SUPABASE_SECRET_KEY no servidor.</p>;

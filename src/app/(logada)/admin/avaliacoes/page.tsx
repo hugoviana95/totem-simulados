@@ -33,7 +33,7 @@ type Erro = {
 };
 
 async function Conteudo() {
-  await exigirAdmin();
+  await exigirAdmin("/admin/avaliacoes");
   const supabase = await criarClienteServidor();
   const [av, er, pe] = await Promise.all([
     supabase

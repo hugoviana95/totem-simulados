@@ -13,7 +13,7 @@ import type { ItemReceita } from "./regras";
 export const metadata: Metadata = { title: "Montar simulados" };
 
 async function Conteudo({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  await exigirAdmin();
+  await exigirAdmin("/admin/montagem");
   const sp = await searchParams;
   const db = criarClienteAdmin();
   if (!db) return <p className="text-sm text-warn">Falta a SUPABASE_SECRET_KEY no servidor.</p>;

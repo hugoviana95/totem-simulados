@@ -28,6 +28,7 @@ O login usa o Supabase. Sem as chaves no `.env.local`, o site abre em modo prév
    ela é criada com uma senha provisória mostrada uma única vez no terminal; troque-a em “Esqueci minha senha”.
 
 - Quem é admin fica na coluna `papel` da tabela `perfis`. O aluno não consegue mudar o próprio papel (RLS + permissão por coluna).
+- A administração exige **duas etapas** (código de um aplicativo autenticador, TOTP do Supabase Auth): `exigirAdmin()` só deixa passar sessão `aal2`; sem o código, manda para `/admin/verificar`, que na primeira vez mostra o QR code. Os alunos não são afetados. Como recuperar o acesso se perder o celular: [docs/admin-duas-etapas.md](docs/admin-duas-etapas.md).
 - Áreas que exigem login: `/painel`, `/comprar`, `/simulados/*` (prova e resultado), `/caderno`, `/conta` e `/admin` (só admin). O catálogo `/simulados` é público: a conta só é pedida ao começar ou comprar, e o login volta para o simulado escolhido. Quem já entrou e abre a página inicial (`/`) ou `/entrar` vai direto para o `/painel`. A regra fica em `src/proxy.ts`.
 - Para rodar um Supabase local (precisa de Docker): `npx supabase start`, e use a URL e as chaves que ele mostrar.
 
@@ -39,6 +40,7 @@ O login usa o Supabase. Sem as chaves no `.env.local`, o site abre em modo prév
 | `/entrar` | Entrar / criar conta / esqueci a senha (`?cadastro=1` abre direto no cadastro) |
 | `/redefinir-senha` | Criar senha nova (chega aqui pelo link do e-mail) |
 | `/admin` | Administração: contas criadas (só para admin) |
+| `/admin/verificar` | Código de 6 números do aplicativo autenticador (na primeira vez, QR code para cadastrar). Toda página e ação de admin exige ter passado por aqui na sessão |
 | `/admin/simulados` | Gerenciar simulados: envia o JSON, mostra a prévia (questões por matéria, gabarito, avisos) e publica ou salva como rascunho; na lista, Publicar/Despublicar com um clique (só para admin) |
 | `/admin/avaliacoes` | Avaliações dos alunos (estrelas e comentários, média por simulado) e erros reportados por questão, com Marcar resolvido (só para admin). Tabelas `avaliacoes` e `erros_reportados`; RPCs `avaliar_simulado`, `reportar_erro`, `resolver_erro`; média pública por `medias_avaliacoes()` só com 5+ avaliações. Também os pedidos de inclusão de concurso da página inicial (tabela `pedidos_inclusao`, RPC `pedir_inclusao` sem login com limite por hash do IP, `resolver_pedido_inclusao`) |
 | `/admin/questoes` | Banco de questões: curadoria questão por questão (enunciado, alternativas, gabarito, justificativas, comentário, matéria, assunto, dificuldade, banca, origem), com filtros; Aprovar, Excluir (com confirmação) e Voltar a pendente. Coluna `questoes.curadoria` (pendente/aprovada/excluida). Só admin |

@@ -47,7 +47,7 @@ type Params = Record<string, string | string[] | undefined>;
 const um = (v: string | string[] | undefined) => (typeof v === "string" ? v : "");
 
 async function Conteudo({ searchParams }: { searchParams: Promise<Params> }) {
-  await exigirAdmin();
+  await exigirAdmin("/admin/questoes");
   const sp = await searchParams;
   const db = criarClienteAdmin();
   if (!db) return <p className="text-sm text-warn">Falta a SUPABASE_SECRET_KEY no servidor.</p>;

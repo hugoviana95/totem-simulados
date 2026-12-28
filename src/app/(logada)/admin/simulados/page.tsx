@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Gerenciar simulados · Administraç�
 
 
 async function ListaSimulados() {
-  await exigirAdmin();
+  await exigirAdmin("/admin/simulados");
   const db = criarClienteAdmin();
   if (!db) return <p className="text-sm text-muted">Falta a SUPABASE_SECRET_KEY no servidor.</p>;
   const [{ data: linhas }, { carreiras }] = await Promise.all([
@@ -29,7 +29,7 @@ async function ListaSimulados() {
 }
 
 async function Conteudo() {
-  await exigirAdmin();
+  await exigirAdmin("/admin/simulados");
   return (
     <>
       <div className="flex flex-col gap-1.5">
