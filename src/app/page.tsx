@@ -18,7 +18,7 @@ const JSON_LD = {
       "@id": `${SITE_URL}/#organizacao`,
       name: SITE_NOME,
       url: SITE_URL,
-      logo: `${SITE_URL}/icon.svg`,
+      logo: `${SITE_URL}/logo-512.png`,
       email: "contato@totemsimulados.com.br",
     },
     {
