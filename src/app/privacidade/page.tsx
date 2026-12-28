@@ -65,7 +65,7 @@ export default function PrivacidadePage() {
         <li>Dados da conta e do desempenho: enquanto a conta existir.</li>
         <li>Dias de uso: enquanto a conta existir. São apagados junto com a conta.</li>
         <li>Registros de compras: pelo prazo exigido pela legislação fiscal e de consumo.</li>
-        <li>IP, navegador e cookies da Meta usados na compra: só até a compra ser avisada à Meta. Se o Pix vencer sem pagamento, são apagados na limpeza seguinte do sistema.</li>
+        <li>IP, navegador e cookies da Meta usados na compra: só até a compra ser avisada à Meta. Se o Pix vencer sem pagamento, são apagados na limpeza seguinte do sistema. Se o aviso falhar, são apagados numa limpeza depois de 7 dias.</li>
         <li>Registros de acesso: por 6 meses, como determina o Marco Civil da Internet.</li>
       </ul>
 
