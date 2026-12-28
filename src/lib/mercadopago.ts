@@ -13,6 +13,7 @@ const API = "https://api.mercadopago.com/v1/payments";
 export type PagamentoMP = {
   id: number;
   status: string;
+  status_detail?: string;
   external_reference: string | null;
   transaction_amount: number;
   date_of_expiration: string | null;
@@ -71,6 +72,7 @@ export async function buscarPagamento(id: string | number): Promise<PagamentoMP 
     headers: { Authorization: `Bearer ${token()}` },
     cache: "no-store",
   });
+  if (!r.ok) console.error("mercadopago: consulta do pagamento", id, r.status);
   return r.ok ? r.json() : null;
 }
 
@@ -78,7 +80,10 @@ export async function buscarPagamento(id: string | number): Promise<PagamentoMP 
 export async function confirmarPagamento(id: string | number): Promise<"pago" | "pendente" | "ignorado"> {
   const db = criarClienteAdmin();
   const pg = await buscarPagamento(id);
-  if (!db || !pg?.external_reference) return "ignorado";
+  if (!db || !pg?.external_reference) {
+    if (pg) console.error("mercadopago: pagamento sem pedido", pg.id);
+    return "ignorado";
+  }
   const { data: pedido } = await db
     .from("pedidos")
     .select("id, usuario_id, simulado_id, valor_centavos, status, tipo, simulados_pacote")
@@ -89,8 +94,14 @@ export async function confirmarPagamento(id: string | number): Promise<"pago" | 
     avisarMeta(pedido.id); // se o envio anterior falhou, tenta de novo (um envio por pedido)
     return "pago";
   }
-  if (pg.status !== "approved") return "pendente";
-  if (Math.round(pg.transaction_amount * 100) < pedido.valor_centavos) return "ignorado";
+  if (pg.status !== "approved") {
+    console.info("mercadopago: pagamento ainda não aprovado", pg.id, pg.status, pg.status_detail);
+    return "pendente";
+  }
+  if (Math.round(pg.transaction_amount * 100) < pedido.valor_centavos) {
+    console.error("mercadopago: valor menor que o pedido", pg.id, pg.transaction_amount, pedido.valor_centavos);
+    return "ignorado";
+  }
   await db
     .from("pedidos")
     .update({ status: "pago", pago_em: new Date().toISOString(), mp_pagamento_id: String(pg.id) })
