@@ -45,7 +45,7 @@ const blocoDireita = "flex flex-col gap-4 rounded-xl border border-line bg-surfa
 
 /**
  * Abaixo do mínimo: "Liberar o próximo simulado" leva ao próximo simulado do concurso (pedido do Hugo, 28/12),
- * na compra se o aluno ainda não tem, ou direto na prova se já tem. Sem próximo, null (fica o "Refazer").
+ * na compra se o aluno ainda não tem; se já tem, à lista de simulados (sem abrir a prova). Sem próximo, null (fica o "Refazer").
  */
 async function destinoTentarMais(usuarioId: string, fim: Fim) {
   const prox = fim.cargoId ? await proximoSimulado(fim.cargoId, fim.simulado.id) : null;
@@ -54,9 +54,9 @@ async function destinoTentarMais(usuarioId: string, fim: Fim) {
   const { data: acesso } = admin
     ? await admin.from("acessos").select("simulado_id").eq("usuario_id", usuarioId).eq("simulado_id", prox.id).maybeSingle()
     : { data: null };
-  // Já tem ou é grátis: não há nada a liberar, então o botão diz "Fazer".
+  // Já tem ou é grátis: não há nada a liberar, e quem acabou uma prova não começa outra na hora: vai à lista.
   return acesso || prox.preco == null
-    ? { href: `/simulados/${prox.id}`, texto: "Fazer o próximo simulado" }
+    ? { href: "/painel/simulados", texto: "Ver meus simulados" }
     : { href: `/comprar?simulado=${prox.id}`, texto: "Liberar o próximo simulado" };
 }
 
