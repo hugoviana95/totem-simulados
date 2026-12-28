@@ -43,6 +43,20 @@ function Barra({ e }: { e: NonNullable<Fim["etiqueta"]> }) {
 const linkFraco = "text-sm text-muted underline underline-offset-4 hover:text-fg";
 const blocoDireita = "flex flex-col gap-4 rounded-xl border border-line bg-surface p-5 sm:p-6";
 
+/**
+ * Abaixo do mínimo: "Tentar mais um simulado" leva ao próximo simulado do concurso (pedido do Hugo, 28/12),
+ * na compra se o aluno ainda não tem, ou direto na prova se já tem. Sem próximo, null (fica o "Refazer").
+ */
+async function destinoTentarMais(usuarioId: string, fim: Fim) {
+  const prox = fim.cargoId ? await proximoSimulado(fim.cargoId, fim.simulado.id) : null;
+  if (!prox) return null;
+  const admin = criarClienteAdmin();
+  const { data: acesso } = admin
+    ? await admin.from("acessos").select("simulado_id").eq("usuario_id", usuarioId).eq("simulado_id", prox.id).maybeSingle()
+    : { data: null };
+  return acesso || prox.preco == null ? `/simulados/${prox.id}` : `/comprar?simulado=${prox.id}`;
+}
+
 async function ProximoPasso({ usuarioId, fim }: { usuarioId: string; fim: Fim }) {
   const prox = fim.cargoId ? await proximoSimulado(fim.cargoId, fim.simulado.id) : null;
   if (!prox || !fim.cargoId) {
@@ -113,6 +127,7 @@ async function Conteudo({ params }: { params: PageProps<"/simulados/[id]/fim">["
   const fmt = (v: number) => v.toLocaleString("pt-BR");
   const diferenca = e.pontos - e.minimo;
   const paraCaderno = fim.erros + fim.emBranco;
+  const tentarMais = e.aprovado ? null : await destinoTentarMais(usuario.id, fim);
 
   const apoio = e.aprovado ? (
     diferenca > 0 ? (
@@ -170,9 +185,18 @@ async function Conteudo({ params }: { params: PageProps<"/simulados/[id]/fim">["
               <Link href={paraCaderno > 0 ? "/caderno" : `/simulados/${fim.simulado.id}/resultado`} className={PRINCIPAL}>
                 Revisar meus erros
               </Link>
-              <Link href={`/simulados/${fim.simulado.id}`} className={`${botaoClasses("secundario", "lg")} w-full`}>
-                Refazer o {fim.simulado.titulo} depois de revisar
-              </Link>
+              {tentarMais ? (
+                <Link
+                  href={tentarMais}
+                  className={`${botaoClasses("secundario", "lg")} h-auto min-h-10 w-full py-2 text-center whitespace-normal sm:min-h-11`}
+                >
+                  Tentar mais um simulado depois de revisar
+                </Link>
+              ) : (
+                <Link href={`/simulados/${fim.simulado.id}`} className={`${botaoClasses("secundario", "lg")} w-full`}>
+                  Refazer o {fim.simulado.titulo} depois de revisar
+                </Link>
+              )}
             </>
           )}
         </div>
