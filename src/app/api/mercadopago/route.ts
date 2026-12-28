@@ -1,3 +1,5 @@
+import { after } from "next/server";
+import { limparRastreios } from "@/lib/meta-capi";
 import { confirmarPagamento, mercadoPagoConfigurado } from "@/lib/mercadopago";
 
 /**
@@ -14,6 +16,7 @@ export async function POST(req: Request) {
   const tipo = corpo.type ?? url.searchParams.get("type") ?? url.searchParams.get("topic");
   const id = corpo.data?.id ?? url.searchParams.get("data.id") ?? url.searchParams.get("id");
   if (tipo !== "payment" || !id) return Response.json({ resultado: "ignorado" });
+  after(limparRastreios);
   try {
     return Response.json({ resultado: await confirmarPagamento(id) });
   } catch (e) {
