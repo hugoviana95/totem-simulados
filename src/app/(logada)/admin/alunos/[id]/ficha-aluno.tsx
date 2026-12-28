@@ -82,7 +82,16 @@ export type Dados = {
     ultima_revisao: string | null;
   };
   avaliacoes: { titulo: string | null; cargo: string | null; estrelas: number; comentario: string | null; criado_em: string }[];
-  erros_reportados: { questao_id: string; tipo: string; descricao: string | null; resolvido: boolean; criado_em: string }[];
+  erros_reportados: {
+    questao_id: string;
+    numero: number | null;
+    titulo: string | null;
+    cargo: string | null;
+    tipo: string;
+    descricao: string | null;
+    resolvido: boolean;
+    criado_em: string;
+  }[];
   quero_mais: { cargo: string | null; fase: string; criado_em: string }[];
 };
 
@@ -96,9 +105,9 @@ function quando(iso: string | null | undefined, vazio = "Não registrado") {
   return iso ? dataHora.format(new Date(iso)) : vazio;
 }
 
-/** "Simulado 2 · Aluno-Soldado PM" (o que estiver disponível). */
+/** "PM SP · Aluno-Soldado PM de 2ª Classe · Simulado 2": o título sozinho não diz de que concurso é. */
 function nomeSimulado(titulo: string | null, cargo: string | null) {
-  return [titulo, cargo].filter(Boolean).join(" · ") || "Simulado removido";
+  return [cargo, titulo].filter(Boolean).join(" · ") || "Simulado removido";
 }
 
 function duracao(seg: number | null) {
@@ -504,7 +513,10 @@ export function FichaAluno({ d }: { d: Dados }) {
           <Tabela colunas={[{ nome: "Questão" }, { nome: "Tipo" }, { nome: "Descrição" }, { nome: "Situação" }, { nome: "Em" }]}>
             {d.erros_reportados.map((x, i) => (
               <TableRow key={i} className="border-b border-line last:border-0">
-                <TableCell className={`${celula} text-muted`}>{x.questao_id}</TableCell>
+                <TableCell className={celula}>
+                  {nomeSimulado(x.titulo, x.cargo)}
+                  {x.numero != null && ` · Q${String(x.numero).padStart(2, "0")}`}
+                </TableCell>
                 <TableCell className={celula}>{x.tipo}</TableCell>
                 <TableCell className="min-w-[240px] px-4 py-2">
                   {x.descricao || <span className="text-muted">Sem descrição</span>}
