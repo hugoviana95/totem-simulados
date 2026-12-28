@@ -113,7 +113,7 @@ Visão: `desempenho_disciplinas` (acertos por matéria do aluno). Tabela técnic
 | `participantes_simulados()` | público | Contagem de participantes |
 | `resolver_erro`, `resolver_pedido_inclusao` | admin | Marcar como resolvido |
 | `registrar_dia_uso()` | aluno logado (proxy) | Grava ou atualiza a linha do dia em `dias_uso` |
-| `uso_alunos()` | admin | Resumo por aluno (sem admins): dias de uso, última visita, provas, fez o grátis e voltou depois. Dias antes do registro vêm do cadastro e das provas (parciais) |
+| `uso_alunos()` | admin | Resumo por aluno (sem admins): dias de uso, última visita, provas começadas (as descartadas pelo botão Sair não ficam) e terminadas, entregou o grátis e voltou depois. Dias antes do registro vêm do cadastro e das provas (parciais) |
 | `importar_simulado(p_arquivo, p_publicar)` | só servidor | Importa JSON `totem-simulado@2` |
 | `resolver_disciplina(p_id, p_nome)` | só servidor | Troca apelido pelo id oficial |
 | `normalizar_nome(p)` | interna | Normaliza nomes para comparação |

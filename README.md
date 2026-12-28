@@ -40,7 +40,7 @@ O login usa o Supabase. Sem as chaves no `.env.local`, o site abre em modo prév
 | `/entrar` | Entrar / criar conta / esqueci a senha (`?cadastro=1` abre direto no cadastro) |
 | `/redefinir-senha` | Criar senha nova (chega aqui pelo link do e-mail) |
 | `/admin` | Administração: contas criadas (só para admin) |
-| `/admin/uso` | Uso da plataforma: dias de uso por aluno, última visita, quem voltou, quem sumiu há mais de 7 dias e quem fez o grátis e voltou (tabela `dias_uso`, RPC `uso_alunos`). Só admin |
+| `/admin/uso` | Uso da plataforma: dias de uso por aluno, última visita, quem voltou, quem sumiu há mais de 7 dias e quem entregou o grátis e voltou, provas começadas e terminadas (tabela `dias_uso`, RPC `uso_alunos`). Só admin |
 | `/admin/verificar` | Código de 6 números do aplicativo autenticador (na primeira vez, QR code para cadastrar). Toda página e ação de admin exige ter passado por aqui na sessão |
 | `/admin/simulados` | Gerenciar simulados: envia o JSON, mostra a prévia (questões por matéria, gabarito, avisos) e publica ou salva como rascunho; na lista, Publicar/Despublicar com um clique (só para admin) |
 | `/admin/avaliacoes` | Avaliações dos alunos (estrelas e comentários, média por simulado) e erros reportados por questão, com Marcar resolvido (só para admin). Tabelas `avaliacoes` e `erros_reportados`; RPCs `avaliar_simulado`, `reportar_erro`, `resolver_erro`; média pública por `medias_avaliacoes()` só com 5+ avaliações. Também os pedidos de inclusão de concurso da página inicial (tabela `pedidos_inclusao`, RPC `pedir_inclusao` sem login com limite por hash do IP, `resolver_pedido_inclusao`) |
