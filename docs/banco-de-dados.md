@@ -75,6 +75,7 @@ Leitura: simulado publicado é visível a todos; questões, alternativas, textos
 | `avaliacoes` | 1 a 5 estrelas por aluno e simulado | simulado_id, usuario_id, estrelas, comentario |
 | `erros_reportados` | Erro em questão apontado pelo aluno | questao_id, usuario_id, tipo, descricao, resolvido |
 | `origens_conta` | De onde veio cada conta nova (1ª visita): só o admin lê; gravada pelo servidor no cadastro (e-mail, Google ou confirmação), sem sobrescrever | usuario_id → auth.users (apaga junto), utm_source, utm_medium, utm_campaign, utm_content, utm_term, gclid, fbclid, pagina_entrada, referencia, primeira_visita |
+| `dias_uso` | Dias em que cada usuário usou o site logado (fuso de São Paulo), sem IP nem páginas. Gravada por `registrar_dia_uso()` (o proxy chama no máximo a cada 15 min por navegador, depois da resposta); só o admin lê | usuario_id → perfis (apaga junto), dia, primeiro, ultimo (PK usuario_id+dia) |
 | `pedidos_inclusao` | "Solicite a inclusão" de concurso (visitantes) | orgao, cargo, uf, origem, resolvido |
 
 Visão: `desempenho_disciplinas` (acertos por matéria do aluno). Tabela técnica: `_import_tmp` (importação em partes; deve ficar vazia).
@@ -111,6 +112,8 @@ Visão: `desempenho_disciplinas` (acertos por matéria do aluno). Tabela técnic
 | `medias_avaliacoes()` | público | Médias com 5+ avaliações |
 | `participantes_simulados()` | público | Contagem de participantes |
 | `resolver_erro`, `resolver_pedido_inclusao` | admin | Marcar como resolvido |
+| `registrar_dia_uso()` | aluno logado (proxy) | Grava ou atualiza a linha do dia em `dias_uso` |
+| `uso_alunos()` | admin | Resumo por aluno (sem admins): dias de uso, última visita, provas, fez o grátis e voltou depois. Dias antes do registro vêm do cadastro e das provas (parciais) |
 | `importar_simulado(p_arquivo, p_publicar)` | só servidor | Importa JSON `totem-simulado@2` |
 | `resolver_disciplina(p_id, p_nome)` | só servidor | Troca apelido pelo id oficial |
 | `normalizar_nome(p)` | interna | Normaliza nomes para comparação |
