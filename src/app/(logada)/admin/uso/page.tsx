@@ -15,15 +15,23 @@ type Aluno = {
   criado_em: string;
   dias: number;
   ultima_visita: string | null;
-  provas: number;
+  comecou: number;
+  terminou: number;
   fez_gratis: boolean;
   voltou_depois_gratis: boolean;
   registro_desde: string | null;
 };
 
 const FUSO = "America/Sao_Paulo";
-const dataCurta = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeZone: FUSO });
-const dataHora = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: FUSO });
+const dataCurta = new Intl.DateTimeFormat("pt-BR", {
+  dateStyle: "short",
+  timeZone: FUSO,
+});
+const dataHora = new Intl.DateTimeFormat("pt-BR", {
+  dateStyle: "short",
+  timeStyle: "short",
+  timeZone: FUSO,
+});
 const DIA = 86_400_000;
 const SUMIU_DIAS = 7;
 
@@ -68,11 +76,13 @@ async function Conteudo() {
           <span className="text-xs font-medium tracking-[0.08em] text-muted uppercase">Administração</span>
           <h1 className="text-[32px] font-bold tracking-tight">Uso da plataforma</h1>
           <p className="max-w-[70ch] text-sm leading-relaxed text-muted">
-            Dias em que cada aluno usou o site logado (contas de admin ficam fora). O registro diário começou em {desdeTexto}; antes
-            disso, os dias vêm só do cadastro e das provas feitas, então são parciais.
+            Dias em que cada aluno usou o site logado (contas de admin ficam fora). O registro diário começou em {desdeTexto};
+            antes disso, os dias vêm só do cadastro e das provas feitas, então são parciais.
           </p>
         </div>
-        <BotaoLink href="/admin" variante="secundario">Voltar à administração</BotaoLink>
+        <BotaoLink href="/admin" variante="secundario">
+          Voltar à administração
+        </BotaoLink>
       </div>
 
       {error ? (
@@ -86,53 +96,63 @@ async function Conteudo() {
             <Numero
               titulo="Fizeram o grátis e voltaram"
               valor={`${gratisVoltou} de ${gratis.length}`}
-              detalhe="Voltaram em outro dia depois do simulado grátis"
+              detalhe="Entregaram o simulado grátis e voltaram em outro dia"
             />
           </div>
 
           {alunos.length ? (
-            <Cartao className="overflow-x-auto">
-              <Table className="w-full text-left text-sm">
-                <TableHeader className="border-b border-line text-muted">
-                  <TableRow>
-                    <TableHead className="px-4 py-2 font-medium">Aluno</TableHead>
-                    <TableHead className="px-4 py-2 font-medium">Cadastro</TableHead>
-                    <TableHead className="px-4 py-2 text-right font-medium">Dias de uso</TableHead>
-                    <TableHead className="px-4 py-2 font-medium">Última visita</TableHead>
-                    <TableHead className="px-4 py-2 text-right font-medium">Provas</TableHead>
-                    <TableHead className="px-4 py-2 font-medium">Situação</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {alunos.map((a) => {
-                    const sem = diasSem(a.ultima_visita, agora);
-                    return (
-                      <TableRow key={a.usuario_id} className="border-b border-line last:border-0">
-                        <TableCell className="px-4 py-2">
-                          <span className="block font-medium whitespace-nowrap">{a.nome || "Sem nome"}</span>
-                          <span className="block text-xs whitespace-nowrap text-muted">{a.email}</span>
-                        </TableCell>
-                        <TableCell className="px-4 py-2 whitespace-nowrap tabular-nums">{dataCurta.format(new Date(a.criado_em))}</TableCell>
-                        <TableCell className="px-4 py-2 text-right tabular-nums">{a.dias}</TableCell>
-                        <TableCell className="px-4 py-2 whitespace-nowrap tabular-nums">
-                          {a.ultima_visita ? dataHora.format(new Date(a.ultima_visita)) : "Nunca"}
-                        </TableCell>
-                        <TableCell className="px-4 py-2 text-right tabular-nums">{a.provas}</TableCell>
-                        <TableCell className="px-4 py-2 whitespace-nowrap">
-                          {sem > SUMIU_DIAS ? (
-                            <Etiqueta tom="warn">Sumiu há {sem === Infinity ? "muito" : `${sem} dias`}</Etiqueta>
-                          ) : a.dias >= 2 ? (
-                            <Etiqueta tom="ok">Voltou</Etiqueta>
-                          ) : (
-                            <Etiqueta>Só 1 dia</Etiqueta>
-                          )}
-                        </TableCell>
-                      </TableRow>
-                    );
-                  })}
-                </TableBody>
-              </Table>
-            </Cartao>
+            <>
+              <Cartao className="overflow-x-auto">
+                <Table className="w-full text-left text-sm">
+                  <TableHeader className="border-b border-line text-muted">
+                    <TableRow>
+                      <TableHead className="px-4 py-2 font-medium">Aluno</TableHead>
+                      <TableHead className="px-4 py-2 font-medium">Cadastro</TableHead>
+                      <TableHead className="px-4 py-2 text-right font-medium">Dias de uso</TableHead>
+                      <TableHead className="px-4 py-2 font-medium">Última visita</TableHead>
+                      <TableHead className="px-4 py-2 text-right font-medium">Começou</TableHead>
+                      <TableHead className="px-4 py-2 text-right font-medium">Terminou</TableHead>
+                      <TableHead className="px-4 py-2 font-medium">Situação</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {alunos.map((a) => {
+                      const sem = diasSem(a.ultima_visita, agora);
+                      return (
+                        <TableRow key={a.usuario_id} className="border-b border-line last:border-0">
+                          <TableCell className="px-4 py-2">
+                            <span className="block font-medium whitespace-nowrap">{a.nome || "Sem nome"}</span>
+                            <span className="block text-xs whitespace-nowrap text-muted">{a.email}</span>
+                          </TableCell>
+                          <TableCell className="px-4 py-2 whitespace-nowrap tabular-nums">
+                            {dataCurta.format(new Date(a.criado_em))}
+                          </TableCell>
+                          <TableCell className="px-4 py-2 text-right tabular-nums">{a.dias}</TableCell>
+                          <TableCell className="px-4 py-2 whitespace-nowrap tabular-nums">
+                            {a.ultima_visita ? dataHora.format(new Date(a.ultima_visita)) : "Nunca"}
+                          </TableCell>
+                          <TableCell className="px-4 py-2 text-right tabular-nums">{a.comecou}</TableCell>
+                          <TableCell className="px-4 py-2 text-right tabular-nums">{a.terminou}</TableCell>
+                          <TableCell className="px-4 py-2 whitespace-nowrap">
+                            {sem > SUMIU_DIAS ? (
+                              <Etiqueta tom="warn">Sumiu há {sem === Infinity ? "muito" : `${sem} dias`}</Etiqueta>
+                            ) : a.dias >= 2 ? (
+                              <Etiqueta tom="ok">Voltou</Etiqueta>
+                            ) : (
+                              <Etiqueta>Só 1 dia</Etiqueta>
+                            )}
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })}
+                  </TableBody>
+                </Table>
+              </Cartao>
+              <p className="max-w-[70ch] text-sm text-muted">
+                Começou conta as provas abertas, entregues ou não, mas fica abaixo do real: sair da prova pelo botão apaga a
+                tentativa. Terminou conta só as provas entregues.
+              </p>
+            </>
           ) : (
             <Cartao className="p-5 text-sm text-muted">Nenhum aluno cadastrado ainda.</Cartao>
           )}
