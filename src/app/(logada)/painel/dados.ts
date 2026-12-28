@@ -211,3 +211,31 @@ export function tempoCurto(seg: number) {
   return s >= 60 ? `${Math.floor(s / 60)}min ${String(s % 60).padStart(2, "0")}s` : `${s}s`;
 }
 
+
+/**
+ * Questões respondidas pelo aluno no concurso escolhido (Hugo, 28/12): soma todas as tentativas entregues
+ * (refazer conta) e não conta as deixadas em branco.
+ */
+export async function respondidasNoConcurso(cargoId: string | null): Promise<{ total: number; certas: number; concurso: string } | null> {
+  const db = await cliente();
+  if (!db || !cargoId) return null;
+  const usuario = await exigirUsuario("/painel/desempenho");
+  const { editais } = await catalogo();
+  const edital = editais.find((e) => e.id === cargoId);
+  if (!edital || !edital.simulados.length) return null;
+  const { data: tentativas } = await db
+    .from("tentativas")
+    .select("id")
+    .eq("usuario_id", usuario.id)
+    .in("simulado_id", edital.simulados)
+    .not("entregue_em", "is", null);
+  const ids = (tentativas ?? []).map((t) => t.id as string);
+  if (!ids.length) return { total: 0, certas: 0, concurso: edital.orgaoCurto };
+  const contar = (soCertas: boolean) => {
+    let q = db.from("respostas").select("questao_id", { count: "exact", head: true }).in("tentativa_id", ids).not("letra", "is", null);
+    if (soCertas) q = q.eq("correta", true);
+    return q;
+  };
+  const [{ count: total }, { count: certas }] = await Promise.all([contar(false), contar(true)]);
+  return { total: total ?? 0, certas: certas ?? 0, concurso: edital.orgaoCurto };
+}
