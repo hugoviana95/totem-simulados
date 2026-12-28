@@ -65,6 +65,7 @@
 }
 
 @theme inline {
+  --animate-caret-blink: caret-blink 1.25s ease-out infinite;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-botao: var(--botao);
@@ -235,6 +236,18 @@ body {
   background: var(--line);
   animation: esqueleto 1.4s ease-in-out infinite;
 }
+@keyframes caret-blink {
+  0%,
+  70%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  50% {
+    opacity: 0;
+  }
+}
+
 @keyframes esqueleto {
   50% { opacity: 0.55; }
 }
