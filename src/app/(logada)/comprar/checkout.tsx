@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { Botao, Cartao } from "@/components/ui";
-import { registrarCompra } from "@/lib/pixel";
+import { registrarCompra, registrarPixGerado } from "@/lib/pixel";
 import type { FaseEdital } from "@/lib/dados";
 import { gerarPix, gerarPixPacote, situacaoPedido, type Pix } from "./acoes";
 
@@ -37,6 +37,11 @@ export function Checkout({ item, compra, disponivel }: { item: ItemAVenda; compr
   const [pago, setPago] = useState(false);
   const [agora, setAgora] = useState(() => Date.now());
   const ativo = pix && !("erro" in pix) ? pix : null;
+
+  // Pix gerado: avisa a Meta e o Analytics uma vez por pedido (o pedido reaproveitado não conta de novo).
+  useEffect(() => {
+    if (ativo) registrarPixGerado(ativo.pedido, { chave: item.chave, nome: item.nome }, item.preco);
+  }, [ativo, item.chave, item.nome, item.preco]);
 
   useEffect(() => {
     if (!ativo || pago) return;
