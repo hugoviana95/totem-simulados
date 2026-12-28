@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { iniciouSimuladoGratis } from "@/lib/pixel";
+import { entregouSimulado, iniciouSimulado, iniciouSimuladoGratis } from "@/lib/pixel";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { IconeAvancar, IconeVoltar } from "@/components/icones";
 import { LogoMark } from "@/components/logo";
@@ -66,6 +66,10 @@ export function Prova({
     if (!ehGratis) return;
     iniciouSimuladoGratis(chaveTentativa, { id: simulado.id, titulo: simulado.titulo });
   }, [ehGratis, chaveTentativa, simulado.id, simulado.titulo]);
+  // Meta e Analytics: começou um simulado (grátis ou pago), uma vez por tentativa, só com cookies aceitos.
+  useEffect(() => {
+    iniciouSimulado(chaveTentativa, simulado.id, ehGratis);
+  }, [ehGratis, chaveTentativa, simulado.id]);
 
   // Blocos de matérias na ordem da prova, para dividir o cartão-resposta.
   const materias = useMemo(() => {
@@ -358,13 +362,16 @@ export function Prova({
       }
     }
     // Fecha o modal antes de sair: a página anterior fica guardada oculta e o diálogo aberto bloquearia cliques no resultado.
+    // Meta e Analytics: entregou, com quantas respondeu e o total (sem nota).
+    const respondidas = Object.values(tentativa?.respostas ?? {}).filter((r) => r != null).length;
+    entregouSimulado(chaveTentativa, simulado.id, ehGratis, respondidas, total);
     saidaLiberada.current = true;
     apagarAnotacoes(simulado.id);
     if (banco) apagarTentativa(chaveLocal);
     setEntregarAberto(false);
     atualizar((t) => ({ ...t, entregueEm: Date.now() }));
     router.push(banco ? `/simulados/${simulado.id}/fim` : `/simulados/${simulado.id}/resultado`);
-  }, [atualizar, registrarTempo, router, simulado.id, banco, paraSalvar, chaveLocal]);
+  }, [atualizar, registrarTempo, router, simulado.id, banco, paraSalvar, chaveLocal, chaveTentativa, ehGratis, tentativa, total]);
 
   // Cronômetro crescente: mede quanto o aluno levou no simulado inteiro.
   const decorrido = tentativa && agora ? Math.max(0, Math.round(((tentativa.entregueEm ?? agora) - tentativa.inicio) / 1000)) : 0;
