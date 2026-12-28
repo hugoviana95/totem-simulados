@@ -51,6 +51,19 @@ export async function criarPagamentoPix(p: {
   return r.json();
 }
 
+/** Cancela um Pix ainda não pago. Devolve o status final do pagamento no Mercado Pago (ou null se falhou). */
+export async function cancelarPagamento(id: string | number): Promise<string | null> {
+  const r = await fetch(`${API}/${encodeURIComponent(String(id))}`, {
+    method: "PUT",
+    headers: { Authorization: `Bearer ${token()}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ status: "cancelled" }),
+    cache: "no-store",
+  });
+  if (r.ok) return ((await r.json()) as PagamentoMP).status ?? "cancelled";
+  const pg = await buscarPagamento(id);
+  return pg?.status ?? null;
+}
+
 export async function buscarPagamento(id: string | number): Promise<PagamentoMP | null> {
   const r = await fetch(`${API}/${encodeURIComponent(String(id))}`, {
     headers: { Authorization: `Bearer ${token()}` },
