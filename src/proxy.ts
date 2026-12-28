@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
-import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
+import { after, NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
+import { COOKIE_PIX, COOKIE_PIX_CONFERIDO, conferirPixPendentes } from "@/lib/mercadopago";
 
 /** Cookie que segura o registro do dia de uso: grava no máximo uma vez a cada 15 min por navegador. */
 const COOKIE_USO = "totem_uso";
@@ -40,6 +41,7 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
 
   // Dia de uso (tabela dias_uso): gravado depois da resposta, sem atrasar a página; se falhar, só não conta.
   const marcarUso = (res: NextResponse) => {
+    conferirPix(res);
     if (!logado || request.cookies.has(COOKIE_USO) || request.method !== "GET") return res;
     event.waitUntil(
       Promise.resolve(supabase.rpc("registrar_dia_uso")).then(
@@ -50,6 +52,15 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
     res.cookies.set(COOKIE_USO, "1", { maxAge: 15 * 60, httpOnly: true, sameSite: "lax", secure: true, path: "/" });
     return res;
   };
+
+  // Quem gerou um Pix nas últimas 24 h: confere os pendentes no Mercado Pago depois da resposta (1x por minuto),
+  // para liberar mesmo se o aviso do Mercado Pago falhou e o aluno fechou a tela do Pix.
+  function conferirPix(res: NextResponse) {
+    const sub = data?.claims?.sub;
+    if (!sub || request.method !== "GET" || !request.cookies.has(COOKIE_PIX) || request.cookies.has(COOKIE_PIX_CONFERIDO)) return;
+    after(() => conferirPixPendentes(sub));
+    res.cookies.set(COOKIE_PIX_CONFERIDO, "1", { maxAge: 60, httpOnly: true, sameSite: "lax", secure: true, path: "/" });
+  }
 
   const { pathname, search } = request.nextUrl;
   const protegida =

@@ -132,7 +132,7 @@ Migração principal: `supabase/migrations/20261217000003_conteudo_vendas_desemp
 
 Visão: `desempenho_disciplinas` (acertos e tempo médio por matéria), respeitando a RLS de quem consulta.
 
-O modelo de créditos foi retirado em 18/12/2026 (`20261218000000_compra_por_simulado.sql` e a limpeza `20261218000001_remover_creditos.sql`). `liberar_simulado` só libera simulado grátis; o pago é liberado quando o pagamento do pedido for confirmado (webhook).
+O modelo de créditos foi retirado em 18/12/2026 (`20261218000000_compra_por_simulado.sql` e a limpeza `20261218000001_remover_creditos.sql`). `liberar_simulado` só libera simulado grátis; o pago é liberado quando o pagamento do pedido for confirmado: pelo webhook, pela tela do Pix (que confere a cada 5 s e, ao reabrir, já mostra o Pix pendente) ou pelo proxy, que até 24 h depois de gerar um Pix (cookie `totem_pix`) confere os pendentes do aluno no Mercado Pago, no máximo uma vez por minuto, em qualquer página.
 
 Segurança:
 
