@@ -1,5 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
+
+/** Cookie que segura o registro do dia de uso: grava no máximo uma vez a cada 15 min por navegador. */
+const COOKIE_USO = "totem_uso";
 
 /** Rotas que exigem login. */
 const PROTEGIDAS = ["/painel", "/comprar", "/simulados", "/admin", "/conta", "/caderno"];
@@ -11,7 +14,7 @@ const PUBLICAS = ["/simulados"];
  * e manda para /entrar quem tenta abrir uma área logada sem sessão.
  * A checagem de administrador fica na própria página /admin.
  */
-export async function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest, event: NextFetchEvent) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const chave = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !chave) return NextResponse.next({ request });
@@ -35,6 +38,19 @@ export async function proxy(request: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const logado = Boolean(data?.claims?.sub);
 
+  // Dia de uso (tabela dias_uso): gravado depois da resposta, sem atrasar a página; se falhar, só não conta.
+  const marcarUso = (res: NextResponse) => {
+    if (!logado || request.cookies.has(COOKIE_USO) || request.method !== "GET") return res;
+    event.waitUntil(
+      Promise.resolve(supabase.rpc("registrar_dia_uso")).then(
+        ({ error }) => error && console.error("dias_uso", error.message),
+        (e) => console.error("dias_uso", e),
+      ),
+    );
+    res.cookies.set(COOKIE_USO, "1", { maxAge: 15 * 60, httpOnly: true, sameSite: "lax", secure: true, path: "/" });
+    return res;
+  };
+
   const { pathname, search } = request.nextUrl;
   const protegida =
     !PUBLICAS.includes(pathname) && PROTEGIDAS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
@@ -55,10 +71,10 @@ export async function proxy(request: NextRequest) {
     if (pathname === "/entrar") destino.search = "";
     const redirecionar = NextResponse.redirect(destino);
     response.cookies.getAll().forEach((c) => redirecionar.cookies.set(c));
-    return redirecionar;
+    return marcarUso(redirecionar);
   }
 
-  return response;
+  return marcarUso(response);
 }
 
 export const config = {
