@@ -12,6 +12,7 @@ import { SITE_NOME, SITE_URL } from "@/lib/site";
 import { guiaDoCargo } from "@/lib/guias";
 import { pacoteDoCargo } from "@/lib/pacotes";
 import { CartaoPacote } from "@/components/cartao-pacote";
+import { LinkMarcandoConcurso } from "@/components/marcar-concurso";
 
 /** Página pública de um concurso/cargo: feita para o Google e para quem chega de anúncio ou link. */
 
@@ -133,6 +134,26 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
             </h1>
             <EtiquetaStatus cargo={e} />
           </div>
+
+          {/* Logo no topo (quem chega pelo Google no celular via o 1º botão só depois de 3 telas): o mesmo convite da página /prova. */}
+          {lista[0] && (
+            <Cartao className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+              <div className="flex flex-col gap-1">
+                <span className="text-lg font-semibold">{lista[0].titulo} grátis</span>
+                <span className="text-sm text-muted tabular-nums">
+                  {lista[0].materias.reduce((t, m) => t + m.questoes, 0)} questões, com nota e correção na hora.
+                </span>
+              </div>
+              <LinkMarcandoConcurso
+                concurso={e.id}
+                gratis
+                href={cadastro(`/comecar/${e.id}`)}
+                className="inline-flex h-12 w-full flex-none items-center justify-center rounded-lg bg-fg px-6 font-semibold text-bg hover:opacity-90 sm:w-auto"
+              >
+                Fazer o {lista[0].titulo} grátis
+              </LinkMarcandoConcurso>
+            </Cartao>
+          )}
 
           {g && (
             <p className="rounded-lg border border-line px-4 py-3 text-sm">

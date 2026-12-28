@@ -13,9 +13,12 @@ import { SITE_DESCRICAO, SITE_NOME, SITE_URL } from "@/lib/site";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
+/** Na aba do site de testes, o título começa com "[Testes]" (a produção da Vercel fica sem). */
+const PREFIXO_TESTES = process.env.VERCEL_ENV === "production" ? "" : "[Testes] ";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Totem Simulados · Simulados para concursos públicos", template: "%s · Totem Simulados" },
+  title: { default: `${PREFIXO_TESTES}Totem Simulados · Simulados para concursos públicos`, template: `${PREFIXO_TESTES}%s · Totem Simulados` },
   description: SITE_DESCRICAO,
   applicationName: SITE_NOME,
   keywords: [

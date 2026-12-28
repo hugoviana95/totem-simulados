@@ -119,7 +119,7 @@ Visão: `desempenho_disciplinas` (acertos por matéria do aluno). Tabela técnic
 | `normalizar_nome(p)` | interna | Normaliza nomes para comparação |
 | `criar_perfil_novo_usuario()` | gatilho | Cria perfil ao cadastrar |
 
-Esquema `privado`: `eh_admin()`, `tem_acesso(p_simulado)`, `eh_primeiro_do_cargo(p_simulado)`, `ligar_questao_origem()` (gatilho que cria a ligação em `simulado_questoes` ao inserir questão), `conferir_simulado_da_ligacao()` e `apagar_ligacoes_do_simulado()` (substituem a chave simulado_questoes → simulados).
+Esquema `privado`: `eh_admin()` (papel admin **e** sessão `aal2`, com o código do aplicativo autenticador; ver docs/admin-duas-etapas.md), `tem_acesso(p_simulado)`, `eh_primeiro_do_cargo(p_simulado)`, `ligar_questao_origem()` (gatilho que cria a ligação em `simulado_questoes` ao inserir questão), `conferir_simulado_da_ligacao()` e `apagar_ligacoes_do_simulado()` (substituem a chave simulado_questoes → simulados).
 
 ## Dados de concurso que mudam sem deploy
 
