@@ -159,6 +159,15 @@ async function Conteudo() {
 
   // Lista: todos os simulados do concurso (Hugo, 28/12). Os que o aluno tem abrem; os outros, preço e Comprar.
   const meuDe = new Map(d.meus.map((m) => [m.chave, m]));
+  // Pacote embaixo dos quadros (Hugo, 28/12); no celular fica logo depois da lista de simulados.
+  // A lista já vende cada simulado: aqui vai só o pacote.
+  const quadroPacote = passos.some((p) => p.estado === "venda") ? (
+    <div className="min-w-0 empty:hidden lg:order-last lg:col-span-2">
+      <Suspense fallback={null}>
+        <OfertaPacote cargoId={edital.id} semAvulso />
+      </Suspense>
+    </div>
+  ) : null;
   const tempos = d.porMateria.filter((m) => m.tempoMedioSeg != null);
   const tempoMedio = tempos.length ? tempos.reduce((t, m) => t + m.tempoMedioSeg!, 0) / tempos.length : null;
   const maisLenta = [...tempos].sort((a, b) => b.tempoMedioSeg! - a.tempoMedioSeg!)[0];
@@ -226,13 +235,6 @@ async function Conteudo() {
         )}
       </Cartao>
 
-      {passos.some((p) => p.estado === "venda") && (
-        <Suspense fallback={null}>
-          {/* A lista de simulados logo abaixo já vende cada um: aqui fica só o pacote. */}
-          <OfertaPacote cargoId={edital.id} semAvulso />
-        </Suspense>
-      )}
-
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {novoNoConcurso ? (
           <>
@@ -258,6 +260,7 @@ async function Conteudo() {
                 {passos.length === 0 && <li className="border-t border-line pt-3 text-sm text-muted">Simulados em desenvolvimento para este concurso.</li>}
               </ul>
             </Cartao>
+            {quadroPacote}
             <Cartao className="flex min-w-0 flex-col gap-3 p-5 sm:p-6">
               <h2 className="text-base font-semibold">Como a prova é cobrada</h2>
               {base && base.materias.length > 0 ? (
@@ -325,6 +328,7 @@ async function Conteudo() {
             })}
           </ul>
         </Cartao>
+        {quadroPacote}
         <Cartao className="flex min-w-0 flex-col gap-3 p-5 sm:p-6">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-semibold">Desempenho</h2>
