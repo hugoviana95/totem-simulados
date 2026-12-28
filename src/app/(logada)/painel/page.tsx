@@ -157,8 +157,8 @@ async function Conteudo() {
 
   const novoNoConcurso = !ultima && !passos.some((p) => p.estado === "pronto");
 
-  // Lista: simulados do concurso que o aluno tem.
-  const lista = d.meus.filter((m) => idsConcurso.has(m.chave));
+  // Lista: todos os simulados do concurso (Hugo, 28/12). Os que o aluno tem abrem; os outros, preço e Comprar.
+  const meuDe = new Map(d.meus.map((m) => [m.chave, m]));
   const tempos = d.porMateria.filter((m) => m.tempoMedioSeg != null);
   const tempoMedio = tempos.length ? tempos.reduce((t, m) => t + m.tempoMedioSeg!, 0) / tempos.length : null;
   const maisLenta = [...tempos].sort((a, b) => b.tempoMedioSeg! - a.tempoMedioSeg!)[0];
@@ -228,7 +228,8 @@ async function Conteudo() {
 
       {passos.some((p) => p.estado === "venda") && (
         <Suspense fallback={null}>
-          <OfertaPacote cargoId={edital.id} titulo={`Simulados da ${edital.orgaoCurto}: escolha como comprar`} />
+          {/* A lista de simulados logo abaixo já vende cada um: aqui fica só o pacote. */}
+          <OfertaPacote cargoId={edital.id} semAvulso />
         </Suspense>
       )}
 
@@ -288,26 +289,36 @@ async function Conteudo() {
             <h2 className="text-base font-semibold">Meus simulados</h2>
             <Link href="/painel/simulados" className="text-sm text-muted hover:text-fg hover:underline">Ver todos</Link>
           </div>
-          {lista.length === 0 && <p className="border-t border-line pt-3 text-sm text-muted">Você ainda não tem simulados deste concurso.</p>}
+          {passos.length === 0 && <p className="border-t border-line pt-3 text-sm text-muted">Simulados em desenvolvimento para este concurso.</p>}
           <ul>
-            {lista.map((m) => {
-              const e = [...d.entregas].reverse().find((x) => x.simuladoId === m.chave);
-              const s = porId.get(m.chave);
+            {passos.map((p) => {
+              const e = [...d.entregas].reverse().find((x) => x.simuladoId === p.id);
+              const m = meuDe.get(p.id);
+              const chave = p.id;
+              const meta = e
+                ? `${e.nota}% · ${dataCurta(e.data)}`
+                : p.estado === "pronto"
+                  ? (m?.meta ?? "grátis")
+                  : p.preco != null
+                    ? formatarPreco(p.preco)
+                    : "";
               return (
-                <li key={m.chave} className="flex items-center gap-3 border-t border-line py-3">
-                  <span className="min-w-0 flex-1 truncate">{s?.titulo ?? m.nome}</span>
-                  <span className="text-sm text-muted tabular-nums">{e ? `${e.nota}% · ${dataCurta(e.data)}` : m.meta}</span>
+                <li key={chave} className="flex items-center gap-3 border-t border-line py-3">
+                  <span className="min-w-0 flex-1 truncate">{p.titulo}</span>
+                  <span className="text-sm text-muted tabular-nums">{meta}</span>
                   {e ? (
                     <>
-                      <BotaoLink href={`/simulados/${m.chave}/resultado`} tamanho="sm" variante="secundario" icone={<IconeResultado />} title="Resultado">
+                      <BotaoLink href={`/simulados/${chave}/resultado`} tamanho="sm" variante="secundario" icone={<IconeResultado />} title="Resultado">
                         Resultado
                       </BotaoLink>
-                      <BotaoLink href={`/simulados/${m.chave}`} tamanho="sm" variante="secundario" icone={<IconeRefazer />} title="Refazer">
+                      <BotaoLink href={`/simulados/${chave}`} tamanho="sm" variante="secundario" icone={<IconeRefazer />} title="Refazer">
                         Refazer
                       </BotaoLink>
                     </>
+                  ) : p.estado === "pronto" ? (
+                    <BotaoLink href={`/simulados/${chave}`} tamanho="sm" variante="secundario">Começar</BotaoLink>
                   ) : (
-                    <BotaoLink href={m.href} tamanho="sm" variante="secundario">{m.acao}</BotaoLink>
+                    <BotaoLink href={`/comprar?simulado=${chave}`} tamanho="sm" variante="secundario">Comprar</BotaoLink>
                   )}
                 </li>
               );
