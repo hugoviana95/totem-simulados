@@ -4,12 +4,13 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { GraficoEvolucao } from "@/components/grafico-evolucao";
 import { Cartao, Container } from "@/components/ui";
-import { dadosDeExemplo, dadosDoBanco, tempoCurto } from "../dados";
+import { dadosDeExemplo, dadosDoBanco, respondidasNoConcurso, tempoCurto } from "../dados";
 
 export const metadata: Metadata = { title: "Desempenho" };
 
 async function Conteudo() {
   const d = (await dadosDoBanco()) ?? dadosDeExemplo();
+  const respondidas = await respondidasNoConcurso(d.cargoAlvo);
   const tempos = d.porMateria
     .filter((m) => m.tempoMedioSeg != null)
     .map((m) => ({ nome: m.nome, seg: m.tempoMedioSeg! }))
@@ -25,6 +26,15 @@ async function Conteudo() {
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
       <div className="grid grid-cols-2 gap-4 lg:col-span-4 lg:grid-cols-1">
+        {respondidas && (
+          <Cartao className="col-span-2 flex flex-col gap-1.5 p-5 lg:col-span-1">
+            <span className="text-sm text-muted">Questões respondidas</span>
+            <span className="text-4xl font-bold tracking-[-0.03em] tabular-nums">{respondidas.total.toLocaleString("pt-BR")}</span>
+            <span className="text-sm text-muted tabular-nums">
+              {respondidas.certas.toLocaleString("pt-BR")} certas · {(respondidas.total - respondidas.certas).toLocaleString("pt-BR")} erradas · {respondidas.concurso}
+            </span>
+          </Cartao>
+        )}
         <Cartao className="flex flex-col gap-1.5 p-5">
           <span className="text-sm text-muted">Última nota</span>
           <span className="text-4xl font-bold tracking-[-0.03em] tabular-nums">{d.ultima ? `${d.ultima.nota}%` : "—"}</span>
