@@ -120,6 +120,37 @@ export async function confirmarPagamento(id: string | number): Promise<"pago" | 
   return "pago";
 }
 
+/** Cookie de quem gerou um Pix (24 h): o proxy só confere pendentes de quem tem ele. */
+export const COOKIE_PIX = "totem_pix";
+/** Cookie que segura a conferência: no máximo uma vez por minuto por navegador. */
+export const COOKIE_PIX_CONFERIDO = "totem_pix_conferido";
+
+/**
+ * Confere no Mercado Pago os Pix pendentes do aluno das últimas 24 h (no máximo 3) e libera os pagos.
+ * Cobre o caso em que o aviso do Mercado Pago falhou ou atrasou e o aluno fechou a tela do Pix.
+ */
+export async function conferirPixPendentes(usuarioId: string) {
+  const db = criarClienteAdmin();
+  if (!db || !mercadoPagoConfigurado()) return;
+  const { data: pendentes, error } = await db
+    .from("pedidos")
+    .select("mp_pagamento_id")
+    .eq("usuario_id", usuarioId)
+    .eq("status", "pendente")
+    .not("mp_pagamento_id", "is", null)
+    .gt("criado_em", new Date(Date.now() - 24 * 3600_000).toISOString())
+    .order("criado_em", { ascending: false })
+    .limit(3);
+  if (error) return console.error("conferirPixPendentes", error.message);
+  for (const p of pendentes ?? []) {
+    try {
+      await confirmarPagamento(p.mp_pagamento_id!);
+    } catch (e) {
+      console.error("conferirPixPendentes", p.mp_pagamento_id, e);
+    }
+  }
+}
+
 /** Compra para a Meta pela API de Conversões, depois da resposta: falha ou demora não afetam a liberação. */
 function avisarMeta(pedidoId: string) {
   try {

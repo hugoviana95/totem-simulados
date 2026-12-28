@@ -29,7 +29,8 @@ function formatarPreco(valor: number) {
 
 /** Resumo da compra e Pix do Mercado Pago (QR Code e copia e cola). Libera sozinho quando o pagamento cai. */
 export function Checkout({ item, compra, disponivel }: { item: ItemAVenda; compra: Compra; disponivel: boolean }) {
-  const gerar = () => (compra.tipo === "pacote" ? gerarPixPacote(compra.cargo, compra.fase) : gerarPix(compra.id));
+  const gerar = (soAberto = false) =>
+    compra.tipo === "pacote" ? gerarPixPacote(compra.cargo, compra.fase, soAberto) : gerarPix(compra.id, soAberto);
   const router = useRouter();
   const [pix, setPix] = useState<Pix | null>(null);
   const [gerando, iniciar] = useTransition();
@@ -37,6 +38,26 @@ export function Checkout({ item, compra, disponivel }: { item: ItemAVenda; compr
   const [pago, setPago] = useState(false);
   const [agora, setAgora] = useState(() => Date.now());
   const ativo = pix && !("erro" in pix) ? pix : null;
+
+  const novoPix = () =>
+    iniciar(async () => setPix((await gerar()) ?? { erro: "Não foi possível gerar o Pix agora. Tente de novo em instantes." }));
+
+  // Ao abrir a tela: se já existe um Pix pendente que ainda vale, mostra ele e começa a conferir o pagamento.
+  const [procurando, setProcurando] = useState(disponivel);
+  useEffect(() => {
+    if (!disponivel) return;
+    let ativoAqui = true;
+    gerar(true)
+      .then((aberto) => {
+        if (ativoAqui && aberto && !("erro" in aberto)) setPix((atual) => atual ?? aberto);
+      })
+      .catch(() => {})
+      .finally(() => ativoAqui && setProcurando(false));
+    return () => {
+      ativoAqui = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- só ao abrir a tela
+  }, []);
 
   // Pix gerado: avisa a Meta e o Analytics uma vez por pedido (o pedido reaproveitado não conta de novo).
   useEffect(() => {
@@ -128,7 +149,7 @@ export function Checkout({ item, compra, disponivel }: { item: ItemAVenda; compr
               Assim que o pagamento cair, {compra.tipo === "pacote" ? "os simulados são liberados e esta página abre a sua lista" : "o simulado é liberado e esta página abre a prova"}. Pode levar alguns segundos.
             </p>
             {restante === 0 && (
-              <Botao onClick={() => iniciar(async () => setPix(await gerar()))} carregando={gerando}>
+              <Botao onClick={novoPix} carregando={gerando}>
                 Gerar novo Pix
               </Botao>
             )}
@@ -147,7 +168,7 @@ export function Checkout({ item, compra, disponivel }: { item: ItemAVenda; compr
               <span className="tabular-nums">{formatarPreco(item.preco)}</span>
             </div>
             {disponivel ? (
-              <Botao tamanho="lg" carregando={gerando} onClick={() => iniciar(async () => setPix(await gerar()))}>
+              <Botao tamanho="lg" carregando={gerando || procurando} onClick={novoPix}>
                 {gerando ? "Gerando Pix…" : "Pagar com Pix"}
               </Botao>
             ) : (
