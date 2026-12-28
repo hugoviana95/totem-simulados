@@ -3,7 +3,7 @@ import { liberarParaAdmin } from "@/lib/acesso-admin";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
-import { exigirUsuario } from "@/lib/auth";
+import { adminVerificado, enderecoVerificacao, exigirUsuario } from "@/lib/auth";
 import {
   cliente,
   iniciarTentativa,
@@ -70,6 +70,7 @@ async function Conteudo({
 
   if (!(await temAcesso(db, usuario.id, id))) {
     if (usuario.papel === "admin") {
+      if (!adminVerificado(usuario)) redirect(enderecoVerificacao(`/simulados/${id}`));
       if (!(await liberarParaAdmin(usuario.id, id))) throw new Error("Não foi possível liberar o simulado para o admin.");
     } else if (simulado.status === "gratis") {
       const { error } = await db.rpc("liberar_simulado", { p_simulado: id });

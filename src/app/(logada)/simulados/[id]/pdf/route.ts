@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getUsuario } from "@/lib/auth";
+import { adminVerificado, enderecoVerificacao, getUsuario } from "@/lib/auth";
 import { liberarParaAdmin } from "@/lib/acesso-admin";
 import { cliente, questoesDoBanco, simuladoDoBanco, temAcesso } from "@/lib/banco";
 import { gerarPdfSimulado } from "@/lib/pdf-simulado";
@@ -21,6 +21,7 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/simulados/[i
 
   if (!(await temAcesso(db, usuario.id, id))) {
     if (usuario.papel === "admin") {
+      if (!adminVerificado(usuario)) return NextResponse.redirect(`${origin}${enderecoVerificacao(`/simulados/${id}`)}`);
       if (!(await liberarParaAdmin(usuario.id, id))) return new NextResponse("Não foi possível liberar o simulado.", { status: 500 });
     } else if (simulado.status === "gratis" || simulado.exemplo) {
       const { error } = await db.rpc("liberar_simulado", { p_simulado: id });
