@@ -7,6 +7,7 @@ import { criarClienteAdmin } from "@/lib/supabase/admin";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 import type { FaseEdital } from "@/lib/dados";
 import { cotarPacote } from "@/lib/pacotes";
+import { rastreioDaCompra } from "@/lib/meta-capi";
 
 export type Pix = { pedido: string; copiaECola: string; qrBase64: string | null; expiraEm: string } | { erro: string };
 
@@ -100,7 +101,14 @@ async function pixDoItem(usuario: Usuario, item: Item): Promise<Pix> {
   const expiraEm = new Date(Date.now() + MINUTOS * 60_000);
   const { data: pedido, error } = await db
     .from("pedidos")
-    .insert({ ...item.campos, usuario_id: usuario.id, valor_centavos: item.valorCentavos, status: "pendente", pix_expira_em: expiraEm.toISOString() })
+    .insert({
+      ...item.campos,
+      usuario_id: usuario.id,
+      valor_centavos: item.valorCentavos,
+      status: "pendente",
+      pix_expira_em: expiraEm.toISOString(),
+      rastreio: await rastreioDaCompra(),
+    })
     .select("id")
     .single();
   if (error || !pedido) return falha(usuario, "Não foi possível criar o pedido. Tente de novo.", error ?? "sem pedido");

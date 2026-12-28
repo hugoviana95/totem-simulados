@@ -1,4 +1,6 @@
 import "server-only";
+import { after } from "next/server";
+import { enviarCompraMeta } from "@/lib/meta-capi";
 import { criarClienteAdmin } from "@/lib/supabase/admin";
 
 /**
@@ -83,7 +85,10 @@ export async function confirmarPagamento(id: string | number): Promise<"pago" | 
     .eq("id", pg.external_reference)
     .maybeSingle();
   if (!pedido) return "ignorado";
-  if (pedido.status === "pago") return "pago";
+  if (pedido.status === "pago") {
+    avisarMeta(pedido.id); // se o envio anterior falhou, tenta de novo (um envio por pedido)
+    return "pago";
+  }
   if (pg.status !== "approved") return "pendente";
   if (Math.round(pg.transaction_amount * 100) < pedido.valor_centavos) return "ignorado";
   await db
@@ -100,5 +105,15 @@ export async function confirmarPagamento(id: string | number): Promise<"pago" | 
         { ignoreDuplicates: true },
       );
   }
+  avisarMeta(pedido.id);
   return "pago";
+}
+
+/** Compra para a Meta pela API de Conversões, depois da resposta: falha ou demora não afetam a liberação. */
+function avisarMeta(pedidoId: string) {
+  try {
+    after(() => enviarCompraMeta(pedidoId));
+  } catch {
+    // Fora de uma requisição (script): não envia.
+  }
 }
