@@ -80,6 +80,7 @@ export function ArtigoNoticia({
             "@type": "Organization",
             name: SITE_NOME,
             url: SITE_URL,
+            logo: { "@type": "ImageObject", url: `${SITE_URL}/logo-512.png` },
           },
         },
         {
