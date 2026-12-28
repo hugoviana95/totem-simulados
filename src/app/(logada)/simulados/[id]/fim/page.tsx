@@ -44,7 +44,7 @@ const linkFraco = "text-sm text-muted underline underline-offset-4 hover:text-fg
 const blocoDireita = "flex flex-col gap-4 rounded-xl border border-line bg-surface p-5 sm:p-6";
 
 /**
- * Abaixo do mínimo: "Tentar mais um simulado" leva ao próximo simulado do concurso (pedido do Hugo, 28/12),
+ * Abaixo do mínimo: "Liberar o próximo simulado" leva ao próximo simulado do concurso (pedido do Hugo, 28/12),
  * na compra se o aluno ainda não tem, ou direto na prova se já tem. Sem próximo, null (fica o "Refazer").
  */
 async function destinoTentarMais(usuarioId: string, fim: Fim) {
@@ -54,7 +54,10 @@ async function destinoTentarMais(usuarioId: string, fim: Fim) {
   const { data: acesso } = admin
     ? await admin.from("acessos").select("simulado_id").eq("usuario_id", usuarioId).eq("simulado_id", prox.id).maybeSingle()
     : { data: null };
-  return acesso || prox.preco == null ? `/simulados/${prox.id}` : `/comprar?simulado=${prox.id}`;
+  // Já tem ou é grátis: não há nada a liberar, então o botão diz "Fazer".
+  return acesso || prox.preco == null
+    ? { href: `/simulados/${prox.id}`, texto: "Fazer o próximo simulado" }
+    : { href: `/comprar?simulado=${prox.id}`, texto: "Liberar o próximo simulado" };
 }
 
 async function ProximoPasso({ usuarioId, fim }: { usuarioId: string; fim: Fim }) {
@@ -187,10 +190,10 @@ async function Conteudo({ params }: { params: PageProps<"/simulados/[id]/fim">["
               </Link>
               {tentarMais ? (
                 <Link
-                  href={tentarMais}
+                  href={tentarMais.href}
                   className={`${botaoClasses("secundario", "lg")} h-auto min-h-10 w-full py-2 text-center whitespace-normal sm:min-h-11`}
                 >
-                  Tentar mais um simulado depois de revisar
+                  {tentarMais.texto}
                 </Link>
               ) : (
                 <Link href={`/simulados/${fim.simulado.id}`} className={`${botaoClasses("secundario", "lg")} w-full`}>
