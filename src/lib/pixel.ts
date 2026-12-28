@@ -9,6 +9,14 @@ export const COOKIE_CONSENTIMENTO = "totem_cookies";
 /** Cookie de uso único gravado pelo servidor para o navegador disparar um evento (ex.: "cadastro"). */
 export const COOKIE_EVENTO = "totem_evento";
 
+/**
+ * Valor do cookie de cadastro: "cadastro:<id da conta>". O id vira o event_id do CompleteRegistration
+ * (cadastro:<id>), o mesmo em todos os caminhos (e-mail, Google), para a Meta desduplicar.
+ */
+export function eventoCadastro(usuarioId?: string) {
+  return usuarioId ? `cadastro:${usuarioId}` : "cadastro";
+}
+
 import {
   converterCadastroGoogle,
   converterGoogle,
