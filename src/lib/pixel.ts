@@ -79,6 +79,60 @@ export function iniciouSimuladoGratis(chaveTentativa: string, simulado: { id: st
   rastrearUmaVez(`gratis:${chaveTentativa}`, "IniciouSimuladoGratis", { simulado: simulado.id }, true);
 }
 
+/** true se a pessoa tocou em "Ok" no aviso de cookies (cookie totem_cookies = "sim"). */
+function aceitouCookies() {
+  try {
+    return document.cookie.split("; ").some((c) => c === `${COOKIE_CONSENTIMENTO}=sim`);
+  } catch {
+    return false;
+  }
+}
+
+function eventoAnalytics(nome: string, dados: Record<string, unknown>) {
+  const gtag = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
+  gtag?.("event", nome, dados);
+}
+
+/**
+ * Começou um simulado (grátis ou pago), uma vez por tentativa e só para quem aceitou os cookies:
+ * IniciouSimulado na Meta (event_id inicio:<tentativa>) e iniciou_simulado no Google Analytics.
+ */
+export function iniciouSimulado(chaveTentativa: string, simuladoId: string, gratis: boolean) {
+  if (!aceitouCookies()) return;
+  const tipo = gratis ? "gratis" : "pago";
+  try {
+    const k = `totem:pixel:inicio:${chaveTentativa}`;
+    if (localStorage.getItem(k)) return;
+    localStorage.setItem(k, "1");
+  } catch {}
+  rastrear("IniciouSimulado", { simulado: simuladoId, tipo }, true, `inicio:${chaveTentativa}`);
+  eventoAnalytics("iniciou_simulado", { simulado_id: simuladoId, tipo });
+}
+
+/**
+ * Entregou o simulado, uma vez por tentativa e só para quem aceitou os cookies: EntregouSimulado na Meta
+ * (event_id entrega:<tentativa>) e entregou_simulado no Analytics, com quantas questões respondeu e o total.
+ * Sem nota nem dado pessoal.
+ */
+export function entregouSimulado(
+  chaveTentativa: string,
+  simuladoId: string,
+  gratis: boolean,
+  respondidas: number,
+  total: number,
+) {
+  if (!aceitouCookies()) return;
+  const tipo = gratis ? "gratis" : "pago";
+  try {
+    const k = `totem:pixel:entrega:${chaveTentativa}`;
+    if (localStorage.getItem(k)) return;
+    localStorage.setItem(k, "1");
+  } catch {}
+  const dados = { simulado: simuladoId, tipo, respondidas, total };
+  rastrear("EntregouSimulado", dados, true, `entrega:${chaveTentativa}`);
+  eventoAnalytics("entregou_simulado", { simulado_id: simuladoId, tipo, respondidas, total });
+}
+
 /**
  * Pix gerado (QR code na tela), uma vez por pedido, mesmo se a tela recarregar com o mesmo pedido:
  * InitiateCheckout na Meta (event_id pix:<pedido>) e begin_checkout no Google Analytics.
