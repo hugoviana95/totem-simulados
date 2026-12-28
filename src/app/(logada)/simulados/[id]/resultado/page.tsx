@@ -10,7 +10,7 @@ import { QueroMais } from "./quero-mais";
 import { CompartilharResultado } from "@/components/compartilhar-resultado";
 import { dadosDoFim } from "@/lib/fim-simulado";
 import { OfertaPacote } from "@/components/oferta-pacote";
-import { pacoteDoCargo, terminouPacote } from "@/lib/pacotes";
+import { terminouPacote, vendaDoCargo } from "@/lib/pacotes";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /** Depois do resultado: oferta do pacote do concurso ou, para quem já fez o pacote todo, o pedido de simulado extra. */
@@ -18,11 +18,11 @@ async function Oferta({ db, usuarioId, simuladoId }: { db: SupabaseClient; usuar
   const { data: sim } = await db.from("simulados").select("cargo_id").eq("id", simuladoId).maybeSingle();
   const cargo = sim?.cargo_id as string | null;
   if (!cargo) return null;
-  const pacote = await pacoteDoCargo(cargo);
-  if (!pacote) return null;
-  if (await terminouPacote(usuarioId, pacote)) {
-    const { data: ja } = await db.from("pedidos_mais_simulados").select("cargo_id").eq("usuario_id", usuarioId).eq("cargo_id", cargo).eq("fase", pacote.fase).maybeSingle();
-    return <QueroMais cargo={cargo} fase={pacote.fase} jaPediu={!!ja} />;
+  const venda = await vendaDoCargo(cargo);
+  if (!venda) return null;
+  if (await terminouPacote(usuarioId, venda.ids)) {
+    const { data: ja } = await db.from("pedidos_mais_simulados").select("cargo_id").eq("usuario_id", usuarioId).eq("cargo_id", cargo).eq("fase", venda.fase).maybeSingle();
+    return <QueroMais cargo={cargo} fase={venda.fase} jaPediu={!!ja} />;
   }
   return <OfertaPacote cargoId={cargo} titulo="Continue treinando" />;
 }

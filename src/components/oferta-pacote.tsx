@@ -3,21 +3,26 @@ import { getUsuario } from "@/lib/auth";
 import { cotarPacote, pacoteDoCargo } from "@/lib/pacotes";
 
 /**
- * Pacote + avulso do cargo, com o preço desta conta (desconta o que ela já pagou). Some quando o aluno
- * já tem todos os simulados do pacote. Só em telas dinâmicas (lê o login); nas estáticas use CartaoPacote.
+ * Pacote ("leve todos com desconto") + avulso do cargo, com o que falta a esta conta. Some quando falta
+ * menos de 2 simulados. Só em telas dinâmicas (lê o login); nas estáticas use CartaoPacote.
  */
 export async function OfertaPacote({ cargoId, titulo, semAvulso }: { cargoId: string; titulo?: string; semAvulso?: boolean }) {
+  const usuario = await getUsuario();
+  if (usuario) {
+    const cotacao = await cotarPacote(usuario.id, cargoId);
+    if (!cotacao) return null;
+    const { pacote } = cotacao;
+    return (
+      <CartaoPacote
+        pacote={pacote}
+        precoCentavos={cotacao.precoCentavos}
+        posComPreCentavos={cotacao.posComPreCentavos}
+        titulo={titulo}
+        avulso={semAvulso ? null : pacote.simulados[0]}
+      />
+    );
+  }
   const pacote = await pacoteDoCargo(cargoId);
   if (!pacote) return null;
-  const usuario = await getUsuario();
-  let preco = pacote.precoCentavos;
-  let tem: string[] = [];
-  if (usuario) {
-    const cotacao = await cotarPacote(usuario.id, cargoId, pacote.fase);
-    if (!cotacao) return null;
-    preco = cotacao.precoCentavos;
-    tem = cotacao.jaTem;
-  }
-  const avulso = semAvulso ? null : (pacote.simulados.find((s) => !tem.includes(s.id)) ?? null);
-  return <CartaoPacote pacote={pacote} precoCentavos={preco} posComPreCentavos={pacote.posComPreCentavos} titulo={titulo} avulso={avulso} />;
+  return <CartaoPacote pacote={pacote} posComPreCentavos={pacote.posComPreCentavos} titulo={titulo} avulso={semAvulso ? null : pacote.simulados[0]} />;
 }

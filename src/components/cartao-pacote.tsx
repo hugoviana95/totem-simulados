@@ -3,7 +3,8 @@ import { formatarPreco } from "@/lib/dados";
 import type { Pacote, SimuladoDoPacote } from "@/lib/pacotes";
 
 /**
- * As duas formas de comprar simulados do concurso, juntas (Hugo, 27/12): o pacote e o avulso. Onde a lista
+ * As duas formas de comprar simulados do concurso, juntas (Hugo, 27/12): o pacote (todos os que faltam, com
+ * desconto; Hugo, 28/12) e o avulso. Onde a lista
  * logo acima já vende cada simulado, vai sem o avulso (Hugo, 27/12) e o pacote ocupa a linha inteira.
  * precoCentavos pode ser o preço desta conta (já com o que ela tem descontado); o valor cobrado
  * é sempre recalculado no servidor, no /comprar.
@@ -67,7 +68,7 @@ export function CartaoPacote({
             <p className="text-sm text-muted">
               {pacote.simulados.map((s) => s.titulo).join(", ")}.{" "}
               {pessoal
-                ? "O valor já desconta o que você pagou por simulados deste pacote."
+                ? "Preço especial para quem tem o pacote pré-edital."
                 : economia > 0
                   ? `${pacote.descontoPct}% de desconto.`
                   : ""}

@@ -67,8 +67,8 @@ Leitura: simulado publicado é visível a todos; questões, alternativas, textos
 |---|---|---|
 | `perfis` | Um por usuário do Auth | id → auth.users, email, nome, whatsapp, aceita_avisos, papel (aluno/admin), cargo_alvo → cargos |
 | `acessos` | Quem pode fazer qual simulado | usuario_id, simulado_id, origem (gratis/compra/cortesia) |
-| `pedidos` | Compras por Pix (Mercado Pago). `tipo` avulso (um simulado) ou pacote (cargo_id + fase + simulados_pacote, simulado_id nulo); o pagamento libera todos os da lista | usuario_id, tipo, simulado_id, cargo_id, fase, simulados_pacote, valor_centavos, status, mp_pagamento_id, pix_copia_e_cola, pago_em |
-| `config_vendas` | Preços do pacote (uma linha, todos leem; muda sem deploy) | desconto_pacote_pct (10), preco_pos_com_pre_centavos (1999), simulados_por_pacote (3) |
+| `pedidos` | Compras por Pix (Mercado Pago). `tipo` avulso (um simulado) ou pacote (cargo_id + fase + simulados_pacote, simulado_id nulo); o pagamento libera todos os da lista (gravada na hora do pedido). Um aluno pode ter mais de um pacote pago do mesmo cargo e fase (sem índice único desde 20261228003500) | usuario_id, tipo, simulado_id, cargo_id, fase, simulados_pacote, valor_centavos, status, mp_pagamento_id, pix_copia_e_cola, pago_em |
+| `config_vendas` | Preços do pacote (uma linha, todos leem; muda sem deploy) | desconto_pacote_pct (10), preco_pos_com_pre_centavos (1999), simulados_por_pacote (sem uso desde 28/12: o pacote leva todos os que faltam, mínimo 2) |
 | `pedidos_mais_simulados` | "Quero mais um simulado deste concurso" (um por aluno, cargo e fase; RPC `pedir_mais_simulado`) | usuario_id, cargo_id, fase, criado_em |
 | `tentativas` | Cada vez que o aluno faz um simulado | usuario_id, simulado_id, iniciada_em, entregue_em, duracao_seg, acertos, erros, em_branco, nota |
 | `respostas` | Resposta por questão | tentativa_id, questao_id, letra, revisar, tempo_seg, correta |
