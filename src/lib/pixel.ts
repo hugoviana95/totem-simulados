@@ -30,7 +30,13 @@ import {
 type Fbq = (acao: string, ...args: unknown[]) => void;
 
 /** Dispara um evento no pixel. Tenta de novo por alguns segundos enquanto o pixel carrega. */
-export function rastrear(evento: string, dados?: Record<string, unknown>, personalizado = false, idEvento?: string, tentativa = 0) {
+export function rastrear(
+  evento: string,
+  dados?: Record<string, unknown>,
+  personalizado = false,
+  idEvento?: string,
+  tentativa = 0,
+) {
   const fbq = (window as unknown as { fbq?: Fbq }).fbq;
   if (fbq) {
     const acao = personalizado ? "trackCustom" : "track";
@@ -65,13 +71,49 @@ export function iniciouSimuladoGratis(chaveTentativa: string, simulado: { id: st
       converterGoogle(GOOGLE_ADS_SIMULADO, { transaction_id: `gratis:${chaveTentativa}` });
     }
   } catch {}
-  rastrearUmaVez(`ver:${chaveTentativa}`, "ViewContent", { content_ids: [simulado.id], content_name: simulado.titulo, content_type: "simulado_gratis" });
+  rastrearUmaVez(`ver:${chaveTentativa}`, "ViewContent", {
+    content_ids: [simulado.id],
+    content_name: simulado.titulo,
+    content_type: "simulado_gratis",
+  });
   rastrearUmaVez(`gratis:${chaveTentativa}`, "IniciouSimuladoGratis", { simulado: simulado.id }, true);
+}
+
+/**
+ * Pix gerado (QR code na tela), uma vez por pedido, mesmo se a tela recarregar com o mesmo pedido:
+ * InitiateCheckout na Meta (event_id pix:<pedido>) e begin_checkout no Google Analytics.
+ */
+export function registrarPixGerado(pedido: string, item: { chave: string; nome: string }, valor: number) {
+  const tipo = item.chave.startsWith("pacote:") ? "pacote" : "avulso";
+  try {
+    const k = `totem:pixel:pix:${pedido}`;
+    if (localStorage.getItem(k)) return;
+    localStorage.setItem(k, "1");
+  } catch {}
+  rastrear(
+    "InitiateCheckout",
+    { value: valor, currency: "BRL", content_ids: [item.chave], content_type: "product", content_category: tipo, num_items: 1 },
+    false,
+    `pix:${pedido}`,
+  );
+  const gtag = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
+  gtag?.("event", "begin_checkout", {
+    currency: "BRL",
+    value: valor,
+    payment_type: "pix",
+    pedido,
+    items: [{ item_id: item.chave, item_name: item.nome, item_category: tipo, price: valor, quantity: 1 }],
+  });
 }
 
 /** Compra paga: Purchase na Meta e conversão de compra (com valor) no Google Ads. */
 export function registrarCompra(pedido: string, simuladoId: string, valor: number) {
-  rastrear("Purchase", { value: valor, currency: "BRL", content_ids: [simuladoId], content_type: "product" }, false, `compra:${pedido}`);
+  rastrear(
+    "Purchase",
+    { value: valor, currency: "BRL", content_ids: [simuladoId], content_type: "product" },
+    false,
+    `compra:${pedido}`,
+  );
   converterGoogle(GOOGLE_ADS_COMPRA, { value: valor, currency: "BRL", transaction_id: pedido });
 }
 
