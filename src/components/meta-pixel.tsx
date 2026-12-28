@@ -6,7 +6,10 @@ import { useEffect, useRef, useState } from "react";
 import { COOKIE_CONSENTIMENTO, COOKIE_EVENTO, rastrear, registrarCadastro } from "@/lib/pixel";
 
 function lerCookie(nome: string) {
-  return document.cookie.split("; ").find((c) => c.startsWith(`${nome}=`))?.split("=")[1];
+  return document.cookie
+    .split("; ")
+    .find((c) => c.startsWith(`${nome}=`))
+    ?.split("=")[1];
 }
 
 /**
@@ -43,19 +46,28 @@ export function MetaPixel() {
   return (
     <>
       {escolha === undefined && (
-        <div
-          role="dialog"
-          aria-label="Aviso de cookies"
-          className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-[640px] flex-row items-center gap-3 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm shadow-lg"
-        >
-          <p className="flex-1 text-muted">
-            Usamos cookies.{" "}
-            <Link href="/privacidade" className="underline hover:text-fg">Saiba mais</Link>
-          </p>
-          <button onClick={() => escolher("sim")} className="flex-none rounded-lg border border-botao-borda bg-botao px-4 py-1.5 font-medium hover:bg-botao-hover">
-            Ok
-          </button>
-        </div>
+        <>
+          {/* Espaço no fim da página do tamanho da barra, para ela não cobrir o último conteúdo (celular). */}
+          <div aria-hidden="true" className="h-14 flex-none sm:hidden" />
+          <div
+            role="dialog"
+            aria-label="Aviso de cookies"
+            className="fixed inset-x-0 bottom-0 z-50 flex flex-row items-center gap-3 border-t border-line bg-surface px-4 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-sm sm:inset-x-3 sm:bottom-3 sm:mx-auto sm:max-w-[640px] sm:rounded-xl sm:border sm:py-2.5 sm:shadow-lg"
+          >
+            <p className="flex-1 text-muted">
+              Usamos cookies.{" "}
+              <Link href="/privacidade" className="underline hover:text-fg">
+                Saiba mais
+              </Link>
+            </p>
+            <button
+              onClick={() => escolher("sim")}
+              className="flex-none rounded-lg border border-botao-borda bg-botao px-4 py-1.5 font-medium hover:bg-botao-hover"
+            >
+              Ok
+            </button>
+          </div>
+        </>
       )}
     </>
   );
