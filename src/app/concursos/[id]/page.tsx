@@ -1,3 +1,4 @@
+import { ScrollArea } from "@/components/shadcn/scroll-area";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/shadcn/table";
 import { EtiquetaStatus } from "@/components/etiqueta-status";
 import type { Metadata } from "next";
@@ -9,6 +10,8 @@ import { catalogo } from "@/lib/catalogo";
 import { type Edital, type Simulado } from "@/lib/dados";
 import { SITE_NOME, SITE_URL } from "@/lib/site";
 import { guiaDoCargo } from "@/lib/guias";
+import { pacoteDoCargo } from "@/lib/pacotes";
+import { CartaoPacote } from "@/components/cartao-pacote";
 
 /** Página pública de um concurso/cargo: feita para o Google e para quem chega de anúncio ou link. */
 
@@ -72,7 +75,18 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
   const cortes = lista.find((s) => s.cortes?.length)?.cortes ?? [];
   const materias = lista[0]?.materias ?? [];
   const questoes = materias.reduce((t, m) => t + m.questoes, 0);
-  const g = await guiaDoCargo(e.id);
+  const [g, pacote] = await Promise.all([guiaDoCargo(e.id), pacoteDoCargo(e.id)]);
+  const fatos = [
+    ["Vagas", g?.vagas],
+    ["Salário inicial", g?.salario],
+    ["Escolaridade", g?.escolaridade],
+    ["Banca", e.banca || "a definir"],
+    ["Inscrições até", e.inscricoesAte],
+    ["Taxa de inscrição", g?.taxa],
+    ["Data da prova", e.dataProva],
+    ["Formato da prova", e.formato],
+  ].filter(([, v]) => v);
+  const preEdital = lista.length > 0 && lista.every((s) => s.fase === "pre-edital");
   const cadastro = (proximo: string) => `/entrar?cadastro=1&proximo=${encodeURIComponent(proximo)}`;
 
   const descricaoSimulado = (n: number) =>
@@ -121,7 +135,7 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
           </div>
 
           {g && (
-            <p className="w-fit rounded-lg border border-line px-3 py-2 text-sm">
+            <p className="rounded-lg border border-line px-4 py-3 text-sm">
               <span className="text-muted">Informações do </span>
               {g.edital.url ? (
                 <a href={g.edital.url} target="_blank" rel="noopener noreferrer" className="font-medium underline hover:text-fg">
@@ -139,21 +153,11 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
             </a>
           )}
 
-          {g && <p className="max-w-[70ch]">{g.resumo}</p>}
+          {/* Ordem única em todos os concursos: texto, quadro de dados em grade, requisitos e etapas. */}
+          {g && <p className="max-w-[75ch] leading-relaxed">{g.resumo}</p>}
 
-          <Cartao className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-5 p-6 text-sm">
-            {[
-              ["Vagas", g?.vagas],
-              ["Salário inicial", g?.salario],
-              ["Escolaridade", g?.escolaridade],
-              ["Banca", e.banca || "a definir"],
-              ["Inscrições até", e.inscricoesAte],
-              ["Taxa de inscrição", g?.taxa],
-              ["Data da prova", e.dataProva],
-              ["Formato da prova", e.formato],
-            ]
-              .filter(([, v]) => v)
-              .map(([rotulo, valor]) => (
+          <Cartao className="grid grid-cols-2 gap-x-6 gap-y-5 p-6 text-sm lg:grid-cols-4">
+            {fatos.map(([rotulo, valor]) => (
                 <div key={rotulo} className="flex flex-col gap-0.5">
                   <span className="text-muted">{rotulo}</span>
                   <span className="font-medium tabular-nums">{valor}</span>
@@ -161,12 +165,66 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
               ))}
           </Cartao>
 
-          {(g?.requisitos?.length || g?.etapas?.length) && (
-            <div className="grid gap-6 md:grid-cols-2">
+          {/* Matérias à esquerda; requisitos e etapas empilhados à direita. Sem matérias, requisitos e etapas lado a lado. Só matérias, tabela estreita. */}
+          {(() => {
+            const temReq = Boolean(g?.requisitos?.length);
+            const temEt = Boolean(g?.etapas?.length);
+            const temMat = materias.length > 0;
+            if (!temReq && !temEt && !temMat) return null;
+            // Com coluna da direita, no computador a tabela fica da altura dela e rola por dentro (cabeçalho e total fixos).
+            // Todas as matérias continuam no HTML (SEO); no celular a lista aparece inteira.
+            const rola = temReq || temEt;
+            const linha = "grid grid-cols-[1fr_auto] gap-4 px-5 py-2.5";
+            const materiasBloco = temMat ? (
+              <section className={`flex flex-col gap-4 ${rola ? "lg:relative lg:min-h-[420px]" : ""}`} aria-labelledby="materias">
+                <div className={`flex flex-col gap-4 ${rola ? "lg:absolute lg:inset-0" : ""}`}>
+                  <h2 id="materias" className="text-xl font-semibold">Matérias da prova objetiva</h2>
+                  <Cartao className="flex min-h-0 flex-col overflow-hidden text-sm">
+                    <div
+                      className={`${linha} border-b border-line font-medium text-muted ${rola ? "" : "lg:grid-cols-[1fr_auto_1fr_auto] lg:gap-x-10"}`}
+                      aria-hidden
+                    >
+                      <span>Matéria</span>
+                      <span>Questões</span>
+                      {!rola && <span className="hidden lg:block">Matéria</span>}
+                      {!rola && <span className="hidden lg:block">Questões</span>}
+                    </div>
+                    <ScrollArea type="always" className="flex min-h-0 flex-col *:data-[slot=scroll-area-viewport]:max-h-full">
+                      <Table className="w-full text-left text-sm">
+                        <TableHeader className="sr-only">
+                          <TableRow>
+                            <TableHead>Matéria</TableHead>
+                            <TableHead>Questões</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        {/* Só matérias: no computador a lista ocupa duas colunas, para não esticar nem deixar vazio ao lado. */}
+                        <TableBody className={rola ? "" : "lg:grid lg:grid-cols-2 lg:gap-x-10 lg:px-5"}>
+                          {materias.map((m) => (
+                            <TableRow
+                              key={m.nome}
+                              className={`border-b border-line last:border-0 ${rola ? "" : "lg:grid lg:grid-cols-[1fr_auto] lg:[&>td]:px-0 lg:[&:nth-last-child(2):nth-child(odd)]:border-0"}`}
+                            >
+                              <TableCell className="py-2.5 pr-4 pl-5 whitespace-normal">{m.nome}</TableCell>
+                              <TableCell className="py-2.5 pr-5 pl-4 text-right tabular-nums">{m.questoes}</TableCell>
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                      </Table>
+                    </ScrollArea>
+                    <div className={`${linha} border-t border-line font-medium`}>
+                      <span>Total</span>
+                      <span className="text-right tabular-nums">{questoes}</span>
+                    </div>
+                  </Cartao>
+                </div>
+              </section>
+            ) : null;
+            const lista = (
+              <>
               {g?.requisitos?.length ? (
                 <section className="flex flex-col gap-3" aria-labelledby="requisitos">
                   <h2 id="requisitos" className="text-xl font-semibold">Requisitos</h2>
-                  <Cartao className="p-6 text-sm">
+                  <Cartao className="flex-1 p-6 text-sm">
                     <ul className="flex list-disc flex-col gap-1.5 pl-5">
                       {g.requisitos.map((r) => <li key={r}>{r}</li>)}
                     </ul>
@@ -175,44 +233,26 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
               ) : null}
               {g?.etapas?.length ? (
                 <section className="flex flex-col gap-3" aria-labelledby="etapas">
-                  <h2 id="etapas" className="text-xl font-semibold">Etapas do concurso</h2>
-                  <Cartao className="p-6 text-sm">
+                  <h2 id="etapas" className="text-xl font-semibold">{preEdital ? "Etapas do último concurso" : "Etapas do concurso"}</h2>
+                  <Cartao className="flex-1 p-6 text-sm">
                     <ol className="flex list-decimal flex-col gap-1.5 pl-5">
                       {g.etapas.map((r) => <li key={r}>{r}</li>)}
                     </ol>
                   </Cartao>
                 </section>
               ) : null}
-            </div>
-          )}
-
-          {materias.length > 0 && (
-            <section className="flex flex-col gap-4" aria-labelledby="materias">
-              <h2 id="materias" className="text-xl font-semibold">Matérias da prova objetiva</h2>
-              <Cartao className="overflow-x-auto">
-                <Table className="w-full text-left text-sm">
-                  <TableHeader className="border-b border-line text-muted">
-                    <TableRow>
-                      <TableHead className="px-5 py-2.5 font-medium">Matéria</TableHead>
-                      <TableHead className="px-5 py-2.5 text-right font-medium">Questões</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {materias.map((m) => (
-                      <TableRow key={m.nome} className="border-b border-line last:border-0">
-                        <TableCell className="px-5 py-2.5">{m.nome}</TableCell>
-                        <TableCell className="px-5 py-2.5 text-right tabular-nums">{m.questoes}</TableCell>
-                      </TableRow>
-                    ))}
-                    <TableRow>
-                      <TableCell className="px-5 py-2.5 font-medium">Total</TableCell>
-                      <TableCell className="px-5 py-2.5 text-right font-medium tabular-nums">{questoes}</TableCell>
-                    </TableRow>
-                  </TableBody>
-                </Table>
-              </Cartao>
-            </section>
-          )}
+              </>
+            );
+            if (temMat && (temReq || temEt))
+              return (
+                <div className="grid items-start gap-6 lg:grid-cols-2">
+                  {materiasBloco}
+                  <div className="flex flex-col gap-6">{lista}</div>
+                </div>
+              );
+            if (temMat) return materiasBloco;
+            return <div className={`grid gap-6 ${temReq && temEt ? "md:grid-cols-2" : ""}`}>{lista}</div>;
+          })()}
 
           {cortes.length > 0 && (
             <section className="flex flex-col gap-4" aria-labelledby="cortes">
@@ -252,6 +292,8 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
               {lista.length ? "Ver simulados deste concurso" : "Avise-me quando sair"}
             </BotaoLink>
           </section>
+
+          {pacote && <CartaoPacote pacote={pacote} posComPreCentavos={pacote.posComPreCentavos} avulso={pacote.simulados[0]} />}
         </Container>
       </main>
       <SiteFooter />

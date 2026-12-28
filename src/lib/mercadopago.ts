@@ -51,6 +51,19 @@ export async function criarPagamentoPix(p: {
   return r.json();
 }
 
+/** Cancela um Pix ainda não pago. Devolve o status final do pagamento no Mercado Pago (ou null se falhou). */
+export async function cancelarPagamento(id: string | number): Promise<string | null> {
+  const r = await fetch(`${API}/${encodeURIComponent(String(id))}`, {
+    method: "PUT",
+    headers: { Authorization: `Bearer ${token()}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ status: "cancelled" }),
+    cache: "no-store",
+  });
+  if (r.ok) return ((await r.json()) as PagamentoMP).status ?? "cancelled";
+  const pg = await buscarPagamento(id);
+  return pg?.status ?? null;
+}
+
 export async function buscarPagamento(id: string | number): Promise<PagamentoMP | null> {
   const r = await fetch(`${API}/${encodeURIComponent(String(id))}`, {
     headers: { Authorization: `Bearer ${token()}` },
@@ -66,7 +79,7 @@ export async function confirmarPagamento(id: string | number): Promise<"pago" | 
   if (!db || !pg?.external_reference) return "ignorado";
   const { data: pedido } = await db
     .from("pedidos")
-    .select("id, usuario_id, simulado_id, valor_centavos, status")
+    .select("id, usuario_id, simulado_id, valor_centavos, status, tipo, simulados_pacote")
     .eq("id", pg.external_reference)
     .maybeSingle();
   if (!pedido) return "ignorado";
@@ -78,9 +91,14 @@ export async function confirmarPagamento(id: string | number): Promise<"pago" | 
     .update({ status: "pago", pago_em: new Date().toISOString(), mp_pagamento_id: String(pg.id) })
     .eq("id", pedido.id);
   if (pedido.usuario_id) {
+    // Pacote libera todos os simulados dele; o que o aluno já tinha continua como estava.
+    const ids: string[] = pedido.tipo === "pacote" ? (pedido.simulados_pacote ?? []) : [pedido.simulado_id];
     await db
       .from("acessos")
-      .upsert({ usuario_id: pedido.usuario_id, simulado_id: pedido.simulado_id, origem: "compra" }, { ignoreDuplicates: true });
+      .upsert(
+        ids.map((simulado_id) => ({ usuario_id: pedido.usuario_id, simulado_id, origem: "compra" })),
+        { ignoreDuplicates: true },
+      );
   }
   return "pago";
 }

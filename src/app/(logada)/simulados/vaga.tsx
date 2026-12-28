@@ -3,6 +3,7 @@ import { BotaoLink, Cartao, EtiquetaFase, NotaEstrelas } from "@/components/ui";
 import type { EstadoSimulado, ItemBusca } from "@/lib/busca-simulados";
 import { EM_DESENVOLVIMENTO } from "@/lib/dados";
 import { CabecalhoCargo } from "@/components/cabecalho-cargo";
+import { OfertaPacote } from "@/components/oferta-pacote";
 
 const ACAO: Record<
   EstadoSimulado,
@@ -60,6 +61,7 @@ export function SimuladosDaVaga({ vaga }: { vaga: ItemBusca }) {
           <ListaSimulados simulados={vaga.simulados} />
         </section>
       )}
+      {vaga.simulados.some((s) => s.estado === "pago") && <OfertaPacote semAvulso cargoId={vaga.id} />}
     </div>
   );
 }
