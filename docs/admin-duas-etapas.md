@@ -23,6 +23,8 @@ O código do aplicativo não é necessário para entrar no Supabase. Para remove
 
 Antes de remover, confirme no painel que o usuário é o seu. Quem tem acesso ao painel do Supabase consegue fazer isso, então proteja essa conta (e a do GitHub e da Vercel) com duas etapas.
 
-## Ainda não feito
+## No banco
 
-As políticas do banco (`privado.eh_admin()`) ainda aceitam sessão `aal1`. Exigir `aal2` também no banco só depois de o código estar na produção, porque o banco é o mesmo dos dois sites (senão o admin da produção perde o acesso).
+Desde 28/12/2026, `privado.eh_admin()` também exige sessão `aal2` (migração `20261228013500_eh_admin_exige_aal2.sql`). Sem o código, a conta de admin vê no banco só o que é dela, como um aluno.
+
+Se o aplicativo for perdido, o caminho acima basta: apagar o fator e cadastrar de novo. Só se for preciso usar as telas de admin antes disso, rode no SQL Editor o comando de voltar atrás que está no topo dessa migração, e depois aplique a migração de novo.
