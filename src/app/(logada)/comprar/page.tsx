@@ -47,6 +47,7 @@ async function CheckoutDoPacote({ cargo, fase }: { cargo: string; fase: FaseEdit
   return (
     <>
     <Checkout
+      key={`pacote:${cargo}:${fase}`}
       disponivel={mercadoPagoConfigurado()}
       compra={{ tipo: "pacote", cargo, fase }}
       item={{
@@ -104,7 +105,9 @@ async function CheckoutDoSimulado({ searchParams }: Pick<PageProps<"/comprar">, 
   const cargo = editais.find((e) => e.simulados.includes(simulado.id))?.id;
   return (
     <>
+      {/* key: trocar de simulado sem recarregar a página zera o Pix da compra anterior. */}
       <Checkout
+        key={`simulado:${simulado.id}`}
         disponivel={mercadoPagoConfigurado()}
         compra={{ tipo: "simulado", id: simulado.id }}
       item={{
