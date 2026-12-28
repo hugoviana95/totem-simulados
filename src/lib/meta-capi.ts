@@ -20,6 +20,7 @@ const sha256 = (v: string) => createHash("sha256").update(v.trim().toLowerCase()
  * Só com o aceite do aviso de cookies; sem ele, devolve null e a compra não vai para a Meta pelo servidor.
  */
 export async function rastreioDaCompra(): Promise<Rastreio | null> {
+  if (!process.env.META_CAPI_TOKEN) return null; // sem envio, não guarda nada
   const c = await cookies();
   if (c.get(COOKIE_CONSENTIMENTO)?.value !== "sim") return null;
   const h = await headers();
@@ -31,6 +32,28 @@ export async function rastreioDaCompra(): Promise<Rastreio | null> {
     ua: h.get("user-agent") ?? undefined,
     url: host ? `https://${host}/comprar` : undefined,
   };
+}
+
+/**
+ * Apaga o rastreio (IP, navegador, cookies da Meta) dos pedidos que não vão mais ser avisados:
+ * Pix vencido ou cancelado sem pagamento, e pagos há mais de 7 dias (a Meta não aceita evento mais antigo).
+ * Roda ao gerar um Pix e a cada aviso do Mercado Pago. Nunca lança erro.
+ */
+export async function limparRastreios() {
+  const db = criarClienteAdmin();
+  if (!db) return;
+  const agora = new Date();
+  const seteDias = new Date(agora.getTime() - 7 * 86_400_000).toISOString();
+  await Promise.all([
+    db.from("pedidos").update({ rastreio: null }).not("rastreio", "is", null).eq("status", "cancelado"),
+    db
+      .from("pedidos")
+      .update({ rastreio: null })
+      .not("rastreio", "is", null)
+      .eq("status", "pendente")
+      .lt("pix_expira_em", agora.toISOString()),
+    db.from("pedidos").update({ rastreio: null }).not("rastreio", "is", null).eq("status", "pago").lt("pago_em", seteDias),
+  ]).catch((e) => console.error("limpar rastreios", e));
 }
 
 /**
@@ -53,7 +76,9 @@ export async function enviarCompraMeta(pedidoId: string) {
       .maybeSingle();
     if (!p) return; // já enviado, não pago ou sem aceite de cookies
     const r = (p.rastreio ?? {}) as Rastreio;
-    const { data: perfil } = p.usuario_id ? await db.from("perfis").select("email").eq("id", p.usuario_id).maybeSingle() : { data: null };
+    const { data: perfil } = p.usuario_id
+      ? await db.from("perfis").select("email").eq("id", p.usuario_id).maybeSingle()
+      : { data: null };
     const conteudo = p.tipo === "pacote" ? `pacote:${p.cargo_id}:${p.fase}` : p.simulado_id;
     const evento = {
       event_name: "Purchase",
@@ -80,7 +105,10 @@ export async function enviarCompraMeta(pedidoId: string) {
       signal: AbortSignal.timeout(5000),
       cache: "no-store",
     });
-    if (!res.ok) {
+    if (res.ok) {
+      // Enviado: o IP, o navegador e os cookies da Meta saem do pedido.
+      await db.from("pedidos").update({ rastreio: null }).eq("id", p.id);
+    } else {
       console.error("meta capi", res.status, (await res.text()).slice(0, 300));
       // Deixa tentar de novo num próximo aviso do Mercado Pago ou na próxima consulta da tela.
       await db.from("pedidos").update({ meta_compra_em: null }).eq("id", p.id);

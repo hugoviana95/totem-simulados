@@ -7,7 +7,8 @@ import { criarClienteAdmin } from "@/lib/supabase/admin";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 import type { FaseEdital } from "@/lib/dados";
 import { cotarPacote } from "@/lib/pacotes";
-import { rastreioDaCompra } from "@/lib/meta-capi";
+import { limparRastreios, rastreioDaCompra } from "@/lib/meta-capi";
+import { after } from "next/server";
 
 export type Pix = { pedido: string; copiaECola: string; qrBase64: string | null; expiraEm: string } | { erro: string };
 
@@ -55,7 +56,7 @@ async function cancelarPendentesEmComum(db: NonNullable<ReturnType<typeof criarC
     const ids: string[] = p.tipo === "pacote" ? (p.simulados_pacote ?? []) : [p.simulado_id];
     if (!ids.some((id) => item.simulados.includes(id))) continue;
     if (!p.mp_pagamento_id) {
-      await db.from("pedidos").update({ status: "cancelado" }).eq("id", p.id).eq("status", "pendente");
+      await db.from("pedidos").update({ status: "cancelado", rastreio: null }).eq("id", p.id).eq("status", "pendente");
       continue;
     }
     const status = await cancelarPagamento(p.mp_pagamento_id).catch(() => null);
@@ -65,7 +66,7 @@ async function cancelarPendentesEmComum(db: NonNullable<ReturnType<typeof criarC
     }
     // Cancelado (ou já expirado): o pedido sai. Outra falha não trava a compra nova.
     if (status === "cancelled" || status === "rejected" || status === "expired")
-      await db.from("pedidos").update({ status: "cancelado" }).eq("id", p.id).eq("status", "pendente");
+      await db.from("pedidos").update({ status: "cancelado", rastreio: null }).eq("id", p.id).eq("status", "pendente");
     else console.error("comprar: não deu para cancelar o Pix", p.id, status);
   }
   return null;
@@ -73,6 +74,7 @@ async function cancelarPendentesEmComum(db: NonNullable<ReturnType<typeof criarC
 
 /** Cria (ou reaproveita, se ainda vale e tem o mesmo valor) o pedido e o Pix. */
 async function pixDoItem(usuario: Usuario, item: Item): Promise<Pix> {
+  after(limparRastreios);
   const db = criarClienteAdmin();
   if (!db || !mercadoPagoConfigurado()) return { erro: "O pagamento ainda não está configurado." };
 
@@ -128,7 +130,7 @@ async function pixDoItem(usuario: Usuario, item: Item): Promise<Pix> {
     return { pedido: pedido.id, copiaECola: dados.qr_code, qrBase64: dados.qr_code_base64 ?? null, expiraEm: expiraEm.toISOString() };
   } catch (e) {
     console.error("gerarPix", e);
-    await db.from("pedidos").update({ status: "cancelado" }).eq("id", pedido.id);
+    await db.from("pedidos").update({ status: "cancelado", rastreio: null }).eq("id", pedido.id);
     const base = "Não foi possível gerar o Pix agora. Tente de novo em instantes.";
     // Só o admin vê o motivo que o Mercado Pago devolveu (para configurar a conta).
     const motivo = e instanceof Error ? e.message.slice(0, 300) : String(e);

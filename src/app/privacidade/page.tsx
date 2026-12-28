@@ -29,7 +29,7 @@ export default function PrivacidadePage() {
         </li>
         <li><strong>Compras:</strong> simulado comprado, valor, data e a identificação do pagamento no Mercado Pago. Não recebemos nem guardamos dados bancários.</li>
         <li><strong>Dados técnicos:</strong> cookies essenciais de sessão (para manter você logado e lembrar o tema claro ou escuro) e registros técnicos de acesso, como endereço IP e data, exigidos pelo Marco Civil da Internet.</li>
-        <li><strong>Cookies de anúncios:</strong> usamos o Pixel da Meta (Facebook e Instagram) e a tag do Google Ads para medir nossos anúncios: visitas às páginas, toque no botão do simulado grátis, abertura e início do preenchimento do cadastro (sem o que você digita), cadastro, início do simulado grátis e compras (valor e simulado). Também guardamos, junto da sua conta, de onde veio a sua primeira visita (o anúncio ou site que trouxe você e a página de entrada), só para sabermos quais anúncios funcionam. Você pode bloquear esses cookies nas configurações do navegador, em facebook.com/adpreferences ou em adssettings.google.com.</li>
+        <li><strong>Cookies de anúncios:</strong> usamos o Pixel da Meta (Facebook e Instagram) e a tag do Google Ads para medir nossos anúncios: visitas às páginas, toque no botão do simulado grátis, abertura e início do preenchimento do cadastro (sem o que você digita), cadastro, início do simulado grátis e compras (valor e simulado). Também guardamos, junto da sua conta, de onde veio a sua primeira visita (o anúncio ou site que trouxe você e a página de entrada), só para sabermos quais anúncios funcionam. Quando você conclui uma compra, nosso servidor também avisa a Meta, para ligar a compra ao anúncio: valor, simulado, número do pedido, data, seu e-mail e código da conta embaralhados (hash, sem o texto original), os cookies da Meta, o endereço IP e o navegador usados na compra. Você pode bloquear esses cookies nas configurações do navegador, em facebook.com/adpreferences ou em adssettings.google.com.</li>
         <li><strong>Contagem de visitas:</strong> usamos o Web Analytics da Vercel para saber quantas pessoas visitam o site, quais páginas abrem e de onde vêm (site de origem, país, tipo de aparelho e navegador). Ele não usa cookies e não identifica você: os dados são agregados.</li>
         <li><strong>Google Analytics:</strong> usamos o Google Analytics, pela mesma tag do Google Ads, para entender como o site é usado: páginas visitadas, de onde veio a visita, tempo no site, tipo de aparelho e região aproximada. Ele usa cookies do Google e mostra os dados para nós em relatórios agregados. Você pode bloquear esses cookies nas configurações do navegador ou com o complemento de desativação do Google Analytics (tools.google.com/dlpage/gaoptout).</li>
       </ul>
@@ -52,6 +52,7 @@ export default function PrivacidadePage() {
         <li><strong>Vercel:</strong> hospedagem do site e contagem de visitas.</li>
         <li><strong>Mercado Pago:</strong> processamento dos pagamentos por Pix.</li>
         <li><strong>Google:</strong> quando você escolhe entrar com o Google, e para medir anúncios e visitas (Google Ads e Google Analytics).</li>
+        <li><strong>Meta (Facebook e Instagram):</strong> para medir nossos anúncios, pelo Pixel e pelo aviso de compras do nosso servidor.</li>
         <li><strong>Resend:</strong> envio dos e-mails do site, como confirmação de cadastro e troca de senha.</li>
       </ul>
       <p>
@@ -64,6 +65,7 @@ export default function PrivacidadePage() {
         <li>Dados da conta e do desempenho: enquanto a conta existir.</li>
         <li>Dias de uso: enquanto a conta existir. São apagados junto com a conta.</li>
         <li>Registros de compras: pelo prazo exigido pela legislação fiscal e de consumo.</li>
+        <li>IP, navegador e cookies da Meta usados na compra: só até o pagamento ser confirmado e avisado ou o Pix expirar.</li>
         <li>Registros de acesso: por 6 meses, como determina o Marco Civil da Internet.</li>
       </ul>
 
