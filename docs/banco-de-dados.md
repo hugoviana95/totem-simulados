@@ -114,6 +114,7 @@ Visão: `desempenho_disciplinas` (acertos por matéria do aluno). Tabela técnic
 | `resolver_erro`, `resolver_pedido_inclusao` | admin | Marcar como resolvido |
 | `registrar_dia_uso()` | aluno logado (proxy) | Grava ou atualiza a linha do dia em `dias_uso` |
 | `uso_alunos()` | admin | Resumo por aluno (sem admins): dias de uso, última visita, provas começadas (as descartadas pelo botão Sair não ficam) e terminadas, entregou o grátis e voltou depois. Dias antes do registro vêm do cadastro e das provas (parciais) |
+| `admin_aluno(p_usuario)` | admin | Tudo de um aluno em JSON, para /admin/alunos/<id>: perfil e conta (último login, provedores), dias de uso, origem (sem gclid/fbclid, só se veio de anúncio), acessos, tentativas (com as questões certas e a regra do cargo, para a etiqueta do mínimo), desempenho por matéria, pedidos (sem Pix copia e cola e sem rastreio), caderno de erros (contagens), avaliações, erros reportados e pedidos de mais simulados. Migração `20261228160000_admin_aluno.sql` |
 | `importar_simulado(p_arquivo, p_publicar)` | só servidor | Importa JSON `totem-simulado@2` |
 | `resolver_disciplina(p_id, p_nome)` | só servidor | Troca apelido pelo id oficial |
 | `normalizar_nome(p)` | interna | Normaliza nomes para comparação |
