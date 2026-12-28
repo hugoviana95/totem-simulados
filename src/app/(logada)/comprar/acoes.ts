@@ -1,12 +1,14 @@
 "use server";
 
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { exigirUsuario } from "@/lib/auth";
-import { buscarPagamento, cancelarPagamento, confirmarPagamento, criarPagamentoPix, mercadoPagoConfigurado } from "@/lib/mercadopago";
+import { buscarPagamento, cancelarPagamento, confirmarPagamento, COOKIE_PIX, criarPagamentoPix, mercadoPagoConfigurado } from "@/lib/mercadopago";
 import { criarClienteAdmin } from "@/lib/supabase/admin";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 import type { FaseEdital } from "@/lib/dados";
 import { cotarPacote } from "@/lib/pacotes";
+import { limparRastreios, rastreioDaCompra } from "@/lib/meta-capi";
+import { after } from "next/server";
 
 export type Pix = { pedido: string; copiaECola: string; qrBase64: string | null; expiraEm: string } | { erro: string };
 
@@ -54,7 +56,7 @@ async function cancelarPendentesEmComum(db: NonNullable<ReturnType<typeof criarC
     const ids: string[] = p.tipo === "pacote" ? (p.simulados_pacote ?? []) : [p.simulado_id];
     if (!ids.some((id) => item.simulados.includes(id))) continue;
     if (!p.mp_pagamento_id) {
-      await db.from("pedidos").update({ status: "cancelado" }).eq("id", p.id).eq("status", "pendente");
+      await db.from("pedidos").update({ status: "cancelado", rastreio: null }).eq("id", p.id).eq("status", "pendente");
       continue;
     }
     const status = await cancelarPagamento(p.mp_pagamento_id).catch(() => null);
@@ -64,14 +66,24 @@ async function cancelarPendentesEmComum(db: NonNullable<ReturnType<typeof criarC
     }
     // Cancelado (ou já expirado): o pedido sai. Outra falha não trava a compra nova.
     if (status === "cancelled" || status === "rejected" || status === "expired")
-      await db.from("pedidos").update({ status: "cancelado" }).eq("id", p.id).eq("status", "pendente");
+      await db.from("pedidos").update({ status: "cancelado", rastreio: null }).eq("id", p.id).eq("status", "pendente");
     else console.error("comprar: não deu para cancelar o Pix", p.id, status);
   }
   return null;
 }
 
 /** Cria (ou reaproveita, se ainda vale e tem o mesmo valor) o pedido e o Pix. */
-async function pixDoItem(usuario: Usuario, item: Item): Promise<Pix> {
+/** Marca o navegador de quem gerou um Pix: por 24 h o proxy confere os pendentes no Mercado Pago. */
+async function marcarPixGerado() {
+  (await cookies()).set(COOKIE_PIX, "1", { maxAge: 24 * 3600, httpOnly: true, sameSite: "lax", secure: true, path: "/" });
+}
+
+/**
+ * Pix do item. Com soAberto, só devolve o Pix pendente que ainda vale (null se não houver), sem criar
+ * nem cancelar nada: a tela de compra usa isso ao abrir, para já mostrar e conferir o Pix gerado antes.
+ */
+async function pixDoItem(usuario: Usuario, item: Item, soAberto = false): Promise<Pix | null> {
+  after(limparRastreios);
   const db = criarClienteAdmin();
   if (!db || !mercadoPagoConfigurado()) return { erro: "O pagamento ainda não está configurado." };
 
@@ -85,10 +97,12 @@ async function pixDoItem(usuario: Usuario, item: Item): Promise<Pix> {
   for (const [k, v] of Object.entries(item.filtro)) busca = busca.eq(k, v);
   const { data: aberto, error: erroBusca } = await busca.order("criado_em", { ascending: false }).limit(1).maybeSingle();
   if (erroBusca) console.error("comprar: busca do pedido aberto", erroBusca);
-  const jaPago = await cancelarPendentesEmComum(db, usuario.id, item, aberto?.id);
+  if (soAberto && !(aberto?.mp_pagamento_id && aberto.pix_copia_e_cola)) return null;
+  const jaPago = soAberto ? null : await cancelarPendentesEmComum(db, usuario.id, item, aberto?.id);
   if (jaPago) return { erro: "Você já pagou um Pix anterior com este simulado. Ele foi liberado: veja em Meus simulados." };
   if (aberto?.mp_pagamento_id && aberto.pix_copia_e_cola) {
     const pg = await buscarPagamento(aberto.mp_pagamento_id);
+    await marcarPixGerado();
     return {
       pedido: aberto.id,
       copiaECola: aberto.pix_copia_e_cola,
@@ -100,7 +114,14 @@ async function pixDoItem(usuario: Usuario, item: Item): Promise<Pix> {
   const expiraEm = new Date(Date.now() + MINUTOS * 60_000);
   const { data: pedido, error } = await db
     .from("pedidos")
-    .insert({ ...item.campos, usuario_id: usuario.id, valor_centavos: item.valorCentavos, status: "pendente", pix_expira_em: expiraEm.toISOString() })
+    .insert({
+      ...item.campos,
+      usuario_id: usuario.id,
+      valor_centavos: item.valorCentavos,
+      status: "pendente",
+      pix_expira_em: expiraEm.toISOString(),
+      rastreio: await rastreioDaCompra(),
+    })
     .select("id")
     .single();
   if (error || !pedido) return falha(usuario, "Não foi possível criar o pedido. Tente de novo.", error ?? "sem pedido");
@@ -117,10 +138,11 @@ async function pixDoItem(usuario: Usuario, item: Item): Promise<Pix> {
     const dados = pg.point_of_interaction?.transaction_data;
     await db.from("pedidos").update({ mp_pagamento_id: String(pg.id), pix_copia_e_cola: dados?.qr_code ?? null }).eq("id", pedido.id);
     if (!dados?.qr_code) return falha(usuario, "O Mercado Pago não devolveu o Pix. Tente de novo.", pg.status ?? "sem qr_code");
+    await marcarPixGerado();
     return { pedido: pedido.id, copiaECola: dados.qr_code, qrBase64: dados.qr_code_base64 ?? null, expiraEm: expiraEm.toISOString() };
   } catch (e) {
     console.error("gerarPix", e);
-    await db.from("pedidos").update({ status: "cancelado" }).eq("id", pedido.id);
+    await db.from("pedidos").update({ status: "cancelado", rastreio: null }).eq("id", pedido.id);
     const base = "Não foi possível gerar o Pix agora. Tente de novo em instantes.";
     // Só o admin vê o motivo que o Mercado Pago devolveu (para configurar a conta).
     const motivo = e instanceof Error ? e.message.slice(0, 300) : String(e);
@@ -129,7 +151,7 @@ async function pixDoItem(usuario: Usuario, item: Item): Promise<Pix> {
 }
 
 /** Pix de um simulado avulso. */
-export async function gerarPix(simuladoId: string): Promise<Pix> {
+export async function gerarPix(simuladoId: string, soAberto = false): Promise<Pix | null> {
   const usuario = await exigirUsuario(`/comprar?simulado=${simuladoId}`);
   const db = criarClienteAdmin();
   if (!db) return { erro: "O pagamento ainda não está configurado." };
@@ -145,14 +167,14 @@ export async function gerarPix(simuladoId: string): Promise<Pix> {
     simulados: [sim.id],
     valorCentavos: sim.preco_centavos,
     descricao: `Totem Simulados · ${sim.titulo}`,
-  });
+  }, soAberto);
 }
 
 /** Pix de um pacote. Simulados e valor vêm de cotarPacote (servidor), na hora do pedido; o pedido grava a lista. */
-export async function gerarPixPacote(cargoId: string, fase: FaseEdital): Promise<Pix> {
+export async function gerarPixPacote(cargoId: string, fase: FaseEdital, soAberto = false): Promise<Pix | null> {
   const usuario = await exigirUsuario(`/comprar?pacote=${cargoId}&fase=${fase}`);
   const cotacao = await cotarPacote(usuario.id, cargoId, fase);
-  if (!cotacao) return falha(usuario, "Este pacote não está à venda para a sua conta (ou você já tem os simulados dele).", `cotarPacote nulo: ${cargoId} ${fase}`);
+  if (!cotacao) return soAberto ? null : falha(usuario, "Este pacote não está à venda para a sua conta (ou você já tem os simulados dele).", `cotarPacote nulo: ${cargoId} ${fase}`);
   const ids = cotacao.pacote.simulados.map((s) => s.id);
   return pixDoItem(usuario, {
     campos: { tipo: "pacote", cargo_id: cargoId, fase, simulados_pacote: ids },
@@ -161,7 +183,7 @@ export async function gerarPixPacote(cargoId: string, fase: FaseEdital): Promise
     simulados: ids,
     valorCentavos: cotacao.precoCentavos,
     descricao: `Totem Simulados · Pacote ${fase === "pre-edital" ? "pré" : "pós"}-edital (${cotacao.pacote.simulados.length} simulados)`,
-  });
+  }, soAberto);
 }
 
 /** "Quero mais um simulado deste concurso". */
