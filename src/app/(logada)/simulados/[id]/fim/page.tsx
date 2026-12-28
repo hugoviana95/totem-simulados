@@ -8,7 +8,8 @@ import { botaoClasses, Container } from "@/components/ui";
 import { exigirUsuario } from "@/lib/auth";
 import { formatarPreco } from "@/lib/dados";
 import { dadosDoFim, proximoSimulado, type Fim } from "@/lib/fim-simulado";
-import { cotarPacote, pacoteDoCargo } from "@/lib/pacotes";
+import { cotarPacote } from "@/lib/pacotes";
+import { criarClienteAdmin } from "@/lib/supabase/admin";
 
 export const metadata: Metadata = { title: "Simulado entregue", robots: { index: false } };
 
@@ -56,9 +57,13 @@ async function ProximoPasso({ usuarioId, fim }: { usuarioId: string; fim: Fim })
     );
   }
   const questoes = prox.materias.reduce((t, m) => t + m.questoes, 0);
-  const pacote = await pacoteDoCargo(fim.cargoId);
-  const cotacao = pacote ? await cotarPacote(usuarioId, fim.cargoId, pacote.fase) : null;
-  const temProx = cotacao ? cotacao.jaTem.includes(prox.id) : !pacote || pacote.simulados.some((s) => s.id === prox.id);
+  const cotacao = await cotarPacote(usuarioId, fim.cargoId);
+  const pacote = cotacao?.pacote ?? null;
+  const admin = criarClienteAdmin();
+  const { data: acessoProx } = admin
+    ? await admin.from("acessos").select("simulado_id").eq("usuario_id", usuarioId).eq("simulado_id", prox.id).maybeSingle()
+    : { data: null };
+  const temProx = Boolean(acessoProx);
   const economia = pacote && cotacao ? pacote.somaCentavos - cotacao.precoCentavos : 0;
   const opcao = `${botaoClasses("secundario", "lg")} h-auto min-h-12 w-full justify-between! gap-3 py-3 text-left whitespace-normal`;
   return (

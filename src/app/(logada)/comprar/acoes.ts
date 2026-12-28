@@ -103,14 +103,16 @@ export async function gerarPix(simuladoId: string): Promise<Pix> {
   });
 }
 
-/** Pix de um pacote. O valor vem de cotarPacote (servidor), com o que o aluno já tem descontado. */
+/** Pix de um pacote. Simulados e valor vêm de cotarPacote (servidor), na hora do pedido; o pedido grava a lista. */
 export async function gerarPixPacote(cargoId: string, fase: FaseEdital): Promise<Pix> {
   const usuario = await exigirUsuario(`/comprar?pacote=${cargoId}&fase=${fase}`);
   const cotacao = await cotarPacote(usuario.id, cargoId, fase);
   if (!cotacao) return { erro: "Este pacote não está à venda para a sua conta." };
+  const ids = cotacao.pacote.simulados.map((s) => s.id);
   return pixDoItem(usuario, {
-    campos: { tipo: "pacote", cargo_id: cargoId, fase, simulados_pacote: cotacao.pacote.simulados.map((s) => s.id) },
-    filtro: { tipo: "pacote", cargo_id: cargoId, fase },
+    campos: { tipo: "pacote", cargo_id: cargoId, fase, simulados_pacote: ids },
+    // Só reaproveita o Pix aberto se for a mesma lista de simulados.
+    filtro: { tipo: "pacote", cargo_id: cargoId, fase, simulados_pacote: `{${ids.join(",")}}` },
     valorCentavos: cotacao.precoCentavos,
     descricao: `Totem Simulados · Pacote ${fase === "pre-edital" ? "pré" : "pós"}-edital (${cotacao.pacote.simulados.length} simulados)`,
   });

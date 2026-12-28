@@ -38,12 +38,12 @@ async function CheckoutDoPacote({ cargo, fase }: { cargo: string; fase: FaseEdit
   const { pacote } = cotacao;
   const nomeFase = fase === "pre-edital" ? "pré-edital" : "pós-edital";
   const linhas = [{ nome: `${pacote.simulados.length} simulados avulsos`, valor: reais(pacote.somaCentavos) }];
-  const base = cotacao.precoCentavos + cotacao.abatidoCentavos;
-  if (base < pacote.somaCentavos)
-    linhas.push({ nome: cotacao.temPacotePre ? "Desconto de quem tem o pacote pré-edital" : "Desconto do pacote", valor: -reais(pacote.somaCentavos - base) });
-  if (cotacao.abatidoCentavos) linhas.push({ nome: "Já pago em simulados avulsos deste pacote", valor: -reais(cotacao.abatidoCentavos) });
-  const tem = new Set(cotacao.jaTem);
-  const avulso = pacote.simulados.find((s) => !tem.has(s.id));
+  if (cotacao.precoCentavos < pacote.somaCentavos)
+    linhas.push({
+      nome: cotacao.temPacotePre ? "Desconto de quem tem o pacote pré-edital" : `Desconto do pacote (${pacote.descontoPct}%)`,
+      valor: -reais(pacote.somaCentavos - cotacao.precoCentavos),
+    });
+  const avulso = pacote.simulados[0];
   return (
     <>
     <Checkout
@@ -57,7 +57,7 @@ async function CheckoutDoPacote({ cargo, fase }: { cargo: string; fase: FaseEdit
         preco: reais(cotacao.precoCentavos),
         destino: "/painel/simulados",
         linhas,
-        inclui: pacote.simulados.map((s) => `${s.titulo}${tem.has(s.id) ? " (você já tem)" : ""}`),
+        inclui: pacote.simulados.map((s) => s.titulo),
         aviso:
           fase === "pre-edital"
             ? "Feito com base no último concurso. Quando o edital novo sair, este pacote deixa de ser vendido e você continua com acesso a ele. O pacote pós-edital é uma compra à parte, com desconto para quem tem o pré."
