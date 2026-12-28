@@ -34,7 +34,9 @@ export function MetaPixel() {
     const evento = lerCookie(COOKIE_EVENTO);
     if (evento) {
       document.cookie = `${COOKIE_EVENTO}=; path=/; max-age=0`;
-      if (evento === "cadastro") registrarCadastro();
+      // "cadastro:<id da conta>" (ou só "cadastro", de versões antigas): o id vira o event_id da Meta.
+      const [tipo, usuarioId] = decodeURIComponent(evento).split(":");
+      if (tipo === "cadastro") registrarCadastro(usuarioId || undefined);
     }
   }, [pathname]);
 

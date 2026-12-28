@@ -3,7 +3,7 @@
 import { registrarOrigem } from "@/lib/origem-servidor";
 
 import { cookies, headers } from "next/headers";
-import { COOKIE_EVENTO } from "@/lib/pixel";
+import { COOKIE_EVENTO, eventoCadastro } from "@/lib/pixel";
 import { redirect } from "next/navigation";
 import { supabaseConfigurado } from "@/lib/supabase/config";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
@@ -97,7 +97,7 @@ export async function cadastrar(_: EstadoForm, form: FormData): Promise<EstadoFo
     };
   }
   if (data.user) await registrarOrigem(data.user.id);
-  (await cookies()).set(COOKIE_EVENTO, "cadastro", { path: "/", maxAge: 600 });
+  (await cookies()).set(COOKIE_EVENTO, eventoCadastro(data.user?.id), { path: "/", maxAge: 600 });
   redirect(destinoSeguro(form.get("proximo")));
 }
 
@@ -151,7 +151,7 @@ export async function entrarComTokenGoogle(token: string, nonce: string, proximo
   const criada = data.user.created_at ? Date.parse(data.user.created_at) : 0;
   if (Date.now() - criada < 15 * 60 * 1000) {
     await registrarOrigem(data.user.id);
-    (await cookies()).set(COOKIE_EVENTO, "cadastro", { path: "/", maxAge: 600 });
+    (await cookies()).set(COOKIE_EVENTO, eventoCadastro(data.user.id), { path: "/", maxAge: 600 });
   }
   redirect(destinoSeguro(proximo));
 }
