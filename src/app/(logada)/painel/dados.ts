@@ -129,8 +129,8 @@ export async function dadosDoBanco(): Promise<DadosPainel | null> {
   const situacao = new Map<string, boolean>();
   if (comRegra.length) {
     const [{ data: qs }, { data: rs }] = await Promise.all([
-      db.from("simulado_questoes").select("questao_id, simulado_id, prova, questoes ( disciplina_id )").in("simulado_id", comRegra.map((t) => t.simulado_id)),
-      db.from("respostas").select("tentativa_id, questao_id").in("tentativa_id", comRegra.map((t) => t.id)).eq("correta", true),
+      db.from("simulado_questoes").select("questao_id, simulado_id, prova, questoes ( disciplina_id, formato )").in("simulado_id", comRegra.map((t) => t.simulado_id)),
+      db.from("respostas").select("tentativa_id, questao_id, correta").in("tentativa_id", comRegra.map((t) => t.id)).not("letra", "is", null),
     ]);
     for (const t of comRegra) {
       const questoes = (qs ?? [])
@@ -139,9 +139,12 @@ export async function dadosDoBanco(): Promise<DadosPainel | null> {
           id: q.questao_id as string,
           prova: q.prova as string | null,
           disciplina: (q.questoes as unknown as { disciplina_id: string } | null)?.disciplina_id ?? "",
+          penaliza: (q.questoes as unknown as { formato: string } | null)?.formato === "certo_errado",
         }));
-      const corretas = new Set((rs ?? []).filter((r) => r.tentativa_id === t.id).map((r) => r.questao_id as string));
-      if (questoes.length) situacao.set(t.simulado_id, aprovado(regraDoSimulado(t.simulado_id)!, questoes, corretas));
+      const daTentativa = (rs ?? []).filter((r) => r.tentativa_id === t.id);
+      const corretas = new Set(daTentativa.filter((r) => r.correta).map((r) => r.questao_id as string));
+      const erradas = new Set(daTentativa.filter((r) => !r.correta).map((r) => r.questao_id as string));
+      if (questoes.length) situacao.set(t.simulado_id, aprovado(regraDoSimulado(t.simulado_id)!, questoes, corretas, erradas));
     }
   }
   const ultima = entregues.at(-1);
@@ -162,7 +165,7 @@ export async function dadosDoBanco(): Promise<DadosPainel | null> {
       return {
         chave: s.id,
         nome,
-        meta: `${Math.round(Number(ultimaDoSimulado.nota))}% de acertos`,
+        meta: `nota ${Math.round(Number(ultimaDoSimulado.nota))}%`,
         situacao: situacao.has(s.id) ? { aprovado: situacao.get(s.id)!, criterio: regraDoSimulado(s.id)!.criterio } : undefined,
         acao: "Ver resultado",
         href: `/simulados/${s.id}/resultado`,

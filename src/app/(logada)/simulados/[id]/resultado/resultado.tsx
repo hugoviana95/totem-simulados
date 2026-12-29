@@ -47,7 +47,7 @@ export function Resultado({
   const tempos = useMemo(() => tentativa?.tempos ?? {}, [tentativa]);
 
   const calc = useMemo(() => {
-    let acertos = 0, branco = 0;
+    let acertos = 0, branco = 0, descontos = 0;
     // Tempo médio conta só as questões em que o aluno passou algum tempo.
     const porMateria = new Map<string, { certo: number; total: number; ms: number; vistas: number }>();
     for (const q of questoes) {
@@ -62,14 +62,16 @@ export function Resultado({
       else if (r === q.gabarito) {
         acertos++;
         m.certo++;
-      }
+      } else if (q.formato === "certo_errado") descontos++; // Certo ou Errado: o erro desconta 1 ponto
       porMateria.set(q.materia, m);
     }
     return {
       acertos,
       branco,
       erros: questoes.length - acertos - branco,
-      nota: Math.round((acertos / questoes.length) * 100),
+      descontaErro: questoes.some((q) => q.formato === "certo_errado"),
+      pontos: acertos - descontos,
+      nota: Math.round(((acertos - descontos) / questoes.length) * 100),
       porMateria: [...porMateria.entries()].map(([nome, v]) => ({
         nome,
         pct: Math.round((v.certo / v.total) * 100),
@@ -118,7 +120,11 @@ export function Resultado({
           <Cartao className="flex flex-col gap-1.5 p-5">
             <span className="text-sm text-muted">Nota</span>
             <span className="text-4xl font-bold tracking-[-0.03em]">{calc.nota}%</span>
-            <span className="font-mono text-sm text-muted">{calc.acertos} de {questoes.length} questões</span>
+            <span className="font-mono text-sm text-muted">
+              {calc.descontaErro
+                ? `${calc.pontos} ${Math.abs(calc.pontos) === 1 ? "ponto" : "pontos"} de ${questoes.length} · cada erro desconta 1`
+                : `${calc.acertos} de ${questoes.length} questões`}
+            </span>
           </Cartao>
           {RANKING_VISIVEL && <CartaoRanking simulado={simulado} posicao={ALUNO_EXEMPLO.posicao} />}
           <Cartao className="flex flex-col gap-1.5 p-5">

@@ -131,6 +131,7 @@ type LinhaQuestao = {
   numero: number;
   prova: string | null;
   disciplina_id: string;
+  formato: Questao["formato"] | null;
   enunciado: string;
   disciplinas: { nome: string } | null;
   assuntos: { codigo: string; item_edital: string | null; nome: string; subtopicos: { nome: string } | null } | null;
@@ -144,7 +145,7 @@ export async function questoesDoBanco(db: Db, simuladoId: string): Promise<Quest
   const { data, error } = await db
     .from("simulado_questoes")
     .select(
-      "numero, prova, questoes ( id, numero, prova, disciplina_id, enunciado, disciplinas ( nome ), assuntos ( codigo, item_edital, nome, subtopicos ( nome ) ), textos_base ( id, titulo, conteudo, fonte ), alternativas ( letra, texto ) )",
+      "numero, prova, questoes ( id, numero, prova, disciplina_id, formato, enunciado, disciplinas ( nome ), assuntos ( codigo, item_edital, nome, subtopicos ( nome ) ), textos_base ( id, titulo, conteudo, fonte ), alternativas ( letra, texto ) )",
     )
     .eq("simulado_id", simuladoId)
     .order("numero");
@@ -158,6 +159,7 @@ export async function questoesDoBanco(db: Db, simuladoId: string): Promise<Quest
     prova: q.prova ?? undefined,
     materia: q.disciplinas?.nome ?? q.disciplina_id,
     disciplinaId: q.disciplina_id,
+    formato: q.formato ?? undefined,
     assunto: q.assuntos ? { id: q.assuntos.codigo, itemEdital: q.assuntos.item_edital ?? "", nome: q.assuntos.nome, subtopico: q.assuntos.subtopicos?.nome } : undefined,
     enunciado: q.enunciado,
     alternativas: [...q.alternativas].sort((a, b) => a.letra.localeCompare(b.letra)),
