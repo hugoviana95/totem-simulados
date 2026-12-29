@@ -10,6 +10,7 @@ import { catalogo } from "@/lib/catalogo";
 import { type Edital, type Simulado } from "@/lib/dados";
 import { SITE_NOME, SITE_URL } from "@/lib/site";
 import { guiaDoCargo } from "@/lib/guias";
+import { bancaComSimulado } from "@/lib/bancas";
 import { pacoteDoCargo } from "@/lib/pacotes";
 import { CartaoPacote } from "@/components/cartao-pacote";
 import { LinkMarcandoConcurso } from "@/components/marcar-concurso";
@@ -32,18 +33,26 @@ export async function generateStaticParams() {
 
 const titulo = (e: Edital) => `Concurso ${e.orgaoCurto} ${e.cargo}`;
 
+/** Título para o Google: começa por "Simulado" (o que o aluno busca) e mantém "Concurso" e a data da prova. */
+const tituloSeo = (e: Edital) =>
+  `Simulado ${e.orgaoCurto} ${e.cargo}${e.banca ? ` (${e.banca})` : ""} | Concurso${/^\d/.test(e.dataProva) ? `, prova ${e.dataProva}` : ""}`;
+
 export async function generateMetadata({ params }: PageProps<"/concursos/[id]">): Promise<Metadata> {
   const { id } = await params;
   const d = await dados(id);
   if (!d) return { title: "Concurso não encontrado", robots: { index: false } };
   const { edital: e, lista } = d;
   const g = await guiaDoCargo(e.id);
-  const descricao = `${[g?.vagas && `${g.vagas} vagas`, g?.salario && `salário ${g.salario.split(" (")[0]}`].filter(Boolean).join(", ")}${g?.vagas || g?.salario ? ". " : ""}Requisitos, etapas, matérias e simulados para ${e.orgao} (${e.cargo}), banca ${e.banca || "a definir"}: questões no estilo da prova, gabarito comentado e comparação com a nota de corte.${lista.length ? ` ${lista.length} ${lista.length === 1 ? "simulado disponível" : "simulados disponíveis"}.` : ""}`;
+  const simulados = lista.length
+    ? `${lista.length} ${lista.length === 1 ? "simulado" : "simulados"} ${e.banca ? `no estilo ${e.banca}` : "no estilo da prova"}, o 1º grátis. `
+    : "";
+  const numeros = [g?.vagas && `${g.vagas} vagas`, g?.salario && `salário ${g.salario.split(" (")[0]}`].filter(Boolean).join(", ");
+  const descricao = `${simulados}${numeros ? `${numeros}. ` : ""}Requisitos, etapas e matérias do concurso ${e.orgao} (${e.cargo}), banca ${e.banca || "a definir"}, com gabarito comentado e comparação com o mínimo do edital.`;
   return {
-    title: `${titulo(e)}${e.banca ? ` (${e.banca})` : ""}`,
+    title: tituloSeo(e),
     description: descricao,
     alternates: { canonical: `/concursos/${e.id}` },
-    openGraph: { title: titulo(e), description: descricao, url: `${SITE_URL}/concursos/${e.id}` },
+    openGraph: { title: tituloSeo(e), description: descricao, url: `${SITE_URL}/concursos/${e.id}` },
   };
 }
 
@@ -76,7 +85,7 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
   const cortes = lista.find((s) => s.cortes?.length)?.cortes ?? [];
   const materias = lista[0]?.materias ?? [];
   const questoes = materias.reduce((t, m) => t + m.questoes, 0);
-  const [g, pacote] = await Promise.all([guiaDoCargo(e.id), pacoteDoCargo(e.id)]);
+  const [g, pacote, banca] = await Promise.all([guiaDoCargo(e.id), pacoteDoCargo(e.id), e.bancaId ? bancaComSimulado(e.bancaId) : null]);
   const fatos = [
     ["Vagas", g?.vagas],
     ["Salário inicial", g?.salario],
@@ -127,10 +136,18 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
 
           <div className="flex flex-col gap-2">
             <span className="text-xs font-medium tracking-[0.08em] text-muted uppercase">
-              {[e.banca, e.uf].filter(Boolean).join(" · ")}
+              {banca ? (
+                <Link href={`/bancas/${banca.id}`} className="hover:text-fg hover:underline">
+                  {e.banca}
+                </Link>
+              ) : (
+                e.banca
+              )}
+              {e.banca && e.uf ? " · " : ""}
+              {e.uf}
             </span>
             <h1 className="text-[32px] leading-tight font-bold tracking-tight sm:text-[40px]">
-              Concurso {e.orgao}: {e.cargo}
+              Simulado e concurso {e.orgao}: {e.cargo}
             </h1>
             <EtiquetaStatus cargo={e} />
           </div>
