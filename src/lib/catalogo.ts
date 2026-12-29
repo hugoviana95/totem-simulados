@@ -170,11 +170,8 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
   const comNota = (s: Simulado): Simulado => (notas.has(s.id) ? { ...s, avaliacao: notas.get(s.id) } : s);
 
   // Subtópicos de cada matéria por simulado (ex.: História → História de Pernambuco).
-  const subtopicos = new Map<string, string[]>();
-  for (const t of (subs.data ?? []) as { simulado_id: string; disciplina_id: string; subtopico: string }[]) {
-    const chave = `${t.simulado_id}|${t.disciplina_id}`;
-    subtopicos.set(chave, [...(subtopicos.get(chave) ?? []), t.subtopico]);
-  }
+  // A RPC devolve um objeto só ({"simulado|disciplina": [nomes]}), porque listas da API param em 1.000 linhas.
+  const subtopicos = new Map<string, string[]>(Object.entries((subs.data ?? {}) as Record<string, string[]>));
   const precos = linhas.map((l) => l.preco_centavos);
   return {
     editais,
