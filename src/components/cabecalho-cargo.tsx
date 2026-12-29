@@ -10,6 +10,7 @@ type Cargo = {
   dataProva: string;
   situacao: "aberto" | "previsto" | "encerrado";
   status?: StatusCertame;
+  etiqueta?: string;
   vagas?: number;
 };
 

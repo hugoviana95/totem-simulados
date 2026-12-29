@@ -20,6 +20,7 @@ async function Conteudo() {
     orgaoId: e.orgaoId,
     status: e.status,
     situacao: e.situacao,
+    etiqueta: e.etiqueta,
     cargo: e.cargo,
     banca: e.banca,
     uf: e.uf,

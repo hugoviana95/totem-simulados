@@ -12,7 +12,7 @@ import { diasAte } from "@/lib/datas";
 import { buscar, indice } from "@/lib/busca-concurso";
 
 type Gratis = { id: string; titulo: string; questoes: number; duracaoMin: number } | null;
-type Opcao = { id: string; orgaoCurto: string; orgao: string; orgaoId?: string; status?: StatusCertame; situacao: "aberto" | "previsto" | "encerrado"; cargo: string; banca: string; uf: string; dataProva: string; temSimulado: boolean; gratis: Gratis };
+type Opcao = { id: string; orgaoCurto: string; orgao: string; orgaoId?: string; status?: StatusCertame; etiqueta?: string; situacao: "aberto" | "previsto" | "encerrado"; cargo: string; banca: string; uf: string; dataProva: string; temSimulado: boolean; gratis: Gratis };
 
 function diasAteProva(data: string) {
   const dias = diasAte(data, Date.now());
