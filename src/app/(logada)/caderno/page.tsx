@@ -30,6 +30,7 @@ async function Conteudo() {
     errouEm: l.errou_em as string,
     vezes: l.vezes_errou as number,
     disciplina: (l.disciplina as string | null) ?? "",
+    subtopico: (l.subtopico as string | null) ?? "",
     assunto: (l.assunto as string | null) ?? "",
     gancho: (l.topico as string | null) ?? "",
     regra: (l.regra as string | null) ?? "",

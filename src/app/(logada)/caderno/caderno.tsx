@@ -25,6 +25,7 @@ export type ItemCaderno = {
   errouEm: string;
   vezes: number;
   disciplina: string;
+  subtopico: string;
   assunto: string;
   gancho: string;
   regra: string;
@@ -63,6 +64,7 @@ export function Caderno({ itensIniciais, hoje }: { itensIniciais: ItemCaderno[];
   const [itens, setItens] = useState(itensIniciais);
   const [aba, setAba] = useState<Aba>("hoje");
   const [materia, setMateria] = useState(TODOS);
+  const [subtopico, setSubtopico] = useState(TODOS);
   const [diag, setDiag] = useState(TODOS);
   const [simulado, setSimulado] = useState(TODOS);
   const [revisao, setRevisao] = useState<string[] | null>(null);
@@ -78,6 +80,11 @@ export function Caderno({ itensIniciais, hoje }: { itensIniciais: ItemCaderno[];
   const maisComum = [...contagem].sort((a, b) => b.total - a.total)[0];
 
   const materias = useMemo(() => [...new Set(itens.map((i) => i.disciplina).filter(Boolean))].sort(), [itens]);
+  // Subtópicos (ex.: História de Pernambuco) só aparecem depois de escolher a matéria.
+  const subtopicos = useMemo(
+    () => (materia === TODOS ? [] : [...new Set(itens.filter((i) => i.disciplina === materia).map((i) => i.subtopico).filter(Boolean))].sort()),
+    [itens, materia],
+  );
   const simulados = useMemo(() => [...new Set(itens.map((i) => i.simulado))].sort(), [itens]);
 
   const daAba =
@@ -87,9 +94,11 @@ export function Caderno({ itensIniciais, hoje }: { itensIniciais: ItemCaderno[];
         ? ativos.filter((i) => i.proximaRevisao > hoje).sort((a, b) => a.proximaRevisao.localeCompare(b.proximaRevisao))
         : arquivadas;
   const lista = daAba.filter(
-    (i) => (materia === TODOS || i.disciplina === materia) && (diag === TODOS || i.diagnostico === diag) && (simulado === TODOS || i.simulado === simulado),
+    (i) => (materia === TODOS || i.disciplina === materia) &&
+      (subtopico === TODOS || i.subtopico === subtopico) &&
+      (diag === TODOS || i.diagnostico === diag) && (simulado === TODOS || i.simulado === simulado),
   );
-  const filtros = [materia, diag, simulado].filter((f) => f !== TODOS).length;
+  const filtros = [materia, subtopico, diag, simulado].filter((f) => f !== TODOS).length;
 
   const atualizar = (id: string, mudanca: Partial<ItemCaderno>) => setItens((l) => l.map((i) => (i.questaoId === id ? { ...i, ...mudanca } : i)));
 
@@ -121,7 +130,16 @@ export function Caderno({ itensIniciais, hoje }: { itensIniciais: ItemCaderno[];
 
   const filtrosCampos = (
     <>
-      <FiltroSelect rotulo="Matéria" valor={materia} aoMudar={setMateria} opcoes={materias.map((m) => [m, m])} />
+      <FiltroSelect
+        rotulo="Matéria"
+        valor={materia}
+        aoMudar={(m) => {
+          setMateria(m);
+          setSubtopico(TODOS);
+        }}
+        opcoes={materias.map((m) => [m, m])}
+      />
+      {subtopicos.length > 0 && <FiltroSelect rotulo="Subtópico" valor={subtopico} aoMudar={setSubtopico} opcoes={subtopicos.map((m) => [m, m])} />}
       <FiltroSelect rotulo="Diagnóstico" valor={diag} aoMudar={setDiag} opcoes={DIAGNOSTICOS.map((d) => [d.id, d.nome])} />
       <FiltroSelect rotulo="Simulado" valor={simulado} aoMudar={setSimulado} opcoes={simulados.map((s) => [s, s])} />
     </>
@@ -313,7 +331,7 @@ function FiltroSelect({ rotulo, valor, aoMudar, opcoes }: { rotulo: string; valo
 function Origem({ item }: { item: ItemCaderno }) {
   return (
     <p className="text-sm text-muted tabular-nums">
-      {[dataBR(diaSP(item.errouEm)), item.simulado, item.disciplina, item.assunto].filter(Boolean).join(" · ")}
+      {[dataBR(diaSP(item.errouEm)), item.simulado, item.disciplina, item.subtopico, item.assunto].filter(Boolean).join(" · ")}
       {item.vezes > 1 && ` · errou ${item.vezes} vezes`}
     </p>
   );

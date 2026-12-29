@@ -37,7 +37,7 @@ type Linha = {
   curadoria_por: string | null;
   simulado_id: string;
   disciplinas: { nome: string } | null;
-  assuntos: { codigo: string; nome: string } | null;
+  assuntos: { codigo: string; nome: string; subtopicos: { nome: string } | null } | null;
   textos_base: { titulo: string; conteudo: string } | null;
   simulados: { titulo: string; publicado: boolean } | null;
   alternativas: { letra: string; texto: string; justificativa: string | null }[];
@@ -56,17 +56,23 @@ async function Conteudo({ searchParams }: { searchParams: Promise<Params> }) {
   const disciplina = um(sp.disciplina);
   const dificuldade = um(sp.dificuldade);
   const simulado = um(sp.simulado);
+  // Subtópico (ex.: História de Pernambuco): só vale junto com a matéria dele.
+  const { data: subtopicos } = disciplina
+    ? await db.from("subtopicos").select("id, nome").eq("disciplina_id", disciplina).order("ordem")
+    : { data: [] as { id: number; nome: string }[] };
+  const subtopico = (subtopicos ?? []).some((t) => String(t.id) === um(sp.subtopico)) ? um(sp.subtopico) : "";
   const pagina = Math.max(1, Number(um(sp.pagina)) || 1);
 
   let consulta = db
     .from("questoes")
     .select(
-      "id, numero, prova, enunciado, gabarito, comentario, dificuldade, topico, origem, curadoria, curadoria_por, simulado_id, disciplinas(nome), assuntos(codigo, nome), textos_base(titulo, conteudo), simulados!questoes_simulado_id_fkey(titulo, publicado), alternativas(letra, texto, justificativa)",
+      `id, numero, prova, enunciado, gabarito, comentario, dificuldade, topico, origem, curadoria, curadoria_por, simulado_id, disciplinas(nome), ${subtopico ? "assuntos!inner" : "assuntos"}(codigo, nome, subtopicos(nome)), textos_base(titulo, conteudo), simulados!questoes_simulado_id_fkey(titulo, publicado), alternativas(letra, texto, justificativa)`,
       { count: "exact" },
     )
     .eq("curadoria", status === "nao-conferida" ? "aprovada" : status);
   if (status === "nao-conferida") consulta = consulta.is("curadoria_por", null);
   if (disciplina) consulta = consulta.eq("disciplina_id", disciplina);
+  if (subtopico) consulta = consulta.eq("assuntos.subtopico_id", Number(subtopico));
   if (dificuldade) consulta = consulta.eq("dificuldade", dificuldade);
   if (simulado) consulta = consulta.eq("simulado_id", simulado);
 
@@ -106,6 +112,9 @@ async function Conteudo({ searchParams }: { searchParams: Promise<Params> }) {
       <Filtros
         filtros={[
           { nome: "disciplina", rotulo: "Matéria", opcoes: [{ valor: "", rotulo: "Todas" }, ...(disciplinas ?? []).map((d) => ({ valor: d.id as string, rotulo: d.nome as string }))] },
+          ...((subtopicos ?? []).length
+            ? [{ nome: "subtopico", rotulo: "Subtópico", opcoes: [{ valor: "", rotulo: "Todos" }, ...(subtopicos ?? []).map((t) => ({ valor: String(t.id), rotulo: t.nome }))] }]
+            : []),
           { nome: "dificuldade", rotulo: "Dificuldade", opcoes: [{ valor: "", rotulo: "Todas" }, ...Object.entries(DIFICULDADE).map(([valor, rotulo]) => ({ valor, rotulo }))] },
           { nome: "simulado", rotulo: "Simulado de origem", opcoes: [{ valor: "", rotulo: "Todos" }, ...(simulados ?? []).map((s) => ({ valor: s.id as string, rotulo: `${s.id}` }))] },
         ]}
@@ -135,6 +144,7 @@ async function Conteudo({ searchParams }: { searchParams: Promise<Params> }) {
               </div>
               {q.assuntos && (
                 <p className="text-sm text-muted">
+                  {q.assuntos.subtopicos ? `${q.assuntos.subtopicos.nome} · ` : ""}
                   {q.assuntos.codigo} · {q.assuntos.nome}
                   {q.topico ? ` · ${q.topico}` : ""}
                 </p>
