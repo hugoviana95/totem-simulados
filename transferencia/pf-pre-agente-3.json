@@ -1,0 +1,5047 @@
+{
+ "formato": "totem-simulado@2",
+ "dicionario": {
+  "dificuldade": {
+   "facil": "fácil",
+   "media": "média",
+   "dificil": "difícil"
+  },
+  "formato": {
+   "certo_errado": "julgar o item como certo ou errado (Cebraspe)"
+  }
+ },
+ "simulado": {
+  "id": "pf-pre-agente-3",
+  "concurso": "Polícia Federal",
+  "concursoCurto": "PF",
+  "cargo": "Agente de Polícia Federal",
+  "banca": "Cebraspe",
+  "titulo": "Simulado 3",
+  "edital": "Sem concurso novo autorizado (29/12/2026). Simulados feitos sobre o último concurso: Edital nº 1 – DGP/PF, de 20/05/2025, Cebraspe, prova em 27/07/2025 (630 vagas de Agente, subsídio R$ 14.164,81 em 2025). Exceção do Hugo à regra dos três status, em 29/12/2026.",
+  "duracaoMin": 270,
+  "observacaoDuracao": "Edital de 2025: 4 horas e 30 minutos para a prova objetiva e a discursiva juntas.",
+  "formato": "Certo ou Errado: +1 por acerto, −1 por erro, 0 em branco.",
+  "penalidadeErro": 1,
+  "notaMinima": "Edital de 2025, 8.11.6: pelo menos 6 pontos no Bloco I, 3 no Bloco II, 2 no Bloco III e 48 no total (pontos já com o desconto dos erros).",
+  "provas": [
+   {
+    "codigo": "P1",
+    "nome": "Bloco I",
+    "questoes": 60
+   },
+   {
+    "codigo": "P2",
+    "nome": "Bloco II",
+    "questoes": 36
+   },
+   {
+    "codigo": "P3",
+    "nome": "Bloco III",
+    "questoes": 24
+   }
+  ],
+  "materias": [
+   {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa",
+    "questoes": 10
+   },
+   {
+    "id": "direito-administrativo",
+    "nome": "Direito Administrativo",
+    "questoes": 6
+   },
+   {
+    "id": "direito-constitucional",
+    "nome": "Direito Constitucional",
+    "questoes": 6
+   },
+   {
+    "id": "direito-penal",
+    "nome": "Direito Penal",
+    "questoes": 3
+   },
+   {
+    "id": "direito-processual-penal",
+    "nome": "Direito Processual Penal",
+    "questoes": 3
+   },
+   {
+    "id": "direitos-humanos",
+    "nome": "Direitos Humanos",
+    "questoes": 6
+   },
+   {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial",
+    "questoes": 10
+   },
+   {
+    "id": "estatistica",
+    "nome": "Estatística",
+    "questoes": 8
+   },
+   {
+    "id": "raciocinio-logico",
+    "nome": "Raciocínio Lógico",
+    "questoes": 8
+   },
+   {
+    "id": "informatica",
+    "nome": "Informática",
+    "questoes": 36
+   },
+   {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral",
+    "questoes": 24
+   }
+  ],
+  "status": "pago",
+  "versao": "2026-12-29",
+  "concursoId": "pf-pre",
+  "orgao": "Polícia Federal",
+  "orgaoId": "pf",
+  "cargoId": "agente",
+  "bancaId": "cebraspe",
+  "ano": 2025,
+  "fase": "pre-edital"
+ },
+ "textosBase": [
+  {
+   "id": "pf-pre-agente-3-t1",
+   "codigo": "CB1A1-III",
+   "titulo": "Texto CB1A1-III",
+   "fonte": "Texto inédito, escrito para este simulado.",
+   "conteudo": "Nenhum país, sozinho, dá conta do crime que atravessa fronteiras. Drogas, armas e dinheiro ilícito circulam por rotas que ligam continentes, e as organizações que os movimentam aproveitam justamente as diferenças entre as leis nacionais para escapar da punição.\n\nDaí a importância da cooperação internacional. Acordos de assistência mútua, equipes conjuntas de investigação e o intercâmbio de informações entre polícias permitem que uma prova colhida em um país seja usada em outro e que um foragido seja localizado longe do lugar onde cometeu o crime.\n\nEssa cooperação, porém, não se faz sem custo. Cada Estado tem seus próprios procedimentos, e conciliá-los exige tempo, tradução de documentos e, sobretudo, confiança mútua — elemento que nenhum tratado, por si só, é capaz de criar.\n\nPor isso, mais do que normas, a cooperação depende de pessoas: de policiais e servidores que se conheçam, que compartilhem métodos e que estejam dispostos a trabalhar para além dos limites de suas próprias instituições."
+  },
+  {
+   "id": "pf-pre-agente-3-t2",
+   "codigo": "CB1A3-III",
+   "titulo": "Texto CB1A3-III",
+   "fonte": "Situação inédita, escrita para este simulado.",
+   "conteudo": "Um sistema automatizado acerta 80% das identificações que realiza. Em uma rodada de 5 identificações independentes, seja X o número de acertos, de modo que X segue distribuição binomial com n = 5 e p = 0,8. Considere, se necessário, que 0,8⁴ ≈ 0,4096 e 0,8⁵ ≈ 0,3277."
+  },
+  {
+   "id": "pf-pre-agente-3-t3",
+   "codigo": "CB1A4-III",
+   "titulo": "Texto CB1A4-III",
+   "fonte": "Situação inédita, escrita para este simulado.",
+   "conteudo": "Em uma pesquisa interna, foi selecionada uma amostra aleatória simples de 400 servidores de um órgão federal, dos quais 160 declararam aprovar uma nova rotina de trabalho. Para a estimação da proporção populacional de servidores que aprovam a rotina, considere o valor 1,96 para o quantil da normal padrão associado a 95% de confiança e √0,24 ≈ 0,49."
+  },
+  {
+   "id": "pf-pre-agente-3-t4",
+   "codigo": "CB2A1-III",
+   "titulo": "Texto CB2A1-III",
+   "fonte": "Situação inédita, escrita para este simulado.",
+   "conteudo": "Um administrador de redes recebeu, para a rede de um setor, o bloco de endereços IPv4 10.0.0.0/26."
+  },
+  {
+   "id": "pf-pre-agente-3-t5",
+   "codigo": "CB3A1-III",
+   "titulo": "Texto CB3A1-III",
+   "fonte": "Situação inédita, escrita para este simulado.",
+   "conteudo": "Uma empresa iniciou o mês com 10 unidades de uma mercadoria em estoque, ao custo unitário de R$ 10,00. Durante o mês, comprou mais 10 unidades ao custo unitário de R$ 14,00 e, depois, vendeu 15 unidades por R$ 300,00 no total. Desconsidere a incidência de tributos."
+  }
+ ],
+ "questoes": [
+  {
+   "id": "pf-pre-agente-3-q001",
+   "numero": 1,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-1",
+    "itemEdital": "1",
+    "nome": "Compreensão e interpretação de textos de gêneros variados"
+   },
+   "topico": "Diferenças entre leis nacionais",
+   "dificuldade": "facil",
+   "habilidade": "compreensao",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pf-pre-agente-3-t1",
+   "enunciado": "Segundo o texto, as organizações criminosas transnacionais beneficiam-se das diferenças entre as legislações dos países.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "\"as organizações que os movimentam aproveitam justamente as diferenças entre as leis nacionais para escapar da punição\".",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q002",
+   "numero": 2,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-1",
+    "itemEdital": "1",
+    "nome": "Compreensão e interpretação de textos de gêneros variados"
+   },
+   "topico": "Tratados e confiança",
+   "dificuldade": "dificil",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pf-pre-agente-3-t1",
+   "enunciado": "Infere-se do texto que a celebração de tratados internacionais é suficiente para gerar a confiança necessária à cooperação entre polícias.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "O texto diz o contrário: a confiança mútua é \"elemento que nenhum tratado, por si só, é capaz de criar\".",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q003",
+   "numero": 3,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-1",
+    "itemEdital": "1",
+    "nome": "Compreensão e interpretação de textos de gêneros variados"
+   },
+   "topico": "Papel das pessoas",
+   "dificuldade": "media",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pf-pre-agente-3-t1",
+   "enunciado": "O último parágrafo reforça a ideia de que a cooperação internacional depende das relações entre os profissionais envolvidos, e não apenas da existência de normas.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "\"mais do que normas, a cooperação depende de pessoas\".",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q004",
+   "numero": 4,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-4.1",
+    "itemEdital": "4.1",
+    "nome": "Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual"
+   },
+   "topico": "Referente de \"los\"",
+   "dificuldade": "media",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pf-pre-agente-3-t1",
+   "enunciado": "No terceiro parágrafo, o pronome \"los\", em \"conciliá-los\", retoma \"documentos\".",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "O pronome retoma \"seus próprios procedimentos\": é preciso conciliar os procedimentos de cada Estado. \"documentos\" aparece depois, como algo que essa conciliação exige.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q005",
+   "numero": 5,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-5.4",
+    "itemEdital": "5.4",
+    "nome": "Emprego dos sinais de pontuação"
+   },
+   "topico": "Travessão por vírgula",
+   "dificuldade": "dificil",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pf-pre-agente-3-t1",
+   "enunciado": "No terceiro parágrafo, o travessão empregado após \"confiança mútua\" poderia ser substituído por vírgula, sem prejuízo da correção gramatical do texto.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "O travessão introduz um aposto explicativo (\"elemento que nenhum tratado... é capaz de criar\"), que também pode ser isolado por vírgula.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q006",
+   "numero": 6,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-5.5",
+    "itemEdital": "5.5",
+    "nome": "Concordância verbal e nominal"
+   },
+   "topico": "Sujeito composto anteposto",
+   "dificuldade": "dificil",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pf-pre-agente-3-t1",
+   "enunciado": "No primeiro parágrafo, a forma verbal \"circulam\" poderia ser empregada no singular, em concordância com o núcleo mais próximo, \"dinheiro\", sem prejuízo da correção gramatical.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Com sujeito composto anteposto ao verbo (\"Drogas, armas e dinheiro ilícito\"), a concordância deve ser no plural. A concordância com o núcleo mais próximo é admitida quando o sujeito vem depois do verbo.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q007",
+   "numero": 7,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-5.2",
+    "itemEdital": "5.2",
+    "nome": "Relações de coordenação entre orações e entre termos da oração"
+   },
+   "topico": "Valor de \"porém\"",
+   "dificuldade": "media",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pf-pre-agente-3-t1",
+   "enunciado": "No terceiro parágrafo, o conector \"porém\" estabelece relação de oposição entre a ideia de que a cooperação tem custos e as vantagens apresentadas no parágrafo anterior.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "\"porém\" é adversativo: depois das vantagens da cooperação (2º parágrafo), o texto apresenta seus custos.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q008",
+   "numero": 8,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-4.1",
+    "itemEdital": "4.1",
+    "nome": "Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual"
+   },
+   "topico": "Referente de \"sozinho\"",
+   "dificuldade": "media",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pf-pre-agente-3-t1",
+   "enunciado": "No primeiro período do texto, o termo \"sozinho\" refere-se a \"crime\".",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "\"sozinho\" refere-se a \"Nenhum país\": nenhum país, agindo sozinho, dá conta do crime transnacional.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q009",
+   "numero": 9,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-7",
+    "itemEdital": "7",
+    "nome": "Correspondência oficial (conforme Manual de Redação da Presidência da República)"
+   },
+   "topico": "Digníssimo e Ilustríssimo",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://files.ufgd.edu.br/arquivos/arquivos/78/PROTOCOLO/Normas Internas/Manual de Redação da Presidência da República - 3ª edição, revista, atualizada e ampliada.pdf"
+   ],
+   "enunciado": "O Manual de Redação da Presidência da República considera abolido o uso de Digníssimo (DD) e de Ilustríssimo (Ilmo.) nas comunicações oficiais.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Item 4.4 do Manual (3ª ed.).",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q010",
+   "numero": 10,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-7",
+    "itemEdital": "7",
+    "nome": "Correspondência oficial (conforme Manual de Redação da Presidência da República)"
+   },
+   "topico": "Fecho para autoridade estrangeira",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://files.ufgd.edu.br/arquivos/arquivos/78/PROTOCOLO/Normas Internas/Manual de Redação da Presidência da República - 3ª edição, revista, atualizada e ampliada.pdf"
+   ],
+   "enunciado": "Segundo o Manual de Redação da Presidência da República, as comunicações dirigidas a autoridades estrangeiras devem adotar obrigatoriamente o fecho Respeitosamente.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "O Manual (item 5.1.7) exclui dessa regra as comunicações dirigidas a autoridades estrangeiras, que seguem rito e tradição próprios.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q011",
+   "numero": 11,
+   "prova": "P1",
+   "disciplina": {
+    "id": "direito-administrativo",
+    "nome": "Direito Administrativo"
+   },
+   "assunto": {
+    "id": "DA-8.2",
+    "itemEdital": "8.2",
+    "nome": "Princípios expressos e implícitos da Administração Pública"
+   },
+   "topico": "Princípio da eficiência",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   "enunciado": "O princípio da eficiência passou a constar expressamente do caput do art. 37 da Constituição Federal com a EC nº 19/1998.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "O caput do art. 37, na redação da EC 19/1998, lista legalidade, impessoalidade, moralidade, publicidade e eficiência.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q012",
+   "numero": 12,
+   "prova": "P1",
+   "disciplina": {
+    "id": "direito-administrativo",
+    "nome": "Direito Administrativo"
+   },
+   "assunto": {
+    "id": "DA-1.3",
+    "itemEdital": "1.3",
+    "nome": "Autarquias, fundações, empresas públicas e sociedades de economia mista"
+   },
+   "topico": "Forma da sociedade de economia mista",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13303.htm"
+   ],
+   "enunciado": "A sociedade de economia mista é pessoa jurídica de direito privado, com criação autorizada por lei, constituída sob a forma de sociedade anônima, cujas ações com direito a voto pertencem em sua maioria ao ente público.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 4º da Lei 13.303/2016.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q013",
+   "numero": 13,
+   "prova": "P1",
+   "disciplina": {
+    "id": "direito-administrativo",
+    "nome": "Direito Administrativo"
+   },
+   "assunto": {
+    "id": "DA-2.1",
+    "itemEdital": "2.1",
+    "nome": "Conceito, requisitos, atributos, classificação e espécies"
+   },
+   "topico": "Presunção de legitimidade",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "A presunção de legitimidade dos atos administrativos é absoluta, razão pela qual não admite prova em contrário.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "A presunção é relativa (juris tantum): o ato vale até prova em contrário, e o ônus da prova é de quem alega o vício.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q014",
+   "numero": 14,
+   "prova": "P1",
+   "disciplina": {
+    "id": "direito-administrativo",
+    "nome": "Direito Administrativo"
+   },
+   "assunto": {
+    "id": "DA-6.2",
+    "itemEdital": "6.2",
+    "nome": "Controle judicial"
+   },
+   "topico": "Judiciário e mérito",
+   "dificuldade": "media",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "No exercício do controle judicial, o Poder Judiciário pode revogar ato administrativo do Poder Executivo que considere inconveniente ou inoportuno.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "O Judiciário controla a legalidade e pode anular atos ilegais, mas não revoga atos de outro Poder por razões de mérito. Revoga apenas os próprios atos administrativos.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q015",
+   "numero": 15,
+   "prova": "P1",
+   "disciplina": {
+    "id": "direito-administrativo",
+    "nome": "Direito Administrativo"
+   },
+   "assunto": {
+    "id": "DA-6.1",
+    "itemEdital": "6.1",
+    "nome": "Controle exercido pela Administração Pública"
+   },
+   "topico": "Autotutela",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm"
+   ],
+   "enunciado": "A administração deve anular seus próprios atos quando eivados de vício de legalidade e pode revogá-los por motivo de conveniência ou oportunidade, respeitados os direitos adquiridos.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 53 da Lei 9.784/1999 (autotutela).",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q016",
+   "numero": 16,
+   "prova": "P1",
+   "disciplina": {
+    "id": "direito-administrativo",
+    "nome": "Direito Administrativo"
+   },
+   "assunto": {
+    "id": "DA-2.1",
+    "itemEdital": "2.1",
+    "nome": "Conceito, requisitos, atributos, classificação e espécies"
+   },
+   "topico": "Efeitos da revogação",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "A revogação de ato administrativo por motivo de conveniência e oportunidade produz efeitos retroativos (ex tunc).",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "A revogação atinge ato válido e produz efeitos a partir dela (ex nunc), respeitados os direitos adquiridos. A anulação, por ilegalidade, é que costuma retroagir.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q017",
+   "numero": 17,
+   "prova": "P1",
+   "disciplina": {
+    "id": "direito-constitucional",
+    "nome": "Direito Constitucional"
+   },
+   "assunto": {
+    "id": "DC-1",
+    "itemEdital": "1",
+    "nome": "Direitos e garantias fundamentais"
+   },
+   "topico": "Identificação criminal",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   "enunciado": "O civilmente identificado nunca será submetido a identificação criminal.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "CF, art. 5º, LVIII: o civilmente identificado não será submetido a identificação criminal, salvo nas hipóteses previstas em lei.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q018",
+   "numero": 18,
+   "prova": "P1",
+   "disciplina": {
+    "id": "direito-constitucional",
+    "nome": "Direito Constitucional"
+   },
+   "assunto": {
+    "id": "DC-1",
+    "itemEdital": "1",
+    "nome": "Direitos e garantias fundamentais"
+   },
+   "topico": "Extradição do naturalizado",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   "enunciado": "O brasileiro naturalizado pode ser extraditado em caso de crime comum praticado antes da naturalização ou de comprovado envolvimento em tráfico ilícito de entorpecentes e drogas afins, na forma da lei.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "CF, art. 5º, LI.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q019",
+   "numero": 19,
+   "prova": "P1",
+   "disciplina": {
+    "id": "direito-constitucional",
+    "nome": "Direito Constitucional"
+   },
+   "assunto": {
+    "id": "DC-1",
+    "itemEdital": "1",
+    "nome": "Direitos e garantias fundamentais"
+   },
+   "topico": "Extradição do nato",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   "enunciado": "O brasileiro nato pode ser extraditado em caso de comprovado envolvimento em tráfico ilícito de entorpecentes.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "CF, art. 5º, LI: nenhum brasileiro será extraditado, salvo o naturalizado. O nato nunca é extraditado.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q020",
+   "numero": 20,
+   "prova": "P1",
+   "disciplina": {
+    "id": "direito-constitucional",
+    "nome": "Direito Constitucional"
+   },
+   "assunto": {
+    "id": "DC-1",
+    "itemEdital": "1",
+    "nome": "Direitos e garantias fundamentais"
+   },
+   "topico": "Idade mínima para Senador",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   "enunciado": "A idade mínima de trinta anos é condição de elegibilidade para o cargo de Senador.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "CF, art. 14, § 3º, VI, a: trinta e cinco anos para Presidente, Vice-Presidente e Senador. Trinta anos é a idade para Governador e Vice-Governador.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q021",
+   "numero": 21,
+   "prova": "P1",
+   "disciplina": {
+    "id": "direito-constitucional",
+    "nome": "Direito Constitucional"
+   },
+   "assunto": {
+    "id": "DC-3",
+    "itemEdital": "3",
+    "nome": "Defesa do Estado e das instituições democráticas: segurança pública; organização da segurança pública"
+   },
+   "topico": "Drogas, contrabando e descaminho",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   "enunciado": "Cabe à Polícia Federal prevenir e reprimir o tráfico ilícito de entorpecentes e drogas afins, o contrabando e o descaminho.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "CF, art. 144, § 1º, II.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q022",
+   "numero": 22,
+   "prova": "P1",
+   "disciplina": {
+    "id": "direito-constitucional",
+    "nome": "Direito Constitucional"
+   },
+   "assunto": {
+    "id": "DC-3",
+    "itemEdital": "3",
+    "nome": "Defesa do Estado e das instituições democráticas: segurança pública; organização da segurança pública"
+   },
+   "topico": "Meio ambiente na competência da PF",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+    "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc142.htm"
+   ],
+   "enunciado": "Na redação dada pela EC nº 142/2026, o art. 144 da Constituição Federal menciona expressamente o meio ambiente entre os bens e interesses cuja violação compete à Polícia Federal apurar.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "CF, art. 144, § 1º, I, a, na redação da EC 142/2026: infrações em detrimento de bens, serviços e interesses da União, inclusive o meio ambiente.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q023",
+   "numero": 23,
+   "prova": "P1",
+   "disciplina": {
+    "id": "direito-penal",
+    "nome": "Direito Penal"
+   },
+   "assunto": {
+    "id": "DPPP-2.2",
+    "itemEdital": "2.2",
+    "nome": "Tempo e lugar do crime"
+   },
+   "topico": "Lugar do crime",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+   ],
+   "enunciado": "Para o Código Penal, considera-se praticado o crime apenas no lugar em que se produziu o resultado.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 6º do CP (teoria da ubiquidade): considera-se praticado o crime no lugar da ação ou omissão, no todo ou em parte, bem como onde se produziu ou deveria produzir-se o resultado.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q024",
+   "numero": 24,
+   "prova": "P1",
+   "disciplina": {
+    "id": "direito-penal",
+    "nome": "Direito Penal"
+   },
+   "assunto": {
+    "id": "DPPP-2.3",
+    "itemEdital": "2.3",
+    "nome": "Territorialidade e extraterritorialidade da lei penal"
+   },
+   "topico": "Aeronave pública",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+   ],
+   "enunciado": "Para os efeitos penais, considera-se extensão do território nacional a aeronave brasileira de natureza pública, onde quer que se encontre.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 5º, § 1º, do CP: embarcações e aeronaves brasileiras de natureza pública ou a serviço do governo brasileiro, onde quer que se encontrem.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q025",
+   "numero": 25,
+   "prova": "P1",
+   "disciplina": {
+    "id": "direito-penal",
+    "nome": "Direito Penal"
+   },
+   "assunto": {
+    "id": "DPPP-3",
+    "itemEdital": "3",
+    "nome": "O fato típico e seus elementos"
+   },
+   "topico": "Dever de agir na omissão",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+   ],
+   "enunciado": "No crime omissivo impróprio, o dever de agir para evitar o resultado incumbe apenas a quem tenha, por lei, obrigação de cuidado, proteção ou vigilância.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 13, § 2º, do CP: o dever também incumbe a quem, de outra forma, assumiu a responsabilidade de impedir o resultado e a quem, com seu comportamento anterior, criou o risco de sua ocorrência.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q026",
+   "numero": 26,
+   "prova": "P1",
+   "disciplina": {
+    "id": "direito-processual-penal",
+    "nome": "Direito Processual Penal"
+   },
+   "assunto": {
+    "id": "DPPP-8.1",
+    "itemEdital": "8.1",
+    "nome": "Histórico, natureza, conceito, finalidade, características, fundamento, titularidade, grau de cognição, valor probatório, formas de instauração, notitia criminis, delatio criminis, procedimentos investigativos, indiciamento, garantias do investigado; conclusão"
+   },
+   "topico": "Inquérito na ação privada",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689.htm"
+   ],
+   "enunciado": "Nos crimes de ação penal privada, a autoridade policial somente poderá instaurar inquérito a requerimento de quem tenha qualidade para intentá-la.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 5º, § 5º, do CPP.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q027",
+   "numero": 27,
+   "prova": "P1",
+   "disciplina": {
+    "id": "direito-processual-penal",
+    "nome": "Direito Processual Penal"
+   },
+   "assunto": {
+    "id": "DPPP-8.1",
+    "itemEdital": "8.1",
+    "nome": "Histórico, natureza, conceito, finalidade, características, fundamento, titularidade, grau de cognição, valor probatório, formas de instauração, notitia criminis, delatio criminis, procedimentos investigativos, indiciamento, garantias do investigado; conclusão"
+   },
+   "topico": "Diligência requerida pelo ofendido",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689.htm"
+   ],
+   "enunciado": "Requerida pelo ofendido uma diligência no curso do inquérito, a autoridade policial fica obrigada a realizá-la.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 14 do CPP: a diligência requerida pelo ofendido ou pelo indiciado será realizada, ou não, a juízo da autoridade.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q028",
+   "numero": 28,
+   "prova": "P1",
+   "disciplina": {
+    "id": "direito-processual-penal",
+    "nome": "Direito Processual Penal"
+   },
+   "assunto": {
+    "id": "DPPP-8.1",
+    "itemEdital": "8.1",
+    "nome": "Histórico, natureza, conceito, finalidade, características, fundamento, titularidade, grau de cognição, valor probatório, formas de instauração, notitia criminis, delatio criminis, procedimentos investigativos, indiciamento, garantias do investigado; conclusão"
+   },
+   "topico": "Novas provas após o arquivamento",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689.htm"
+   ],
+   "enunciado": "Arquivado o inquérito pela autoridade judiciária por falta de base para a denúncia, a autoridade policial poderá proceder a novas pesquisas se tiver notícia de outras provas.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 18 do CPP.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q029",
+   "numero": 29,
+   "prova": "P1",
+   "disciplina": {
+    "id": "direitos-humanos",
+    "nome": "Direitos Humanos"
+   },
+   "assunto": {
+    "id": "DH-1",
+    "itemEdital": "1",
+    "nome": "Direitos humanos na Constituição Federal de 1988"
+   },
+   "topico": "Prevalência dos direitos humanos",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   "enunciado": "A prevalência dos direitos humanos é um dos princípios que regem a República Federativa do Brasil em suas relações internacionais.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "CF, art. 4º, II.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q030",
+   "numero": 30,
+   "prova": "P1",
+   "disciplina": {
+    "id": "direitos-humanos",
+    "nome": "Direitos Humanos"
+   },
+   "assunto": {
+    "id": "DH-2",
+    "itemEdital": "2",
+    "nome": "Sistema internacional de proteção dos direitos humanos"
+   },
+   "topico": "Tribunal Penal Internacional",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   "enunciado": "O Brasil submete-se à jurisdição de qualquer tribunal penal internacional, independentemente de ter manifestado adesão à sua criação.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "CF, art. 5º, § 4º: o Brasil se submete à jurisdição de Tribunal Penal Internacional a cuja criação tenha manifestado adesão.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q031",
+   "numero": 31,
+   "prova": "P1",
+   "disciplina": {
+    "id": "direitos-humanos",
+    "nome": "Direitos Humanos"
+   },
+   "assunto": {
+    "id": "DH-4",
+    "itemEdital": "4",
+    "nome": "Convenção Relativa ao Estatuto dos Refugiados. Protocolo sobre o Estatuto dos Refugiados"
+   },
+   "topico": "Perseguição por opinião política",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/leis/l9474.htm"
+   ],
+   "enunciado": "Pela lei brasileira sobre refugiados, pode ser reconhecido como refugiado o estrangeiro que, por fundado temor de perseguição por motivo de opiniões políticas, se encontre fora de seu país de nacionalidade e não possa ou não queira acolher-se à proteção desse país.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 1º, I, da Lei 9.474/1997, que lista como motivos raça, religião, nacionalidade, grupo social ou opiniões políticas.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q032",
+   "numero": 32,
+   "prova": "P1",
+   "disciplina": {
+    "id": "direitos-humanos",
+    "nome": "Direitos Humanos"
+   },
+   "assunto": {
+    "id": "DH-4",
+    "itemEdital": "4",
+    "nome": "Convenção Relativa ao Estatuto dos Refugiados. Protocolo sobre o Estatuto dos Refugiados"
+   },
+   "topico": "Exclusão da condição de refugiado",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/leis/l9474.htm"
+   ],
+   "enunciado": "Não se beneficiam da condição de refugiado, segundo a Lei nº 9.474/1997, os que tenham cometido crime hediondo, participado de atos terroristas ou de tráfico de drogas.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 3º, III, da Lei 9.474/1997 (com crime contra a paz, crime de guerra e crime contra a humanidade).",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q033",
+   "numero": 33,
+   "prova": "P1",
+   "disciplina": {
+    "id": "direitos-humanos",
+    "nome": "Direitos Humanos"
+   },
+   "assunto": {
+    "id": "DH-6",
+    "itemEdital": "6",
+    "nome": "Convenção sobre a Eliminação de Todas as Formas de Discriminação contra a Mulher"
+   },
+   "topico": "Campos alcançados pela definição",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto/2002/d4377.htm"
+   ],
+   "enunciado": "A definição de discriminação contra a mulher adotada pela Convenção sobre a Eliminação de Todas as Formas de Discriminação contra a Mulher alcança apenas os campos político e civil, excluídos os campos econômico, social e cultural.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Artigo 1 da Convenção (Decreto 4.377/2002): a definição abrange os campos político, econômico, social, cultural e civil ou qualquer outro campo, independentemente do estado civil da mulher.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q034",
+   "numero": 34,
+   "prova": "P1",
+   "disciplina": {
+    "id": "direitos-humanos",
+    "nome": "Direitos Humanos"
+   },
+   "assunto": {
+    "id": "DH-11",
+    "itemEdital": "11",
+    "nome": "Lei nº 13.060, de 22 de dezembro de 2014 - Disciplina o uso dos instrumentos de menor potencial ofensivo pelos agentes de segurança pública, em todo o território nacional"
+   },
+   "topico": "Conceito de menor potencial ofensivo",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13060.htm"
+   ],
+   "enunciado": "Para a Lei nº 13.060/2014, instrumentos de menor potencial ofensivo são aqueles que não oferecem nenhum risco de causar morte ou lesão permanente.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 4º da Lei 13.060/2014: são os projetados para, com baixa probabilidade de causar mortes ou lesões permanentes, conter, debilitar ou incapacitar temporariamente pessoas. Baixa probabilidade não é risco zero.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q035",
+   "numero": 35,
+   "prova": "P1",
+   "disciplina": {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial"
+   },
+   "assunto": {
+    "id": "LE-10",
+    "itemEdital": "10",
+    "nome": "Lei nº 13.444/2017 (identificação Civil Nacional)"
+   },
+   "topico": "Documento Nacional de Identidade",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13444.htm"
+   ],
+   "enunciado": "A Lei nº 13.444/2017 criou o Documento Nacional de Identidade (DNI), com fé pública e validade em todo o território nacional.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 8º da Lei 13.444/2017.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q036",
+   "numero": 36,
+   "prova": "P1",
+   "disciplina": {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial"
+   },
+   "assunto": {
+    "id": "LE-8",
+    "itemEdital": "8",
+    "nome": "Lei nº 9.605/1998 (infrações ambientais) e suas alterações (aspectos penais e processuais penais)"
+   },
+   "topico": "Transação penal ambiental",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm"
+   ],
+   "enunciado": "Nos crimes ambientais de menor potencial ofensivo, a proposta de aplicação imediata de pena restritiva de direitos dispensa a prévia composição do dano ambiental.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 27 da Lei 9.605/1998: a proposta só pode ser formulada se houver prévia composição do dano ambiental, salvo em caso de comprovada impossibilidade.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q037",
+   "numero": 37,
+   "prova": "P1",
+   "disciplina": {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial"
+   },
+   "assunto": {
+    "id": "LE-9",
+    "itemEdital": "9",
+    "nome": "Lei nº 10.446/2002 (infrações de repercussão interestadual ou internacional) e suas alterações"
+   },
+   "topico": "Crimes contra instituições financeiras",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/leis/2002/l10446.htm"
+   ],
+   "enunciado": "A Polícia Federal pode investigar o furto, o roubo ou o dano contra instituições financeiras, incluindo agências bancárias e caixas eletrônicos, quando houver indícios da atuação de associação criminosa em mais de um estado da Federação.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 1º, VI, da Lei 10.446/2002.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q038",
+   "numero": 38,
+   "prova": "P1",
+   "disciplina": {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial"
+   },
+   "assunto": {
+    "id": "LE-9",
+    "itemEdital": "9",
+    "nome": "Lei nº 10.446/2002 (infrações de repercussão interestadual ou internacional) e suas alterações"
+   },
+   "topico": "Outros casos",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/leis/2002/l10446.htm"
+   ],
+   "enunciado": "Atendidos os pressupostos do caput da Lei nº 10.446/2002, a Polícia Federal pode apurar outros casos além dos listados na lei, independentemente de autorização ou determinação do Ministro de Estado da Justiça.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Parágrafo único do art. 1º: a apuração de outros casos depende de autorização ou determinação do Ministro de Estado da Justiça.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q039",
+   "numero": 39,
+   "prova": "P1",
+   "disciplina": {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial"
+   },
+   "assunto": {
+    "id": "LE-2",
+    "itemEdital": "2",
+    "nome": "Lei nº 10.357/2001 (Normas de controle e fiscalização de produtos químicos)"
+   },
+   "topico": "Competência da PF",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10357.htm"
+   ],
+   "enunciado": "Compete à Polícia Federal o controle e a fiscalização dos produtos químicos que possam ser utilizados na produção ilícita de drogas, bem como a aplicação das sanções administrativas correspondentes.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Arts. 1º e 3º da Lei 10.357/2001.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q040",
+   "numero": 40,
+   "prova": "P1",
+   "disciplina": {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial"
+   },
+   "assunto": {
+    "id": "LE-2",
+    "itemEdital": "2",
+    "nome": "Lei nº 10.357/2001 (Normas de controle e fiscalização de produtos químicos)"
+   },
+   "topico": "Quem define os produtos controlados",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10357.htm"
+   ],
+   "enunciado": "Os produtos químicos sujeitos a controle e fiscalização são definidos em portaria do diretor-geral da Polícia Federal.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 2º da Lei 10.357/2001: quem define, em portaria, os produtos químicos a serem controlados é o Ministro de Estado da Justiça (de ofício ou por proposta da PF, da Secretaria Nacional Antidrogas ou da Anvisa).",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q041",
+   "numero": 41,
+   "prova": "P1",
+   "disciplina": {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial"
+   },
+   "assunto": {
+    "id": "LE-4",
+    "itemEdital": "4",
+    "nome": "Lei nº 11.343/2006 (normas de repressão ao tráfico ilícito de drogas) e suas alterações (aspectos penais e processuais penais)"
+   },
+   "topico": "Oferta eventual para consumo conjunto",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "situacao_hipotetica",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm"
+   ],
+   "enunciado": "Quem oferece droga, eventualmente e sem objetivo de lucro, a pessoa de seu relacionamento, para juntos a consumirem, responde por tráfico de drogas, com a pena prevista no caput do art. 33 da Lei nº 11.343/2006.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "É a figura do art. 33, § 3º: detenção de 6 meses a 1 ano e multa, sem prejuízo das penas do art. 28.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q042",
+   "numero": 42,
+   "prova": "P1",
+   "disciplina": {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial"
+   },
+   "assunto": {
+    "id": "LE-4",
+    "itemEdital": "4",
+    "nome": "Lei nº 11.343/2006 (normas de repressão ao tráfico ilícito de drogas) e suas alterações (aspectos penais e processuais penais)"
+   },
+   "topico": "Induzir ao uso",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm"
+   ],
+   "enunciado": "Induzir, instigar ou auxiliar alguém ao uso indevido de droga é crime punido com detenção de um a três anos e multa.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 33, § 2º, da Lei 11.343/2006.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q043",
+   "numero": 43,
+   "prova": "P1",
+   "disciplina": {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial"
+   },
+   "assunto": {
+    "id": "LE-15",
+    "itemEdital": "15",
+    "nome": "Decreto nº 11.491/2023 (Convenção sobre o Crime Cibernético)"
+   },
+   "topico": "Acesso ilegal",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11491.htm"
+   ],
+   "enunciado": "Pela Convenção sobre o Crime Cibernético, a tipificação do acesso ilegal a sistema de computador exige, obrigatoriamente, que o agente viole medidas de segurança.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Artigo 2 da Convenção (Decreto 11.491/2023): cada Parte tipifica o acesso doloso e não autorizado; a exigência de violação de medidas de segurança é uma opção que a Parte pode adotar, não uma obrigação.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q044",
+   "numero": 44,
+   "prova": "P1",
+   "disciplina": {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial"
+   },
+   "assunto": {
+    "id": "LE-15",
+    "itemEdital": "15",
+    "nome": "Decreto nº 11.491/2023 (Convenção sobre o Crime Cibernético)"
+   },
+   "topico": "Interceptação ilegal",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11491.htm"
+   ],
+   "enunciado": "A Convenção sobre o Crime Cibernético prevê a tipificação da interceptação ilegal e intencional, realizada por meios técnicos, de transmissões não públicas de dados de computador.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Artigo 3 da Convenção (Decreto 11.491/2023).",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q045",
+   "numero": 45,
+   "prova": "P1",
+   "disciplina": {
+    "id": "estatistica",
+    "nome": "Estatística"
+   },
+   "assunto": {
+    "id": "EST-2.22.3",
+    "itemEdital": "2.22.3",
+    "nome": "Distribuição binomial"
+   },
+   "topico": "Cinco acertos",
+   "dificuldade": "dificil",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pf-pre-agente-3-t2",
+   "enunciado": "A probabilidade de o sistema acertar as 5 identificações é inferior a 1/3.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "P(X = 5) = 0,8⁵ ≈ 0,328, e 1/3 ≈ 0,333.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q046",
+   "numero": 46,
+   "prova": "P1",
+   "disciplina": {
+    "id": "estatistica",
+    "nome": "Estatística"
+   },
+   "assunto": {
+    "id": "EST-2.22.3",
+    "itemEdital": "2.22.3",
+    "nome": "Distribuição binomial"
+   },
+   "topico": "Esperança da binomial",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pf-pre-agente-3-t2",
+   "enunciado": "O número esperado de acertos é igual a 4,5.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "E(X) = n × p = 5 × 0,8 = 4.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q047",
+   "numero": 47,
+   "prova": "P1",
+   "disciplina": {
+    "id": "estatistica",
+    "nome": "Estatística"
+   },
+   "assunto": {
+    "id": "EST-2.22.3",
+    "itemEdital": "2.22.3",
+    "nome": "Distribuição binomial"
+   },
+   "topico": "Desvio padrão da binomial",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pf-pre-agente-3-t2",
+   "enunciado": "O desvio padrão de X é superior a 1.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Var(X) = n p (1 − p) = 5 × 0,8 × 0,2 = 0,8; desvio padrão = √0,8 ≈ 0,89.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q048",
+   "numero": 48,
+   "prova": "P1",
+   "disciplina": {
+    "id": "estatistica",
+    "nome": "Estatística"
+   },
+   "assunto": {
+    "id": "EST-2.22.3",
+    "itemEdital": "2.22.3",
+    "nome": "Distribuição binomial"
+   },
+   "topico": "Quatro x cinco acertos",
+   "dificuldade": "dificil",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pf-pre-agente-3-t2",
+   "enunciado": "A probabilidade de exatamente 4 acertos é maior que a probabilidade de exatamente 5 acertos.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "P(X = 4) = 5 × 0,8⁴ × 0,2 = 5 × 0,4096 × 0,2 ≈ 0,41 > P(X = 5) ≈ 0,33.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q049",
+   "numero": 49,
+   "prova": "P1",
+   "disciplina": {
+    "id": "estatistica",
+    "nome": "Estatística"
+   },
+   "assunto": {
+    "id": "EST-3.2",
+    "itemEdital": "3.2",
+    "nome": "Estimação intervalar: intervalos de confiança, intervalos de credibilidade"
+   },
+   "topico": "Erro padrão da proporção",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pf-pre-agente-3-t3",
+   "enunciado": "O erro padrão estimado da proporção amostral é de, aproximadamente, 0,0245.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "p̂ = 160/400 = 0,4. EP = √(0,4 × 0,6/400) = √0,24/20 ≈ 0,49/20 = 0,0245.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q050",
+   "numero": 50,
+   "prova": "P1",
+   "disciplina": {
+    "id": "estatistica",
+    "nome": "Estatística"
+   },
+   "assunto": {
+    "id": "EST-3.2",
+    "itemEdital": "3.2",
+    "nome": "Estimação intervalar: intervalos de confiança, intervalos de credibilidade"
+   },
+   "topico": "IC para a proporção",
+   "dificuldade": "dificil",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pf-pre-agente-3-t3",
+   "enunciado": "O intervalo de 95% de confiança para a proporção populacional contém o valor 0,45.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Margem = 1,96 × 0,0245 ≈ 0,048. Intervalo ≈ [0,352; 0,448], que não contém 0,45.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q051",
+   "numero": 51,
+   "prova": "P1",
+   "disciplina": {
+    "id": "estatistica",
+    "nome": "Estatística"
+   },
+   "assunto": {
+    "id": "EST-5.1",
+    "itemEdital": "5.1",
+    "nome": "Tamanho amostral"
+   },
+   "topico": "Margem pela metade",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pf-pre-agente-3-t3",
+   "enunciado": "Para reduzir pela metade a margem de erro desse intervalo, mantidas as demais condições, bastaria dobrar o tamanho da amostra.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "A margem é proporcional a 1/√n. Para cair pela metade, n precisa ser multiplicado por 4 (1.600 servidores).",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q052",
+   "numero": 52,
+   "prova": "P1",
+   "disciplina": {
+    "id": "estatistica",
+    "nome": "Estatística"
+   },
+   "assunto": {
+    "id": "EST-2.29",
+    "itemEdital": "2.29",
+    "nome": "Amostragem aleatória simples, estratificada, sistemática e por conglomerados"
+   },
+   "topico": "Amostragem estratificada",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pf-pre-agente-3-t3",
+   "enunciado": "Se os servidores tivessem sido sorteados separadamente em cada estado, em número proporcional ao total de servidores de cada um, a amostragem seria estratificada.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Na estratificada, a população é dividida em estratos (aqui, os estados) e sorteia-se dentro de cada um.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q053",
+   "numero": 53,
+   "prova": "P1",
+   "disciplina": {
+    "id": "raciocinio-logico",
+    "nome": "Raciocínio Lógico"
+   },
+   "assunto": {
+    "id": "RL-3.3",
+    "itemEdital": "3.3",
+    "nome": "Equivalências"
+   },
+   "topico": "Equivalência por distributividade",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "A proposição P ∨ (Q ∧ ~P) é equivalente a P ∨ Q.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "P ∨ (Q ∧ ~P) ≡ (P ∨ Q) ∧ (P ∨ ~P) ≡ (P ∨ Q) ∧ V ≡ P ∨ Q.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q054",
+   "numero": 54,
+   "prova": "P1",
+   "disciplina": {
+    "id": "raciocinio-logico",
+    "nome": "Raciocínio Lógico"
+   },
+   "assunto": {
+    "id": "RL-3.5",
+    "itemEdital": "3.5",
+    "nome": "Diagramas lógicos"
+   },
+   "topico": "Conclusão com \"nenhum\"",
+   "dificuldade": "dificil",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Se nenhum A é B e todo C é B, então algum C é A.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Todo C está dentro de B, e B não tem elemento comum com A. Logo, nenhum C é A.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q055",
+   "numero": 55,
+   "prova": "P1",
+   "disciplina": {
+    "id": "raciocinio-logico",
+    "nome": "Raciocínio Lógico"
+   },
+   "assunto": {
+    "id": "RL-1",
+    "itemEdital": "1",
+    "nome": "Estruturas lógicas"
+   },
+   "topico": "Associação de cargos",
+   "dificuldade": "media",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "situacao_hipotetica",
+   "referencias": [],
+   "enunciado": "Ana, Bia e Caio ocupam, cada um, um cargo diferente entre agente, escrivão e delegado. Sabe-se que Ana não é agente e que Caio não é escrivão nem agente. Nesse caso, Bia é escrivã.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Caio não é escrivão nem agente: é delegado. Ana não é agente: é escrivã. Sobra para Bia o cargo de agente.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q056",
+   "numero": 56,
+   "prova": "P1",
+   "disciplina": {
+    "id": "raciocinio-logico",
+    "nome": "Raciocínio Lógico"
+   },
+   "assunto": {
+    "id": "RL-3.4",
+    "itemEdital": "3.4",
+    "nome": "Leis de Morgan"
+   },
+   "topico": "Negação da disjunção",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Se é falsa a proposição \"Pedro mente ou Paulo diz a verdade\", então Pedro não mente e Paulo não diz a verdade.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "A disjunção é falsa só quando as duas partes são falsas: ~(A ∨ B) ≡ ~A ∧ ~B.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q057",
+   "numero": 57,
+   "prova": "P1",
+   "disciplina": {
+    "id": "raciocinio-logico",
+    "nome": "Raciocínio Lógico"
+   },
+   "assunto": {
+    "id": "RL-5",
+    "itemEdital": "5",
+    "nome": "Princípios de contagem e probabilidade"
+   },
+   "topico": "Equipes com restrição",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "situacao_hipotetica",
+   "referencias": [],
+   "enunciado": "Com 5 homens e 4 mulheres, é possível formar 30 equipes diferentes de 3 pessoas com exatamente 2 mulheres.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "C(4,2) × C(5,1) = 6 × 5 = 30.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q058",
+   "numero": 58,
+   "prova": "P1",
+   "disciplina": {
+    "id": "raciocinio-logico",
+    "nome": "Raciocínio Lógico"
+   },
+   "assunto": {
+    "id": "RL-5",
+    "itemEdital": "5",
+    "nome": "Princípios de contagem e probabilidade"
+   },
+   "topico": "União de eventos independentes",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Se A e B são eventos independentes, com P(A) = 0,5 e P(B) = 0,4, então a probabilidade de ocorrer A ou B é igual a 0,9.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "P(A ∪ B) = P(A) + P(B) − P(A)P(B) = 0,5 + 0,4 − 0,2 = 0,7. O valor 0,9 só valeria para eventos mutuamente exclusivos.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q059",
+   "numero": 59,
+   "prova": "P1",
+   "disciplina": {
+    "id": "raciocinio-logico",
+    "nome": "Raciocínio Lógico"
+   },
+   "assunto": {
+    "id": "RL-6",
+    "itemEdital": "6",
+    "nome": "Operações com conjuntos"
+   },
+   "topico": "Interseção com subconjunto",
+   "dificuldade": "facil",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Se A é subconjunto de B, então A ∩ B = B.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Se A ⊂ B, então A ∩ B = A (e A ∪ B = B).",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q060",
+   "numero": 60,
+   "prova": "P1",
+   "disciplina": {
+    "id": "raciocinio-logico",
+    "nome": "Raciocínio Lógico"
+   },
+   "assunto": {
+    "id": "RL-7",
+    "itemEdital": "7",
+    "nome": "Raciocínio lógico envolvendo problemas aritméticos, geométricos e matriciais"
+   },
+   "topico": "Grandezas inversamente proporcionais",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "situacao_hipotetica",
+   "referencias": [],
+   "enunciado": "Se 6 agentes, trabalhando no mesmo ritmo, analisam 300 processos em 10 dias, então 4 agentes, no mesmo ritmo, analisariam os 300 processos em 15 dias.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "O trabalho total é 6 × 10 = 60 agentes-dia. Com 4 agentes: 60/4 = 15 dias.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q061",
+   "numero": 61,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-18.4",
+    "itemEdital": "18.4",
+    "nome": "Modelo OSI/ISO e modelo TCP/IP: camadas, funções e protocolos associados"
+   },
+   "topico": "Camada do IP",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "No modelo TCP/IP, o protocolo IP atua na camada de transporte.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "O IP atua na camada de internet (rede). Na camada de transporte estão TCP e UDP.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q062",
+   "numero": 62,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-18.3",
+    "itemEdital": "18.3",
+    "nome": "Tipos de redes: locais (LAN), metropolitanas (MAN) e de longa distância (WAN)"
+   },
+   "topico": "Topologia em estrela",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Na topologia em estrela, cada dispositivo é ligado a um equipamento central, como um switch.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "A falha de um cabo derruba só aquele dispositivo; a do equipamento central derruba a rede.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q063",
+   "numero": 63,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-2.4",
+    "itemEdital": "2.4",
+    "nome": "Edição de textos, planilhas e apresentações (ambientes Microsoft Office e LibreOffice)"
+   },
+   "topico": "SOMA x adição com texto",
+   "dificuldade": "dificil",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "No Excel, as fórmulas =SOMA(A1:A3) e =A1+A2+A3 produzem sempre o mesmo resultado, ainda que a célula A2 contenha texto.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "A função SOMA ignora o texto do intervalo; já a adição com o operador + resulta em erro (#VALOR!) quando uma célula contém texto.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q064",
+   "numero": 64,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-22.3",
+    "itemEdital": "22.3",
+    "nome": "Noções de aprendizado de máquina, inteligência artificial"
+   },
+   "topico": "Classificação supervisionada",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Na classificação supervisionada, o modelo aprende a partir de exemplos rotulados, isto é, com a resposta correta conhecida.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Ex.: e-mails marcados como spam ou não spam para treinar um filtro.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q065",
+   "numero": 65,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-16.1",
+    "itemEdital": "16.1",
+    "nome": "Conceitos de Machine Learning"
+   },
+   "topico": "Aprendizado por reforço",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "No aprendizado por reforço, o modelo aprende exclusivamente a partir de dados previamente rotulados por especialistas.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "No aprendizado por reforço, o agente aprende por tentativa e erro, recebendo recompensas ou penalidades. Dados rotulados caracterizam o aprendizado supervisionado.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q066",
+   "numero": 66,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-2.1",
+    "itemEdital": "2.1",
+    "nome": "Ferramentas e aplicativos comerciais de navegação, de correio eletrônico, de grupos de discussão, de busca, de pesquisa e de redes sociais"
+   },
+   "topico": "SMTP, IMAP e POP3",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "No correio eletrônico, o protocolo SMTP é usado para o envio de mensagens, e os protocolos IMAP e POP3, para o acesso às mensagens recebidas.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "SMTP envia; POP3 baixa as mensagens; IMAP as mantém sincronizadas no servidor.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q067",
+   "numero": 67,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-2.4",
+    "itemEdital": "2.4",
+    "nome": "Edição de textos, planilhas e apresentações (ambientes Microsoft Office e LibreOffice)"
+   },
+   "topico": "Atalho Ctrl + N no Word",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "No Microsoft Word em português, o atalho Ctrl + N cria um novo documento em branco.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "No Word em português, Ctrl + N aplica negrito; o novo documento é criado com Ctrl + O.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q068",
+   "numero": 68,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-18.5",
+    "itemEdital": "18.5",
+    "nome": "Protocolos de comunicação: Ethernet, IP (IPv4 e IPv6), TCP, UDP, DNS, DHCP e SNMP"
+   },
+   "topico": "Função do DNS",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "O DNS traduz nomes de domínio, como www.gov.br, em endereços IP.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "É o \"catálogo\" de nomes da internet.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q069",
+   "numero": 69,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-18.2",
+    "itemEdital": "18.2",
+    "nome": "Noções de arquitetura e princípios de funcionamento das redes"
+   },
+   "topico": "ARP",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Em uma rede local IPv4, o protocolo ARP é usado para descobrir o endereço MAC correspondente a um endereço IP.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "O ARP envia uma pergunta em broadcast (\"quem tem este IP?\") e recebe o MAC como resposta.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q070",
+   "numero": 70,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-18.7",
+    "itemEdital": "18.7",
+    "nome": "Redes sem fio: padrões IEEE 802.11, WPA/WPA2, segurança e boas práticas"
+   },
+   "topico": "Ocultar o SSID",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Ocultar o SSID de uma rede sem fio é medida suficiente para impedir o acesso de invasores.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "O SSID oculto ainda pode ser descoberto com ferramentas simples. A proteção real vem da criptografia (WPA2/WPA3) e de senha forte.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q071",
+   "numero": 71,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-17.1",
+    "itemEdital": "17.1",
+    "nome": "Noções de sistema operacional (ambiente Linux e Windows)"
+   },
+   "topico": "Bloqueio no Windows",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "No Windows, a combinação da tecla do logotipo do Windows com a tecla L bloqueia a sessão do usuário.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Win + L leva à tela de bloqueio sem encerrar os programas abertos.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q072",
+   "numero": 72,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-17.2",
+    "itemEdital": "17.2",
+    "nome": "Noções de acesso remoto a computadores, transferência de arquivos, comunicação multimídia e colaboração online (Microsoft Teams)"
+   },
+   "topico": "SSH x Telnet",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "O SSH permite acesso remoto com comunicação cifrada, ao contrário do Telnet, que transmite os dados, inclusive senhas, em texto claro.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Por isso o Telnet foi substituído pelo SSH na administração remota.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q073",
+   "numero": 73,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-17.1",
+    "itemEdital": "17.1",
+    "nome": "Noções de sistema operacional (ambiente Linux e Windows)"
+   },
+   "topico": "cp x mv",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "No Linux, o comando cp arquivo1 arquivo2 move o arquivo1, renomeando-o para arquivo2.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "cp copia (o arquivo1 continua existindo). Mover ou renomear é com mv.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q074",
+   "numero": 74,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-1",
+    "itemEdital": "1",
+    "nome": "Conceito de internet e intranet"
+   },
+   "topico": "Intranet e internet",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Internet e intranet não podem coexistir em uma organização: o usuário conectado à intranet fica impedido de acessar a internet.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "A organização pode manter a intranet (acesso restrito) e, ao mesmo tempo, dar acesso à internet aos usuários.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q075",
+   "numero": 75,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-3.1",
+    "itemEdital": "3.1",
+    "nome": "Formação de endereços IPV4 e IPV6"
+   },
+   "topico": "Broadcast da /26",
+   "dificuldade": "dificil",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pf-pre-agente-3-t4",
+   "enunciado": "O endereço de broadcast desse bloco é 10.0.0.63.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "O bloco vai de 10.0.0.0 (rede) a 10.0.0.63 (broadcast); hosts de 10.0.0.1 a 10.0.0.62.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q076",
+   "numero": 76,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-3.1",
+    "itemEdital": "3.1",
+    "nome": "Formação de endereços IPV4 e IPV6"
+   },
+   "topico": "Máscara da /26",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pf-pre-agente-3-t4",
+   "enunciado": "A máscara de sub-rede correspondente a esse bloco é 255.255.255.192.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "/26 = 26 bits de rede: 255.255.255.192 (o último octeto tem 2 bits de rede: 128 + 64).",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q077",
+   "numero": 77,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-3.1",
+    "itemEdital": "3.1",
+    "nome": "Formação de endereços IPV4 e IPV6"
+   },
+   "topico": "Endereço fora do bloco",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pf-pre-agente-3-t4",
+   "enunciado": "O endereço 10.0.0.64 pode ser atribuído a um host desse bloco.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Com 6 bits de host, o bloco tem 2⁶ = 64 endereços: de 10.0.0.0 a 10.0.0.63. O 10.0.0.64 já pertence ao bloco seguinte (10.0.0.64/26), do qual é o endereço de rede.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q078",
+   "numero": 78,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-2.1",
+    "itemEdital": "2.1",
+    "nome": "Ferramentas e aplicativos comerciais de navegação, de correio eletrônico, de grupos de discussão, de busca, de pesquisa e de redes sociais"
+   },
+   "topico": "Cookies",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Cookies são pequenos arquivos gravados pelos sites no navegador do usuário para guardar informações como preferências e dados de sessão.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Servem, por exemplo, para manter o usuário conectado ou lembrar o idioma escolhido.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q079",
+   "numero": 79,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-20.3",
+    "itemEdital": "20.3",
+    "nome": "Noções de criptografia e proteção de dados: hash criptográfico (MD5, SHA-1, SHA-256), assinaturas digitais"
+   },
+   "topico": "Cifra com chave pública",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Na criptografia assimétrica, o que é cifrado com a chave pública do destinatário só pode ser decifrado com a chave privada correspondente.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "É assim que se garante o sigilo: só o dono da chave privada lê a mensagem.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q080",
+   "numero": 80,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-23.2",
+    "itemEdital": "23.2",
+    "nome": "Conceito de API (Application Programming Interface)"
+   },
+   "topico": "REST sem estado",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Em uma API REST, o servidor deve manter, obrigatoriamente, o estado da sessão do cliente entre uma requisição e outra.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "REST é sem estado (stateless): cada requisição traz tudo o que o servidor precisa para atendê-la.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q081",
+   "numero": 81,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-5",
+    "itemEdital": "5",
+    "nome": "Computação na nuvem (cloud computing)"
+   },
+   "topico": "Características da nuvem",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "São características da computação em nuvem o autosserviço sob demanda, o amplo acesso pela rede e o compartilhamento de recursos entre vários clientes.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Somam-se a elas a elasticidade rápida e o serviço medido.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q082",
+   "numero": 82,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-18.7",
+    "itemEdital": "18.7",
+    "nome": "Redes sem fio: padrões IEEE 802.11, WPA/WPA2, segurança e boas práticas"
+   },
+   "topico": "802.11 x 802.3",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "O padrão IEEE 802.3 refere-se às redes sem fio, e o padrão IEEE 802.11, às redes Ethernet cabeadas.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "É o contrário: 802.11 é Wi-Fi, e 802.3 é Ethernet cabeada.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q083",
+   "numero": 83,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-18.4",
+    "itemEdital": "18.4",
+    "nome": "Modelo OSI/ISO e modelo TCP/IP: camadas, funções e protocolos associados"
+   },
+   "topico": "Função das portas",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Na camada de transporte, as portas identificam os processos de aplicação nas máquinas de origem e de destino.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "O IP leva o pacote até a máquina; a porta indica a aplicação (ex.: 443 para HTTPS).",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q084",
+   "numero": 84,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-17.2",
+    "itemEdital": "17.2",
+    "nome": "Noções de acesso remoto a computadores, transferência de arquivos, comunicação multimídia e colaboração online (Microsoft Teams)"
+   },
+   "topico": "FTP e credenciais",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "O protocolo FTP, em sua forma padrão, transfere arquivos com as credenciais do usuário cifradas.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "O FTP padrão envia usuário e senha em texto claro. Para cifrar, usam-se FTPS ou SFTP.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q085",
+   "numero": 85,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-17.1",
+    "itemEdital": "17.1",
+    "nome": "Noções de sistema operacional (ambiente Linux e Windows)"
+   },
+   "topico": "Usuário root",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "No Linux, o usuário root tem as mesmas permissões que um usuário comum.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "root é o superusuário, com permissões administrativas sobre todo o sistema.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q086",
+   "numero": 86,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-21.6",
+    "itemEdital": "21.6",
+    "nome": "Metadados"
+   },
+   "topico": "Conceito de metadados",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Metadados são dados que descrevem outros dados, como o autor, a data de criação e o formato de um arquivo.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Ex.: propriedades de um documento ou de uma foto.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q087",
+   "numero": 87,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-20.2",
+    "itemEdital": "20.2",
+    "nome": "Ferramentas e técnicas de segurança: uso de antivírus, firewall, anti-spyware e autenticação multifator (MFA)"
+   },
+   "topico": "Antivírus por assinatura",
+   "dificuldade": "dificil",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "O antivírus que se baseia apenas em assinaturas detecta com facilidade os códigos maliciosos novos, ainda não catalogados.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "A detecção por assinatura reconhece só o que já está catalogado. Para ameaças novas, usam-se análise heurística e comportamental.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q088",
+   "numero": 88,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-2.4",
+    "itemEdital": "2.4",
+    "nome": "Edição de textos, planilhas e apresentações (ambientes Microsoft Office e LibreOffice)"
+   },
+   "topico": "Fórmulas no Calc",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "No LibreOffice Calc, assim como no Excel, as fórmulas são iniciadas pelo sinal de igual (=).",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Ex.: =SOMA(A1:A10).",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q089",
+   "numero": 89,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-12",
+    "itemEdital": "12",
+    "nome": "Noções de programação Python e R"
+   },
+   "topico": "Atribuição em R",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Na linguagem R, o operador <- é usado para atribuir valores a variáveis, como em x <- 10.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Também se aceita =, mas <- é o operador de atribuição tradicional do R.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q090",
+   "numero": 90,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-20.4",
+    "itemEdital": "20.4",
+    "nome": "Noções de Controle de acesso e autenticação"
+   },
+   "topico": "Fatores de autenticação",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "A biometria é exemplo de fator de autenticação baseado em algo que o usuário possui.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Biometria é algo que o usuário é. Algo que possui: token, cartão, celular.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q091",
+   "numero": 91,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-2.1",
+    "itemEdital": "2.1",
+    "nome": "Ferramentas e aplicativos comerciais de navegação, de correio eletrônico, de grupos de discussão, de busca, de pesquisa e de redes sociais"
+   },
+   "topico": "Responder a todos e Cco",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Ao usar a opção Responder a todos, o destinatário de uma mensagem envia a resposta também a quem estava em cópia oculta (Cco) na mensagem original.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Os endereços em Cco não aparecem para os outros destinatários; por isso, \"Responder a todos\" não os inclui.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q092",
+   "numero": 92,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-20.1",
+    "itemEdital": "20.1",
+    "nome": "Ameaças digitais e malwares: noções de vírus, worms, trojans, ransomware, spyware, rootkits, botnets e outras pragas virtuais"
+   },
+   "topico": "Spyware",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Spyware é o programa que monitora as atividades do usuário e envia as informações coletadas a terceiros, sem o conhecimento dele.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Keyloggers e screenloggers são exemplos.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q093",
+   "numero": 93,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-20.1",
+    "itemEdital": "20.1",
+    "nome": "Ameaças digitais e malwares: noções de vírus, worms, trojans, ransomware, spyware, rootkits, botnets e outras pragas virtuais"
+   },
+   "topico": "Keylogger",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "O keylogger é um tipo de vírus que se propaga anexando cópias de si mesmo a arquivos executáveis.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "O keylogger é um tipo de spyware: registra as teclas digitadas e as envia ao atacante. A descrição do item é a do vírus.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q094",
+   "numero": 94,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-9.5",
+    "itemEdital": "9.5",
+    "nome": "Chaves e relacionamentos"
+   },
+   "topico": "Chave primária nula",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Em uma tabela relacional, a chave primária pode conter valores nulos, desde que não se repitam.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "A chave primária deve ser única e não nula (integridade de entidade).",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q095",
+   "numero": 95,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-17.1",
+    "itemEdital": "17.1",
+    "nome": "Noções de sistema operacional (ambiente Linux e Windows)"
+   },
+   "topico": "Comando sudo",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "No Linux, o comando sudo permite que um usuário autorizado execute um comando com os privilégios de outro usuário, em geral o superusuário.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "A autorização é dada no arquivo sudoers.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q096",
+   "numero": 96,
+   "prova": "P2",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-20.3",
+    "itemEdital": "20.3",
+    "nome": "Noções de criptografia e proteção de dados: hash criptográfico (MD5, SHA-1, SHA-256), assinaturas digitais"
+   },
+   "topico": "Hash e confidencialidade",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "O uso de hash criptográfico garante a confidencialidade da mensagem.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "O hash serve para verificar a integridade. A confidencialidade exige cifração.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q097",
+   "numero": 97,
+   "prova": "P3",
+   "disciplina": {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral"
+   },
+   "assunto": {
+    "id": "CONT-6",
+    "itemEdital": "6",
+    "nome": "Escrituração: conceitos, lançamentos contábeis, elementos essenciais, fórmulas de lançamentos, livros de escrituração, métodos e processos, regime de competência e regime de caixa"
+   },
+   "topico": "Fórmulas de lançamento",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "No lançamento de terceira fórmula, há uma única conta debitada e duas ou mais contas creditadas.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "1ª fórmula: uma devedora e uma credora; 2ª: uma devedora e várias credoras; 3ª: várias devedoras e uma credora; 4ª: várias devedoras e várias credoras.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q098",
+   "numero": 98,
+   "prova": "P3",
+   "disciplina": {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral"
+   },
+   "assunto": {
+    "id": "CONT-11",
+    "itemEdital": "11",
+    "nome": "Lei nº 6.404/1976 e suas alterações, legislação complementar e pronunciamentos do Comitê de Pronunciamentos Contábeis (CPC)"
+   },
+   "topico": "Relevância",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.cpc.org.br/CPC/Documentos-Emitidos/Pronunciamentos/Pronunciamento?Id=80"
+   ],
+   "enunciado": "Segundo o CPC 00 (R2), a informação contábil é relevante quando é capaz de fazer diferença nas decisões dos usuários, o que pode decorrer de seu valor preditivo, de seu valor confirmatório ou de ambos.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Relevância é uma das duas características qualitativas fundamentais.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q099",
+   "numero": 99,
+   "prova": "P3",
+   "disciplina": {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral"
+   },
+   "assunto": {
+    "id": "CONT-2",
+    "itemEdital": "2",
+    "nome": "Patrimônio: componentes, equação fundamental do patrimônio, situação líquida, representação gráfica"
+   },
+   "topico": "Cálculo da situação líquida",
+   "dificuldade": "facil",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "situacao_hipotetica",
+   "referencias": [],
+   "enunciado": "Uma entidade com bens de R$ 500 mil, direitos de R$ 200 mil e obrigações de R$ 300 mil tem situação líquida de R$ 1 milhão.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "SL = (500 + 200) − 300 = R$ 400 mil.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q100",
+   "numero": 100,
+   "prova": "P3",
+   "disciplina": {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral"
+   },
+   "assunto": {
+    "id": "CONT-7",
+    "itemEdital": "7",
+    "nome": "Contabilização de operações contábeis diversas: juros, descontos, tributos, aluguéis, variação monetária/ cambial, folha de pagamento, compras, vendas e provisões, depreciações e baixa de bens"
+   },
+   "topico": "Desconto obtido",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "O desconto obtido no pagamento antecipado de duplicata a fornecedor é registrado como receita financeira.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "É desconto condicional (financeiro), que gera receita.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q101",
+   "numero": 101,
+   "prova": "P3",
+   "disciplina": {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral"
+   },
+   "assunto": {
+    "id": "CONT-7",
+    "itemEdital": "7",
+    "nome": "Contabilização de operações contábeis diversas: juros, descontos, tributos, aluguéis, variação monetária/ cambial, folha de pagamento, compras, vendas e provisões, depreciações e baixa de bens"
+   },
+   "topico": "ICMS recuperável",
+   "dificuldade": "dificil",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Na compra de mercadorias para revenda, o ICMS recuperável destacado na nota fiscal integra o custo do estoque.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "O ICMS recuperável vai para uma conta de ativo (ICMS a recuperar) e não compõe o custo da mercadoria.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q102",
+   "numero": 102,
+   "prova": "P3",
+   "disciplina": {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral"
+   },
+   "assunto": {
+    "id": "CONT-5",
+    "itemEdital": "5",
+    "nome": "Plano de contas: conceitos, elenco de contas, função e funcionamento das contas"
+   },
+   "topico": "Capital a integralizar",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "A conta capital a integralizar é redutora do patrimônio líquido.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Reduz o capital subscrito até que os sócios o integralizem.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q103",
+   "numero": 103,
+   "prova": "P3",
+   "disciplina": {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral"
+   },
+   "assunto": {
+    "id": "CONT-10",
+    "itemEdital": "10",
+    "nome": "Demonstração de resultado de exercício: conceito, objetivo, composição"
+   },
+   "topico": "Lucro bruto na Lei 6.404",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm"
+   ],
+   "enunciado": "Pela Lei nº 6.404/1976, o lucro bruto corresponde à diferença entre a receita bruta das vendas e o custo das mercadorias vendidas.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 187, II: lucro bruto = receita líquida − custo das mercadorias e serviços vendidos. A receita bruta ainda sofre as deduções (inciso I).",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q104",
+   "numero": 104,
+   "prova": "P3",
+   "disciplina": {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral"
+   },
+   "assunto": {
+    "id": "CONT-9",
+    "itemEdital": "9",
+    "nome": "Balanço patrimonial: conceitos, objetivo, composição"
+   },
+   "topico": "Despesas do exercício seguinte",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm"
+   ],
+   "enunciado": "Segundo a Lei nº 6.404/1976, as aplicações de recursos em despesas do exercício seguinte são classificadas no ativo circulante.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 179, I, da Lei 6.404/1976 (ex.: seguros e aluguéis pagos antecipadamente).",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q105",
+   "numero": 105,
+   "prova": "P3",
+   "disciplina": {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral"
+   },
+   "assunto": {
+    "id": "CONT-3",
+    "itemEdital": "3",
+    "nome": "Atos e fatos administrativos: conceitos, fatos permutativos, modificativos e mistos"
+   },
+   "topico": "Registro da depreciação",
+   "dificuldade": "media",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "O registro da depreciação mensal de um bem do imobilizado é fato modificativo diminutivo.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Reconhece-se despesa (reduz o PL) contra a depreciação acumulada, sem contrapartida que compense o PL.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q106",
+   "numero": 106,
+   "prova": "P3",
+   "disciplina": {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral"
+   },
+   "assunto": {
+    "id": "CONT-8",
+    "itemEdital": "8",
+    "nome": "Balancete de verificação: conceitos, modelos e técnicas de elaboração"
+   },
+   "topico": "Quando se levanta o balancete",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "O balancete de verificação só pode ser levantado no encerramento do exercício social.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Pode ser levantado a qualquer tempo (mensal, trimestral etc.).",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q107",
+   "numero": 107,
+   "prova": "P3",
+   "disciplina": {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral"
+   },
+   "assunto": {
+    "id": "CONT-4",
+    "itemEdital": "4",
+    "nome": "Contas: conceitos, contas de débitos, contas de créditos e saldos"
+   },
+   "topico": "Natureza de fornecedores",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "A conta fornecedores tem natureza devedora.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Fornecedores é obrigação (passivo): natureza credora.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q108",
+   "numero": 108,
+   "prova": "P3",
+   "disciplina": {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral"
+   },
+   "assunto": {
+    "id": "CONT-2",
+    "itemEdital": "2",
+    "nome": "Patrimônio: componentes, equação fundamental do patrimônio, situação líquida, representação gráfica"
+   },
+   "topico": "Componentes do patrimônio",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Os bens e os direitos compõem o ativo, e as obrigações com terceiros compõem o passivo exigível.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Ativo = bens + direitos; passivo exigível = obrigações; PL = ativo − passivo exigível.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q109",
+   "numero": 109,
+   "prova": "P3",
+   "disciplina": {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral"
+   },
+   "assunto": {
+    "id": "CONT-7",
+    "itemEdital": "7",
+    "nome": "Contabilização de operações contábeis diversas: juros, descontos, tributos, aluguéis, variação monetária/ cambial, folha de pagamento, compras, vendas e provisões, depreciações e baixa de bens"
+   },
+   "topico": "Juros incorridos e não pagos",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Pelo regime de competência, os juros de um empréstimo, já incorridos mas ainda não pagos, não devem ser registrados até a data do pagamento.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Os juros incorridos são despesa do período, com contrapartida em passivo (juros a pagar), mesmo sem pagamento.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q110",
+   "numero": 110,
+   "prova": "P3",
+   "disciplina": {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral"
+   },
+   "assunto": {
+    "id": "CONT-11",
+    "itemEdital": "11",
+    "nome": "Lei nº 6.404/1976 e suas alterações, legislação complementar e pronunciamentos do Comitê de Pronunciamentos Contábeis (CPC)"
+   },
+   "topico": "Dispensa da DFC",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm"
+   ],
+   "enunciado": "A companhia fechada com patrimônio líquido inferior a R$ 2 milhões, na data do balanço, não é obrigada a elaborar e publicar a demonstração dos fluxos de caixa.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 176, § 6º, da Lei 6.404/1976.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q111",
+   "numero": 111,
+   "prova": "P3",
+   "disciplina": {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral"
+   },
+   "assunto": {
+    "id": "CONT-7",
+    "itemEdital": "7",
+    "nome": "Contabilização de operações contábeis diversas: juros, descontos, tributos, aluguéis, variação monetária/ cambial, folha de pagamento, compras, vendas e provisões, depreciações e baixa de bens"
+   },
+   "topico": "Desconto comercial concedido",
+   "dificuldade": "dificil",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "O desconto comercial (incondicional) concedido ao cliente no momento da venda é registrado como despesa financeira.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "O desconto incondicional reduz a receita bruta (dedução da receita). Despesa financeira é o desconto condicional, concedido pelo pagamento antecipado.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q112",
+   "numero": 112,
+   "prova": "P3",
+   "disciplina": {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral"
+   },
+   "assunto": {
+    "id": "CONT-8",
+    "itemEdital": "8",
+    "nome": "Balancete de verificação: conceitos, modelos e técnicas de elaboração"
+   },
+   "topico": "Saldo das contas redutoras do ativo",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "No balancete de verificação, as contas redutoras do ativo, como a depreciação acumulada, aparecem com saldo devedor.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Contas redutoras do ativo têm natureza credora.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q113",
+   "numero": 113,
+   "prova": "P3",
+   "disciplina": {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral"
+   },
+   "assunto": {
+    "id": "CONT-6",
+    "itemEdital": "6",
+    "nome": "Escrituração: conceitos, lançamentos contábeis, elementos essenciais, fórmulas de lançamentos, livros de escrituração, métodos e processos, regime de competência e regime de caixa"
+   },
+   "topico": "Receita recebida antecipadamente",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "O valor recebido de cliente por serviço que ainda será prestado deve ser registrado no passivo, e não como receita do período.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Pela competência, a receita só é reconhecida quando o serviço é prestado. Até lá, há obrigação com o cliente (adiantamento de clientes).",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q114",
+   "numero": 114,
+   "prova": "P3",
+   "disciplina": {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral"
+   },
+   "assunto": {
+    "id": "CONT-7",
+    "itemEdital": "7",
+    "nome": "Contabilização de operações contábeis diversas: juros, descontos, tributos, aluguéis, variação monetária/ cambial, folha de pagamento, compras, vendas e provisões, depreciações e baixa de bens"
+   },
+   "topico": "PEPS e preços crescentes",
+   "dificuldade": "dificil",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pf-pre-agente-3-t5",
+   "enunciado": "Como os preços de compra subiram no mês, o critério PEPS resultou em lucro bruto menor que o obtido pela média ponderada.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Com preços em alta, o PEPS baixa primeiro os custos antigos, mais baratos: CMV menor (170 contra 180) e lucro bruto maior (130 contra 120).",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q115",
+   "numero": 115,
+   "prova": "P3",
+   "disciplina": {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral"
+   },
+   "assunto": {
+    "id": "CONT-7",
+    "itemEdital": "7",
+    "nome": "Contabilização de operações contábeis diversas: juros, descontos, tributos, aluguéis, variação monetária/ cambial, folha de pagamento, compras, vendas e provisões, depreciações e baixa de bens"
+   },
+   "topico": "Estoque final pela média",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pf-pre-agente-3-t5",
+   "enunciado": "Pelo critério da média ponderada móvel, o estoque final do mês foi de R$ 60,00.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Custo médio após a compra = (100 + 140)/20 = R$ 12. Saem 15 × 12 = 180; ficam 5 × 12 = R$ 60.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q116",
+   "numero": 116,
+   "prova": "P3",
+   "disciplina": {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral"
+   },
+   "assunto": {
+    "id": "CONT-7",
+    "itemEdital": "7",
+    "nome": "Contabilização de operações contábeis diversas: juros, descontos, tributos, aluguéis, variação monetária/ cambial, folha de pagamento, compras, vendas e provisões, depreciações e baixa de bens"
+   },
+   "topico": "CMV pelo PEPS",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pf-pre-agente-3-t5",
+   "enunciado": "Pelo critério PEPS, o custo das mercadorias vendidas no mês foi de R$ 180,00.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "PEPS: saem primeiro as 10 unidades a R$ 10 (100) e depois 5 a R$ 14 (70). CMV = R$ 170. R$ 180 é o CMV pela média ponderada.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q117",
+   "numero": 117,
+   "prova": "P3",
+   "disciplina": {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral"
+   },
+   "assunto": {
+    "id": "CONT-7",
+    "itemEdital": "7",
+    "nome": "Contabilização de operações contábeis diversas: juros, descontos, tributos, aluguéis, variação monetária/ cambial, folha de pagamento, compras, vendas e provisões, depreciações e baixa de bens"
+   },
+   "topico": "Lucro bruto pela média",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pf-pre-agente-3-t5",
+   "enunciado": "Pelo critério da média ponderada móvel, o lucro bruto da venda foi de R$ 120,00.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "300 − 180 = 120.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q118",
+   "numero": 118,
+   "prova": "P3",
+   "disciplina": {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral"
+   },
+   "assunto": {
+    "id": "CONT-10",
+    "itemEdital": "10",
+    "nome": "Demonstração de resultado de exercício: conceito, objetivo, composição"
+   },
+   "topico": "Lucro operacional e CMV",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Na DRE, o lucro operacional é apurado antes da dedução do custo das mercadorias vendidas.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Primeiro se deduz o CMV da receita líquida (lucro bruto); depois, as despesas operacionais, até o resultado operacional.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q119",
+   "numero": 119,
+   "prova": "P3",
+   "disciplina": {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral"
+   },
+   "assunto": {
+    "id": "CONT-7",
+    "itemEdital": "7",
+    "nome": "Contabilização de operações contábeis diversas: juros, descontos, tributos, aluguéis, variação monetária/ cambial, folha de pagamento, compras, vendas e provisões, depreciações e baixa de bens"
+   },
+   "topico": "Baixa de bem totalmente depreciado",
+   "dificuldade": "dificil",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "A baixa de um bem do imobilizado totalmente depreciado e sem valor de venda não gera ganho nem perda.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Valor contábil = custo − depreciação acumulada = 0. Sem valor recebido, o resultado da baixa é zero.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pf-pre-agente-3-q120",
+   "numero": 120,
+   "prova": "P3",
+   "disciplina": {
+    "id": "contabilidade-geral",
+    "nome": "Contabilidade Geral"
+   },
+   "assunto": {
+    "id": "CONT-1",
+    "itemEdital": "1",
+    "nome": "Conceitos, objetivos e finalidades da contabilidade"
+   },
+   "topico": "Finalidade da contabilidade",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Entre as finalidades da contabilidade está a de fornecer informações úteis à tomada de decisão por usuários internos e externos.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Gestores, investidores, credores, fisco e outros usam essas informações.",
+   "origem": {
+    "concurso": "pf-pre",
+    "cargo": "agente",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  }
+ ]
+}
