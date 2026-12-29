@@ -85,7 +85,7 @@ export default async function BancaPage({ params }: PageProps<"/bancas/[id]">) {
                         {c.edital.orgaoCurto} · {c.edital.cargo}
                       </span>
                       <span className="text-sm text-muted tabular-nums">
-                        {[comoEhAProva(c), c.edital.uf, /^\d/.test(c.edital.dataProva) ? `prova ${c.edital.dataProva}` : "pré-edital"]
+                        {[comoEhAProva(c), c.edital.uf, /^\d/.test(c.edital.dataProva) ? `prova ${c.edital.dataProva}` : (c.edital.etiqueta ?? "pré-edital")]
                           .filter(Boolean)
                           .join(" · ")}
                       </span>

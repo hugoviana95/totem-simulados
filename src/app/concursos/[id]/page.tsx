@@ -150,6 +150,7 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
               Simulado e concurso {e.orgao}: {e.cargo}
             </h1>
             <EtiquetaStatus cargo={e} />
+            {e.aviso && <p className="text-sm text-muted">{e.aviso}.</p>}
           </div>
 
           {/* Logo no topo (quem chega pelo Google no celular via o 1º botão só depois de 3 telas): o mesmo convite da página /prova. */}

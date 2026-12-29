@@ -46,6 +46,8 @@ type LinhaCargo = {
     inscricoes_ate: string | null;
     visivel: boolean;
     orgao_id: string | null;
+    etiqueta: string | null;
+    aviso: string | null;
     bancas: { id: string; nome: string } | null;
   };
 };
@@ -75,7 +77,7 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
     db
       .from("cargos")
       .select(
-        "id, nome, vagas, data_prova, formato, visivel, concursos!inner ( orgao, orgao_curto, orgaos ( nome_curto ), uf, situacao, inscricoes_ate, visivel, previa, status, orgao_id, bancas ( id, nome ) )",
+        "id, nome, vagas, data_prova, formato, visivel, concursos!inner ( orgao, orgao_curto, orgaos ( nome_curto ), uf, situacao, inscricoes_ate, visivel, previa, status, orgao_id, etiqueta, aviso, bancas ( id, nome ) )",
       ),
     db.from("simulados").select(`cargo_id, ${COLUNAS_SIMULADO}`).order("criado_em"),
     db.rpc("participantes_simulados"),
@@ -145,6 +147,8 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
         simulados: porCargo.get(g.id) ?? [],
         orgaoId: g.concursos.orgao_id ?? undefined,
         status: g.concursos.status ?? undefined,
+        etiqueta: g.concursos.etiqueta ?? undefined,
+        aviso: g.concursos.aviso ?? undefined,
         vagas: g.vagas ?? undefined,
         // Data de inscrição já passou (dia de Brasília): o site mostra "inscrições encerradas".
         inscricoesEncerradas: Boolean(g.concursos.inscricoes_ate && g.concursos.inscricoes_ate < hoje),
