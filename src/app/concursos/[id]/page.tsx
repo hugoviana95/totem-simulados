@@ -225,7 +225,10 @@ export default async function ConcursoPage({ params }: PageProps<"/concursos/[id
                               key={m.nome}
                               className={`border-b border-line last:border-0 ${rola ? "" : "lg:grid lg:grid-cols-[1fr_auto] lg:[&>td]:px-0 lg:[&:nth-last-child(2):nth-child(odd)]:border-0"}`}
                             >
-                              <TableCell className="py-2.5 pr-4 pl-5 whitespace-normal">{m.nome}</TableCell>
+                              <TableCell className="py-2.5 pr-4 pl-5 whitespace-normal">
+                                {m.nome}
+                                {m.subtopicos?.length ? <span className="block text-sm text-muted">{m.subtopicos.join(", ")}</span> : null}
+                              </TableCell>
                               <TableCell className="py-2.5 pr-5 pl-4 text-right tabular-nums">{m.questoes}</TableCell>
                             </TableRow>
                           ))}

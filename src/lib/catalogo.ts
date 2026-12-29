@@ -71,7 +71,7 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const [cargos, simulados, participantes, carreiras, orgaos, medias] = await Promise.all([
+  const [cargos, simulados, participantes, carreiras, orgaos, medias, subs] = await Promise.all([
     db
       .from("cargos")
       .select(
@@ -82,6 +82,7 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
     db.from("carreiras").select("id, nome").order("ordem"),
     db.from("orgaos").select("id, sigla, nome, uf, carreira_id").order("uf", { nullsFirst: true }).order("sigla"),
     db.rpc("medias_avaliacoes"),
+    db.rpc("subtopicos_simulados"),
   ]);
   const erro = cargos.error ?? simulados.error;
   if (erro) {
@@ -168,12 +169,18 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
   );
   const comNota = (s: Simulado): Simulado => (notas.has(s.id) ? { ...s, avaliacao: notas.get(s.id) } : s);
 
+  // Subtópicos de cada matéria por simulado (ex.: História → História de Pernambuco).
+  const subtopicos = new Map<string, string[]>();
+  for (const t of (subs.data ?? []) as { simulado_id: string; disciplina_id: string; subtopico: string }[]) {
+    const chave = `${t.simulado_id}|${t.disciplina_id}`;
+    subtopicos.set(chave, [...(subtopicos.get(chave) ?? []), t.subtopico]);
+  }
   const precos = linhas.map((l) => l.preco_centavos);
   return {
     editais,
     carreiras: menu,
     simulados: linhas.map((l) => {
-      const s = paraSimulado(l, qtd.get(l.id) ?? 0);
+      const s = paraSimulado(l, qtd.get(l.id) ?? 0, subtopicos);
       return comNota(s.dataProva === "[DATA]" ? { ...s, dataProva: "a definir" } : s);
     }),
     // Hugo (22/12): o teste genérico saiu; o grátis agora é o 1º simulado do cargo escolhido (resgatar_primeiro_gratis).

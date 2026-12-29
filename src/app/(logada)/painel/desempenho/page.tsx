@@ -83,6 +83,19 @@ async function Conteudo() {
                 <div className="h-1.5 rounded-md bg-line">
                   <div className="h-1.5 rounded-md bg-grafico" style={{ width: `${m.pct}%` }} />
                 </div>
+                {/* Subtópicos da matéria (ex.: História de Pernambuco). */}
+                {(m.subtopicos?.length ?? 0) > 0 && (
+                  <ul className="mt-1 flex flex-col gap-1 border-l border-line pl-3">
+                    {m.subtopicos!.map((s) => (
+                      <li key={s.nome} className="flex justify-between gap-3 text-sm text-muted">
+                        <span className="min-w-0 truncate">{s.nome}</span>
+                        <span className="flex-none tabular-nums">
+                          {s.pct}% · {s.questoes} {s.questoes === 1 ? "questão" : "questões"}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
           </div>
