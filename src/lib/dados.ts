@@ -330,6 +330,10 @@ export type Edital = {
   orgaoId?: string;
   /** Status do certame (concursos.status): só estes 3 valores. */
   status?: StatusCertame;
+  /** Etiqueta própria no lugar do status (concursos.etiqueta, ex.: "Base: edital 2025" na PF, sem concurso novo). */
+  etiqueta?: string;
+  /** Frase na página do concurso (concursos.aviso, ex.: "Novo concurso ainda não autorizado"). */
+  aviso?: string;
   vagas?: number;
   inscricoesEncerradas?: boolean;
 };
@@ -347,7 +351,8 @@ export const STATUS_CERTAME: Record<StatusCertame, string> = {
   edital_publicado: "Edital publicado",
 };
 /** Rótulo do status do certame; sem status, cai no texto antigo da situação. */
-export function rotuloStatus(e: Pick<Edital, "status" | "situacao">) {
+export function rotuloStatus(e: Pick<Edital, "status" | "situacao" | "etiqueta">) {
+  if (e.etiqueta) return e.etiqueta;
   return e.status ? STATUS_CERTAME[e.status] : e.situacao === "previsto" ? "Pré-edital" : "Edital publicado";
 }
 /** Aviso para certame sem simulado ainda. */

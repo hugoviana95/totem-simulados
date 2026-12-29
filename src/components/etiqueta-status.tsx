@@ -1,7 +1,7 @@
 import { Badge } from "@/components/shadcn/badge";
 import type { Edital, StatusCertame } from "@/lib/dados";
 
-type ComStatus = Pick<Edital, "status" | "situacao">;
+type ComStatus = Pick<Edital, "status" | "situacao"> & Partial<Pick<Edital, "etiqueta">>;
 
 /** Status do certame sem status gravado: cai na situação antiga. */
 export function statusDe(c: ComStatus): StatusCertame {
@@ -18,6 +18,13 @@ const ESTILO: Record<StatusCertame, string> = {
 
 export function EtiquetaStatus({ cargo }: { cargo: ComStatus }) {
   const s = statusDe(cargo);
+  // Exceção do Hugo (29/12): concurso sem autorização com simulados do último edital mostra o texto gravado no banco.
+  if (cargo.etiqueta)
+    return (
+      <Badge variant="outline" className={`rounded-md text-xs font-medium whitespace-nowrap ${ESTILO.autorizado}`}>
+        {cargo.etiqueta}
+      </Badge>
+    );
   return (
     <Badge variant="outline" className={`rounded-md text-xs font-medium whitespace-nowrap ${ESTILO[s]}`}>
       {ROTULO[s]}
