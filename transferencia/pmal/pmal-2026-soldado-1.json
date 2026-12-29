@@ -1,0 +1,5111 @@
+{
+ "formato": "totem-simulado@2",
+ "dicionario": {
+  "dificuldade": {
+   "facil": "fácil",
+   "media": "média",
+   "dificil": "difícil"
+  },
+  "formato": {
+   "certo_errado": "julgar o item como certo ou errado (Cebraspe)"
+  }
+ },
+ "simulado": {
+  "id": "pmal-2026-soldado-1",
+  "concurso": "Polícia Militar de Alagoas",
+  "concursoCurto": "PM AL",
+  "cargo": "Soldado",
+  "banca": "Cebraspe",
+  "titulo": "Simulado 1",
+  "edital": "Edital nº 1 – PM/AL, de 2026 (Cebraspe), com as retificações até o Edital nº 17; cargo Soldado do Quadro de Praças",
+  "duracaoMin": 270,
+  "observacaoDuracao": "Edital: 4 horas e 30 minutos para as provas objetivas e a discursiva, no turno da tarde.",
+  "formato": "Certo ou Errado: +1 por acerto, −1 por erro, 0 em branco.",
+  "penalidadeErro": 1,
+  "notaMinima": "Edital 8.11.5: pelo menos 10 pontos em P1, 21 em P2 e 36 no total (pontos já com o desconto dos erros).",
+  "provas": [
+   {
+    "codigo": "P1",
+    "nome": "Conhecimentos básicos",
+    "questoes": 50
+   },
+   {
+    "codigo": "P2",
+    "nome": "Conhecimentos específicos",
+    "questoes": 70
+   }
+  ],
+  "materias": [
+   {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa",
+    "questoes": 20
+   },
+   {
+    "id": "matematica",
+    "nome": "Matemática",
+    "questoes": 10
+   },
+   {
+    "id": "informatica",
+    "nome": "Informática",
+    "questoes": 10
+   },
+   {
+    "id": "historia",
+    "nome": "História",
+    "questoes": 5
+   },
+   {
+    "id": "geografia",
+    "nome": "Geografia",
+    "questoes": 5
+   },
+   {
+    "id": "legislacao-estadual",
+    "nome": "Legislação Estadual",
+    "questoes": 8
+   },
+   {
+    "id": "direito-penal",
+    "nome": "Direito Penal",
+    "questoes": 5
+   },
+   {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial",
+    "questoes": 13
+   },
+   {
+    "id": "legislacao-transito",
+    "nome": "Legislação de Trânsito",
+    "questoes": 2
+   },
+   {
+    "id": "direito-administrativo",
+    "nome": "Direito Administrativo",
+    "questoes": 10
+   },
+   {
+    "id": "direito-constitucional",
+    "nome": "Direito Constitucional",
+    "questoes": 10
+   },
+   {
+    "id": "direito-processual-penal",
+    "nome": "Direito Processual Penal",
+    "questoes": 5
+   },
+   {
+    "id": "direito-penal-militar",
+    "nome": "Direito Penal Militar",
+    "questoes": 7
+   },
+   {
+    "id": "direito-processual-penal-militar",
+    "nome": "Direito Processual Penal Militar",
+    "questoes": 5
+   },
+   {
+    "id": "direitos-humanos",
+    "nome": "Direitos Humanos",
+    "questoes": 5
+   }
+  ],
+  "status": "pago",
+  "versao": "2026-12-29",
+  "concursoId": "pmal-2026",
+  "orgao": "Polícia Militar de Alagoas",
+  "orgaoId": "pmal",
+  "cargoId": "soldado",
+  "bancaId": "cebraspe",
+  "ano": 2026,
+  "fase": "pos-edital"
+ },
+ "textosBase": [
+  {
+   "id": "pmal-2026-soldado-1-t1",
+   "codigo": "CB1A1-I",
+   "titulo": "Texto CB1A1-I",
+   "fonte": "Texto inédito, escrito para este simulado.",
+   "conteudo": "Durante muito tempo, a segurança pública foi pensada quase exclusivamente como resposta: o crime acontecia, e a polícia chegava. Esse modelo, embora necessário, mostrou-se insuficiente para lidar com problemas que se repetem nos mesmos lugares, nos mesmos horários e, muitas vezes, com os mesmos personagens. Foi a partir dessa constatação que ganhou força, no Brasil, a ideia de policiamento orientado para a comunidade.\n\nNessa perspectiva, o policial deixa de ser apenas o agente que atende a chamados e passa a ser também alguém que conhece o território em que atua. Ele sabe onde a iluminação é precária, quais comerciantes fecham mais tarde, em que esquina os adolescentes se reúnem depois da escola. Essas informações, que nenhum sistema registra por completo, permitem antecipar conflitos e, quando não é possível evitá-los, reduzir seus efeitos.\n\nNão se trata, contudo, de transformar o policial em assistente social, nem de substituir a firmeza pela simpatia. A autoridade continua a existir; o que muda é a fonte de sua legitimidade. Quando a população confia em quem a protege, denuncia mais, colabora com investigações e respeita com mais naturalidade as ordens dadas na rua. A confiança, nesse sentido, não enfraquece o poder de polícia: torna-o mais eficaz.\n\nHá, evidentemente, obstáculos. Efetivos reduzidos, rodízio constante de equipes e metas que valorizam apenas o número de prisões dificultam a construção de vínculos duradouros. Se o comandante transfere o policial justamente quando ele começava a ser reconhecido pelos moradores, perde-se um capital que levou meses para ser formado. Por isso, mais do que um programa, o policiamento comunitário exige uma mudança de cultura institucional."
+  }
+ ],
+ "questoes": [
+  {
+   "id": "pmal-2026-soldado-1-q001",
+   "numero": 1,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-1",
+    "itemEdital": "1",
+    "nome": "Compreensão e interpretação de textos de gêneros variados"
+   },
+   "topico": "Ideia do 1º parágrafo",
+   "dificuldade": "facil",
+   "habilidade": "compreensao",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pmal-2026-soldado-1-t1",
+   "enunciado": "Depreende-se do texto que o modelo de segurança pública baseado apenas na resposta ao crime deve ser abandonado, por ter-se mostrado desnecessário.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "O 1º parágrafo diz que o modelo, \"embora necessário\", mostrou-se insuficiente. O texto não o considera desnecessário nem propõe abandoná-lo.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q002",
+   "numero": 2,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-1",
+    "itemEdital": "1",
+    "nome": "Compreensão e interpretação de textos de gêneros variados"
+   },
+   "topico": "Argumento do 3º parágrafo",
+   "dificuldade": "facil",
+   "habilidade": "compreensao",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pmal-2026-soldado-1-t1",
+   "enunciado": "De acordo com o terceiro parágrafo, a confiança da população no policial amplia a eficácia do poder de polícia, sem reduzir a autoridade.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "O 3º parágrafo afirma que \"a autoridade continua a existir\" e que a confiança \"não enfraquece o poder de polícia: torna-o mais eficaz\".",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q003",
+   "numero": 3,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-1",
+    "itemEdital": "1",
+    "nome": "Compreensão e interpretação de textos de gêneros variados"
+   },
+   "topico": "Tese do texto",
+   "dificuldade": "media",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pmal-2026-soldado-1-t1",
+   "enunciado": "O autor sustenta que a consolidação do policiamento comunitário depende, sobretudo, da criação de programas específicos pelo governo.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "O último período diz o contrário: \"mais do que um programa\", o policiamento comunitário exige \"uma mudança de cultura institucional\".",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q004",
+   "numero": 4,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-1",
+    "itemEdital": "1",
+    "nome": "Compreensão e interpretação de textos de gêneros variados"
+   },
+   "topico": "Inferência no 4º parágrafo",
+   "dificuldade": "facil",
+   "habilidade": "compreensao",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pmal-2026-soldado-1-t1",
+   "enunciado": "Infere-se do quarto parágrafo que a transferência frequente de policiais compromete a formação de vínculos com os moradores.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "O rodízio de equipes dificulta \"a construção de vínculos duradouros\", e a transferência do policial já reconhecido faz perder \"um capital que levou meses para ser formado\".",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q005",
+   "numero": 5,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-2",
+    "itemEdital": "2",
+    "nome": "Reconhecimento de tipos e gêneros textuais"
+   },
+   "topico": "Tipologia textual",
+   "dificuldade": "facil",
+   "habilidade": "compreensao",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pmal-2026-soldado-1-t1",
+   "enunciado": "O texto é predominantemente narrativo, uma vez que relata, em ordem cronológica, a rotina de um policial em seu território.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "O texto é dissertativo-argumentativo: defende um ponto de vista (o policiamento comunitário exige mudança de cultura) com argumentos. As referências à rotina do policial são exemplos, não uma narrativa.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q006",
+   "numero": 6,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-4.1",
+    "itemEdital": "4.1",
+    "nome": "Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual"
+   },
+   "topico": "Retomada pronominal",
+   "dificuldade": "media",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pmal-2026-soldado-1-t1",
+   "enunciado": "No segundo parágrafo, o pronome \"los\", em \"evitá-los\", retoma \"conflitos\".",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Em \"permitem antecipar conflitos e, quando não é possível evitá-los, reduzir seus efeitos\", o pronome oblíquo retoma \"conflitos\".",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q007",
+   "numero": 7,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-4.1",
+    "itemEdital": "4.1",
+    "nome": "Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual"
+   },
+   "topico": "Retomada pronominal",
+   "dificuldade": "media",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pmal-2026-soldado-1-t1",
+   "enunciado": "No terceiro parágrafo, o pronome \"o\", em \"torna-o\", refere-se a \"sentido\".",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "O pronome retoma \"o poder de polícia\": a confiança não enfraquece o poder de polícia, \"torna-o\" (torna o poder de polícia) mais eficaz.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q008",
+   "numero": 8,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-4.1",
+    "itemEdital": "4.1",
+    "nome": "Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual"
+   },
+   "topico": "Valor de conectivo",
+   "dificuldade": "media",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pmal-2026-soldado-1-t1",
+   "enunciado": "A substituição de \"contudo\" (terceiro parágrafo) por portanto preservaria o sentido original do texto.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "\"Contudo\" tem valor adversativo e marca a ressalva ao que foi dito antes. \"Portanto\" é conclusivo e alteraria a relação entre as ideias.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q009",
+   "numero": 9,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-4.1",
+    "itemEdital": "4.1",
+    "nome": "Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual"
+   },
+   "topico": "Oração concessiva",
+   "dificuldade": "media",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pmal-2026-soldado-1-t1",
+   "enunciado": "No primeiro parágrafo, a expressão \"embora necessário\" tem valor concessivo e poderia ser substituída por ainda que necessário, sem prejuízo da correção gramatical e do sentido do texto.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "\"Embora\" e \"ainda que\" são conjunções concessivas equivalentes; a troca mantém a correção e o sentido.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q010",
+   "numero": 10,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-4.2",
+    "itemEdital": "4.2",
+    "nome": "Emprego de tempos e modos verbais"
+   },
+   "topico": "Pretérito imperfeito",
+   "dificuldade": "media",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pmal-2026-soldado-1-t1",
+   "enunciado": "Em \"quando ele começava a ser reconhecido pelos moradores\" (quarto parágrafo), o pretérito imperfeito indica um processo em curso, interrompido pela transferência do policial.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "O imperfeito \"começava\" expressa ação em andamento, não concluída, no momento em que ocorre a transferência.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q011",
+   "numero": 11,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-5.4",
+    "itemEdital": "5.4",
+    "nome": "Emprego dos sinais de pontuação"
+   },
+   "topico": "Oração adjetiva explicativa",
+   "dificuldade": "dificil",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pmal-2026-soldado-1-t1",
+   "enunciado": "No segundo parágrafo, as vírgulas que isolam o trecho \"que nenhum sistema registra por completo\" poderiam ser suprimidas sem alteração do sentido original do texto.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Entre vírgulas, a oração adjetiva é explicativa (vale para todas as informações citadas). Sem as vírgulas, passaria a restritiva (só algumas informações não seriam registradas), o que muda o sentido.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q012",
+   "numero": 12,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-5.1",
+    "itemEdital": "5.1",
+    "nome": "Emprego das classes de palavras"
+   },
+   "topico": "Advérbio",
+   "dificuldade": "media",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pmal-2026-soldado-1-t1",
+   "enunciado": "Em \"quase exclusivamente\" (primeiro parágrafo), os vocábulos \"quase\" e \"exclusivamente\" pertencem à mesma classe gramatical.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Ambos são advérbios: \"exclusivamente\" modifica \"pensada\", e \"quase\" intensifica o próprio advérbio \"exclusivamente\".",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q013",
+   "numero": 13,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-5.4",
+    "itemEdital": "5.4",
+    "nome": "Emprego dos sinais de pontuação"
+   },
+   "topico": "Dois-pontos",
+   "dificuldade": "media",
+   "habilidade": "compreensao",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pmal-2026-soldado-1-t1",
+   "enunciado": "No primeiro parágrafo, os dois-pontos empregados logo após \"resposta\" introduzem uma explicação do que se entendia por segurança pública como resposta.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "O trecho \"o crime acontecia, e a polícia chegava\" explica o modelo reativo mencionado antes dos dois-pontos.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q014",
+   "numero": 14,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-5.5",
+    "itemEdital": "5.5",
+    "nome": "Concordância verbal e nominal"
+   },
+   "topico": "Sujeito composto anteposto",
+   "dificuldade": "dificil",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pmal-2026-soldado-1-t1",
+   "enunciado": "No quarto parágrafo, a forma verbal \"dificultam\" poderia ser substituída por dificulta, sem prejuízo da correção gramatical, porque o núcleo mais próximo do verbo está no singular.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "O sujeito composto \"Efetivos reduzidos, rodízio constante de equipes e metas...\" vem antes do verbo; nesse caso, a norma-padrão exige o plural. A concordância com o núcleo mais próximo só é admitida com o sujeito posposto.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q015",
+   "numero": 15,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-5.7",
+    "itemEdital": "5.7",
+    "nome": "Emprego do sinal indicativo de crase"
+   },
+   "topico": "Crase antes de palavra no plural",
+   "dificuldade": "dificil",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pmal-2026-soldado-1-t1",
+   "enunciado": "Caso o vocábulo \"chamados\", no segundo parágrafo, fosse substituído por ocorrências, o emprego do acento grave no \"a\" que o antecede passaria a ser obrigatório.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Em \"atende a ocorrências\", o \"a\" singular diante de palavra no plural é só preposição, sem artigo; não há crase. Ela só ocorreria em \"atende às ocorrências\", com o artigo plural.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q016",
+   "numero": 16,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-5.6",
+    "itemEdital": "5.6",
+    "nome": "Regência verbal e nominal"
+   },
+   "topico": "Verbo transitivo direto",
+   "dificuldade": "media",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pmal-2026-soldado-1-t1",
+   "enunciado": "No trecho \"respeita com mais naturalidade as ordens dadas na rua\" (terceiro parágrafo), o segmento \"as ordens dadas na rua\" complementa a forma verbal \"respeita\" sem o auxílio de preposição.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "\"Respeitar\" é transitivo direto, e \"as ordens dadas na rua\" é o objeto direto; \"com mais naturalidade\" é adjunto adverbial intercalado.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q017",
+   "numero": 17,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-5.8",
+    "itemEdital": "5.8",
+    "nome": "Colocação dos pronomes átonos"
+   },
+   "topico": "Próclise em início de oração",
+   "dificuldade": "dificil",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pmal-2026-soldado-1-t1",
+   "enunciado": "A forma \"torna-o\" (terceiro parágrafo) poderia ser reescrita como o torna, sem prejuízo da correção gramatical do texto.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Após os dois-pontos, \"torna-o mais eficaz\" inicia nova oração. Pela norma-padrão, não se inicia oração com pronome átono, por isso a próclise seria incorreta.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q018",
+   "numero": 18,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-6.3",
+    "itemEdital": "6.3",
+    "nome": "Reorganização da estrutura de orações e de períodos do texto"
+   },
+   "topico": "Reescrita com oração reduzida",
+   "dificuldade": "media",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pmal-2026-soldado-1-t1",
+   "enunciado": "O período \"Quando a população confia em quem a protege, denuncia mais, colabora com investigações e respeita com mais naturalidade as ordens dadas na rua\" poderia ser reescrito, sem prejuízo da correção e do sentido original, da seguinte forma: A população, ao confiar em quem a protege, denuncia mais, colabora com investigações e respeita com mais naturalidade as ordens dadas na rua.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "A oração temporal \"Quando a população confia\" foi trocada pela reduzida \"ao confiar\", de mesmo valor, e \"a população\" passou a sujeito explícito. Correção e sentido mantidos.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q019",
+   "numero": 19,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-6.1",
+    "itemEdital": "6.1",
+    "nome": "Significação das palavras"
+   },
+   "topico": "Sentido figurado",
+   "dificuldade": "facil",
+   "habilidade": "compreensao",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pmal-2026-soldado-1-t1",
+   "enunciado": "No quarto parágrafo, o vocábulo \"capital\" foi empregado em sentido figurado, referindo-se ao reconhecimento e à confiança construídos junto aos moradores.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "No texto, \"capital\" não é dinheiro; é o patrimônio de confiança que o policial levou meses para formar.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q020",
+   "numero": 20,
+   "prova": "P1",
+   "disciplina": {
+    "id": "lingua-portuguesa",
+    "nome": "Língua Portuguesa"
+   },
+   "assunto": {
+    "id": "LP-3",
+    "itemEdital": "3",
+    "nome": "Domínio da ortografia oficial"
+   },
+   "topico": "Acentuação gráfica",
+   "dificuldade": "media",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "texto_base",
+   "referencias": [],
+   "textoBase": "pmal-2026-soldado-1-t1",
+   "enunciado": "As palavras \"precária\" e \"possível\", ambas do segundo parágrafo, são acentuadas em razão da mesma regra de acentuação gráfica.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "\"Precária\" é paroxítona terminada em ditongo crescente (-ia); \"possível\" é paroxítona terminada em -l. São regras diferentes.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q021",
+   "numero": 21,
+   "prova": "P1",
+   "disciplina": {
+    "id": "matematica",
+    "nome": "Matemática"
+   },
+   "assunto": {
+    "id": "MAT-1.1",
+    "itemEdital": "1.1",
+    "nome": "Conjunto numérico: operações com números inteiros, fracionários e decimais"
+   },
+   "topico": "Frações de um total",
+   "dificuldade": "facil",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Em um batalhão com 480 policiais, 3/8 do efetivo atuam no policiamento ostensivo e 1/4 do restante atua na área administrativa. Nessa situação, 225 policiais desse batalhão exercem outras funções.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "3/8 de 480 = 180 no ostensivo; restam 300. 1/4 de 300 = 75 na administração. Outras funções: 300 − 75 = 225.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q022",
+   "numero": 22,
+   "prova": "P1",
+   "disciplina": {
+    "id": "matematica",
+    "nome": "Matemática"
+   },
+   "assunto": {
+    "id": "MAT-3",
+    "itemEdital": "3",
+    "nome": "Regras de três simples e composta"
+   },
+   "topico": "Regra de três composta",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Se 8 policiais, trabalhando 8 horas por dia durante 6 dias, realizam 240 abordagens, então 12 policiais, trabalhando 6 horas por dia durante 4 dias, no mesmo ritmo, realizarão 200 abordagens.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Abordagens por policial-hora: 240/(8×8×6) = 240/384 = 0,625. Nova situação: 12×6×4 = 288 policiais-hora; 288×0,625 = 180 abordagens, não 200.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q023",
+   "numero": 23,
+   "prova": "P1",
+   "disciplina": {
+    "id": "matematica",
+    "nome": "Matemática"
+   },
+   "assunto": {
+    "id": "MAT-2",
+    "itemEdital": "2",
+    "nome": "Proporções e divisão proporcional"
+   },
+   "topico": "Divisão inversamente proporcional",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Um prêmio de R$ 18.000 será dividido entre três equipes em partes inversamente proporcionais ao número de faltas de cada uma, que foram 2, 3 e 6. Nesse caso, a equipe com 6 faltas receberá R$ 3.000.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Inverso de 2, 3 e 6: 1/2, 1/3 e 1/6, proporcionais a 3, 2 e 1 (soma 6). Cada parte vale 18.000/6 = 3.000; a equipe com 6 faltas recebe 1 parte = R$ 3.000.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q024",
+   "numero": 24,
+   "prova": "P1",
+   "disciplina": {
+    "id": "matematica",
+    "nome": "Matemática"
+   },
+   "assunto": {
+    "id": "MAT-4",
+    "itemEdital": "4",
+    "nome": "Porcentagem"
+   },
+   "topico": "Aumentos e descontos sucessivos",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Se o preço de um equipamento sofrer aumento de 20% e, em seguida, redução de 20%, o preço final será igual ao preço inicial.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Fator: 1,20 × 0,80 = 0,96. O preço final fica 4% menor que o inicial.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q025",
+   "numero": 25,
+   "prova": "P1",
+   "disciplina": {
+    "id": "matematica",
+    "nome": "Matemática"
+   },
+   "assunto": {
+    "id": "MAT-5",
+    "itemEdital": "5",
+    "nome": "Juros simples e compostos; capitalização e descontos"
+   },
+   "topico": "Comparação simples x compostos",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Um capital de R$ 10.000 aplicado por 2 anos à taxa de 10% ao ano rende, no regime de juros compostos, R$ 100 a mais do que renderia no regime de juros simples.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Simples: 10.000 × 0,10 × 2 = R$ 2.000. Compostos: 10.000 × 1,1² − 10.000 = 12.100 − 10.000 = R$ 2.100. Diferença: R$ 100.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q026",
+   "numero": 26,
+   "prova": "P1",
+   "disciplina": {
+    "id": "matematica",
+    "nome": "Matemática"
+   },
+   "assunto": {
+    "id": "MAT-5",
+    "itemEdital": "5",
+    "nome": "Juros simples e compostos; capitalização e descontos"
+   },
+   "topico": "Juros simples",
+   "dificuldade": "facil",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Um capital de R$ 5.000, aplicado a juros simples de 2% ao mês durante 8 meses, gera montante superior a R$ 5.900.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "J = 5.000 × 0,02 × 8 = R$ 800; M = R$ 5.800, inferior a R$ 5.900.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q027",
+   "numero": 27,
+   "prova": "P1",
+   "disciplina": {
+    "id": "matematica",
+    "nome": "Matemática"
+   },
+   "assunto": {
+    "id": "MAT-5",
+    "itemEdital": "5",
+    "nome": "Juros simples e compostos; capitalização e descontos"
+   },
+   "topico": "Desconto comercial simples",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Um título de R$ 2.000, descontado 3 meses antes do vencimento, à taxa de desconto comercial simples de 2% ao mês, resulta em valor líquido de R$ 1.880.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Desconto comercial (por fora): D = 2.000 × 0,02 × 3 = R$ 120. Valor líquido: 2.000 − 120 = R$ 1.880.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q028",
+   "numero": 28,
+   "prova": "P1",
+   "disciplina": {
+    "id": "matematica",
+    "nome": "Matemática"
+   },
+   "assunto": {
+    "id": "MAT-6",
+    "itemEdital": "6",
+    "nome": "Taxas de juros: nominal, efetiva, equivalentes, proporcionais, real e aparente"
+   },
+   "topico": "Taxa nominal e efetiva",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "A taxa nominal de 12% ao ano, com capitalização mensal, corresponde a uma taxa efetiva anual de 12%.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "A taxa nominal de 12% a.a. com capitalização mensal equivale a 1% ao mês; a efetiva anual é (1,01)¹² − 1 ≈ 12,68%, maior que 12%.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q029",
+   "numero": 29,
+   "prova": "P1",
+   "disciplina": {
+    "id": "matematica",
+    "nome": "Matemática"
+   },
+   "assunto": {
+    "id": "MAT-6",
+    "itemEdital": "6",
+    "nome": "Taxas de juros: nominal, efetiva, equivalentes, proporcionais, real e aparente"
+   },
+   "topico": "Taxa real e aparente",
+   "dificuldade": "dificil",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Se uma aplicação rendeu 10,25% em um ano em que a inflação foi de 5%, então a taxa real de juros dessa aplicação, no período, foi de 5%.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "(1 + aparente) = (1 + real)(1 + inflação): 1,1025 = (1 + r) × 1,05, logo 1 + r = 1,05 e r = 5%.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q030",
+   "numero": 30,
+   "prova": "P1",
+   "disciplina": {
+    "id": "matematica",
+    "nome": "Matemática"
+   },
+   "assunto": {
+    "id": "MAT-6",
+    "itemEdital": "6",
+    "nome": "Taxas de juros: nominal, efetiva, equivalentes, proporcionais, real e aparente"
+   },
+   "topico": "Taxas proporcionais e equivalentes",
+   "dificuldade": "dificil",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "As taxas de 2% ao mês e de 24% ao ano são proporcionais e, no regime de juros compostos, também são equivalentes.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "São proporcionais (2 × 12 = 24). No regime composto, porém, 2% a.m. equivale a (1,02)¹² − 1 ≈ 26,8% a.a.; a equivalência entre taxas proporcionais só ocorre nos juros simples.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q031",
+   "numero": 31,
+   "prova": "P1",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-1",
+    "itemEdital": "1",
+    "nome": "Noções de sistema operacional (ambiente Windows)"
+   },
+   "topico": "Atalhos do Windows",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "No Windows 10 e no Windows 11, o atalho Ctrl + Shift + Esc abre diretamente o Gerenciador de Tarefas.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Ctrl + Shift + Esc abre o Gerenciador de Tarefas sem passar pela tela de opções de Ctrl + Alt + Del.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q032",
+   "numero": 32,
+   "prova": "P1",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-2",
+    "itemEdital": "2",
+    "nome": "Edição de textos, planilhas e apresentações (ambiente Microsoft Office)"
+   },
+   "topico": "Excel: intervalo x células",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "No Microsoft Excel, a fórmula =SOMA(A1;A4) retorna a soma dos valores contidos nas células A1, A2, A3 e A4.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "O ponto e vírgula separa argumentos: =SOMA(A1;A4) soma só A1 e A4. Para o intervalo, usa-se dois-pontos: =SOMA(A1:A4).",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q033",
+   "numero": 33,
+   "prova": "P1",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-2",
+    "itemEdital": "2",
+    "nome": "Edição de textos, planilhas e apresentações (ambiente Microsoft Office)"
+   },
+   "topico": "Excel: referência absoluta",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Em uma planilha do Excel, se a célula D2 contiver a fórmula =B2*$C$1 e essa célula for copiada para D3, a fórmula em D3 será =B3*$C$1.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "B2 é referência relativa e vira B3 ao descer uma linha; $C$1 é absoluta e não muda.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q034",
+   "numero": 34,
+   "prova": "P1",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-2",
+    "itemEdital": "2",
+    "nome": "Edição de textos, planilhas e apresentações (ambiente Microsoft Office)"
+   },
+   "topico": "Word: atalhos em português",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "No Microsoft Word em português, o atalho Ctrl + N aplica o efeito negrito ao texto selecionado.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Na versão em português, Ctrl + N aplica negrito, Ctrl + I aplica itálico e Ctrl + S aplica sublinhado.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q035",
+   "numero": 35,
+   "prova": "P1",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-3.2",
+    "itemEdital": "3.2",
+    "nome": "Programas de navegação (Microsoft Edge, Mozilla Firefox e Google Chrome e similares)"
+   },
+   "topico": "Navegação privativa",
+   "dificuldade": "media",
+   "habilidade": "compreensao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Ao utilizar a janela de navegação InPrivate do Microsoft Edge, o usuário impede que o provedor de acesso e os sítios visitados registrem sua atividade na Internet.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "A navegação privativa só deixa de guardar histórico, cookies e dados do formulário no próprio computador. Provedor, rede da empresa e sítios continuam podendo registrar o acesso.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q036",
+   "numero": 36,
+   "prova": "P1",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-3.1",
+    "itemEdital": "3.1",
+    "nome": "Conceitos básicos, ferramentas, aplicativos e procedimentos de Internet e intranet"
+   },
+   "topico": "Intranet",
+   "dificuldade": "media",
+   "habilidade": "compreensao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "A intranet é uma rede de acesso restrito a uma organização, mas utiliza os mesmos protocolos e tecnologias da Internet, como o TCP/IP e o HTTP.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "A intranet é privada, mas usa a pilha TCP/IP, navegadores e servidores web, como a Internet.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q037",
+   "numero": 37,
+   "prova": "P1",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-5.2",
+    "itemEdital": "5.2",
+    "nome": "Noções de malware, vírus, worms e pragas virtuais"
+   },
+   "topico": "Vírus x worm",
+   "dificuldade": "media",
+   "habilidade": "compreensao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "O worm, diferentemente do vírus, precisa anexar-se a um arquivo hospedeiro e depende da execução desse arquivo pelo usuário para se propagar.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "É o contrário: o vírus se anexa a um arquivo e depende da execução dele; o worm se propaga sozinho pela rede, explorando falhas, sem precisar de hospedeiro.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q038",
+   "numero": 38,
+   "prova": "P1",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-3.3",
+    "itemEdital": "3.3",
+    "nome": "Programas de correio eletrônico (Microsoft Outlook)"
+   },
+   "topico": "Cópia oculta",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "No Outlook, os destinatários incluídos no campo Cco recebem a mensagem, mas seus endereços não ficam visíveis para os demais destinatários.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Cco (com cópia oculta) esconde esses endereços dos destinatários de Para e Cc e dos outros destinatários em Cco.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q039",
+   "numero": 39,
+   "prova": "P1",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-3.4",
+    "itemEdital": "3.4",
+    "nome": "Sítios de busca e pesquisa na Internet"
+   },
+   "topico": "Operadores de busca",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "No Google, a pesquisa regimento filetype:pdf site:al.gov.br retorna arquivos em PDF que contenham o termo regimento e estejam hospedados em domínios terminados em al.gov.br.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "filetype: restringe o tipo de arquivo, e site: restringe o domínio (inclui os subdomínios de al.gov.br).",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q040",
+   "numero": 40,
+   "prova": "P1",
+   "disciplina": {
+    "id": "informatica",
+    "nome": "Informática"
+   },
+   "assunto": {
+    "id": "INF-5.4",
+    "itemEdital": "5.4",
+    "nome": "Procedimentos de backup"
+   },
+   "topico": "Backup diferencial",
+   "dificuldade": "dificil",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Em uma rotina com backup completo semanal e backups diferenciais diários, a restauração dos dados até o último dia exige o último backup completo e todos os backups diferenciais feitos após ele.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "O diferencial acumula tudo o que mudou desde o último completo; basta o último completo mais o último diferencial. Exigir todos os backups da sequência é característica do backup incremental.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q041",
+   "numero": 41,
+   "prova": "P1",
+   "disciplina": {
+    "id": "historia",
+    "nome": "História"
+   },
+   "assunto": {
+    "id": "CEAL-1.3",
+    "itemEdital": "1.3",
+    "nome": "Emancipação política da Capitania de Pernambuco em 1817"
+   },
+   "topico": "Emancipação de 1817",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://pt.wikipedia.org/wiki/Alagoas"
+   ],
+   "enunciado": "A separação de Alagoas da capitania de Pernambuco, formalizada por alvará régio em 1817, ocorreu no contexto da repressão à Revolução Pernambucana daquele ano.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "O alvará de 16/9/1817 tornou Alagoas capitania independente; a medida é associada à punição de Pernambuco pela revolta de 1817.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q042",
+   "numero": 42,
+   "prova": "P1",
+   "disciplina": {
+    "id": "historia",
+    "nome": "História"
+   },
+   "assunto": {
+    "id": "CEAL-1.4",
+    "itemEdital": "1.4",
+    "nome": "Elevação à Província em 1821"
+   },
+   "topico": "Província de Alagoas",
+   "dificuldade": "media",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://cdn.cebraspe.org.br/concursos/PM_AL_26/arquivos/3C4EB772A24C6CEA7E2BEC870BA30EF297257510B49914CFE95FE6FF14DA287B.html"
+   ],
+   "enunciado": "A elevação de Alagoas à condição de província, em 1821, ocorreu após a proclamação da Independência do Brasil.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "O edital situa a elevação em 1821; a Independência foi proclamada em 7 de setembro de 1822. Logo, a elevação é anterior à Independência.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q043",
+   "numero": 43,
+   "prova": "P1",
+   "disciplina": {
+    "id": "historia",
+    "nome": "História"
+   },
+   "assunto": {
+    "id": "CEAL-2",
+    "itemEdital": "2",
+    "nome": "Quilombo dos Palmares"
+   },
+   "topico": "Localização e liderança",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://pt.wikipedia.org/wiki/Quilombo_dos_Palmares"
+   ],
+   "enunciado": "O Quilombo dos Palmares tinha seu núcleo na Serra da Barriga, no atual município de União dos Palmares, e teve como uma de suas principais lideranças Zumbi, morto em novembro de 1695.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Palmares ficava na Serra da Barriga (hoje União dos Palmares/AL). Zumbi foi morto em emboscada em 20/11/1695.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q044",
+   "numero": 44,
+   "prova": "P1",
+   "disciplina": {
+    "id": "historia",
+    "nome": "História"
+   },
+   "assunto": {
+    "id": "CEAL-2.2",
+    "itemEdital": "2.2",
+    "nome": "Resistência à escravidão"
+   },
+   "topico": "Destruição de Palmares",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://pt.wikipedia.org/wiki/Quilombo_dos_Palmares"
+   ],
+   "enunciado": "A ofensiva que destruiu, em 1694, o mocambo do Macaco, sede de Palmares, foi conduzida exclusivamente por tropas regulares portuguesas, sem a participação de bandeirantes.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "A ofensiva, sob o governo de Pernambuco, contou com bandeirantes paulistas liderados por Domingos Jorge Velho; o Macaco caiu em 1694.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q045",
+   "numero": 45,
+   "prova": "P1",
+   "disciplina": {
+    "id": "historia",
+    "nome": "História"
+   },
+   "assunto": {
+    "id": "CEAL-6.1",
+    "itemEdital": "6.1",
+    "nome": "Manifestações culturais populares"
+   },
+   "topico": "Guerreiro",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://pt.wikipedia.org/wiki/Guerreiro_(folguedo)"
+   ],
+   "enunciado": "O guerreiro, folguedo natalino típico de Alagoas, foi trazido de Portugal no século XVI e manteve-se praticamente inalterado desde o período colonial.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "O guerreiro surgiu em Alagoas no fim da década de 1920, da fusão de reisados, chegança, pastoris e auto das caboclinhas. Não é transplante português do século XVI.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q046",
+   "numero": 46,
+   "prova": "P1",
+   "disciplina": {
+    "id": "geografia",
+    "nome": "Geografia"
+   },
+   "assunto": {
+    "id": "CEAL-3.2",
+    "itemEdital": "3.2",
+    "nome": "Rio São Francisco"
+   },
+   "topico": "Foz do São Francisco",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://pt.wikipedia.org/wiki/Alagoas"
+   ],
+   "enunciado": "O rio São Francisco marca a divisa entre Alagoas e Sergipe, e sua foz localiza-se entre os municípios de Piaçabuçu (AL) e Brejo Grande (SE).",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "O baixo São Francisco separa AL e SE; a foz fica entre Piaçabuçu/AL e Brejo Grande/SE.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q047",
+   "numero": 47,
+   "prova": "P1",
+   "disciplina": {
+    "id": "geografia",
+    "nome": "Geografia"
+   },
+   "assunto": {
+    "id": "CEAL-3.1",
+    "itemEdital": "3.1",
+    "nome": "Litoral, Zona da Mata, Agreste e Sertão"
+   },
+   "topico": "Agreste",
+   "dificuldade": "media",
+   "habilidade": "compreensao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://pt.wikipedia.org/wiki/Alagoas"
+   ],
+   "enunciado": "O Agreste alagoano é uma faixa de transição entre a Zona da Mata e o Sertão, e Arapiraca é a sua principal cidade.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "O Agreste fica entre a Zona da Mata úmida e o Sertão semiárido; Arapiraca é a cidade-polo da região e sede de uma das duas regiões intermediárias do IBGE no estado.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q048",
+   "numero": 48,
+   "prova": "P1",
+   "disciplina": {
+    "id": "geografia",
+    "nome": "Geografia"
+   },
+   "assunto": {
+    "id": "CEAL-4.1",
+    "itemEdital": "4.1",
+    "nome": "Maceió como capital estadual"
+   },
+   "topico": "Mudança da capital",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://pt.wikipedia.org/wiki/Maceió"
+   ],
+   "enunciado": "Maceió é a capital de Alagoas desde a emancipação da capitania, em 1817.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Maceió só se tornou capital em 9/12/1839, quando foi elevada a cidade. Antes, a sede era a antiga vila de Alagoas (hoje Marechal Deodoro).",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q049",
+   "numero": 49,
+   "prova": "P1",
+   "disciplina": {
+    "id": "geografia",
+    "nome": "Geografia"
+   },
+   "assunto": {
+    "id": "CEAL-4.3",
+    "itemEdital": "4.3",
+    "nome": "Poderes Executivo, Legislativo e Judiciário"
+   },
+   "topico": "Poder Legislativo estadual",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   "enunciado": "Em Alagoas, como nos demais estados, o Poder Legislativo é unicameral e exercido pela Assembleia Legislativa.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "A CF (art. 27) organiza o Legislativo estadual em uma só casa, a Assembleia Legislativa, com deputados estaduais.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q050",
+   "numero": 50,
+   "prova": "P1",
+   "disciplina": {
+    "id": "geografia",
+    "nome": "Geografia"
+   },
+   "assunto": {
+    "id": "CEAL-5.1",
+    "itemEdital": "5.1",
+    "nome": "Agroindústria canavieira"
+   },
+   "topico": "Localização da cana",
+   "dificuldade": "facil",
+   "habilidade": "compreensao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://pt.wikipedia.org/wiki/Alagoas"
+   ],
+   "enunciado": "A agroindústria canavieira alagoana concentra-se no Sertão, região que oferece as chuvas regulares necessárias ao cultivo da cana-de-açúcar.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "A cana se concentra na Zona da Mata (faixa litorânea úmida). O Sertão é semiárido, com chuvas escassas e irregulares.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q051",
+   "numero": 51,
+   "prova": "P2",
+   "disciplina": {
+    "id": "legislacao-estadual",
+    "nome": "Legislação Estadual"
+   },
+   "assunto": {
+    "id": "LEG-1",
+    "itemEdital": "1",
+    "nome": "Lei Estadual nº 5.346/1992 (Estatuto dos Policiais Militares do Estado de Alagoas)"
+   },
+   "topico": "Hierarquia e disciplina",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "Lei AL 5.346/1992 (texto consolidado até a Lei 7.657/2014, PDF enviado pelo Hugo: fichas/pdfs/al-lei-5346-1992-estatuto-pmal.pdf)"
+   ],
+   "enunciado": "Conforme o Estatuto dos Policiais Militares de Alagoas, a hierarquia é estabelecida por postos e graduações, e a autoridade e a responsabilidade crescem com o grau hierárquico.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 9º, §§ 1º e 2º, da Lei 5.346/1992: a hierarquia é estabelecida por postos e graduações; a autoridade e a responsabilidade crescem com o grau hierárquico.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q052",
+   "numero": 52,
+   "prova": "P2",
+   "disciplina": {
+    "id": "legislacao-estadual",
+    "nome": "Legislação Estadual"
+   },
+   "assunto": {
+    "id": "LEG-1",
+    "itemEdital": "1",
+    "nome": "Lei Estadual nº 5.346/1992 (Estatuto dos Policiais Militares do Estado de Alagoas)"
+   },
+   "topico": "Alcance da disciplina",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "Lei AL 5.346/1992 (texto consolidado até a Lei 7.657/2014, PDF enviado pelo Hugo: fichas/pdfs/al-lei-5346-1992-estatuto-pmal.pdf)"
+   ],
+   "enunciado": "Segundo o Estatuto dos Policiais Militares de Alagoas, a disciplina e o respeito à hierarquia devem ser mantidos entre os policiais militares da ativa, mas não alcançam os da reserva remunerada e os reformados.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 9º, § 4º: a disciplina e o respeito à hierarquia devem ser mantidos em todas as circunstâncias entre os policiais militares da ativa, da reserva remunerada e reformados.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q053",
+   "numero": 53,
+   "prova": "P2",
+   "disciplina": {
+    "id": "legislacao-estadual",
+    "nome": "Legislação Estadual"
+   },
+   "assunto": {
+    "id": "LEG-2",
+    "itemEdital": "2",
+    "nome": "Decreto Estadual nº 37.042/1996 (Regulamento Disciplinar da Polícia Militar de Alagoas)"
+   },
+   "topico": "Competência disciplinar",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "Decreto AL 37.042/1996, art. 11 (PDF enviado pelo Hugo: fichas/pdfs/al-decreto-37042-1996-rdpm-pmal.pdf)"
+   ],
+   "enunciado": "De acordo com o Regulamento Disciplinar da Polícia Militar de Alagoas, a competência para aplicar as prescrições nele contidas é conferida ao cargo, e não ao grau hierárquico.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 11 do Decreto 37.042/1996: a competência para aplicar as prescrições do regulamento é conferida ao cargo e não ao grau hierárquico.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q054",
+   "numero": 54,
+   "prova": "P2",
+   "disciplina": {
+    "id": "legislacao-estadual",
+    "nome": "Legislação Estadual"
+   },
+   "assunto": {
+    "id": "LEG-1",
+    "itemEdital": "1",
+    "nome": "Lei Estadual nº 5.346/1992 (Estatuto dos Policiais Militares do Estado de Alagoas)"
+   },
+   "topico": "Círculos hierárquicos",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "Lei AL 5.346/1992 (texto consolidado até a Lei 7.657/2014, PDF enviado pelo Hugo: fichas/pdfs/al-lei-5346-1992-estatuto-pmal.pdf)"
+   ],
+   "enunciado": "De acordo com o Estatuto dos Policiais Militares de Alagoas, o capitão integra o círculo de oficiais subalternos, ao lado do primeiro-tenente e do segundo-tenente.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 11, a, da Lei 5.346/1992: o capitão forma sozinho o círculo de oficiais intermediários. O círculo de oficiais subalternos reúne primeiro-tenente e segundo-tenente.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q055",
+   "numero": 55,
+   "prova": "P2",
+   "disciplina": {
+    "id": "legislacao-estadual",
+    "nome": "Legislação Estadual"
+   },
+   "assunto": {
+    "id": "LEG-2",
+    "itemEdital": "2",
+    "nome": "Decreto Estadual nº 37.042/1996 (Regulamento Disciplinar da Polícia Militar de Alagoas)"
+   },
+   "topico": "Abrangência do regulamento",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "Decreto AL 37.042/1996, arts. 9º e 10 (PDF enviado pelo Hugo: fichas/pdfs/al-decreto-37042-1996-rdpm-pmal.pdf)"
+   ],
+   "enunciado": "Estão sujeitos ao Regulamento Disciplinar da Polícia Militar de Alagoas apenas os policiais militares da ativa.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 9º do Decreto 37.042/1996: estão sujeitos ao regulamento os policiais militares na ativa e os na inatividade (art. 10 trata da aplicação aos inativos).",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q056",
+   "numero": 56,
+   "prova": "P2",
+   "disciplina": {
+    "id": "legislacao-estadual",
+    "nome": "Legislação Estadual"
+   },
+   "assunto": {
+    "id": "LEG-18",
+    "itemEdital": "18",
+    "nome": "Lei Federal nº 14.751/2023 (Lei orgânica da Polícia Militar)"
+   },
+   "topico": "Subordinação",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/L14751.htm"
+   ],
+   "enunciado": "Nos termos da Lei Orgânica Nacional das Polícias Militares e dos Corpos de Bombeiros Militares, as polícias militares subordinam-se aos governadores dos estados, do Distrito Federal e dos territórios.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 7º da Lei 14.751/2023.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q057",
+   "numero": 57,
+   "prova": "P2",
+   "disciplina": {
+    "id": "legislacao-estadual",
+    "nome": "Legislação Estadual"
+   },
+   "assunto": {
+    "id": "LEG-18",
+    "itemEdital": "18",
+    "nome": "Lei Federal nº 14.751/2023 (Lei orgânica da Polícia Militar)"
+   },
+   "topico": "Comando-geral",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/L14751.htm"
+   ],
+   "enunciado": "A Lei nº 14.751/2023 permite que o governador escolha o comandante-geral da polícia militar entre oficiais da ativa ou da reserva remunerada, independentemente do posto.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Arts. 2º e 29: o comandante-geral é nomeado pelo governador entre oficiais da ativa do último posto do Quadro de Oficiais de Estado-Maior, com curso de comando e estado-maior.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q058",
+   "numero": 58,
+   "prova": "P2",
+   "disciplina": {
+    "id": "legislacao-estadual",
+    "nome": "Legislação Estadual"
+   },
+   "assunto": {
+    "id": "LEG-18",
+    "itemEdital": "18",
+    "nome": "Lei Federal nº 14.751/2023 (Lei orgânica da Polícia Militar)"
+   },
+   "topico": "Princípios básicos",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/L14751.htm"
+   ],
+   "enunciado": "Entre os princípios básicos das polícias militares previstos na Lei nº 14.751/2023 incluem-se a hierarquia, a disciplina, o respeito aos direitos humanos e a participação comunitária.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 3º da Lei 14.751/2023 lista, entre outros, hierarquia, disciplina, respeito aos direitos humanos, legalidade, eficiência e participação comunitária.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q059",
+   "numero": 59,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-penal",
+    "nome": "Direito Penal"
+   },
+   "assunto": {
+    "id": "LEG-3",
+    "itemEdital": "3",
+    "nome": "Decreto-Lei nº 2.848/1940 (Parte geral do Código Penal): Título I a III"
+   },
+   "topico": "Lei penal no tempo",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+   ],
+   "enunciado": "A lei posterior que, de qualquer modo, favorecer o agente aplica-se aos fatos anteriores, ainda que decididos por sentença condenatória transitada em julgado.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 2º, parágrafo único, do CP.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q060",
+   "numero": 60,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-penal",
+    "nome": "Direito Penal"
+   },
+   "assunto": {
+    "id": "LEG-3",
+    "itemEdital": "3",
+    "nome": "Decreto-Lei nº 2.848/1940 (Parte geral do Código Penal): Título I a III"
+   },
+   "topico": "Lugar do crime",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+   ],
+   "enunciado": "Quanto ao lugar do crime, o Código Penal considera praticado o crime apenas no lugar em que se produziu ou deveria produzir-se o resultado.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "O art. 6º adota a ubiquidade: lugar da ação ou omissão, no todo ou em parte, e também onde se produziu ou deveria produzir-se o resultado.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q061",
+   "numero": 61,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-penal",
+    "nome": "Direito Penal"
+   },
+   "assunto": {
+    "id": "LEG-3",
+    "itemEdital": "3",
+    "nome": "Decreto-Lei nº 2.848/1940 (Parte geral do Código Penal): Título I a III"
+   },
+   "topico": "Legítima defesa do agente de segurança",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+   ],
+   "enunciado": "Considera-se também em legítima defesa o agente de segurança pública que repele agressão ou risco de agressão a vítima mantida refém durante a prática de crimes.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 25, parágrafo único, do CP, incluído pela Lei 13.964/2019.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q062",
+   "numero": 62,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-penal",
+    "nome": "Direito Penal"
+   },
+   "assunto": {
+    "id": "LEG-3",
+    "itemEdital": "3",
+    "nome": "Decreto-Lei nº 2.848/1940 (Parte geral do Código Penal): Título I a III"
+   },
+   "topico": "Arrependimento posterior",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "situacao_hipotetica",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+   ],
+   "enunciado": "Lucas furtou, sem violência ou grave ameaça, um celular e, arrependido, restituiu-o à vítima por ato voluntário após o recebimento da denúncia, mas antes da sentença. Nessa situação, Lucas terá direito à redução de pena prevista para o arrependimento posterior.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 16 do CP: a redução de um a dois terços exige reparação ou restituição até o recebimento da denúncia ou da queixa. Depois disso, cabe só a atenuante genérica do art. 65, III, b.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q063",
+   "numero": 63,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-penal",
+    "nome": "Direito Penal"
+   },
+   "assunto": {
+    "id": "LEG-3",
+    "itemEdital": "3",
+    "nome": "Decreto-Lei nº 2.848/1940 (Parte geral do Código Penal): Título I a III"
+   },
+   "topico": "Territorialidade: aeronaves e embarcações estrangeiras",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+   ],
+   "enunciado": "A lei brasileira aplica-se aos crimes praticados a bordo de embarcação estrangeira de propriedade privada que se encontre em porto ou mar territorial do Brasil.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 5º, § 2º, do CP: também se aplica a lei brasileira a bordo de aeronaves ou embarcações estrangeiras privadas em pouso ou espaço aéreo nacional, ou em porto ou mar territorial do Brasil.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q064",
+   "numero": 64,
+   "prova": "P2",
+   "disciplina": {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial"
+   },
+   "assunto": {
+    "id": "LEG-6",
+    "itemEdital": "6",
+    "nome": "Lei nº 12.850/2013 (crime organizado)"
+   },
+   "topico": "Conceito de organização criminosa",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12850.htm"
+   ],
+   "enunciado": "Para a Lei nº 12.850/2013, considera-se organização criminosa a associação de três ou mais pessoas, estruturalmente ordenada e com divisão de tarefas, para obter vantagem mediante a prática de infrações penais com pena máxima superior a quatro anos ou de caráter transnacional.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 1º, § 1º: são quatro ou mais pessoas. Três ou mais é o número da associação criminosa do art. 288 do CP.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q065",
+   "numero": 65,
+   "prova": "P2",
+   "disciplina": {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial"
+   },
+   "assunto": {
+    "id": "LEG-4",
+    "itemEdital": "4",
+    "nome": "Lei nº 7.716/1989 (crimes resultantes de preconceitos de raça ou de cor)"
+   },
+   "topico": "Injúria racial",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/leis/l7716.htm"
+   ],
+   "enunciado": "A injúria racial, que consiste em injuriar alguém, ofendendo-lhe a dignidade ou o decoro, em razão de raça, cor, etnia ou procedência nacional, está tipificada na Lei nº 7.716/1989, com pena de reclusão de dois a cinco anos e multa.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 2º-A da Lei 7.716/1989, incluído pela Lei 14.532/2023.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q066",
+   "numero": 66,
+   "prova": "P2",
+   "disciplina": {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial"
+   },
+   "assunto": {
+    "id": "LEG-5",
+    "itemEdital": "5",
+    "nome": "Lei nº 8.072/1990 e Lei nº 8.930/1994 (crimes hediondos)"
+   },
+   "topico": "Homicídio em atividade de grupo de extermínio",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/leis/l8072.htm"
+   ],
+   "enunciado": "O homicídio simples é considerado crime hediondo quando praticado em atividade típica de grupo de extermínio, ainda que cometido por um só agente.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 1º, I, da Lei 8.072/1990 (redação vinda da Lei 8.930/1994 e mantida pelas alterações posteriores).",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q067",
+   "numero": 67,
+   "prova": "P2",
+   "disciplina": {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial"
+   },
+   "assunto": {
+    "id": "LEG-9",
+    "itemEdital": "9",
+    "nome": "Lei nº 10.826/2003 (Estatuto do Desarmamento)"
+   },
+   "topico": "Inafiançabilidade declarada inconstitucional",
+   "dificuldade": "dificil",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.826.htm"
+   ],
+   "enunciado": "O porte ilegal de arma de fogo de uso permitido é crime inafiançável, salvo quando a arma estiver registrada em nome do agente.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "O parágrafo único do art. 14, que previa a inafiançabilidade, foi declarado inconstitucional pelo STF na ADI 3.112; o crime admite fiança.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q068",
+   "numero": 68,
+   "prova": "P2",
+   "disciplina": {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial"
+   },
+   "assunto": {
+    "id": "LEG-7",
+    "itemEdital": "7",
+    "nome": "Lei nº 9.455/1997 (crimes de tortura)"
+   },
+   "topico": "Efeitos da condenação",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/leis/l9455.htm"
+   ],
+   "enunciado": "A condenação por crime de tortura acarreta a perda do cargo, função ou emprego público e a interdição para seu exercício pelo dobro do prazo da pena aplicada.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 1º, § 5º, da Lei 9.455/1997. O efeito é automático, sem precisar de fundamentação específica na sentença.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q069",
+   "numero": 69,
+   "prova": "P2",
+   "disciplina": {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial"
+   },
+   "assunto": {
+    "id": "LEG-8",
+    "itemEdital": "8",
+    "nome": "Lei nº 9.605/1998 (crimes contra o meio ambiente)"
+   },
+   "topico": "Responsabilidade da pessoa jurídica",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm"
+   ],
+   "enunciado": "Nos crimes ambientais, a responsabilização penal da pessoa jurídica exclui a das pessoas físicas autoras, coautoras ou partícipes do mesmo fato.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 3º, parágrafo único, da Lei 9.605/1998: a responsabilidade da pessoa jurídica não exclui a das pessoas físicas.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q070",
+   "numero": 70,
+   "prova": "P2",
+   "disciplina": {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial"
+   },
+   "assunto": {
+    "id": "LEG-11",
+    "itemEdital": "11",
+    "nome": "Lei nº 11.340/2006 (Lei Maria da Penha)"
+   },
+   "topico": "Afastamento do agressor pelo policial",
+   "dificuldade": "dificil",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "situacao_hipotetica",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm"
+   ],
+   "enunciado": "Em município que não é sede de comarca, uma guarnição atende ocorrência de violência doméstica com risco atual à integridade física da vítima, e não há delegado disponível no momento. Nessa situação, o policial pode afastar imediatamente o agressor do lar, e o juiz deve ser comunicado no prazo máximo de 24 horas.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 12-C, III e § 1º, da Lei 11.340/2006 (caput com redação da Lei 15.411/2026): o juiz, comunicado em até 24 horas, decide em igual prazo sobre manter ou revogar a medida.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q071",
+   "numero": 71,
+   "prova": "P2",
+   "disciplina": {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial"
+   },
+   "assunto": {
+    "id": "LEG-10",
+    "itemEdital": "10",
+    "nome": "Lei nº 11.343/2006 (Lei de Drogas)"
+   },
+   "topico": "Porte para consumo pessoal",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm"
+   ],
+   "enunciado": "Quem traz consigo droga para consumo pessoal, sem autorização, está sujeito a pena de detenção, que pode ser substituída por advertência sobre os efeitos das drogas.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 28 da Lei 11.343/2006: as penas são advertência, prestação de serviços à comunidade e medida educativa. Não há pena privativa de liberdade.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q072",
+   "numero": 72,
+   "prova": "P2",
+   "disciplina": {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial"
+   },
+   "assunto": {
+    "id": "LEG-13",
+    "itemEdital": "13",
+    "nome": "Lei nº 8.069/1990 (Estatuto da Criança e do Adolescente)"
+   },
+   "topico": "Conceito de criança e adolescente",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/leis/l8069.htm"
+   ],
+   "enunciado": "Para os efeitos do ECA, considera-se criança a pessoa até doze anos de idade incompletos, e adolescente aquela entre doze e dezoito anos de idade.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 2º do ECA. Em casos expressos em lei, o Estatuto aplica-se excepcionalmente a pessoas entre 18 e 21 anos.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q073",
+   "numero": 73,
+   "prova": "P2",
+   "disciplina": {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial"
+   },
+   "assunto": {
+    "id": "LEG-14",
+    "itemEdital": "14",
+    "nome": "Lei nº 13.869/2019 (abuso de autoridade)"
+   },
+   "topico": "Ação penal",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm"
+   ],
+   "enunciado": "Os crimes de abuso de autoridade previstos na Lei nº 13.869/2019 são de ação penal pública condicionada à representação do ofendido.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 3º: são de ação penal pública incondicionada, admitida a ação privada subsidiária se o MP não agir no prazo legal.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q074",
+   "numero": 74,
+   "prova": "P2",
+   "disciplina": {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial"
+   },
+   "assunto": {
+    "id": "LEG-15",
+    "itemEdital": "15",
+    "nome": "Lei nº 7.960/1989 (prisão temporária) e suas alterações"
+   },
+   "topico": "Decretação",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/leis/l7960.htm"
+   ],
+   "enunciado": "A prisão temporária pode ser decretada pelo juiz de ofício, durante o inquérito policial, pelo prazo de cinco dias, prorrogável por igual período.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 2º da Lei 7.960/1989: o juiz decreta a prisão temporária diante de representação da autoridade policial ou de requerimento do MP. Não há decretação de ofício. O prazo de 5 dias, prorrogável uma vez, está correto.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q075",
+   "numero": 75,
+   "prova": "P2",
+   "disciplina": {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial"
+   },
+   "assunto": {
+    "id": "LEG-17",
+    "itemEdital": "17",
+    "nome": "Lei nº 10.259/2001 (juizados especiais cíveis e criminais no âmbito da justiça federal)"
+   },
+   "topico": "Competência do JEF criminal",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10259.htm"
+   ],
+   "enunciado": "Compete ao juizado especial federal criminal processar e julgar os feitos de competência da justiça federal relativos às infrações de menor potencial ofensivo, respeitadas as regras de conexão e continência.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 2º da Lei 10.259/2001, com redação da Lei 11.313/2006.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q076",
+   "numero": 76,
+   "prova": "P2",
+   "disciplina": {
+    "id": "legislacao-especial",
+    "nome": "Legislação Penal Especial"
+   },
+   "assunto": {
+    "id": "LEG-16",
+    "itemEdital": "16",
+    "nome": "Lei nº 9.099/1995 (juizados especiais)"
+   },
+   "topico": "Infração de menor potencial ofensivo",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm"
+   ],
+   "enunciado": "Consideram-se infrações de menor potencial ofensivo apenas os crimes a que a lei comine pena máxima não superior a dois anos, cumulada ou não com multa, excluídas as contravenções penais.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 61 da Lei 9.099/1995 (redação da Lei 11.313/2006): as contravenções penais também são infrações de menor potencial ofensivo.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q077",
+   "numero": 77,
+   "prova": "P2",
+   "disciplina": {
+    "id": "legislacao-transito",
+    "nome": "Legislação de Trânsito"
+   },
+   "assunto": {
+    "id": "LEG-12",
+    "itemEdital": "12",
+    "nome": "Lei nº 9.503/1997 (Código de Trânsito Brasileiro)"
+   },
+   "topico": "Veículos de polícia: alarme e iluminação",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "situacao_hipotetica",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm"
+   ],
+   "enunciado": "Durante o patrulhamento preventivo de rotina, sem atendimento de ocorrência, o condutor de uma viatura policial pode manter acionados o alarme sonoro e a iluminação intermitente, para ampliar a sensação de segurança.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 29, VII, c, do CTB (redação da Lei 14.440/2022): o alarme sonoro e a iluminação intermitente só podem ser usados na efetiva prestação de serviço de urgência.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q078",
+   "numero": 78,
+   "prova": "P2",
+   "disciplina": {
+    "id": "legislacao-transito",
+    "nome": "Legislação de Trânsito"
+   },
+   "assunto": {
+    "id": "LEG-12",
+    "itemEdital": "12",
+    "nome": "Lei nº 9.503/1997 (Código de Trânsito Brasileiro)"
+   },
+   "topico": "Velocidade sem sinalização",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm"
+   ],
+   "enunciado": "Onde não existir sinalização regulamentadora, a velocidade máxima permitida nas vias urbanas arteriais é de sessenta quilômetros por hora.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 61, § 1º, I, b, do CTB: 80 km/h em vias de trânsito rápido, 60 nas arteriais, 40 nas coletoras e 30 nas locais.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q079",
+   "numero": 79,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-administrativo",
+    "nome": "Direito Administrativo"
+   },
+   "assunto": {
+    "id": "DA-3",
+    "itemEdital": "3",
+    "nome": "Poderes da administração pública"
+   },
+   "topico": "Autoexecutoriedade",
+   "dificuldade": "media",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "A autoexecutoriedade está presente em todos os atos de polícia administrativa, pois a administração nunca depende de prévia autorização judicial para executá-los.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "A autoexecutoriedade não é absoluta: existe quando a lei a prevê ou em situação de urgência. A cobrança de multa não paga, por exemplo, depende de execução judicial.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q080",
+   "numero": 80,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-administrativo",
+    "nome": "Direito Administrativo"
+   },
+   "assunto": {
+    "id": "DA-1",
+    "itemEdital": "1",
+    "nome": "Princípios"
+   },
+   "topico": "Impessoalidade e publicidade",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   "enunciado": "A vedação de que constem nomes, símbolos ou imagens que caracterizem promoção pessoal de autoridades na publicidade de atos e campanhas de órgãos públicos decorre do princípio da impessoalidade.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 37, § 1º, da CF. A doutrina liga a regra à impessoalidade: a atuação é do órgão, não do agente.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q081",
+   "numero": 81,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-administrativo",
+    "nome": "Direito Administrativo"
+   },
+   "assunto": {
+    "id": "DA-2",
+    "itemEdital": "2",
+    "nome": "Regime jurídico administrativo"
+   },
+   "topico": "Indisponibilidade do interesse público",
+   "dificuldade": "media",
+   "habilidade": "compreensao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Em razão da indisponibilidade do interesse público, o administrador não pode renunciar aos poderes que a lei lhe confere nem deixar de exercê-los quando o interesse público o exige.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "O agente administra interesse alheio (da coletividade); por isso os poderes são deveres (poder-dever) e não podem ser renunciados.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q082",
+   "numero": 82,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-administrativo",
+    "nome": "Direito Administrativo"
+   },
+   "assunto": {
+    "id": "DA-5",
+    "itemEdital": "5",
+    "nome": "Atos administrativos"
+   },
+   "topico": "Revogação",
+   "dificuldade": "media",
+   "habilidade": "compreensao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "O Poder Judiciário, no exercício da função jurisdicional, pode revogar ato administrativo que considere inconveniente ou inoportuno.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "A revogação, por conveniência e oportunidade, é privativa da administração que praticou o ato. O Judiciário, em sua função típica, só anula atos ilegais (Súmula 473 do STF).",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q083",
+   "numero": 83,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-administrativo",
+    "nome": "Direito Administrativo"
+   },
+   "assunto": {
+    "id": "DA-4",
+    "itemEdital": "4",
+    "nome": "Serviço público"
+   },
+   "topico": "Concessão e permissão",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   "enunciado": "Incumbe ao poder público, na forma da lei, diretamente ou sob regime de concessão ou permissão, sempre por meio de licitação, a prestação de serviços públicos.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 175 da CF.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q084",
+   "numero": 84,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-administrativo",
+    "nome": "Direito Administrativo"
+   },
+   "assunto": {
+    "id": "DA-6",
+    "itemEdital": "6",
+    "nome": "Contratos administrativos e licitação"
+   },
+   "topico": "Modalidades da Lei 14.133",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   ],
+   "enunciado": "A tomada de preços e o convite figuram entre as modalidades de licitação previstas na Lei nº 14.133/2021.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 28 da Lei 14.133/2021: pregão, concorrência, concurso, leilão e diálogo competitivo. Tomada de preços e convite eram da Lei 8.666/1993.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q085",
+   "numero": 85,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-administrativo",
+    "nome": "Direito Administrativo"
+   },
+   "assunto": {
+    "id": "DA-8",
+    "itemEdital": "8",
+    "nome": "Administração direta e indireta"
+   },
+   "topico": "Empresa pública",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+    "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13303.htm"
+   ],
+   "enunciado": "A empresa pública e a sociedade de economia mista têm sua criação autorizada por lei específica, e a empresa pública pode revestir-se de qualquer das formas admitidas em direito.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 37, XIX, da CF (criação autorizada por lei específica) e Lei 13.303/2016: a sociedade de economia mista é sociedade anônima; a empresa pública pode adotar qualquer forma admitida em direito.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q086",
+   "numero": 86,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-administrativo",
+    "nome": "Direito Administrativo"
+   },
+   "assunto": {
+    "id": "DA-7",
+    "itemEdital": "7",
+    "nome": "Bens públicos"
+   },
+   "topico": "Usucapião de bens públicos",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+    "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"
+   ],
+   "enunciado": "Os bens públicos dominicais, por não estarem afetados a uma finalidade pública, podem ser adquiridos por usucapião.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Bens públicos não estão sujeitos a usucapião, sejam de uso comum, especiais ou dominicais (CF, arts. 183, § 3º, e 191, parágrafo único; CC, art. 102).",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q087",
+   "numero": 87,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-administrativo",
+    "nome": "Direito Administrativo"
+   },
+   "assunto": {
+    "id": "DA-10",
+    "itemEdital": "10",
+    "nome": "Responsabilidades do Estado"
+   },
+   "topico": "Ação direta contra o agente",
+   "dificuldade": "dificil",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   "enunciado": "A responsabilidade civil do Estado pelos danos que seus agentes causarem a terceiros é objetiva, e, segundo o STF, a vítima deve propor a ação contra o Estado, e não diretamente contra o agente, ressalvado o direito de regresso deste em caso de dolo ou culpa.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 37, § 6º, da CF e Tema 940 do STF: a ação é proposta contra o Estado (ou a prestadora de serviço), que depois cobra do agente se houver dolo ou culpa.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q088",
+   "numero": 88,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-administrativo",
+    "nome": "Direito Administrativo"
+   },
+   "assunto": {
+    "id": "DA-9",
+    "itemEdital": "9",
+    "nome": "Controle da administração pública"
+   },
+   "topico": "Controle externo",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   "enunciado": "A fiscalização dos atos do Poder Executivo pelo tribunal de contas constitui modalidade de controle interno da administração.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "É controle externo, exercido pelo Legislativo com auxílio do tribunal de contas (arts. 70, 71 e 75 da CF).",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q089",
+   "numero": 89,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-constitucional",
+    "nome": "Direito Constitucional"
+   },
+   "assunto": {
+    "id": "DC-1",
+    "itemEdital": "1",
+    "nome": "Direitos e garantias fundamentais"
+   },
+   "topico": "Inviolabilidade do domicílio",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   "enunciado": "A casa é asilo inviolável, mas nela se pode penetrar, sem consentimento do morador, a qualquer hora em caso de flagrante delito, e, durante o dia, por determinação judicial.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 5º, XI, da CF.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q090",
+   "numero": 90,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-constitucional",
+    "nome": "Direito Constitucional"
+   },
+   "assunto": {
+    "id": "DC-1",
+    "itemEdital": "1",
+    "nome": "Direitos e garantias fundamentais"
+   },
+   "topico": "Direito de reunião",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   "enunciado": "A reunião pacífica, sem armas, em local aberto ao público depende de prévia autorização da autoridade competente.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 5º, XVI: independe de autorização; exige-se apenas prévio aviso à autoridade e que não frustre outra reunião convocada para o mesmo local.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q091",
+   "numero": 91,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-constitucional",
+    "nome": "Direito Constitucional"
+   },
+   "assunto": {
+    "id": "DC-1",
+    "itemEdital": "1",
+    "nome": "Direitos e garantias fundamentais"
+   },
+   "topico": "Habeas data",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   "enunciado": "O habeas data é a ação adequada para assegurar o conhecimento de informações relativas à pessoa do impetrante constantes de registros ou bancos de dados de entidades governamentais ou de caráter público.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 5º, LXXII, a, da CF.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q092",
+   "numero": 92,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-constitucional",
+    "nome": "Direito Constitucional"
+   },
+   "assunto": {
+    "id": "DC-1",
+    "itemEdital": "1",
+    "nome": "Direitos e garantias fundamentais"
+   },
+   "topico": "Cargos privativos de brasileiro nato",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   "enunciado": "O cargo de governador de estado é privativo de brasileiro nato.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "O rol do art. 12, § 3º, é taxativo: presidente e vice, presidentes da Câmara e do Senado, ministro do STF, carreira diplomática, oficial das Forças Armadas e ministro da Defesa. Governador não está nele.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q093",
+   "numero": 93,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-constitucional",
+    "nome": "Direito Constitucional"
+   },
+   "assunto": {
+    "id": "DC-1",
+    "itemEdital": "1",
+    "nome": "Direitos e garantias fundamentais"
+   },
+   "topico": "Elegibilidade do militar",
+   "dificuldade": "dificil",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "situacao_hipotetica",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   "enunciado": "Um soldado da PM AL com seis anos de serviço pretende candidatar-se a vereador. Nessa situação, ele é elegível, mas deverá afastar-se da atividade.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 14, § 8º, I, da CF: o militar alistável com menos de dez anos de serviço deve afastar-se da atividade; com mais de dez, é agregado.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q094",
+   "numero": 94,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-constitucional",
+    "nome": "Direito Constitucional"
+   },
+   "assunto": {
+    "id": "DC-2",
+    "itemEdital": "2",
+    "nome": "Estrutura e organização do Estado brasileiro"
+   },
+   "topico": "Competência legislativa sobre PMs",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   "enunciado": "Compete privativamente à União legislar sobre normas gerais de organização, efetivos, material bélico, garantias, convocação, mobilização, inatividades e pensões das polícias militares e dos corpos de bombeiros militares.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 22, XXI, da CF (redação da EC 103/2019). A Lei 14.751/2023 é exercício dessa competência.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q095",
+   "numero": 95,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-constitucional",
+    "nome": "Direito Constitucional"
+   },
+   "assunto": {
+    "id": "DC-2",
+    "itemEdital": "2",
+    "nome": "Estrutura e organização do Estado brasileiro"
+   },
+   "topico": "Incorporação de estados",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   "enunciado": "Os estados podem incorporar-se entre si, subdividir-se ou desmembrar-se, mediante aprovação da população diretamente interessada, por plebiscito, e do Congresso Nacional, por lei ordinária.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 18, § 3º, da CF: a aprovação do Congresso é por lei complementar.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q096",
+   "numero": 96,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-constitucional",
+    "nome": "Direito Constitucional"
+   },
+   "assunto": {
+    "id": "DC-2",
+    "itemEdital": "2",
+    "nome": "Estrutura e organização do Estado brasileiro"
+   },
+   "topico": "Competência material da União",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   "enunciado": "Compete à União organizar e manter a polícia civil, a polícia penal, a polícia militar e o corpo de bombeiros militar do Distrito Federal.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 21, XIV, da CF.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q097",
+   "numero": 97,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-constitucional",
+    "nome": "Direito Constitucional"
+   },
+   "assunto": {
+    "id": "DC-3",
+    "itemEdital": "3",
+    "nome": "Defesa do Estado e das instituições democráticas"
+   },
+   "topico": "Estado de defesa",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   "enunciado": "O estado de defesa somente pode ser decretado pelo presidente da República após autorização prévia do Congresso Nacional.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 136 da CF: o presidente decreta, ouvidos os Conselhos da República e de Defesa Nacional, e submete o decreto ao Congresso em 24 horas. Autorização prévia é exigida para o estado de sítio (art. 137).",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q098",
+   "numero": 98,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-constitucional",
+    "nome": "Direito Constitucional"
+   },
+   "assunto": {
+    "id": "DC-3",
+    "itemEdital": "3",
+    "nome": "Defesa do Estado e das instituições democráticas"
+   },
+   "topico": "Segurança pública após a EC 142/2026",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   "enunciado": "Na redação dada pela Emenda Constitucional nº 142/2026, a segurança pública é exercida em regime de cooperação federativa, e as polícias militares, a quem cabem a polícia ostensiva e a preservação da ordem pública, subordinam-se aos governadores.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 144, caput, § 5º e § 6º, da CF, com a redação da EC 142/2026.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q099",
+   "numero": 99,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-processual-penal",
+    "nome": "Direito Processual Penal"
+   },
+   "assunto": {
+    "id": "DPP-1",
+    "itemEdital": "1",
+    "nome": "Inquérito policial"
+   },
+   "topico": "Dispensabilidade",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689.htm"
+   ],
+   "enunciado": "O inquérito policial é procedimento indispensável ao oferecimento da denúncia pelo Ministério Público.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "O inquérito é dispensável: a denúncia pode basear-se em outros elementos (arts. 12, 27, 39, § 5º, e 46, § 1º, do CPP).",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q100",
+   "numero": 100,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-processual-penal",
+    "nome": "Direito Processual Penal"
+   },
+   "assunto": {
+    "id": "DPP-1",
+    "itemEdital": "1",
+    "nome": "Inquérito policial"
+   },
+   "topico": "Arquivamento",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689.htm"
+   ],
+   "enunciado": "A autoridade policial não poderá mandar arquivar autos de inquérito.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 17 do CPP.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q101",
+   "numero": 101,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-processual-penal",
+    "nome": "Direito Processual Penal"
+   },
+   "assunto": {
+    "id": "DPP-1",
+    "itemEdital": "1",
+    "nome": "Inquérito policial"
+   },
+   "topico": "Prazos",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689.htm"
+   ],
+   "enunciado": "Em regra, o inquérito deve terminar em 10 dias se o indiciado estiver preso e em 30 dias se estiver solto.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 10 do CPP. Leis especiais trazem prazos próprios (ex.: Lei de Drogas, Justiça Federal).",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q102",
+   "numero": 102,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-processual-penal",
+    "nome": "Direito Processual Penal"
+   },
+   "assunto": {
+    "id": "DPP-2",
+    "itemEdital": "2",
+    "nome": "Ação penal"
+   },
+   "topico": "Retratação da representação",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689.htm"
+   ],
+   "enunciado": "Na ação penal pública condicionada, a representação é retratável até a sentença de primeiro grau.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 25 do CPP: a representação é irretratável depois de oferecida a denúncia.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q103",
+   "numero": 103,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-processual-penal",
+    "nome": "Direito Processual Penal"
+   },
+   "assunto": {
+    "id": "DPP-2",
+    "itemEdital": "2",
+    "nome": "Ação penal"
+   },
+   "topico": "Indivisibilidade da ação privada",
+   "dificuldade": "media",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "situacao_hipotetica",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689.htm"
+   ],
+   "enunciado": "Ana foi ofendida em sua honra por Bruno e Carlos, em crime de ação penal privada, e ofereceu queixa somente contra Bruno, com quem tem desavença antiga. Nessa situação, a queixa contra qualquer dos autores obriga ao processo de todos, cabendo ao Ministério Público velar pela indivisibilidade.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 48 do CPP. A renúncia em relação a um dos autores se estende aos demais (art. 49).",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q104",
+   "numero": 104,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-penal-militar",
+    "nome": "Direito Penal Militar"
+   },
+   "assunto": {
+    "id": "DPM-10",
+    "itemEdital": "10",
+    "nome": "Crimes militares em tempo de paz"
+   },
+   "topico": "Crime militar por extensão",
+   "dificuldade": "dificil",
+   "habilidade": "aplicacao",
+   "formato": "certo_errado",
+   "contexto": "situacao_hipotetica",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del1001.htm"
+   ],
+   "enunciado": "Um policial militar de serviço pratica, contra civil, conduta prevista na Lei de Abuso de Autoridade que não encontra tipo correspondente no Código Penal Militar. Nessa situação, o fato configura crime militar.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 9º, II, c, do CPM (redação da Lei 13.491/2017): são militares os crimes previstos no CPM e os previstos na legislação penal, quando praticados por militar em serviço ou atuando em razão da função (crime militar por extensão).",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q105",
+   "numero": 105,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-penal-militar",
+    "nome": "Direito Penal Militar"
+   },
+   "assunto": {
+    "id": "DPM-10",
+    "itemEdital": "10",
+    "nome": "Crimes militares em tempo de paz"
+   },
+   "topico": "Crime doloso contra a vida de civil",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del1001.htm",
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   "enunciado": "O crime doloso contra a vida de civil praticado por policial militar em serviço é processado e julgado pela justiça militar estadual.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 9º, § 1º, do CPM e art. 125, § 4º, da CF: esses crimes, quando praticados por militares estaduais contra civil, são da competência do tribunal do júri.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q106",
+   "numero": 106,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-penal-militar",
+    "nome": "Direito Penal Militar"
+   },
+   "assunto": {
+    "id": "DPM-11",
+    "itemEdital": "11",
+    "nome": "Crimes propriamente militares"
+   },
+   "topico": "Deserção",
+   "dificuldade": "facil",
+   "habilidade": "compreensao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del1001.htm"
+   ],
+   "enunciado": "A deserção é exemplo de crime propriamente militar, que só pode ser praticado por militar.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Crime propriamente militar só existe no CPM e só o militar pode cometê-lo, como a deserção (art. 187) e o abandono de posto.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q107",
+   "numero": 107,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-penal-militar",
+    "nome": "Direito Penal Militar"
+   },
+   "assunto": {
+    "id": "DPM-5.1",
+    "itemEdital": "5.1",
+    "nome": "Penas principais"
+   },
+   "topico": "Penas principais após a Lei 14.688/2023",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del1001.htm"
+   ],
+   "enunciado": "Após as alterações promovidas pela Lei nº 14.688/2023, a reforma continua a figurar entre as penas principais do Código Penal Militar.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 55 do CPM: a Lei 14.688/2023 revogou as alíneas f (suspensão do exercício do posto, graduação, cargo ou função) e g (reforma). Restam morte, reclusão, detenção, prisão e impedimento.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q108",
+   "numero": 108,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-penal-militar",
+    "nome": "Direito Penal Militar"
+   },
+   "assunto": {
+    "id": "DPM-4",
+    "itemEdital": "4",
+    "nome": "Concurso de agentes"
+   },
+   "topico": "Regra geral",
+   "dificuldade": "facil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del1001.htm"
+   ],
+   "enunciado": "No Código Penal Militar, quem, de qualquer modo, concorre para o crime incide nas penas a este cominadas.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 53, caput, do CPM.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q109",
+   "numero": 109,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-penal-militar",
+    "nome": "Direito Penal Militar"
+   },
+   "assunto": {
+    "id": "DPM-9",
+    "itemEdital": "9",
+    "nome": "Extinção da punibilidade"
+   },
+   "topico": "Perdão judicial",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del1001.htm"
+   ],
+   "enunciado": "Com a Lei nº 14.688/2023, o perdão judicial, nos casos previstos em lei, passou a constar expressamente entre as causas de extinção da punibilidade do Código Penal Militar.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 123, VII, do CPM, incluído pela Lei 14.688/2023.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q110",
+   "numero": 110,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-penal-militar",
+    "nome": "Direito Penal Militar"
+   },
+   "assunto": {
+    "id": "DPM-1",
+    "itemEdital": "1",
+    "nome": "Aplicação da lei penal militar"
+   },
+   "topico": "Tempo do crime",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del1001.htm"
+   ],
+   "enunciado": "O Código Penal Militar adota a teoria do resultado quanto ao tempo do crime, considerando-o praticado no momento em que se produziu o resultado.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 5º do CPM: considera-se praticado o crime no momento da ação ou omissão, ainda que outro seja o do resultado (teoria da atividade).",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q111",
+   "numero": 111,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-processual-penal-militar",
+    "nome": "Direito Processual Penal Militar"
+   },
+   "assunto": {
+    "id": "DPPM-3",
+    "itemEdital": "3",
+    "nome": "Inquérito policial militar"
+   },
+   "topico": "Prazos do IPM",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del1002.htm"
+   ],
+   "enunciado": "O inquérito policial militar deve terminar em vinte dias, se o indiciado estiver preso, e em quarenta dias, se estiver solto, podendo este último prazo ser prorrogado por mais quarenta dias.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 20 do CPPM: 20 dias (preso) e 40 dias (solto); a prorrogação, pela autoridade militar superior, é de mais 20 dias (§ 1º).",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q112",
+   "numero": 112,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-processual-penal-militar",
+    "nome": "Direito Processual Penal Militar"
+   },
+   "assunto": {
+    "id": "DPPM-3",
+    "itemEdital": "3",
+    "nome": "Inquérito policial militar"
+   },
+   "topico": "Conceito e finalidade",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del1002.htm"
+   ],
+   "enunciado": "O inquérito policial militar é a apuração sumária de fato que, nos termos legais, configure crime militar, e de sua autoria, com caráter de instrução provisória destinada a fornecer elementos para a propositura da ação penal.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 9º do CPPM.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q113",
+   "numero": 113,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-processual-penal-militar",
+    "nome": "Direito Processual Penal Militar"
+   },
+   "assunto": {
+    "id": "DPPM-3",
+    "itemEdital": "3",
+    "nome": "Inquérito policial militar"
+   },
+   "topico": "Instauração",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del1002.htm"
+   ],
+   "enunciado": "O inquérito policial militar somente pode ser instaurado de ofício pela autoridade militar, sendo vedada a sua instauração por requisição do Ministério Público.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 10 do CPPM: o IPM pode ser iniciado de ofício, por determinação de autoridade superior, por requisição do MP, por decisão do STM, a requerimento do ofendido ou quando sindicância indicar crime.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q114",
+   "numero": 114,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-processual-penal-militar",
+    "nome": "Direito Processual Penal Militar"
+   },
+   "assunto": {
+    "id": "DPPM-4",
+    "itemEdital": "4",
+    "nome": "Ação penal militar e seu exercício"
+   },
+   "topico": "Titularidade",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del1002.htm"
+   ],
+   "enunciado": "Segundo o Código de Processo Penal Militar, a ação penal militar é pública e somente pode ser promovida por denúncia do Ministério Público.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 29 do CPPM. Na justiça militar estadual, atua o MP do estado. A CF admite a ação privada subsidiária se o MP não agir no prazo (art. 5º, LIX).",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q115",
+   "numero": 115,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direito-processual-penal-militar",
+    "nome": "Direito Processual Penal Militar"
+   },
+   "assunto": {
+    "id": "DPPM-2",
+    "itemEdital": "2",
+    "nome": "Polícia judiciária militar"
+   },
+   "topico": "Competência",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto-lei/del1002.htm"
+   ],
+   "enunciado": "Compete à polícia judiciária militar apurar os crimes militares e sua autoria, mas não lhe cabe representar à autoridade judiciária militar pela decretação da prisão preventiva do indiciado.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 8º do CPPM: entre as competências da polícia judiciária militar está representar à autoridade judiciária militar pela prisão preventiva e pela insanidade mental do indiciado.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q116",
+   "numero": 116,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direitos-humanos",
+    "nome": "Direitos Humanos"
+   },
+   "assunto": {
+    "id": "DH-5",
+    "itemEdital": "5",
+    "nome": "Convenção Americana sobre Direitos Humanos (Pacto de São José e Decreto nº 678/1992)"
+   },
+   "topico": "Pena de morte",
+   "dificuldade": "media",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto/d0678.htm"
+   ],
+   "enunciado": "Segundo a Convenção Americana sobre Direitos Humanos, não se pode restabelecer a pena de morte nos Estados que a tenham abolido.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 4.3 da CADH (Decreto 678/1992).",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q117",
+   "numero": 117,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direitos-humanos",
+    "nome": "Direitos Humanos"
+   },
+   "assunto": {
+    "id": "DH-2",
+    "itemEdital": "2",
+    "nome": "Evolução"
+   },
+   "topico": "Gerações de direitos",
+   "dificuldade": "facil",
+   "habilidade": "compreensao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [],
+   "enunciado": "Os direitos humanos de primeira geração correspondem aos direitos sociais, econômicos e culturais, que exigem prestações positivas do Estado.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "A primeira geração reúne os direitos civis e políticos (liberdades, abstenção do Estado). Os sociais, econômicos e culturais são de segunda geração.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q118",
+   "numero": 118,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direitos-humanos",
+    "nome": "Direitos Humanos"
+   },
+   "assunto": {
+    "id": "DH-4",
+    "itemEdital": "4",
+    "nome": "Sistema de proteção"
+   },
+   "topico": "Acesso à Corte Interamericana",
+   "dificuldade": "dificil",
+   "habilidade": "conhecimento",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto/d0678.htm"
+   ],
+   "enunciado": "No sistema interamericano, somente os Estados-partes e a Comissão Interamericana de Direitos Humanos têm direito de submeter caso à decisão da Corte Interamericana.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Art. 61.1 da CADH. A vítima peticiona à Comissão, não diretamente à Corte.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q119",
+   "numero": 119,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direitos-humanos",
+    "nome": "Direitos Humanos"
+   },
+   "assunto": {
+    "id": "DH-5",
+    "itemEdital": "5",
+    "nome": "Convenção Americana sobre Direitos Humanos (Pacto de São José e Decreto nº 678/1992)"
+   },
+   "topico": "Status no ordenamento brasileiro",
+   "dificuldade": "dificil",
+   "habilidade": "compreensao",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto/d0678.htm"
+   ],
+   "enunciado": "A Convenção Americana sobre Direitos Humanos foi promulgada no Brasil pelo Decreto nº 678/1992 e, por não ter sido aprovada pelo rito das emendas constitucionais, possui, segundo o STF, status supralegal.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "C",
+   "comentario": "Entendimento do STF (RE 466.343): tratados de direitos humanos anteriores à EC 45/2004 e não aprovados pelo rito do art. 5º, § 3º, estão acima das leis e abaixo da CF.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  },
+  {
+   "id": "pmal-2026-soldado-1-q120",
+   "numero": 120,
+   "prova": "P2",
+   "disciplina": {
+    "id": "direitos-humanos",
+    "nome": "Direitos Humanos"
+   },
+   "assunto": {
+    "id": "DH-5",
+    "itemEdital": "5",
+    "nome": "Convenção Americana sobre Direitos Humanos (Pacto de São José e Decreto nº 678/1992)"
+   },
+   "topico": "Prisão por dívida",
+   "dificuldade": "media",
+   "habilidade": "analise",
+   "formato": "certo_errado",
+   "contexto": "sem_contexto",
+   "referencias": [
+    "https://www.planalto.gov.br/ccivil_03/decreto/d0678.htm"
+   ],
+   "enunciado": "Com fundamento na Convenção Americana sobre Direitos Humanos, admite-se no Brasil a prisão civil do depositário infiel.",
+   "alternativas": [
+    {
+     "letra": "C",
+     "texto": "Certo"
+    },
+    {
+     "letra": "E",
+     "texto": "Errado"
+    }
+   ],
+   "gabarito": "E",
+   "comentario": "Art. 7.7 da CADH só permite prisão por dívida de alimentos. O STF editou a Súmula Vinculante 25: é ilícita a prisão civil do depositário infiel.",
+   "origem": {
+    "concurso": "pmal-2026",
+    "cargo": "soldado",
+    "banca": "cebraspe",
+    "autoria": "inedita",
+    "versao": 1
+   }
+  }
+ ]
+}
