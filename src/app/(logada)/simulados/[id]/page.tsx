@@ -40,13 +40,14 @@ function ProvaPrevia({ id, iniciar }: { id: string; iniciar: boolean }) {
     );
   }
   // O gabarito não vai para o navegador durante a prova.
-  const questoes = getQuestoes(simulado).map(({ id, numero, materia, enunciado, alternativas, textoBase }) => ({
+  const questoes = getQuestoes(simulado).map(({ id, numero, materia, enunciado, alternativas, textoBase, formato }) => ({
     id,
     numero,
     materia,
     enunciado,
     alternativas,
     textoBase,
+    formato,
   }));
   return <Prova simulado={simulado} questoes={questoes} />;
 }
@@ -109,13 +110,14 @@ async function Conteudo({
   return (
     <Prova
       simulado={simulado}
-      questoes={questoes.map(({ id, numero, materia, enunciado, alternativas, textoBase }) => ({
+      questoes={questoes.map(({ id, numero, materia, enunciado, alternativas, textoBase, formato }) => ({
         id,
         numero,
         materia,
         enunciado,
         alternativas,
         textoBase,
+        formato,
       }))}
       banco={{ tentativaId: linha.id, tentativa }}
       usuario={{ nome: usuario.nome, email: usuario.email, admin: usuario.papel === "admin" }}

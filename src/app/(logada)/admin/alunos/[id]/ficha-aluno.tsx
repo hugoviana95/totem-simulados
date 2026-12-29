@@ -52,9 +52,12 @@ export type Dados = {
     erros: number | null;
     em_branco: number | null;
     nota: number | null;
+    /** Acertos menos os erros que descontam (Certo ou Errado). */
+    pontos?: number | null;
     corretas: string[];
+    erradas?: string[];
   }[];
-  simulados: Record<string, { regra: Regra | null; questoes: QuestaoRegra[] }>;
+  simulados: Record<string, { regra: Regra | null; questoes: (QuestaoRegra & { formato?: string })[] }>;
   desempenho: { disciplina: string; questoes: number; acertos: number; tempo_medio_seg: number | null }[];
   pedidos: {
     id: string;
@@ -113,10 +116,16 @@ function nomeSimulado(titulo: string | null, cargo: string | null) {
 type Tentativa = Dados["tentativas"][number];
 const totalQuestoes = (t: Tentativa) => (t.acertos ?? 0) + (t.erros ?? 0) + (t.em_branco ?? 0);
 
-/** "4 de 60 (7%)". A nota guardada é o percentual de acertos sobre o total da prova. */
+/**
+ * "4 de 60 (7%)". A nota guardada é o percentual dos pontos sobre o total da prova. Em Certo ou Errado,
+ * em que o erro desconta: "50 de 120 · 30 pontos (25%)".
+ */
 function resultado(t: Tentativa) {
   if (!t.entregue_em || t.acertos == null) return "—";
-  return `${t.acertos} de ${totalQuestoes(t)} (${Math.round(Number(t.nota ?? 0))}%)`;
+  const nota = `${Math.round(Number(t.nota ?? 0))}%`;
+  if (t.pontos != null && Number(t.pontos) !== t.acertos)
+    return `${t.acertos} de ${totalQuestoes(t)} · ${Number(t.pontos)} pontos (${nota})`;
+  return `${t.acertos} de ${totalQuestoes(t)} (${nota})`;
 }
 
 /** "10 de 60" quando deixou questões em branco; "todas" quando respondeu tudo. */
@@ -231,7 +240,9 @@ export function FichaAluno({ d }: { d: Dados }) {
     const sim = d.simulados[t.simulado_id];
     if (!t.entregue_em || !sim?.regra || !sim.questoes.length) return null;
     const corretas = new Set(t.corretas);
-    return { ok: aprovado(sim.regra, sim.questoes, corretas), ...placar(sim.regra, sim.questoes, corretas) };
+    const erradas = new Set(t.erradas ?? []);
+    const questoes = sim.questoes.map((q) => ({ ...q, penaliza: q.formato === "certo_errado" }));
+    return { ok: aprovado(sim.regra, questoes, corretas, erradas), ...placar(sim.regra, questoes, corretas, erradas) };
   };
 
   return (

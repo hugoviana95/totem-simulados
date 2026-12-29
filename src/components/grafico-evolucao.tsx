@@ -7,7 +7,8 @@ type Ponto = { rotulo: string; nota: number };
 export function GraficoEvolucao({ pontos }: { pontos: Ponto[] }) {
   // Posição horizontal de cada ponto, em % da área do gráfico (com folga nas pontas).
   const x = (i: number) => (pontos.length === 1 ? 50 : 6 + (i * 88) / (pontos.length - 1));
-  const y = (v: number) => 100 - v; // % a partir do topo
+  // % a partir do topo. Nota negativa (Certo ou Errado, erro desconta) fica no piso do gráfico; o rótulo mostra o valor.
+  const y = (v: number) => 100 - Math.min(100, Math.max(0, v));
   const resumo = pontos.map((p) => `${p.rotulo}: ${p.nota}%`).join(", ");
 
   return (

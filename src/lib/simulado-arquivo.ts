@@ -104,6 +104,9 @@ export function conferirArquivo(json: unknown): ConferenciaArquivo {
     const gabarito = texto(q.gabarito);
     if (!letras.includes(gabarito)) errosQuestoes.push(`${nome}: gabarito "${gabarito}" não é uma das alternativas.`);
     else gabaritos.push(gabarito);
+    // Certo ou Errado (Cebraspe): só as opções C (Certo) e E (Errado); o erro desconta 1 ponto.
+    if (texto(q.formato) === "certo_errado" && (letras.length !== 2 || !letras.includes("C") || !letras.includes("E")))
+      errosQuestoes.push(`${nome}: item de Certo ou Errado precisa das alternativas C (Certo) e E (Errado).`);
     if (q.textoBase && !textosBase.has(texto(q.textoBase))) errosQuestoes.push(`${nome}: texto-base "${texto(q.textoBase)}" não existe em textosBase.`);
     if (!texto(q.comentario)) avisos.push(`${nome}: sem comentário.`);
     if (!ehObj(q.assunto) || !texto(q.assunto.id)) avisos.push(`${nome}: sem assunto do edital (estatísticas por assunto ficam incompletas).`);
