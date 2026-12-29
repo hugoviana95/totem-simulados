@@ -27,7 +27,7 @@ export type DadosPainel = {
   ultima: { nota: number; variacao: number | null; rotulo: string } | null;
   feitos: { total: number; gratis: number; comprados: number };
   evolucao: { rotulo: string; nota: number }[];
-  porMateria: { nome: string; pct: number; tempoMedioSeg: number | null }[];
+  porMateria: { nome: string; pct: number; tempoMedioSeg: number | null; subtopicos?: { nome: string; pct: number; questoes: number }[] }[];
   meus: ItemMeu[];
   /** Simulado de exemplo grátis, só enquanto o aluno ainda não o começou. */
   simuladoExemplo: Simulado | null;
@@ -75,7 +75,7 @@ export async function dadosDoBanco(): Promise<DadosPainel | null> {
   if (!db) return null;
   const usuario = await exigirUsuario("/painel");
 
-  const [{ data: tentativas }, { data: acessos }, { data: materias }, simulados, { editais }, { data: perfil }] = await Promise.all([
+  const [{ data: tentativas }, { data: acessos }, { data: materias }, simulados, { editais }, { data: perfil }, { data: subs }] = await Promise.all([
     db
       .from("tentativas")
       .select("id, simulado_id, entregue_em, nota")
@@ -90,7 +90,19 @@ export async function dadosDoBanco(): Promise<DadosPainel | null> {
     simuladosDoBanco(db),
     catalogo(),
     db.from("perfis").select("cargo_alvo").eq("id", usuario.id).maybeSingle(),
+    db
+      .from("desempenho_subtopicos")
+      .select("disciplina, subtopico, ordem, questoes, pct_acertos")
+      .eq("usuario_id", usuario.id)
+      .order("ordem"),
   ]);
+  // Subtópicos de cada matéria (ex.: História > História de Pernambuco), na ordem da lista oficial.
+  const subsPorMateria = new Map<string, { nome: string; pct: number; questoes: number }[]>();
+  for (const s of (subs ?? []) as { disciplina: string; subtopico: string; questoes: number; pct_acertos: number }[]) {
+    const lista = subsPorMateria.get(s.disciplina) ?? [];
+    lista.push({ nome: s.subtopico, pct: Math.round(Number(s.pct_acertos)), questoes: s.questoes });
+    subsPorMateria.set(s.disciplina, lista);
+  }
   // Um simulado grátis por conta: o 1º simulado do cargo escolhido (resgatado ao abrir o simulado).
   const { data: gratisLivre } = await db.rpc("gratis_disponivel");
   const primeiros = new Set(gratisLivre ? editais.map((e) => e.simulados[0]).filter(Boolean) : []);
@@ -193,6 +205,7 @@ export async function dadosDoBanco(): Promise<DadosPainel | null> {
       nome: m.disciplina,
       pct: Math.round(Number(m.pct_acertos)),
       tempoMedioSeg: m.tempo_medio_seg == null ? null : Number(m.tempo_medio_seg),
+      subtopicos: subsPorMateria.get(m.disciplina) ?? [],
     })),
     meus,
     simuladoExemplo: null,

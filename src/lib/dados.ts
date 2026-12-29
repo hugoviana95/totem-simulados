@@ -9,6 +9,8 @@ import pcpe2026Agente1 from "@/data/simulados/pcpe-2026-agente-1.json";
 export type Materia = {
   nome: string;
   questoes: number;
+  /** Recortes da matéria neste simulado (ex.: História de Pernambuco). */
+  subtopicos?: string[];
 };
 
 export type Simulado = {
@@ -179,7 +181,7 @@ export type Questao = {
   id?: string; // id estável da questão no banco
   prova?: string; // P1, P2...
   disciplinaId?: string; // ex.: direito-penal
-  assunto?: { id: string; itemEdital: string; nome: string }; // item do conteúdo programático do edital
+  assunto?: { id: string; itemEdital: string; nome: string; subtopico?: string }; // item do edital; subtópico = recorte da matéria (ex.: História de Pernambuco)
   topico?: string; // recorte mais fino dentro do assunto
   dificuldade?: "facil" | "media" | "dificil";
   habilidade?: "conhecimento" | "compreensao" | "aplicacao" | "analise";

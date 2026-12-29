@@ -23,7 +23,8 @@ Documento de referência do banco do Totem. Gerado a partir do banco real em 23/
 | `guias` | Texto do guia /concursos/<cargo> (um por cargo) | cargo_id → cargos (chave), resumo, etapas (text[]), edital_nome, edital_data, edital_url, edital_pdf |
 | `notas_corte` | Notas de corte de anos anteriores | cargo_id → cargos, ano, nota, maximo, desconto_por_erro, criterio, fonte |
 | `disciplinas` | Lista oficial de matérias (nome único, sem duplicata) | id, nome, apelidos[] |
-| `assuntos` | Itens do edital por concurso | concurso_id → concursos, disciplina_id → disciplinas, codigo, item_edital, nome |
+| `assuntos` | Itens do edital por concurso | concurso_id → concursos, disciplina_id → disciplinas, codigo, item_edital, nome, subtopico_id → subtopicos |
+| `subtopicos` | Recorte da matéria entre a disciplina e o assunto (ex.: História > História de Pernambuco) | disciplina_id → disciplinas, nome, ordem. Assunto novo ganha o subtópico pelo gatilho `assuntos_subtopico` (regra em `privado.subtopico_padrao`). Matérias pequenas (Física, Medicina Legal etc.) ficam sem subtópico |
 
 ### Notícias (públicas só quando publicadas)
 
@@ -78,7 +79,7 @@ Leitura: simulado publicado é visível a todos; questões, alternativas, textos
 | `dias_uso` | Dias em que cada usuário usou o site logado (fuso de São Paulo), sem IP nem páginas. Gravada por `registrar_dia_uso()` (o proxy chama no máximo a cada 15 min por navegador, depois da resposta); só o admin lê | usuario_id → perfis (apaga junto), dia, primeiro, ultimo (PK usuario_id+dia) |
 | `pedidos_inclusao` | "Solicite a inclusão" de concurso (visitantes) | orgao, cargo, uf, origem, resolvido |
 
-Visão: `desempenho_disciplinas` (acertos por matéria do aluno). Tabela técnica: `_import_tmp` (importação em partes; deve ficar vazia).
+Visões: `desempenho_disciplinas` (acertos por matéria do aluno) e `desempenho_subtopicos` (acertos por subtópico). Tabela técnica: `_import_tmp` (importação em partes; deve ficar vazia).
 
 ## Ligações (chaves estrangeiras)
 
@@ -92,7 +93,8 @@ Visão: `desempenho_disciplinas` (acertos por matéria do aluno). Tabela técnic
 
 ## Funções (RPC)
 
-- Caderno de erros: `caderno_erros(p_cargo)`, `caderno_pendentes(p_cargo)`, `caderno_questao(p_questao)` (sem gabarito), `responder_revisao(p_questao, p_letra)`, `caderno_correcao(p_questao)`, `salvar_caderno(p_questao, p_regra, p_diagnostico)`, `arquivar_item(p_questao, p_arquivar, p_reiniciar)`. Só aceitam questão errada ou em branco em tentativa entregue do próprio aluno.
+- Catálogo: `subtopicos_simulados()` (subtópicos e quantas questões de cada matéria nos simulados publicados; só metadados).
+- Caderno de erros: `caderno_erros(p_cargo)` (devolve também o subtópico), `caderno_pendentes(p_cargo)`, `caderno_questao(p_questao)` (sem gabarito), `responder_revisao(p_questao, p_letra)`, `caderno_correcao(p_questao)`, `salvar_caderno(p_questao, p_regra, p_diagnostico)`, `arquivar_item(p_questao, p_arquivar, p_reiniciar)`. Só aceitam questão errada ou em branco em tentativa entregue do próprio aluno.
 
 | Função | Quem chama | O que faz |
 |---|---|---|

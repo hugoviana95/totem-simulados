@@ -218,7 +218,7 @@ export function Resultado({
                             <span className="text-danger">{r} · errada</span>
                           )}
                           <span className="text-muted"> · gabarito {q.gabarito}</span>
-                          {q.assunto && <span className="text-muted"> · {q.materia}</span>}
+                          {q.assunto && <span className="text-muted"> · {[q.materia, q.assunto.subtopico].filter(Boolean).join(" · ")}</span>}
                           {tempos[q.numero] != null && <span className="text-muted"> · {formatarSegundos(tempos[q.numero])}</span>}
                         </p>
                       </div>

@@ -48,10 +48,15 @@ export function dataBr(iso: string | null) {
   return `${d}/${m}/${a}`;
 }
 
-export function paraSimulado(l: LinhaSimulado, participantes: number): Simulado {
+/** subtopicos: chave `simulado|disciplina` → nomes dos subtópicos (lidos com a RPC subtopicos_simulados). */
+export function paraSimulado(l: LinhaSimulado, participantes: number, subtopicos?: Map<string, string[]>): Simulado {
   const cargo = l.cargos;
   const c = cargo?.concursos;
-  const materias: Materia[] = (l.detalhes?.materias ?? []).map((m) => ({ nome: m.nome, questoes: m.questoes }));
+  const materias: Materia[] = (l.detalhes?.materias ?? []).map((m) => ({
+    nome: m.nome,
+    questoes: m.questoes,
+    subtopicos: subtopicos?.get(`${l.id}|${m.id}`),
+  }));
   const cortes: CorteHistorico[] = (cargo?.notas_corte ?? [])
     .map((n) => ({
       ano: n.ano,
@@ -128,7 +133,7 @@ type LinhaQuestao = {
   disciplina_id: string;
   enunciado: string;
   disciplinas: { nome: string } | null;
-  assuntos: { codigo: string; item_edital: string | null; nome: string } | null;
+  assuntos: { codigo: string; item_edital: string | null; nome: string; subtopicos: { nome: string } | null } | null;
   textos_base: { id: string; titulo: string; conteudo: string; fonte: string | null } | null;
   alternativas: { letra: Letra; texto: string }[];
 };
@@ -139,7 +144,7 @@ export async function questoesDoBanco(db: Db, simuladoId: string): Promise<Quest
   const { data, error } = await db
     .from("simulado_questoes")
     .select(
-      "numero, prova, questoes ( id, numero, prova, disciplina_id, enunciado, disciplinas ( nome ), assuntos ( codigo, item_edital, nome ), textos_base ( id, titulo, conteudo, fonte ), alternativas ( letra, texto ) )",
+      "numero, prova, questoes ( id, numero, prova, disciplina_id, enunciado, disciplinas ( nome ), assuntos ( codigo, item_edital, nome, subtopicos ( nome ) ), textos_base ( id, titulo, conteudo, fonte ), alternativas ( letra, texto ) )",
     )
     .eq("simulado_id", simuladoId)
     .order("numero");
@@ -153,7 +158,7 @@ export async function questoesDoBanco(db: Db, simuladoId: string): Promise<Quest
     prova: q.prova ?? undefined,
     materia: q.disciplinas?.nome ?? q.disciplina_id,
     disciplinaId: q.disciplina_id,
-    assunto: q.assuntos ? { id: q.assuntos.codigo, itemEdital: q.assuntos.item_edital ?? "", nome: q.assuntos.nome } : undefined,
+    assunto: q.assuntos ? { id: q.assuntos.codigo, itemEdital: q.assuntos.item_edital ?? "", nome: q.assuntos.nome, subtopico: q.assuntos.subtopicos?.nome } : undefined,
     enunciado: q.enunciado,
     alternativas: [...q.alternativas].sort((a, b) => a.letra.localeCompare(b.letra)),
     textoBase: q.textos_base ? { ...q.textos_base, fonte: q.textos_base.fonte ?? "" } : undefined,
