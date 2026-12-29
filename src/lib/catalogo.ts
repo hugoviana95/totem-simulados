@@ -46,7 +46,7 @@ type LinhaCargo = {
     inscricoes_ate: string | null;
     visivel: boolean;
     orgao_id: string | null;
-    bancas: { nome: string } | null;
+    bancas: { id: string; nome: string } | null;
   };
 };
 
@@ -75,7 +75,7 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
     db
       .from("cargos")
       .select(
-        "id, nome, vagas, data_prova, formato, visivel, concursos!inner ( orgao, orgao_curto, orgaos ( nome_curto ), uf, situacao, inscricoes_ate, visivel, previa, status, orgao_id, bancas ( nome ) )",
+        "id, nome, vagas, data_prova, formato, visivel, concursos!inner ( orgao, orgao_curto, orgaos ( nome_curto ), uf, situacao, inscricoes_ate, visivel, previa, status, orgao_id, bancas ( id, nome ) )",
       ),
     db.from("simulados").select(`cargo_id, ${COLUNAS_SIMULADO}`).order("criado_em"),
     db.rpc("participantes_simulados"),
@@ -135,6 +135,7 @@ async function catalogoDoBanco(): Promise<Catalogo | null> {
         cargo: g.nome,
         // Concurso só autorizado ainda não tem banca: a do simulado-base (edital antigo) não aparece como se fosse a dele.
         banca: g.concursos.status === "autorizado" ? "" : (g.concursos.bancas?.nome ?? ""),
+        bancaId: g.concursos.status === "autorizado" ? undefined : g.concursos.bancas?.id,
         uf: g.concursos.uf ?? "",
         // Concurso só com simulados pré-edital ainda não tem edital: aparece como "pré-edital", não "aberto".
         situacao: soPreEdital(g.id) ? "previsto" : g.concursos.situacao,
