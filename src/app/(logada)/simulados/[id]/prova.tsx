@@ -24,7 +24,7 @@ const TAMANHOS = [0.85, 1, 1.15, 1.3, 1.5];
 const TAMANHO_PADRAO = 1;
 const CHAVE_TAMANHO = "totem:tamanho-texto";
 
-type QuestaoProva = Pick<Questao, "id" | "numero" | "materia" | "enunciado" | "alternativas" | "textoBase">;
+type QuestaoProva = Pick<Questao, "id" | "numero" | "materia" | "enunciado" | "alternativas" | "textoBase" | "formato">;
 
 /** Com banco: a tentativa vem do servidor e as respostas são salvas no Supabase. */
 type ProvaBanco = { tentativaId: string; tentativa: Tentativa };
@@ -392,6 +392,7 @@ export function Prova({
   const revisar = tentativa?.revisar ?? [];
   const q = questoes[atual];
   const marcada = respostas[q.numero];
+  const certoErrado = q.formato === "certo_errado";
   const emRevisao = revisar.includes(q.numero);
   const respondidas = Object.keys(respostas).length;
 
@@ -690,10 +691,30 @@ export function Prova({
             {grifavel(`enunciado:${q.numero}`, q.enunciado)}
           </h1>
 
-          <div role="radiogroup" aria-labelledby="enunciado" className="flex flex-col gap-2.5">
+          {/* Certo ou Errado (Cebraspe): dois botões lado a lado, sem riscar; tocar de novo deixa em branco. */}
+          <div role="radiogroup" aria-labelledby="enunciado" className={certoErrado ? "grid grid-cols-2 gap-2.5" : "flex flex-col gap-2.5"}>
             {q.alternativas.map((a) => {
               const on = marcada === a.letra;
-              const riscada = riscadas.includes(a.letra);
+              const riscada = !certoErrado && riscadas.includes(a.letra);
+              if (certoErrado)
+                return (
+                  <div
+                    key={a.letra}
+                    role="radio"
+                    aria-checked={on}
+                    tabIndex={0}
+                    onClick={() => responder(a.letra)}
+                    onKeyDown={(e) => {
+                      if (e.key === " " || e.key === "Enter") {
+                        e.preventDefault();
+                        responder(a.letra);
+                      }
+                    }}
+                    className={`flex min-h-[52px] cursor-pointer items-center justify-center rounded-[10px] border text-base font-semibold ${on ? "border-grafico bg-grafico/15 text-fg" : "border-line bg-surface text-fg hover:border-muted"}`}
+                  >
+                    {a.texto}
+                  </div>
+                );
               return (
                 <div
                   key={a.letra}
@@ -742,6 +763,9 @@ export function Prova({
               );
             })}
           </div>
+          {certoErrado && (
+            <p className="text-sm text-muted">Cada erro desconta 1 ponto e em branco vale zero. Toque de novo na opção marcada para deixar em branco.</p>
+          )}
           </div>
 
           <div className="relative z-[2] flex items-center justify-between gap-3">

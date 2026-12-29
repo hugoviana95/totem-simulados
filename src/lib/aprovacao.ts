@@ -26,16 +26,28 @@ export type Regra = {
   semZerar?: true | string[];
   /** Mínimo de acertos por prova. */
   minAcertosProva?: Record<string, number>;
+  /** Mínimo de pontos por prova, já com o desconto dos erros (Certo ou Errado; ex.: PM AL, P1 10 e P2 21). */
+  minPontosProva?: Record<string, number>;
 };
 
-export type QuestaoRegra = { id: string; prova: string | null; disciplina: string };
+/** `penaliza`: item de Certo ou Errado, em que cada erro desconta o valor do item (formato certo_errado). */
+export type QuestaoRegra = { id: string; prova: string | null; disciplina: string; penaliza?: boolean };
 
-/** true = aprovado, false = reprovado. `corretas` = ids das questões acertadas na tentativa. */
-export function aprovado(regra: Regra, questoes: QuestaoRegra[], corretas: Set<string>): boolean {
+/** Pontos de um item: + peso se acertou; − peso se errou um item que desconta; 0 em branco. */
+function pontosDe(q: QuestaoRegra, peso: number, corretas: Set<string>, erradas: Set<string>) {
+  if (corretas.has(q.id)) return peso;
+  return q.penaliza && erradas.has(q.id) ? -peso : 0;
+}
+
+/**
+ * true = aprovado, false = reprovado. `corretas` = ids das questões acertadas na tentativa;
+ * `erradas` = ids das respondidas erradas (só contam nos itens que descontam).
+ */
+export function aprovado(regra: Regra, questoes: QuestaoRegra[], corretas: Set<string>, erradas: Set<string> = new Set()): boolean {
   const peso = (q: QuestaoRegra) => regra.pesosDisciplina?.[q.disciplina] ?? regra.pesos?.[q.prova ?? ""] ?? 1;
   const materia = (d: string) => regra.materias?.[d] ?? d;
   const somar = (lista: QuestaoRegra[]) =>
-    lista.reduce((a, q) => ({ max: a.max + peso(q), pts: a.pts + (corretas.has(q.id) ? peso(q) : 0) }), { max: 0, pts: 0 });
+    lista.reduce((a, q) => ({ max: a.max + peso(q), pts: a.pts + pontosDe(q, peso(q), corretas, erradas) }), { max: 0, pts: 0 });
   const total = somar(questoes);
   if (total.max === 0 || total.pts < regra.minTotal * total.max - 1e-9) return false;
   const provas = [...new Set(questoes.map((q) => q.prova ?? ""))];
@@ -45,6 +57,8 @@ export function aprovado(regra: Regra, questoes: QuestaoRegra[], corretas: Set<s
       const s = somar(daProva);
       if (s.pts < regra.minProva * s.max - 1e-9) return false;
     }
+    const minPts = regra.minPontosProva?.[p];
+    if (minPts != null && somar(daProva).pts < minPts - 1e-9) return false;
     const minAc = regra.minAcertosProva?.[p];
     if (minAc != null && daProva.filter((q) => corretas.has(q.id)).length < minAc) return false;
     if (regra.semZerar === true || regra.semZerar?.includes(p)) {
@@ -55,10 +69,10 @@ export function aprovado(regra: Regra, questoes: QuestaoRegra[], corretas: Set<s
   return true;
 }
 
-/** Pontos da tentativa e mínimo do edital (minTotal), na escala da regra (com pesos). */
-export function placar(regra: Regra, questoes: QuestaoRegra[], corretas: Set<string>) {
+/** Pontos da tentativa (com o desconto dos erros, quando há) e mínimo do edital (minTotal), na escala da regra. */
+export function placar(regra: Regra, questoes: QuestaoRegra[], corretas: Set<string>, erradas: Set<string> = new Set()) {
   const peso = (q: QuestaoRegra) => regra.pesosDisciplina?.[q.disciplina] ?? regra.pesos?.[q.prova ?? ""] ?? 1;
   const max = questoes.reduce((t, q) => t + peso(q), 0);
-  const pontos = questoes.reduce((t, q) => t + (corretas.has(q.id) ? peso(q) : 0), 0);
+  const pontos = questoes.reduce((t, q) => t + pontosDe(q, peso(q), corretas, erradas), 0);
   return { pontos, max, minimo: Math.ceil(regra.minTotal * max - 1e-9) };
 }

@@ -19,6 +19,9 @@ export type Fim = {
   emBranco: number;
   total: number;
   nota: number;
+  /** Certo ou Errado: cada erro desconta 1 ponto; `pontos` = acertos menos esses erros (pode ser negativo). */
+  descontaErro: boolean;
+  pontos: number;
   duracaoSeg: number | null;
   /** Etiqueta pelo mínimo do edital; null quando o cargo não tem regra confirmada. */
   etiqueta: { aprovado: boolean; pontos: number; max: number; minimo: number; criterio: string } | null;
@@ -27,10 +30,10 @@ export type Fim = {
 export async function dadosDoFim(usuarioId: string, simuladoId: string): Promise<Fim | null> {
   const db = await cliente();
   if (!db) return null;
-  const [{ data: t }, { data: sim }, { editais }] = await Promise.all([
+  const [{ data: t }, { data: sim }, { editais }, { count: itensCE }] = await Promise.all([
     db
       .from("tentativas")
-      .select("id, acertos, erros, em_branco, nota, duracao_seg")
+      .select("id, acertos, erros, em_branco, nota, pontos, duracao_seg")
       .eq("usuario_id", usuarioId)
       .eq("simulado_id", simuladoId)
       .not("entregue_em", "is", null)
@@ -39,6 +42,11 @@ export async function dadosDoFim(usuarioId: string, simuladoId: string): Promise
       .maybeSingle(),
     db.from("simulados").select("id, titulo, cargo_id, cargos ( regra_aprovacao )").eq("id", simuladoId).maybeSingle(),
     catalogo(),
+    db
+      .from("simulado_questoes")
+      .select("questao_id, questoes!inner ( formato )", { count: "exact", head: true })
+      .eq("simulado_id", simuladoId)
+      .eq("questoes.formato", "certo_errado"),
   ]);
   if (!t || !sim) return null;
   const edital = editais.find((e) => e.id === sim.cargo_id);
@@ -50,16 +58,19 @@ export async function dadosDoFim(usuarioId: string, simuladoId: string): Promise
   let etiqueta: Fim["etiqueta"] = null;
   if (regra) {
     const [{ data: qs }, { data: rs }] = await Promise.all([
-      db.from("simulado_questoes").select("questao_id, prova, questoes ( disciplina_id )").eq("simulado_id", simuladoId),
-      db.from("respostas").select("questao_id").eq("tentativa_id", t.id).eq("correta", true),
+      db.from("simulado_questoes").select("questao_id, prova, questoes ( disciplina_id, formato )").eq("simulado_id", simuladoId),
+      db.from("respostas").select("questao_id, correta").eq("tentativa_id", t.id).not("letra", "is", null),
     ]);
     const questoes = (qs ?? []).map((q) => ({
       id: q.questao_id as string,
       prova: q.prova as string | null,
       disciplina: (q.questoes as unknown as { disciplina_id: string } | null)?.disciplina_id ?? "",
+      penaliza: (q.questoes as unknown as { formato: string } | null)?.formato === "certo_errado",
     }));
-    const corretas = new Set((rs ?? []).map((r) => r.questao_id as string));
-    if (questoes.length) etiqueta = { aprovado: aprovado(regra, questoes, corretas), ...placar(regra, questoes, corretas), criterio: regra.criterio };
+    const corretas = new Set((rs ?? []).filter((r) => r.correta).map((r) => r.questao_id as string));
+    const erradas = new Set((rs ?? []).filter((r) => !r.correta).map((r) => r.questao_id as string));
+    if (questoes.length)
+      etiqueta = { aprovado: aprovado(regra, questoes, corretas, erradas), ...placar(regra, questoes, corretas, erradas), criterio: regra.criterio };
   }
 
   return {
@@ -73,6 +84,8 @@ export async function dadosDoFim(usuarioId: string, simuladoId: string): Promise
     emBranco,
     total: acertos + erros + emBranco,
     nota: Math.round(Number(t.nota ?? 0)),
+    descontaErro: (itensCE ?? 0) > 0,
+    pontos: Number(t.pontos ?? acertos),
     duracaoSeg: t.duracao_seg == null ? null : Number(t.duracao_seg),
     etiqueta,
   };

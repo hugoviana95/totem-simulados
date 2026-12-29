@@ -53,7 +53,9 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
           <div style={{ display: "flex", flexDirection: "column", marginTop: 72 }}>
             <span style={{ fontSize: 40, color: c.fraco }}>Minha nota</span>
             <span style={{ fontSize: 300, fontWeight: 700, letterSpacing: -12, lineHeight: 1 }}>{fim.nota}%</span>
-            <span style={{ fontSize: 48, marginTop: 24 }}>{`${fim.acertos} de ${fim.total} questões`}</span>
+            <span style={{ fontSize: 48, marginTop: 24 }}>
+              {fim.descontaErro ? `${fim.pontos} pontos de ${fim.total} (erro desconta)` : `${fim.acertos} de ${fim.total} questões`}
+            </span>
           </div>
         ) : (
           <div style={{ display: "flex", flexDirection: "column", marginTop: 72 }}>

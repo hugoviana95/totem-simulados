@@ -87,7 +87,7 @@ Cada simulado pronto é um JSON em `src/data/simulados/` no formato `totem-simul
 | `topico` | recorte mais fino dentro do assunto |
 | `dificuldade` | `facil`, `media`, `dificil` (estimativa; recalibrar pelo % de acerto real) |
 | `habilidade` | `conhecimento`, `compreensao`, `aplicacao`, `analise` (edital, item 22.1.1) |
-| `formato` | `assertiva_unica` ou `julgamento_itens` (itens I, II, III...) |
+| `formato` | `assertiva_unica`, `julgamento_itens` (itens I, II, III...) ou `certo_errado` (Cebraspe: alternativas C = Certo e E = Errado; cada erro desconta 1 ponto, em branco vale 0) |
 | `contexto` | `texto_base`, `situacao_hipotetica` ou `sem_contexto` |
 | `referencias` | artigos de lei e julgados cobrados |
 | `origem` | concurso, cargo, banca, autoria e versão da questão |
@@ -103,6 +103,8 @@ Simulados da PC PE 2026 (Cebraspe, 60 questões cada):
 | `pcpe-2026-agente-3` | Agente de Polícia | pago | importado e publicado |
 | `pcpe-2026-escrivao-1` | Escrivão de Polícia (P2 com Arquivologia no lugar de Contabilidade) | pago (grátis até 19/12) | importado e publicado |
 | `totem-exemplo-policial` | Simulado de exemplo (carreiras policiais, 20 questões) | grátis (`exemplo: true`) | a importar |
+
+**Certo ou Errado (Cebraspe):** cada item é uma questão com `formato: "certo_errado"`, alternativas `C` (Certo) e `E` (Errado) e gabarito `C` ou `E`. Na prova aparecem só os dois botões, e tocar de novo deixa em branco. A nota (`tentativas.pontos` e `nota`) desconta 1 ponto por erro, e a etiqueta usa a regra do cargo com `minPontosProva` (ex.: PM AL, 10 em P1, 21 em P2 e 36 no total). Formato completo em `/mnt/project-files/dev/certo-errado/formato-json.md`.
 
 O acesso vem do campo `simulado.status` (`gratis` = grátis; outro valor = pago, preço em `simulados.preco_centavos`).
 

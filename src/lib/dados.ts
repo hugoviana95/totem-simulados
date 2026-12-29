@@ -185,7 +185,7 @@ export type Questao = {
   topico?: string; // recorte mais fino dentro do assunto
   dificuldade?: "facil" | "media" | "dificil";
   habilidade?: "conhecimento" | "compreensao" | "aplicacao" | "analise";
-  formato?: "assertiva_unica" | "julgamento_itens";
+  formato?: "assertiva_unica" | "julgamento_itens" | "certo_errado"; // certo_errado: alternativas C e E, erro desconta 1
   contexto?: "texto_base" | "situacao_hipotetica" | "sem_contexto";
   referencias?: string[]; // fundamentos legais e jurisprudência
   textoBase?: TextoBase;

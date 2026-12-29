@@ -71,7 +71,7 @@ Leitura: simulado publicado é visível a todos; questões, alternativas, textos
 | `pedidos` | Compras por Pix (Mercado Pago). `tipo` avulso (um simulado) ou pacote (cargo_id + fase + simulados_pacote, simulado_id nulo); o pagamento libera todos os da lista (gravada na hora do pedido). simulado_id é obrigatório só no avulso (pedidos_avulso_tem_simulado, 20261228004500). Um aluno pode ter mais de um pacote pago do mesmo cargo e fase (sem índice único desde 20261228003500) | usuario_id, tipo, simulado_id, cargo_id, fase, simulados_pacote, valor_centavos, status, mp_pagamento_id, pix_copia_e_cola, pago_em, rastreio (fbp, fbc, ip, ua, url para a Meta; só com aceite de cookies e com META_CAPI_TOKEN; apagado depois do envio, no cancelamento, no Pix vencido e 7 dias após o pagamento), meta_compra_em (compra enviada à API de Conversões; um envio por pedido) |
 | `config_vendas` | Preços do pacote (uma linha, todos leem; muda sem deploy) | desconto_pacote_pct (10), preco_pos_com_pre_centavos (1999), simulados_por_pacote (sem uso desde 28/12: o pacote leva todos os que faltam, mínimo 2) |
 | `pedidos_mais_simulados` | "Quero mais um simulado deste concurso" (um por aluno, cargo e fase; RPC `pedir_mais_simulado`) | usuario_id, cargo_id, fase, criado_em |
-| `tentativas` | Cada vez que o aluno faz um simulado | usuario_id, simulado_id, iniciada_em, entregue_em, duracao_seg, acertos, erros, em_branco, nota |
+| `tentativas` | Cada vez que o aluno faz um simulado | usuario_id, simulado_id, iniciada_em, entregue_em, duracao_seg, acertos, erros, em_branco, pontos (acertos menos os erros que descontam), nota (100 × pontos / itens; pode ser negativa em Certo ou Errado) |
 | `respostas` | Resposta por questão | tentativa_id, questao_id, letra, revisar, tempo_seg, correta |
 | `avaliacoes` | 1 a 5 estrelas por aluno e simulado | simulado_id, usuario_id, estrelas, comentario |
 | `erros_reportados` | Erro em questão apontado pelo aluno | questao_id, usuario_id, tipo, descricao, resolvido |
@@ -103,7 +103,7 @@ Visões: `desempenho_disciplinas` (acertos por matéria do aluno) e `desempenho_
 | `resgatar_primeiro_gratis(p_simulado)` | aluno | Usa o 1º grátis da conta (simulado 1 do cargo) |
 | `iniciar_tentativa(p_simulado)` | aluno | Abre tentativa (confere acesso) |
 | `salvar_respostas(p_tentativa, p_respostas)` | aluno | Grava respostas e tempo |
-| `entregar_tentativa(p_tentativa)` | aluno | Fecha, corrige e calcula a nota no servidor |
+| `entregar_tentativa(p_tentativa)` | aluno | Fecha, corrige e calcula a nota no servidor. Item `certo_errado` (Cebraspe): erro desconta 1 ponto, em branco vale 0 |
 | `descartar_tentativa(p_tentativa)` | aluno | Apaga tentativa não entregue |
 | `correcao_tentativa(p_tentativa)` | aluno | Devolve gabarito e comentários após a entrega |
 | `avaliar_simulado(...)` | aluno | Grava avaliação |
