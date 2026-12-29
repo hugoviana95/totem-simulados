@@ -318,6 +318,8 @@ export type Edital = {
   orgaoCurto: string;
   cargo: string;
   banca: string;
+  /** Id da banca (tabela bancas), para a página /bancas/<id>. Vazio quando o concurso ainda não tem banca. */
+  bancaId?: string;
   uf: string;
   situacao: "aberto" | "previsto" | "encerrado";
   dataProva: string;

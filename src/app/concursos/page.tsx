@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
 import { Cartao, Container, Etiqueta } from "@/components/ui";
 import { catalogo } from "@/lib/catalogo";
+import { bancasComSimulado } from "@/lib/bancas";
 
 export const metadata: Metadata = {
   title: "Concursos com simulado",
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 
 /** Índice público de todos os concursos/cargos do catálogo, com link para a página de cada um. */
 export default async function ConcursosPage() {
-  const { editais } = await catalogo();
+  const [{ editais }, bancas] = await Promise.all([catalogo(), bancasComSimulado()]);
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
@@ -22,6 +23,16 @@ export default async function ConcursosPage() {
             <h1 className="text-[32px] font-bold tracking-tight">Concursos com simulado</h1>
             <p className="text-muted">Escolha o concurso para ver os simulados, as matérias e a nota de corte da última prova.</p>
           </div>
+          {bancas.length > 0 && (
+            <nav aria-label="Simulados por banca" className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+              <span className="text-muted">Simulados por banca:</span>
+              {bancas.map((b) => (
+                <Link key={b.id} href={`/bancas/${b.id}`} className="font-medium hover:underline">
+                  {b.nome}
+                </Link>
+              ))}
+            </nav>
+          )}
           <Cartao>
             <ul>
               {editais.map((e, i) => (
