@@ -344,3 +344,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .desempenho-barra, .desempenho-linha { animation: none; }
 }
+
+/* Todas as carreiras: cartões e listas entram de leve. */
+.carreiras-surge { animation: inicio-aparece 260ms var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) {
+  .carreiras-surge { animation: none; }
+}
