@@ -106,7 +106,7 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
   const qtdDe = (s: Simulado) => s.materias.reduce((t, m) => t + m.questoes, 0);
   const questoes = base ? qtdDe(base) : null;
   const estilo = e.banca ? `estilo ${e.banca}` : "estilo da banca";
-  const temData = e.dataProva !== "a definir";
+  const temData = /^\d{2}\/\d{2}\/\d{4}$/.test(e.dataProva);
   const meta = [
     temData ? <>Prova <b className="font-semibold text-fg">{e.dataProva}</b></> : null,
     g?.vagas ? <><b className="font-semibold text-fg">{g.vagas.split(" (")[0]}</b> vagas</> : null,
