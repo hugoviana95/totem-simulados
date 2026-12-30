@@ -21,7 +21,7 @@ export type Banca = { id: string; nome: string; concursos: ConcursoDaBanca[] };
  * Simulados de Certo ou Errado: a questão 1 tem formato certo_errado. As questões não saem pela API pública
  * (RLS), então a consulta usa a chave do servidor e devolve só os ids dos simulados.
  */
-async function simuladosCertoErrado(): Promise<string[]> {
+export async function simuladosCertoErrado(): Promise<string[]> {
   "use cache";
   cacheLife("minutes");
   cacheTag("catalogo");
