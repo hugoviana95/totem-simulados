@@ -10,7 +10,7 @@ import { BotaoLink, Cartao } from "@/components/ui";
 import { Badge } from "@/components/shadcn/badge";
 import { Card } from "@/components/shadcn/card";
 import { Separator } from "@/components/shadcn/separator";
-import { Trilha } from "@/components/trilha";
+import { Trilha, rotuloCurto } from "@/components/trilha";
 import { minimoDoCargo } from "@/lib/guias";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 import { formatarPreco, type Edital, type Simulado } from "@/lib/dados";
@@ -166,7 +166,7 @@ async function Conteudo() {
           {trilha.length > 1 && (
             <Trilha
               className="mt-5"
-              passos={trilha.map((t) => ({ id: t.id, estado: t.estado, rotulo: t.estado === "prova" && prazo ? <>{t.texto}<br />{prazo.curta}</> : t.texto }))}
+              passos={trilha.map((t) => ({ id: t.id, estado: t.estado, rotulo: t.estado === "prova" && prazo ? <>{t.texto}<br />{prazo.curta}</> : rotuloCurto(t.texto) }))}
             />
           )}
         </div>

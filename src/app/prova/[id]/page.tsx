@@ -10,7 +10,7 @@ import { LinkMarcandoConcurso } from "@/components/marcar-concurso";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
 import { botaoClasses, Container } from "@/components/ui";
 import { BarraGratis, BarrasMaterias } from "@/components/concurso-cliente";
-import { Trilha } from "@/components/trilha";
+import { Trilha, rotuloCurto } from "@/components/trilha";
 import { simuladosCertoErrado } from "@/lib/bancas";
 import { catalogo } from "@/lib/catalogo";
 import { formatarPreco, rotuloStatus, type Simulado } from "@/lib/dados";
@@ -93,7 +93,7 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
     minimo ? <>Mínimo <b className="font-semibold text-fg">{minimo}</b></> : null,
   ].filter(Boolean);
   const trilha = [
-    ...lista.map((s, i) => ({ t: i === 0 ? <>{s.titulo}<br />grátis</> : s.titulo })),
+    ...lista.map((s, i) => ({ t: i === 0 ? <>{rotuloCurto(s.titulo)}<br />grátis</> : rotuloCurto(s.titulo) })),
     { t: <>Prova{temData && <><br />{e.dataProva.slice(0, 5)}</>}</> },
   ];
   const secao = "border-t border-line py-[72px]";
