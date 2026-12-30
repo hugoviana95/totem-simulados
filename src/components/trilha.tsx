@@ -26,7 +26,7 @@ export function Trilha({ passos, className = "" }: { passos: PassoTrilha[]; clas
             >
               {p.marca ?? (p.estado === "feito" ? "✓" : p.estado === "prova" ? "✓" : i + 1)}
             </span>
-            <span className={`w-max max-w-[4.75rem] ${lado}`}>{p.rotulo}</span>
+            <span className={`w-max max-w-[3.25rem] sm:max-w-[4.75rem] ${lado}`}>{p.rotulo}</span>
           </li>
         );
       })}
