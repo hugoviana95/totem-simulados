@@ -19,6 +19,8 @@ export type ItemBusca = {
   uf: string;
   situacao: "aberto" | "previsto" | "encerrado";
   status?: import("./dados").StatusCertame;
+  /** Etiqueta própria (concursos.etiqueta), no lugar do status. */
+  etiqueta?: string;
   vagas?: number;
   dataProva: string;
   simulados: { id: string; titulo: string; estado: EstadoSimulado; nota?: number; preco?: number; fase?: Simulado["fase"]; avaliacao?: Simulado["avaliacao"] }[];
@@ -72,6 +74,7 @@ export async function buscaDeSimulados(): Promise<{
       uf: e.uf,
       situacao: e.situacao,
       status: e.status,
+      etiqueta: e.etiqueta,
       vagas: e.vagas,
       dataProva: e.dataProva,
       simulados: e.simulados
