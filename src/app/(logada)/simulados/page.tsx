@@ -60,7 +60,11 @@ async function Conteudo({ searchParams }: Pick<PageProps<"/simulados">, "searchP
     }
   }
 
-  const { editais, carreiras } = await catalogo();
+  const cat = await catalogo();
+  const { carreiras } = cat;
+  // Bandeira: concurso sem UF (pré-edital) usa a do órgão.
+  const ufOrgao = new Map(carreiras.flatMap((c) => c.orgaos.map((o) => [o.id, o.uf] as const)));
+  const editais = cat.editais.map((e) => (e.uf ? e : { ...e, uf: (e.orgaoId && ufOrgao.get(e.orgaoId)) || "" }));
   const doCarreira = (c: (typeof carreiras)[number]) => {
     const ids = new Set(c.orgaos.map((o) => o.id));
     return editais.filter((e) => e.orgaoId && ids.has(e.orgaoId));

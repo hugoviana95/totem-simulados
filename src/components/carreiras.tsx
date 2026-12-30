@@ -51,13 +51,15 @@ function Linha({ e }: { e: Edital }) {
           unoptimized
           className="h-[17px] w-6 flex-none rounded-[3px] object-cover ring-1 ring-line"
         />
-        <span className="min-w-0 flex-1 text-base">
-          <span className="font-semibold">{e.orgaoCurto}</span>
-          <span className="text-muted"> · </span>
-          {e.cargo}
-        </span>
-        <span className={`flex-none text-right text-sm tabular-nums ${data ? "text-fg" : "text-muted"}`}>
-          {data ? e.dataProva : rotuloStatus(e)}
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-3">
+          <span className="min-w-0 flex-1 text-base">
+            <span className="font-semibold">{e.orgaoCurto}</span>
+            <span className="text-muted"> · </span>
+            {e.cargo}
+          </span>
+          <span className={`flex-none text-sm tabular-nums sm:text-right ${data ? "text-fg" : "text-muted"}`}>
+            {data ? <><span className="text-muted sm:hidden">Prova em </span>{e.dataProva}</> : rotuloStatus(e)}
+          </span>
         </span>
         <ChevronRight aria-hidden="true" className="size-4 flex-none text-faint" />
       </Link>
@@ -152,7 +154,7 @@ export function CartoesCarreiras({ carreiras, editais }: { carreiras: Cartao[]; 
                       alt=""
                       fill
                       sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+                      className="object-cover object-left transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
                     />
                   )}
                 </span>
