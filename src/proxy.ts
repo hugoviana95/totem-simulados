@@ -79,7 +79,19 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
   if ((pathname === "/entrar" || pathname === "/") && logado) {
     const destino = request.nextUrl.clone();
     destino.pathname = "/painel";
-    if (pathname === "/entrar") destino.search = "";
+    if (pathname === "/entrar") {
+      // Logado que toca em um botão que passa pelo login (ex.: "Fazer o Simulado 1 grátis" → /comecar/<cargo>)
+      // segue para onde ia; antes caía no painel e o concurso não trocava. Só caminhos do próprio site.
+      const proximo = request.nextUrl.searchParams.get("proximo");
+      destino.search = "";
+      if (proximo && proximo.startsWith("/") && !proximo.startsWith("//") && !proximo.startsWith("/\\")) {
+        const alvo = new URL(proximo, request.nextUrl.origin);
+        if (alvo.origin === request.nextUrl.origin) {
+          destino.pathname = alvo.pathname;
+          destino.search = alvo.search;
+        }
+      }
+    }
     const redirecionar = NextResponse.redirect(destino);
     response.cookies.getAll().forEach((c) => redirecionar.cookies.set(c));
     return marcarUso(redirecionar);
