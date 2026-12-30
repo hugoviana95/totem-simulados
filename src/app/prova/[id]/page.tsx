@@ -102,38 +102,38 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main className="max-[959px]:pb-20">
         <Container>
-          <nav aria-label="Trilha" className="pt-8 text-[13px] text-muted">
+          <nav aria-label="Trilha" className="pt-5 text-[13px] text-muted sm:pt-8">
             <Link href="/" className="hover:text-fg">Início</Link> / <Link href="/concursos" className="hover:text-fg">Concursos</Link> / {e.orgaoCurto}
           </nav>
 
-          <section className="grid gap-10 pt-7 pb-[72px] min-[960px]:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] min-[960px]:items-start min-[960px]:gap-x-16 min-[960px]:gap-y-0 min-[960px]:pt-10 min-[960px]:pb-24 min-[960px]:[grid-template-areas:'a_p'_'b_p']">
+          <section className="grid gap-8 pt-5 pb-[72px] min-[960px]:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] min-[960px]:items-start min-[960px]:gap-x-16 min-[960px]:gap-y-0 min-[960px]:pt-10 min-[960px]:pb-24 min-[960px]:[grid-template-areas:'a_p'_'b_p']">
             <div className="min-[960px]:[grid-area:a]">
               <p className="inicio-surge inline-flex items-center gap-2.5 text-[13px] font-medium text-muted" style={{ animationDelay: "0ms" }}>
                 <span aria-hidden="true" className="size-1.5 rounded-full bg-ok-fill" />
                 {[rotuloStatus(e), e.banca].filter(Boolean).join(" · ")}
               </p>
-              <h1 className="mt-5 text-[clamp(44px,6.4vw,80px)] leading-[.98] font-bold tracking-[-0.048em]">
+              <h1 className="mt-4 text-[clamp(38px,6.4vw,80px)] leading-[.98] font-bold tracking-[-0.048em]">
                 <span className="inicio-linha"><span style={{ animationDelay: "40ms" }}>{e.orgaoCurto}</span></span>{" "}
                 <span className="inicio-linha"><span style={{ animationDelay: "110ms" }} className="text-faint">{e.cargo}</span></span>
               </h1>
               {meta.length > 0 && (
-                <p className="inicio-surge mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted tabular-nums" style={{ animationDelay: "220ms" }}>
+                <p className="inicio-surge mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted tabular-nums" style={{ animationDelay: "220ms" }}>
                   {meta.map((m, i) => <span key={i}>{m}</span>)}
                 </p>
               )}
               {e.aviso && <p className="inicio-surge mt-3 text-sm text-muted" style={{ animationDelay: "240ms" }}>{e.aviso}</p>}
             </div>
 
-            <div id="painel-gratis" className="inicio-surge rounded-[20px] border border-line bg-surface p-6 sm:p-7 min-[960px]:sticky min-[960px]:top-24 min-[960px]:[grid-area:p]" style={{ animationDelay: "300ms" }}>
-              <h2 className="text-[22px] font-bold tracking-[-0.025em]">Descubra seu nível antes da prova.</h2>
+            <div id="painel-gratis" className="inicio-surge rounded-[20px] border border-line bg-surface p-5 sm:p-7 min-[960px]:sticky min-[960px]:top-24 min-[960px]:[grid-area:p]" style={{ animationDelay: "300ms" }}>
+              <h2 className="text-xl font-bold tracking-[-0.025em] sm:text-[22px]">Descubra seu nível antes da prova.</h2>
               <p className="mt-2 text-[15px] leading-normal text-muted">
                 {exemplo
                   ? `${exemplo.titulo} grátis: ${qtdDe(exemplo)} ${unidade} no ${estilo}, com nota, tempo por questão e caderno de erros na hora.`
                   : "Crie sua conta em 1 minuto e acompanhe os simulados deste concurso."}
               </p>
-              <LinkMarcandoConcurso concurso={e.id} gratis={!!exemplo} href={CADASTRO} className={`${botaoClasses("primario", "lg")} mt-5 h-[52px]! w-full text-base!`}>
+              <LinkMarcandoConcurso concurso={e.id} gratis={!!exemplo} href={CADASTRO} className={`${botaoClasses("primario", "lg")} mt-4 h-[52px]! w-full text-base! sm:mt-5`}>
                 {exemplo ? `Fazer o ${exemplo.titulo} grátis` : "Criar conta"}
               </LinkMarcandoConcurso>
               <ul className="mt-5 border-t border-line tabular-nums">
