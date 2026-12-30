@@ -121,7 +121,7 @@ export function CronogramaConcurso({ c, eventos, hoje, noticias }: { c: Concurso
       <div className="flex flex-wrap gap-3">
         <BotaoSimulado c={c} texto={`Fazer simulado grátis da ${c.orgaoCurto}`} />
         {c.cargos.map((e) => (
-          <Link key={e.id} href={`/concursos/${e.id}`} className={botaoClasses("secundario")}>
+          <Link key={e.id} href={`/concursos/${e.id}`} className={`${botaoClasses("secundario")} h-auto! min-h-9 max-w-full py-2 whitespace-normal!`}>
             Guia do concurso: {e.cargo}
           </Link>
         ))}

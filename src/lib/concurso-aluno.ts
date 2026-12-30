@@ -4,7 +4,7 @@ import { catalogo } from "@/lib/catalogo";
 import type { Edital } from "@/lib/dados";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 
-export type ConcursoMenu = { id: string; sigla: string; titulo: string; detalhe: string; status?: Edital["status"]; situacao: Edital["situacao"]; etiqueta?: string };
+export type ConcursoMenu = { id: string; sigla: string; titulo: string; /** "PC PE · Agente" (sem a banca). */ nome?: string; detalhe: string; status?: Edital["status"]; situacao: Edital["situacao"]; etiqueta?: string };
 
 const paraMenu = (e: Edital): ConcursoMenu => ({
   id: e.id,
@@ -13,6 +13,7 @@ const paraMenu = (e: Edital): ConcursoMenu => ({
   etiqueta: e.etiqueta,
   sigla: e.orgaoCurto,
   titulo: [e.orgaoCurto, e.cargo, e.banca].filter(Boolean).join(" · "),
+  nome: [e.orgaoCurto, e.cargo].filter(Boolean).join(" · "),
   detalhe: [e.dataProva ? `Prova ${e.dataProva.slice(0, 5)}` : null, e.banca || null].filter(Boolean).join(" · "),
 });
 

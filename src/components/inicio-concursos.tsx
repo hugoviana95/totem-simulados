@@ -1,36 +1,25 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { EtiquetaStatus } from "@/components/etiqueta-status";
-import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight, Search } from "lucide-react";
 import { Badge } from "@/components/shadcn/badge";
 import { Card } from "@/components/shadcn/card";
 import { Input } from "@/components/shadcn/input";
-import { Label } from "@/components/shadcn/label";
 import { Separator } from "@/components/shadcn/separator";
-import { ToggleGroup, ToggleGroupItem } from "@/components/shadcn/toggle-group";
+import { Tabs, TabsList, TabsTrigger } from "@/components/shadcn/tabs";
 import { buscar, indice } from "@/lib/busca-concurso";
 import { textoInscricoes, type Carreira, type Edital } from "@/lib/dados";
 import { carreiraInicial, noFiltro, resumirOrgaos } from "./menu-carreiras";
 import { PedidoInclusao } from "./pedido-inclusao";
-
-const pilula =
-  "h-9 flex-none !rounded-full !border !border-botao-borda bg-botao px-4 text-sm font-medium text-fg first:rounded-full last:rounded-full hover:bg-botao-hover hover:text-fg data-[state=on]:!border-fg data-[state=on]:bg-fg data-[state=on]:text-bg";
-
-function Bandeira({ uf }: { uf: string }) {
-  return (
-    <Image src={`/bandeiras/${uf ? uf.toLowerCase() : "br"}.svg`} alt="" width={20} height={14} unoptimized className="h-[14px] w-5 rounded-[2px] border border-line object-cover" />
-  );
-}
 
 function detalhe(e: Edital) {
   const insc = textoInscricoes(e);
   return [e.banca || "Banca a definir", e.uf, insc].filter(Boolean).join(" · ");
 }
 
-/** Página inicial: carreira → órgão → concursos (ou busca). Cada concurso abre a página dele (/prova/<cargo>). */
+/** Página inicial: carreira (abas) → concursos (ou busca). Cada concurso abre a página dele (/prova/<cargo>). */
 export function InicioConcursos({ editais, carreiras }: { editais: Edital[]; carreiras: Carreira[] }) {
   const resumo = useMemo(() => resumirOrgaos(editais.map((e) => ({ orgaoId: e.orgaoId, simulados: e.simulados.length, aberto: e.situacao === "aberto" }))), [editais]);
   // Só carreiras e órgãos com concurso no site.
@@ -40,117 +29,121 @@ export function InicioConcursos({ editais, carreiras }: { editais: Edital[]; car
     [carreiras, comConcurso],
   );
   const [carreiraId, setCarreiraId] = useState(() => carreiraInicial(carreirasAtivas, resumo));
-  const [orgao, setOrgao] = useState<string>("");
   const [busca, setBusca] = useState("");
   const carreira = carreirasAtivas.find((c) => c.id === carreiraId);
   const indices = useMemo(() => editais.map((e) => indice(e)), [editais]);
   const t = busca.trim();
-  const lista = t ? buscar(t, indices).map((i) => editais[i]) : editais.filter((e) => noFiltro(e.orgaoId, carreira, orgao || null));
-  const curto = (id: string) => editais.find((e) => e.orgaoId === id)?.orgaoCurto;
+  const lista = t ? buscar(t, indices).map((i) => editais[i]) : editais.filter((e) => noFiltro(e.orgaoId, carreira, null));
+  // Indicador que desliza até a aba ativa.
+  const abas = useRef<HTMLDivElement>(null);
+  const [ind, setInd] = useState<{ x: number; w: number } | null>(null);
+  useLayoutEffect(() => {
+    const medir = () => {
+      const a = abas.current?.querySelector<HTMLElement>('[data-state="active"]');
+      if (a) setInd({ x: a.offsetLeft, w: a.offsetWidth });
+    };
+    medir();
+    window.addEventListener("resize", medir);
+    return () => window.removeEventListener("resize", medir);
+  }, [carreiraId, carreirasAtivas.length]);
 
   return (
-    <div className="mx-auto flex w-full max-w-[720px] flex-col gap-6 sm:gap-8">
-      <div className="flex flex-col gap-3">
-        <h1 className="text-balance text-[28px] leading-[1.1] font-bold tracking-[-0.03em] sm:text-[40px]">
-          Treine no formato da sua prova.
-          <br />
-          Saiba onde você está.
-        </h1>
-        <p className="max-w-[60ch] text-base leading-normal text-muted sm:text-lg">
-          Simulados no estilo da banca do seu edital, com correção na hora, comparação com a nota de corte da última
-          prova e a evolução da sua nota a cada simulado.
-        </p>
+    <section id="concurso" className="scroll-mt-20 border-t border-line pt-8 pb-16">
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <h2 className="max-w-[16em] text-[clamp(26px,3.4vw,36px)] leading-[1.1] font-bold tracking-[-0.03em]">
+          Para qual concurso você está estudando?
+        </h2>
+        <span className="text-sm text-muted tabular-nums">
+          {editais.length} {editais.length === 1 ? "concurso" : "concursos"}
+        </span>
       </div>
-      <h2 className="-mb-4 text-lg font-semibold tracking-tight sm:text-[22px]">Para qual concurso você está estudando?</h2>
+
       {carreirasAtivas.length > 0 && (
-        <div className="flex flex-col gap-5">
-          <div className="flex flex-col gap-2">
-            <Label className="text-sm font-normal text-muted">Carreira</Label>
-            <ToggleGroup
-              type="single"
-              value={carreiraId}
-              onValueChange={(v) => {
-                if (!v) return;
-                setCarreiraId(v);
-                setOrgao("");
-              }}
-              className="-mx-1 flex w-auto justify-start gap-2 overflow-x-auto px-1 pb-1 shadow-none"
-              aria-label="Carreira"
-            >
-              {carreirasAtivas.map((c) => (
-                <ToggleGroupItem key={c.id} value={c.id} className={pilula}>
-                  {c.nome}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-          </div>
-          {carreira && (
-            <div className="flex flex-col gap-2">
-              <Label className="text-sm font-normal text-muted">Órgão</Label>
-              <ToggleGroup type="single" value={orgao} onValueChange={setOrgao} className="-mx-1 flex w-auto justify-start gap-2 overflow-x-auto px-1 pb-1 shadow-none" aria-label="Órgão">
-                {carreira.orgaos.map((o) => (
-                  <ToggleGroupItem key={o.id} value={o.id} className={`${pilula} gap-2`}>
-                    <Bandeira uf={o.uf} />
-                    {curto(o.id) ?? o.sigla}
-                  </ToggleGroupItem>
-                ))}
-              </ToggleGroup>
-            </div>
-          )}
-        </div>
+        <Tabs
+          value={carreiraId}
+          onValueChange={(v) => {
+            setCarreiraId(v);
+            setBusca("");
+          }}
+          className="mt-7 max-w-full"
+        >
+          <TabsList
+            ref={abas}
+            aria-label="Carreira"
+            className="relative h-auto max-w-full justify-start gap-0.5 overflow-x-auto rounded-xl border border-line bg-surface p-1 [scrollbar-width:none]"
+          >
+            {ind && (
+              <span
+                aria-hidden="true"
+                className="inicio-indicador absolute top-1 left-0 h-9 rounded-lg border border-line bg-bg"
+                style={{ transform: `translateX(${ind.x}px)`, width: ind.w }}
+              />
+            )}
+            {carreirasAtivas.map((c) => (
+              <TabsTrigger
+                key={c.id}
+                value={c.id}
+                className="relative z-[1] h-9 flex-none rounded-lg border-0 px-3.5 text-sm font-medium text-muted transition-colors duration-200 data-[state=active]:bg-transparent data-[state=active]:text-fg data-[state=active]:shadow-none dark:text-muted dark:data-[state=active]:bg-transparent dark:data-[state=active]:text-fg"
+              >
+                {c.nome}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
       )}
 
-      <div className="flex flex-col gap-3">
-        <div className="relative">
-          <Search aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted" />
-          <Input
-            type="search"
-            value={busca}
-            onChange={(e) => setBusca(e.target.value)}
-            placeholder="Buscar por cargo, órgão ou estado"
-            aria-label="Buscar concurso"
-            className="h-12 rounded-xl border-line bg-surface pl-10 text-base shadow-none md:text-base dark:bg-surface"
-          />
-        </div>
-
-        {lista.length > 0 ? (
-          <Card className="gap-0 overflow-hidden rounded-xl border-line py-0 shadow-none">
-            {lista.map((e, i) => {
-              const qtd = e.simulados.length;
-              return (
-                <div key={e.id}>
-                  {i > 0 && <Separator />}
-                  <Link
-                    href={`/prova/${e.id}`}
-                    className="group relative flex items-center gap-3.5 px-4 py-3.5 outline-none hover:bg-line focus-visible:bg-line focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:px-5"
-                  >
-                    <span className="flex min-w-0 flex-1 flex-col">
-                      <span className="font-semibold">{e.orgaoCurto} · {e.cargo}</span>
-                      <span className="line-clamp-2 text-sm text-muted">{detalhe(e)}</span>
-                    </span>
-                    <span className="flex flex-none flex-col items-end gap-1 sm:flex-row sm:items-center">
-                      <EtiquetaStatus cargo={e} />
-                      <Badge variant="outline" className="border-line text-fg tabular-nums">
-                        {qtd > 0 ? `${qtd} ${qtd === 1 ? "simulado" : "simulados"}` : "em desenvolvimento"}
-                      </Badge>
-                    </span>
-                    <ChevronRight aria-hidden="true" className="size-4 flex-none text-muted" />
-                  </Link>
-                </div>
-              );
-            })}
-          </Card>
-        ) : (
-          <Card className="items-start gap-2 rounded-xl border-dashed border-line px-5 py-5 shadow-none">
-            <p className="text-sm font-medium">Nenhum concurso encontrado</p>
-            <p className="text-sm text-muted">Peça o seu: a gente avisa quando o simulado sair.</p>
-          </Card>
-        )}
-
-        <div className="flex flex-col items-center pt-2">
-          <PedidoInclusao sugestao={t} />
-        </div>
+      <div className="relative mt-4">
+        <Search aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted" />
+        <Input
+          type="search"
+          value={busca}
+          onChange={(e) => setBusca(e.target.value)}
+          placeholder="Buscar cargo, órgão ou estado"
+          aria-label="Buscar concurso"
+          className="h-12 rounded-xl border-line bg-surface pl-10 text-base shadow-none md:text-base dark:bg-surface"
+        />
       </div>
-    </div>
+
+      {lista.length > 0 ? (
+        <Card key={t ? "busca" : carreiraId} className="mt-4 animate-[inicio-aparece_180ms_ease] gap-0 overflow-hidden rounded-2xl border-line bg-surface py-0 shadow-none motion-reduce:animate-none">
+          {lista.map((e, i) => {
+            const qtd = e.simulados.length;
+            return (
+              <div key={e.id}>
+                {i > 0 && <Separator />}
+                <Link
+                  href={`/prova/${e.id}`}
+                  className="inicio-item grid grid-cols-[minmax(0,1fr)_16px] items-center gap-x-4 gap-y-2 p-4 outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset active:bg-bg sm:grid-cols-[40px_minmax(0,1fr)_auto_20px] sm:px-5 sm:py-[18px] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-bg"
+                >
+                  <span aria-hidden="true" className="hidden size-10 place-items-center rounded-[10px] border border-line bg-bg text-xs font-semibold text-muted sm:grid">
+                    {e.uf || "BR"}
+                  </span>
+                  <span className="flex min-w-0 flex-col">
+                    <span className="text-[17px] font-semibold tracking-[-0.015em]">{e.orgaoCurto} · {e.cargo}</span>
+                    <span className="mt-0.5 line-clamp-2 text-[13px] text-muted">{detalhe(e)}</span>
+                  </span>
+                  <span className="col-start-1 row-start-2 flex flex-wrap items-center gap-1.5 sm:col-start-3 sm:row-start-1 sm:justify-end">
+                    <EtiquetaStatus cargo={e} />
+                    <Badge variant="outline" className="border-line text-fg tabular-nums">
+                      {qtd > 0 ? `${qtd} ${qtd === 1 ? "simulado" : "simulados"}` : "em desenvolvimento"}
+                    </Badge>
+                  </span>
+                  <ChevronRight aria-hidden="true" className="inicio-seta col-start-2 row-span-2 row-start-1 size-4 text-muted transition-[transform,color] duration-150 sm:col-start-4 sm:row-span-1" />
+                </Link>
+              </div>
+            );
+          })}
+        </Card>
+      ) : (
+        <Card className="mt-4 items-start gap-2 rounded-2xl border-dashed border-line px-5 py-5 shadow-none">
+          <p className="text-sm font-medium">Nenhum concurso encontrado</p>
+          <p className="text-sm text-muted">Peça o seu: a gente avisa quando o simulado sair.</p>
+        </Card>
+      )}
+
+      <div className="flex flex-col items-center pt-6">
+        <PedidoInclusao sugestao={t} />
+      </div>
+    </section>
   );
 }

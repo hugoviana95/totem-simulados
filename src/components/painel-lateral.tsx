@@ -4,14 +4,13 @@ import Link from "next/link";
 import { EtiquetaStatus } from "@/components/etiqueta-status";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useState, type MouseEvent, type ReactNode } from "react";
-import { ArrowLeft, ArrowLeftRight, BarChart3, CalendarDays, ChevronsUpDown, FileText, Home, LayoutGrid, LogOut, Mail, Moon, NotebookPen, Settings, Sun, UserRound } from "lucide-react";
+import { ArrowLeft, ArrowLeftRight, BarChart3, CalendarDays, ChevronsUpDown, FileText, Home, LayoutGrid, LogOut, Mail, Menu, Moon, NotebookPen, Settings, Sun, UserRound } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarHeader,
   SidebarInset,
   SidebarProvider,
@@ -19,7 +18,6 @@ import {
   SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarSeparator,
   SidebarTrigger,
   useSidebar,
 } from "@/components/shadcn/sidebar";
@@ -37,6 +35,7 @@ import { Girando } from "@/components/ui";
 import { FormSair } from "@/components/form-sair";
 import type { ConcursoMenu } from "@/lib/concurso-aluno";
 import { definirConcursoAtual } from "@/components/seguir-concurso";
+import { LogoMark } from "@/components/logo";
 
 export type UsuarioMenu = { nome: string; email: string; admin: boolean };
 
@@ -44,12 +43,12 @@ export type UsuarioMenu = { nome: string; email: string; admin: boolean };
 type AoNavegar = (e: MouseEvent, href: string) => void;
 
 const ESTUDO = [
-  { href: "/painel", rotulo: "Meu painel", icone: Home },
+  { href: "/painel", rotulo: "Painel", icone: Home },
   { href: "/painel/simulados", rotulo: "Meus simulados", icone: FileText },
-  { href: "/caderno", rotulo: "Caderno de erros", icone: NotebookPen },
   { href: "/painel/desempenho", rotulo: "Desempenho", icone: BarChart3 },
-  { href: "/simulados", rotulo: "Todas as carreiras", icone: LayoutGrid },
+  { href: "/caderno", rotulo: "Caderno de erros", icone: NotebookPen },
   { href: "/noticias", rotulo: "Cronograma", icone: CalendarDays },
+  { href: "/simulados", rotulo: "Todas as carreiras", icone: LayoutGrid },
 ];
 
 /** Seletor do concurso: o aluno tem um concurso só; trocar leva ao catálogo, onde ele escolhe outro. */
@@ -57,14 +56,30 @@ export function SeletorConcursoMenu({
   atual,
   aoNavegar,
   largo = false,
+  caixa = false,
 }: {
   atual: ConcursoMenu | null;
   aoNavegar?: AoNavegar;
   largo?: boolean;
+  /** Botão com borda (menu lateral e barra do celular). */
+  caixa?: boolean;
 }) {
+  const { setOpenMobile } = useSidebar();
   // Avisa as páginas abertas (o cronograma) qual é o concurso escolhido agora.
   useEffect(() => definirConcursoAtual(atual?.id ?? null), [atual?.id]);
-  const gatilho = (
+  const gatilho = caixa ? (
+    <button
+      type="button"
+      aria-label={atual ? `Concurso: ${atual.titulo}. Trocar` : "Escolher concurso"}
+      className={`flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-[10px] border border-line bg-surface px-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-grafico [@media(hover:hover)_and_(pointer:fine)]:hover:bg-line ${largo ? "h-10" : "h-11"}`}
+    >
+      <span className="grid min-w-0 leading-tight">
+        <span className="truncate text-sm font-medium text-fg">{atual ? (atual.nome ?? atual.titulo) : "Escolher concurso"}</span>
+        {!largo && atual?.detalhe && <span className="truncate text-xs text-muted">{atual.detalhe}</span>}
+      </span>
+      <ChevronsUpDown aria-hidden="true" className="size-4 shrink-0 text-muted" />
+    </button>
+  ) : (
     <button
       type="button"
       aria-label={atual ? `Concurso: ${atual.titulo}. Trocar` : "Escolher concurso"}
@@ -91,7 +106,13 @@ export function SeletorConcursoMenu({
         )}
         <DropdownMenuItem asChild className="gap-2.5">
           {/* No catálogo, "Estudar para este concurso" troca o concurso da conta (compras, provas e caderno ficam guardados). */}
-          <Link href="/simulados" onClick={(e) => aoNavegar?.(e, "/simulados")}>
+          <Link
+            href="/simulados"
+            onClick={(e) => {
+              aoNavegar?.(e, "/simulados");
+              if (!e.defaultPrevented) setOpenMobile(false);
+            }}
+          >
             <ArrowLeftRight aria-hidden="true" className="size-4" />
             {atual ? "Trocar concurso" : "Escolher concurso"}
           </Link>
@@ -127,7 +148,10 @@ export function PainelLateral({
   sair,
   aoNavegar,
   revisoesHoje = 0,
+  atual = null,
 }: {
+  /** Concurso escolhido: seletor no topo do menu. */
+  atual?: ConcursoMenu | null;
   usuario: UsuarioMenu;
   contato: string;
   /** Questões do caderno de erros que vencem hoje (atrasadas incluídas): número no item do menu. */
@@ -142,7 +166,7 @@ export function PainelLateral({
   const navegar = aoNavegar ?? saida ?? undefined;
   const ativo = (href: string) => caminho === href || (href !== "/painel" && caminho.startsWith(href + "/"));
   const conta = [
-    { href: "/conta", rotulo: "Minha conta", icone: UserRound },
+    { href: "/conta", rotulo: "Conta", icone: UserRound },
     ...(usuario.admin ? [{ href: "/admin", rotulo: "Administração", icone: Settings }] : []),
   ];
   const inicial = (usuario.nome || usuario.email || "?").trim().charAt(0).toUpperCase();
@@ -167,7 +191,7 @@ export function PainelLateral({
         </Link>
       </SidebarMenuButton>
       {i.href === "/caderno" && revisoesHoje > 0 && (
-        <SidebarMenuBadge className="bg-grafico text-white peer-hover/menu-button:text-white peer-data-[active=true]/menu-button:text-white" aria-label={`${revisoesHoje} para revisar hoje`}>
+        <SidebarMenuBadge className="rounded-full border border-line bg-surface text-fg tabular-nums peer-hover/menu-button:text-fg peer-data-[active=true]/menu-button:text-fg" aria-label={`${revisoesHoje} para revisar hoje`}>
           {revisoesHoje}
         </SidebarMenuBadge>
       )}
@@ -176,22 +200,29 @@ export function PainelLateral({
 
   return (
     <Sidebar collapsible="icon" aria-label="Menu">
-      <SidebarHeader className="flex-row items-center gap-1 p-2">
-        <BotaoPainel />
-        <span className="truncate text-sm font-medium text-muted group-data-[collapsible=icon]:hidden">{tituloDaPagina(caminho)}</span>
+      <SidebarHeader className="gap-3 px-2 pt-3 pb-1">
+        <div className="flex items-center justify-between gap-1">
+          <Link
+            href="/painel"
+            onClick={(e) => {
+              navegar?.(e, "/painel");
+              if (!e.defaultPrevented) setOpenMobile(false);
+            }}
+            className="flex min-w-0 items-center gap-2.5 px-2 py-1.5 text-[15px] font-semibold tracking-[-0.02em] group-data-[collapsible=icon]:hidden"
+          >
+            <LogoMark size={20} />
+            <span className="truncate">Totem Simulados</span>
+          </Link>
+          <BotaoPainel />
+        </div>
+        <div className="group-data-[collapsible=icon]:hidden">
+          <SeletorConcursoMenu atual={atual} aoNavegar={navegar} caixa />
+        </div>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel className="text-muted">Estudo</SidebarGroupLabel>
           <SidebarGroupContent>
-            <SidebarMenu>{ESTUDO.map(item)}</SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-        <SidebarSeparator className="mx-4 w-auto bg-line" />
-        <SidebarGroup>
-          <SidebarGroupLabel className="text-muted">Conta</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>{conta.map(item)}</SidebarMenu>
+            <SidebarMenu>{[...ESTUDO, ...conta].map(item)}</SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
@@ -234,7 +265,13 @@ export function PainelLateral({
                   ["/privacidade", "Política de privacidade"],
                 ].map(([href, rotulo]) => (
                   <DropdownMenuItem key={href} asChild>
-                    <Link href={href} onClick={(e) => navegar?.(e, href)}>
+                    <Link
+                      href={href}
+                      onClick={(e) => {
+                        navegar?.(e, href);
+                        if (!e.defaultPrevented) setOpenMobile(false);
+                      }}
+                    >
                       {rotulo}
                     </Link>
                   </DropdownMenuItem>
@@ -255,7 +292,11 @@ export function BotaoPainel({ celular = false }: { celular?: boolean }) {
   const { state } = useSidebar();
   // Sem depender do tamanho da tela no rótulo: o servidor não sabe se é celular (evita erro de hidratação).
   const rotulo = celular ? "Abrir menu" : state === "expanded" ? "Esconder painel" : "Mostrar painel";
-  return <SidebarTrigger aria-label={rotulo} title={rotulo} className="size-10 shrink-0 rounded-lg hover:bg-line" />;
+  return (
+    <SidebarTrigger aria-label={rotulo} title={rotulo} className="size-10 shrink-0 rounded-lg hover:bg-line group-data-[collapsible=icon]:size-8">
+      <Menu aria-hidden="true" />
+    </SidebarTrigger>
+  );
 }
 
 function TextoSair() {
@@ -300,6 +341,9 @@ function paginaDeCima(caminho: string): string | null {
 export function TopoConteudo({ seletor }: { seletor?: ReactNode }) {
   const caminho = usePathname();
   const cima = paginaDeCima(caminho);
+  const { state } = useSidebar();
+  // Com o menu aberto, o concurso fica no topo dele; aqui só com o menu recolhido.
+  if (!cima && state === "expanded") return null;
   return (
     <div className="mx-auto hidden min-h-14 w-full max-w-[1120px] items-center gap-2 px-6 pt-4 md:flex">
       {cima && (
@@ -308,7 +352,7 @@ export function TopoConteudo({ seletor }: { seletor?: ReactNode }) {
           Voltar
         </Link>
       )}
-      <div className="min-w-0">{seletor}</div>
+      {state !== "expanded" && <div className="min-w-0">{seletor}</div>}
     </div>
   );
 }
@@ -319,29 +363,10 @@ export function SeletorTopo({ atual }: { atual: ConcursoMenu | null }) {
   return <SeletorConcursoMenu atual={atual} aoNavegar={saida ?? undefined} />;
 }
 
-const TITULOS: [RegExp, string][] = [
-  [/^\/painel$/, "Meu painel"],
-  [/^\/painel\/simulados/, "Meus simulados"],
-  [/^\/painel\/desempenho/, "Desempenho"],
-  [/^\/caderno/, "Caderno de erros"],
-  [/^\/simulados\/[^/]+\/resultado/, "Resultado"],
-  [/^\/simulados\/[^/]+$/, "Simulado"],
-  [/^\/simulados/, "Todas as carreiras"],
-  [/^\/noticias\/(?!cronograma)[^/]+/, "Notícia"],
-  [/^\/noticias/, "Cronograma"],
-  [/^\/conta/, "Minha conta"],
-  [/^\/admin/, "Administração"],
-  [/^\/comprar/, "Comprar simulado"],
-  [/^\/comecar/, "Escolher concurso"],
-];
-function tituloDaPagina(caminho: string) {
-  return TITULOS.find(([r]) => r.test(caminho))?.[1] ?? "";
-}
-
 /** Barra do celular: botão do menu e o concurso em largura total (fixa no topo). */
 export function BarraCelular({ atual }: { atual: ConcursoMenu | null }) {
   return (
-    <div className="fixed inset-x-0 top-0 z-30 flex h-14 items-center gap-2 border-b border-line bg-bg px-3 md:hidden">
+    <div className="fixed inset-x-0 top-0 z-30 flex h-14 items-center gap-2 border-b border-line bg-bg px-3 md:hidden [&_[data-sidebar=trigger]]:size-10 [&_[data-sidebar=trigger]]:rounded-[10px] [&_[data-sidebar=trigger]]:border [&_[data-sidebar=trigger]]:border-line [&_[data-sidebar=trigger]]:bg-surface">
       <BotaoPainel celular />
       <div className="min-w-0 flex-1">
         <SeletorCelular atual={atual} />
@@ -352,7 +377,7 @@ export function BarraCelular({ atual }: { atual: ConcursoMenu | null }) {
 
 function SeletorCelular({ atual }: { atual: ConcursoMenu | null }) {
   const { saida } = useSaida();
-  return <SeletorConcursoMenu atual={atual} aoNavegar={saida ?? undefined} largo />;
+  return <SeletorConcursoMenu atual={atual} aoNavegar={saida ?? undefined} largo caixa />;
 }
 
 /** A prova registra aqui a confirmação de saída: o painel (que fica no layout) pergunta antes de navegar. */

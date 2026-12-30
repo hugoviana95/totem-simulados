@@ -11,6 +11,7 @@
   --line: #31302e;
   --fg: #f5f4ef;
   --muted: #a6a39b;
+  --faint: #76736b; /* texto bem apagado (3ª linha do título da página inicial) */
   --accent: #f5f4ef; /* ações: botão claro sobre fundo escuro */
   --accent-text: #f5f4ef;
   --accent-soft: #f5f4ef14;
@@ -41,6 +42,7 @@
   --line: #d8d4c8;
   --fg: #141413;
   --muted: #55534e;
+  --faint: #8a877e;
   --accent: #141413; /* ações: botão preto sobre fundo claro */
   --accent-text: #141413;
   --accent-soft: #1414130d;
@@ -74,6 +76,7 @@
   --color-line: var(--line);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
+  --color-faint: var(--faint);
   --color-accent: var(--accent);
   --color-accent-text: var(--accent-text);
   --color-accent-soft: var(--accent-soft);
@@ -302,4 +305,48 @@ body {
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   [data-sonner-toaster] { --normal-bg: var(--surface) !important; }
+}
+
+/* Página inicial: entrada do topo (só transform e opacidade). */
+.inicio-linha { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.inicio-linha > span { display: block; animation: inicio-sobe-mascara 720ms var(--ease-out) both; }
+.inicio-surge { animation: inicio-surge 600ms var(--ease-out) both; }
+.inicio-cartao { animation: inicio-pousa 800ms var(--ease-out) both; }
+.inicio-barra { transform-origin: left; animation: inicio-cresce 900ms var(--ease-out) both; }
+.inicio-lista { transition: opacity 180ms ease; }
+.inicio-indicador { transition: transform 260ms var(--ease-in-out), width 260ms var(--ease-in-out); }
+@keyframes inicio-sobe-mascara { from { transform: translateY(105%); } }
+@keyframes inicio-surge { from { opacity: 0; transform: translateY(12px); } }
+@keyframes inicio-pousa { from { opacity: 0; transform: translateY(20px) scale(.97); } }
+@keyframes inicio-cresce { from { transform: scaleX(0); } }
+@keyframes inicio-aparece { from { opacity: 0; } }
+@media (hover: hover) and (pointer: fine) {
+  .inicio-item:hover .inicio-seta { transform: translateX(3px); color: var(--fg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inicio-linha > span, .inicio-surge, .inicio-cartao { animation: inicio-aparece 400ms ease both; animation-delay: 0s !important; }
+  .inicio-barra { animation: none; }
+  .inicio-indicador, .inicio-lista { transition: none; }
+}
+
+/* Painel: blocos sobem na entrada (uma vez por visita). */
+.painel-sobe { animation: painel-sobe 520ms var(--ease-out) both; }
+@keyframes painel-sobe { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) {
+  .painel-sobe { animation: inicio-aparece 300ms ease both; animation-delay: 0s !important; }
+}
+
+/* Desempenho: barras crescem uma vez ao abrir (600 ms). */
+.desempenho-barra { transform-origin: bottom; animation: desempenho-cresce-y 600ms var(--ease-out) both; }
+.desempenho-linha { transform-origin: left; animation: desempenho-cresce-x 600ms var(--ease-out) both; }
+@keyframes desempenho-cresce-y { from { transform: scaleY(0); } }
+@keyframes desempenho-cresce-x { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .desempenho-barra, .desempenho-linha { animation: none; }
+}
+
+/* Todas as carreiras: cartões e listas entram de leve. */
+.carreiras-surge { animation: inicio-aparece 260ms var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) {
+  .carreiras-surge { animation: none; }
 }

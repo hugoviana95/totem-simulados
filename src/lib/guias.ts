@@ -63,3 +63,16 @@ export async function guiaDoCargo(cargoId: string): Promise<Guia | null> {
     edital: { nome: g.edital_nome, data: g.edital_data, url: g.edital_url ?? undefined, pdf: g.edital_pdf ?? undefined },
   };
 }
+
+/** "30 de 60" (mínimo do edital, do critério da regra de aprovação do cargo). Sem regra ou sem ser mínimo do edital: null. */
+export async function minimoDoCargo(cargoId: string): Promise<string | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("catalogo");
+  if (!supabaseConfigurado) return null;
+  const db = createClient(SUPABASE_URL, SUPABASE_CHAVE_PUBLICA, { auth: { persistSession: false, autoRefreshToken: false } });
+  const { data } = await db.from("cargos").select("regra_aprovacao").eq("id", cargoId).maybeSingle();
+  const criterio = (data as { regra_aprovacao: { criterio?: string } | null } | null)?.regra_aprovacao?.criterio ?? "";
+  const m = criterio.match(/^m[ií]nimo do edital:\s*(.+)$/i);
+  return m ? m[1].trim() : null;
+}
