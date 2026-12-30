@@ -14,7 +14,7 @@ export function BotaoEstudar({ cargo, rotulo = "Estudar para este concurso", cla
       <Button
         variant="outline"
         size="sm"
-        className={className}
+        className={`relative ${className ?? ""}`}
         disabled={pendente}
         onClick={() =>
           iniciar(async () => {
