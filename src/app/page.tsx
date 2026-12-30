@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_DESCRICAO, SITE_NOME, SITE_URL } from "@/lib/site";
 import { InicioConcursos } from "@/components/inicio-concursos";
+import { InicioHeroi } from "@/components/inicio-heroi";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
 import { Container } from "@/components/ui";
 import { catalogo } from "@/lib/catalogo";
@@ -41,8 +42,9 @@ export default async function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       <SiteHeader />
       <main>
-        {/* Só a escolha do concurso: cada um leva à página dele (/prova/<cargo>). */}
-        <Container className="pt-8 pb-16 sm:pt-14">
+        {/* Topo + escolha do concurso: cada um leva à página dele (/prova/<cargo>). */}
+        <Container>
+          <InicioHeroi />
           <InicioConcursos editais={editais} carreiras={carreiras} />
         </Container>
       </main>
