@@ -51,6 +51,7 @@ async function PainelDados() {
     <>
       <PainelLateral
         revisoesHoje={(pendentes as { hoje: number } | null)?.hoje ?? 0}
+        atual={atual}
         usuario={{ nome: usuario.nome, email: usuario.email, admin: usuario.papel === "admin" }}
         contato={EMAIL_CONTATO}
         sair={<ItemSair acao={sair} />}
