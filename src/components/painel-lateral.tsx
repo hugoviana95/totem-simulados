@@ -64,6 +64,7 @@ export function SeletorConcursoMenu({
   /** Botão com borda (menu lateral e barra do celular). */
   caixa?: boolean;
 }) {
+  const { setOpenMobile } = useSidebar();
   // Avisa as páginas abertas (o cronograma) qual é o concurso escolhido agora.
   useEffect(() => definirConcursoAtual(atual?.id ?? null), [atual?.id]);
   const gatilho = caixa ? (
@@ -105,7 +106,13 @@ export function SeletorConcursoMenu({
         )}
         <DropdownMenuItem asChild className="gap-2.5">
           {/* No catálogo, "Estudar para este concurso" troca o concurso da conta (compras, provas e caderno ficam guardados). */}
-          <Link href="/simulados" onClick={(e) => aoNavegar?.(e, "/simulados")}>
+          <Link
+            href="/simulados"
+            onClick={(e) => {
+              aoNavegar?.(e, "/simulados");
+              if (!e.defaultPrevented) setOpenMobile(false);
+            }}
+          >
             <ArrowLeftRight aria-hidden="true" className="size-4" />
             {atual ? "Trocar concurso" : "Escolher concurso"}
           </Link>
@@ -197,7 +204,10 @@ export function PainelLateral({
         <div className="flex items-center justify-between gap-1">
           <Link
             href="/painel"
-            onClick={(e) => navegar?.(e, "/painel")}
+            onClick={(e) => {
+              navegar?.(e, "/painel");
+              if (!e.defaultPrevented) setOpenMobile(false);
+            }}
             className="flex min-w-0 items-center gap-2.5 px-2 py-1.5 text-[15px] font-semibold tracking-[-0.02em] group-data-[collapsible=icon]:hidden"
           >
             <LogoMark size={20} />
@@ -255,7 +265,13 @@ export function PainelLateral({
                   ["/privacidade", "Política de privacidade"],
                 ].map(([href, rotulo]) => (
                   <DropdownMenuItem key={href} asChild>
-                    <Link href={href} onClick={(e) => navegar?.(e, href)}>
+                    <Link
+                      href={href}
+                      onClick={(e) => {
+                        navegar?.(e, href);
+                        if (!e.defaultPrevented) setOpenMobile(false);
+                      }}
+                    >
                       {rotulo}
                     </Link>
                   </DropdownMenuItem>
