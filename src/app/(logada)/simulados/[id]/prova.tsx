@@ -125,7 +125,18 @@ export function Prova({
   const [ferramenta, setFerramenta] = useState<Ferramenta>(null);
   // Com uma ferramenta de anotação ligada a rolagem fica travada: avisa num toast enquanto ela estiver ligada.
   useEffect(() => {
-    if (ferramenta) toast.warning("Rolagem travada", { id: "rolagem", description: "Desligue a ferramenta para rolar a tela.", duration: Infinity });
+    if (ferramenta) toast.warning("Rolagem travada", {
+        id: "rolagem",
+        description: "Desligue a ferramenta para rolar a tela.",
+        duration: Infinity,
+        // X no canto superior direito (Hugo, 30/12): mostra que o aviso pode ser fechado; área de toque de 40px.
+        closeButton: true,
+        classNames: {
+          toast: "pr-12!",
+          closeButton:
+            "top-1! right-1! left-auto! size-10! transform-none! rounded-lg! border-0! bg-transparent! text-muted! hover:bg-line! hover:text-fg! [&_svg]:size-4!",
+        },
+      });
     else toast.dismiss("rolagem");
     return () => {
       toast.dismiss("rolagem");
