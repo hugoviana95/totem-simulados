@@ -10,6 +10,7 @@ import { LinkMarcandoConcurso } from "@/components/marcar-concurso";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
 import { botaoClasses, Container } from "@/components/ui";
 import { BarraGratis, BarrasMaterias } from "@/components/concurso-cliente";
+import { Trilha } from "@/components/trilha";
 import { simuladosCertoErrado } from "@/lib/bancas";
 import { catalogo } from "@/lib/catalogo";
 import { formatarPreco, rotuloStatus, type Simulado } from "@/lib/dados";
@@ -163,17 +164,9 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
                 </Suspense>
               )}
               {lista.length > 0 && (
-                <ol className="inicio-surge relative mt-9 grid gap-x-1" style={{ animationDelay: "340ms", gridTemplateColumns: `repeat(${trilha.length}, minmax(0, 1fr))` }}>
-                  {trilha.map((p, i) => (
-                    <li key={i} className={`relative min-w-0 text-[11px] leading-[1.35] break-words sm:text-xs ${i === 0 ? "text-fg" : "text-muted"}`}>
-                      {i < trilha.length - 1 && <span aria-hidden="true" className="absolute top-[11px] left-[11px] h-px w-[calc(100%+4px)] bg-line" />}
-                      <span className={`relative mb-2.5 grid size-[23px] place-items-center rounded-full border text-[11px] ${i === 0 ? "border-fg bg-fg text-bg" : "border-line bg-bg text-muted"}`}>
-                        {i === trilha.length - 1 ? "✓" : i + 1}
-                      </span>
-                      {p.t}
-                    </li>
-                  ))}
-                </ol>
+                <div className="inicio-surge mt-9" style={{ animationDelay: "340ms" }}>
+                  <Trilha passos={trilha.map((p, i) => ({ id: String(i), rotulo: p.t, estado: i === 0 ? "atual" : i === trilha.length - 1 ? "prova" : "futuro" }))} />
+                </div>
               )}
             </div>
           </section>
