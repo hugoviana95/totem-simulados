@@ -8,11 +8,13 @@ import { io } from "next/cache";
 import { Suspense } from "react";
 import { LinkMarcandoConcurso } from "@/components/marcar-concurso";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
-import { botaoClasses, Cartao, Container, Etiqueta } from "@/components/ui";
+import { botaoClasses, Container } from "@/components/ui";
+import { BarraGratis, BarrasMaterias } from "@/components/concurso-cliente";
+import { simuladosCertoErrado } from "@/lib/bancas";
 import { catalogo } from "@/lib/catalogo";
-import { formatarPreco, rotuloStatus, type Edital, type Simulado } from "@/lib/dados";
+import { formatarPreco, rotuloStatus, type Simulado } from "@/lib/dados";
 import { SITE_URL } from "@/lib/site";
-import { guiaDoCargo } from "@/lib/guias";
+import { guiaDoCargo, minimoDoCargo } from "@/lib/guias";
 
 /**
  * Página do concurso escolhido na página inicial (endereço próprio para posts e anúncios).
@@ -33,7 +35,6 @@ export async function generateStaticParams() {
   return editais.length ? editais.map((e) => ({ id: e.id })) : [{ id: "exemplo" }];
 }
 
-const nome = (e: Edital) => `${e.orgaoCurto} · ${e.cargo}`;
 
 export async function generateMetadata({ params }: PageProps<"/prova/[id]">): Promise<Metadata> {
   const { id } = await params;
@@ -53,12 +54,19 @@ export async function generateMetadata({ params }: PageProps<"/prova/[id]">): Pr
 
 const agora = () => Date.now();
 
-/** "Faltam N dias" depende do relógio: fica num pedaço calculado por requisição. */
-async function Faltam({ data }: { data: string }) {
+/** Contagem "N dias até a prova" (fuso de São Paulo, relógio do servidor): pedaço calculado por requisição. */
+async function Contagem({ data }: { data: string }) {
   await io();
   const dias = diasAte(data, agora());
-  if (dias == null || dias < 0) return <>Prepare-se para a prova</>;
-  return <>{dias === 0 ? "A prova é hoje" : `Faltam ${dias} ${dias === 1 ? "dia" : "dias"}`}</>;
+  if (dias == null || dias < 0) return null;
+  return (
+    <div className="inicio-surge flex items-baseline gap-3.5 min-[960px]:mt-9" style={{ animationDelay: "280ms" }}>
+      <span className="text-[clamp(64px,8vw,104px)] leading-[.9] font-bold tracking-[-0.055em] tabular-nums">{dias}</span>
+      <span className="text-[15px] leading-[1.35] text-muted">
+        {dias === 0 ? "a prova é hoje" : <>{dias === 1 ? "dia" : "dias"} até<br />a prova</>}
+      </span>
+    </div>
+  );
 }
 
 export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
@@ -66,131 +74,156 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
   const d = await dados(id);
   if (!d) notFound();
   const { edital: e, lista } = d;
-  const pacote = await pacoteDoCargo(e.id);
-  // O grátis da conta é o 1º simulado deste concurso (o teste genérico saiu).
+  const [pacote, g, minimo, ce] = await Promise.all([pacoteDoCargo(e.id), guiaDoCargo(e.id), minimoDoCargo(e.id), simuladosCertoErrado()]);
+  // O grátis da conta é o 1º simulado deste concurso.
   const exemplo = lista[0] ?? null;
-  const g = await guiaDoCargo(e.id);
   const CADASTRO = `/entrar?cadastro=1&proximo=${encodeURIComponent(`/comecar/${e.id}`)}`;
   const base = lista[0];
-  const questoes = base ? base.materias.reduce((t, m) => t + m.questoes, 0) : null;
-  const maxMat = base ? Math.max(...base.materias.map((m) => m.questoes)) : 1;
-  const qExemplo = exemplo ? exemplo.materias.reduce((t, m) => t + m.questoes, 0) : null;
-  const cortes = lista.flatMap((s) => s.cortes ?? []).filter((c, i, a) => a.findIndex((x) => x.ano === c.ano && x.cargo === c.cargo) === i);
-  const info = [
-    e.dataProva !== "a definir" ? `Prova em ${e.dataProva}` : rotuloStatus(e),
-    e.banca || null,
-    g?.vagas ? `${g.vagas} vagas` : null,
-    questoes ? `${questoes} questões` : null,
+  const certoErrado = !!base && ce.includes(base.id);
+  const unidade = certoErrado ? "itens" : "questões";
+  const qtdDe = (s: Simulado) => s.materias.reduce((t, m) => t + m.questoes, 0);
+  const questoes = base ? qtdDe(base) : null;
+  const estilo = e.banca ? `estilo ${e.banca}` : "estilo da banca";
+  const temData = e.dataProva !== "a definir";
+  const meta = [
+    temData ? <>Prova <b className="font-semibold text-fg">{e.dataProva}</b></> : null,
+    g?.vagas ? <><b className="font-semibold text-fg">{g.vagas.split(" (")[0]}</b> vagas</> : null,
+    questoes ? <><b className="font-semibold text-fg">{questoes}</b> {certoErrado ? "itens de Certo ou Errado" : "questões"}</> : null,
+    minimo ? <>Mínimo <b className="font-semibold text-fg">{minimo}</b></> : null,
   ].filter(Boolean);
   const trilha = [
-    ...(exemplo ? [{ t: `${exemplo.titulo} grátis`, s: `${qExemplo} questões`, f: exemplo.fase }] : []),
-    ...lista.slice(1, 3).map((s) => ({ t: s.titulo, s: `${s.materias.reduce((t, m) => t + m.questoes, 0)} questões`, f: s.fase })),
-    { t: "Prova", s: e.dataProva !== "a definir" ? e.dataProva.slice(0, 5) : "a definir", f: undefined },
+    ...lista.slice(0, 3).map((s, i) => ({ t: i === 0 ? <>{s.titulo}<br />grátis</> : s.titulo })),
+    { t: <>Prova{temData && <><br />{e.dataProva.slice(0, 5)}</>}</> },
   ];
+  const secao = "border-t border-line py-[72px]";
+  const h2 = "max-w-[14em] text-[clamp(28px,3.6vw,40px)] leading-[1.08] font-bold tracking-[-0.035em]";
+  const lead = "mt-3.5 max-w-[36em] text-[17px] leading-[1.55] text-muted";
 
   return (
     <>
       <SiteHeader />
       <main>
-        <Container className="flex flex-col gap-6 pt-8 pb-16">
+        <Container>
+          <nav aria-label="Trilha" className="pt-8 text-[13px] text-muted">
+            <Link href="/" className="hover:text-fg">Início</Link> / <Link href="/concursos" className="hover:text-fg">Concursos</Link> / {e.orgaoCurto}
+          </nav>
 
-          <div className="flex items-center gap-4">
-            <div className="flex min-w-0 flex-col gap-1">
-              <h1 className="text-2xl leading-tight font-bold tracking-tight sm:text-[32px]">{nome(e)}</h1>
-              <p className="text-sm text-muted tabular-nums sm:text-base">{info.join(" · ")}</p>
-            </div>
-          </div>
-
-          <Cartao className="flex flex-col gap-6 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex max-w-[560px] flex-col gap-3">
-              <p className="text-xs font-medium tracking-[0.08em] text-muted uppercase tabular-nums">
-                <Suspense fallback="Prepare-se para a prova">
-                  <Faltam data={e.dataProva} />
-                </Suspense>
+          <section className="grid gap-10 pt-7 pb-[72px] min-[960px]:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] min-[960px]:items-start min-[960px]:gap-x-16 min-[960px]:gap-y-0 min-[960px]:pt-10 min-[960px]:pb-24 min-[960px]:[grid-template-areas:'a_p'_'b_p']">
+            <div className="min-[960px]:[grid-area:a]">
+              <p className="inicio-surge inline-flex items-center gap-2.5 text-[13px] font-medium text-muted" style={{ animationDelay: "0ms" }}>
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-ok-fill" />
+                {[rotuloStatus(e), e.banca].filter(Boolean).join(" · ")}
               </p>
-              <h2 className="text-[28px] leading-tight font-bold tracking-tight sm:text-[36px]">Descubra seu nível antes da prova.</h2>
-              <p className="text-base text-muted">
+              <h1 className="mt-5 text-[clamp(44px,6.4vw,80px)] leading-[.98] font-bold tracking-[-0.048em]">
+                <span className="inicio-linha"><span style={{ animationDelay: "40ms" }}>{e.orgaoCurto}</span></span>{" "}
+                <span className="inicio-linha"><span style={{ animationDelay: "110ms" }} className="text-faint">{e.cargo}</span></span>
+              </h1>
+              {meta.length > 0 && (
+                <p className="inicio-surge mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted tabular-nums" style={{ animationDelay: "220ms" }}>
+                  {meta.map((m, i) => <span key={i}>{m}</span>)}
+                </p>
+              )}
+              {e.aviso && <p className="inicio-surge mt-3 text-sm text-muted" style={{ animationDelay: "240ms" }}>{e.aviso}</p>}
+            </div>
+
+            <div id="painel-gratis" className="inicio-surge rounded-[20px] border border-line bg-surface p-6 sm:p-7 min-[960px]:sticky min-[960px]:top-24 min-[960px]:[grid-area:p]" style={{ animationDelay: "300ms" }}>
+              <h2 className="text-[22px] font-bold tracking-[-0.025em]">Descubra seu nível antes da prova.</h2>
+              <p className="mt-2 text-[15px] leading-normal text-muted">
                 {exemplo
-                  ? `${exemplo.titulo} grátis: ${qExemplo} questões, com nota e correção na hora.`
+                  ? `${exemplo.titulo} grátis: ${qtdDe(exemplo)} ${unidade} no ${estilo}, com nota, tempo por questão e caderno de erros na hora.`
                   : "Crie sua conta em 1 minuto e acompanhe os simulados deste concurso."}
               </p>
-              <LinkMarcandoConcurso concurso={e.id} gratis={!!exemplo} href={CADASTRO} className="mt-2 inline-flex h-12 w-full items-center justify-center rounded-lg sm:w-auto sm:self-start bg-fg px-6 font-semibold text-bg hover:opacity-90">
+              <LinkMarcandoConcurso concurso={e.id} gratis={!!exemplo} href={CADASTRO} className={`${botaoClasses("primario", "lg")} mt-5 h-[52px]! w-full text-base!`}>
                 {exemplo ? `Fazer o ${exemplo.titulo} grátis` : "Criar conta"}
               </LinkMarcandoConcurso>
-            </div>
-            <ol className="flex w-full max-w-[460px] gap-1">
-              {trilha.map((p, i) => (
-                <li key={i} className="relative flex min-w-0 flex-1 flex-col items-center gap-2 text-center">
-                  {i < trilha.length - 1 && <span aria-hidden="true" className="absolute top-[18px] left-1/2 h-px w-full bg-line" />}
-                  <span className={`relative flex size-9 items-center justify-center rounded-full border text-sm font-semibold tabular-nums bg-surface ${i === 0 ? "border-grafico text-fg" : "border-line text-muted"} ${i === trilha.length - 1 ? "border-dashed" : ""}`}>
-                    {i === trilha.length - 1 ? "⚑" : i + 1}
-                  </span>
-                  <span className="text-[11px] leading-tight sm:text-xs">
-                    {p.t}
-                    <br />
-                    <span className="text-muted tabular-nums">{p.s}</span>
-                    {p.f && (
-                      <>
-                        <br />
-                        <span className="text-[10px] text-tag">{p.f === "pre-edital" ? "pré-edital" : "pós-edital"}</span>
-                      </>
-                    )}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </Cartao>
-
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <Cartao className="flex min-w-0 flex-col gap-2 p-6">
-              <div className="flex items-center justify-between">
-                <h2 className="text-lg font-semibold">Simulados da {e.orgaoCurto}</h2>
-                <Link href="/simulados" className="text-sm text-muted hover:text-fg">Ver todos</Link>
-              </div>
-              <ul className="flex flex-col">
+              <ul className="mt-5 border-t border-line tabular-nums">
                 {lista.map((s, i) => (
-                  <li key={s.id} className="flex items-center justify-between gap-3 border-t border-line py-3">
-                    <span className="min-w-0 truncate">{s.titulo}<span className="hidden sm:inline"> · {s.materias.reduce((t, m) => t + m.questoes, 0)} questões</span></span>
-                    <span className="flex flex-none items-center gap-2">
-                      {i === 0 ? <Etiqueta tom="accent">grátis</Etiqueta> : <span className="text-sm text-muted tabular-nums">{formatarPreco(s.preco ?? null)}</span>}
-                      <LinkMarcandoConcurso concurso={e.id} gratis={i === 0} href={i === 0 ? CADASTRO : `/comprar?simulado=${s.id}`} className={botaoClasses("secundario", "sm")}>{i === 0 ? "Fazer" : "Ver"}</LinkMarcandoConcurso>
+                  <li key={s.id} className="flex items-center justify-between gap-3 border-b border-line py-3.5 text-[15px] last:border-b-0">
+                    <span className="min-w-0 truncate">{s.titulo}</span>
+                    <span className="flex flex-none items-center gap-3 text-sm text-muted">
+                      {i === 0 ? (
+                        <span className="rounded-md bg-tag-soft px-2 py-[3px] text-xs font-semibold text-tag-text">grátis</span>
+                      ) : (
+                        <>
+                          {formatarPreco(s.preco ?? null)}
+                          <LinkMarcandoConcurso concurso={e.id} href={`/comprar?simulado=${s.id}`} className={`${botaoClasses("secundario", "sm")} h-8`}>Ver</LinkMarcandoConcurso>
+                        </>
+                      )}
                     </span>
                   </li>
                 ))}
-                {lista.length === 0 && <li className="border-t border-line py-3 text-sm text-muted">Simulados em desenvolvimento. Avisamos quando o primeiro estiver pronto.</li>}
+                {lista.length === 0 && <li className="py-3.5 text-sm text-muted">Simulados em desenvolvimento. Avisamos quando o primeiro estiver pronto.</li>}
               </ul>
-            </Cartao>
+            </div>
 
-            <Cartao className="flex min-w-0 flex-col gap-3 p-6">
-              <h2 className="text-lg font-semibold">Como a prova é cobrada</h2>
-              {base ? (
-                <ul className="flex flex-col gap-3">
-                  {base.materias.map((m) => (
-                    <li key={m.nome} className="flex flex-col gap-1.5">
-                      <span className="flex justify-between gap-3 text-sm">
-                        <span>{m.nome}</span>
-                        <span className="tabular-nums">{m.questoes}</span>
+            <div className="min-[960px]:[grid-area:b]">
+              {temData && (
+                <Suspense fallback={null}>
+                  <Contagem data={e.dataProva} />
+                </Suspense>
+              )}
+              {lista.length > 0 && (
+                <ol className="inicio-surge relative mt-9 grid grid-cols-4" style={{ animationDelay: "340ms" }}>
+                  <span aria-hidden="true" className="absolute inset-x-3 top-[11px] h-px bg-line" />
+                  {trilha.map((p, i) => (
+                    <li key={i} className={`relative text-xs leading-[1.35] ${i === 0 ? "text-fg" : "text-muted"}`}>
+                      <span className={`mb-2.5 grid size-[23px] place-items-center rounded-full border text-[11px] ${i === 0 ? "border-fg bg-fg text-bg" : "border-line bg-bg text-muted"}`}>
+                        {i === trilha.length - 1 ? "✓" : i + 1}
                       </span>
-                      <span className="h-1.5 rounded-full bg-line">
-                        <span className="block h-full rounded-full bg-grafico" style={{ width: `${(m.questoes / maxMat) * 100}%` }} />
-                      </span>
+                      {p.t}
                     </li>
                   ))}
-                </ul>
-              ) : (
-                <p className="text-sm text-muted">As matérias aparecem quando o primeiro simulado sair.</p>
+                </ol>
               )}
-              {cortes.length > 0 && (
-                <p className="text-sm text-muted tabular-nums">
-                  Nota de corte: {cortes.map((c) => `${c.nota.toLocaleString("pt-BR")}/${c.maximo} em ${c.ano}`).join(" · ")}
-                </p>
-              )}
-              <Link href={`/concursos/${e.id}`} className="text-sm text-muted underline hover:text-fg">Requisitos, etapas e edital</Link>
-            </Cartao>
-          </div>
+            </div>
+          </section>
 
-          {pacote && <CartaoPacote pacote={pacote} posComPreCentavos={pacote.posComPreCentavos} avulso={pacote.simulados[0]} />}
+          <section className={secao}>
+            <h2 className={h2}>O que você recebe ao entregar a prova.</h2>
+            <p className={lead}>Não é só uma nota. Em segundos você sabe onde perdeu ponto, onde perdeu tempo e o que revisar.</p>
+            <div className="mt-10 grid gap-4 min-[900px]:grid-cols-3">
+              {[
+                ["Nota contra o mínimo do edital", <>41<span key="m" className="text-[.55em] text-faint"> /60</span></>, "Acima ou abaixo do mínimo, na hora, com o gabarito comentado."],
+                ["Tempo por questão", "2min 36s", "Em cada matéria, para saber o que está te atrasando."],
+                ["Caderno de erros", "19", "Cada erro volta para revisão em 1, 7 e 30 dias."],
+              ].map(([k, v, t]) => (
+                <div key={k as string} className="rounded-[20px] border border-line bg-surface p-6">
+                  <p className="text-[13px] text-muted">{k}</p>
+                  <p aria-hidden="true" className="mt-2.5 text-[40px] font-bold tracking-[-0.04em] tabular-nums">{v}</p>
+                  <p className="mt-2.5 text-[15px] leading-normal text-muted">{t}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className={secao}>
+            <h2 className={h2}>Como a prova é cobrada.</h2>
+            {base ? (
+              <>
+                <p className={lead}>{questoes} {certoErrado ? "itens de Certo ou Errado (cada erro anula um acerto)" : "questões"}, divididos como no edital. Os simulados seguem a mesma divisão.</p>
+                <BarrasMaterias materias={base.materias.map((m) => ({ nome: m.nome, questoes: m.questoes }))} />
+              </>
+            ) : (
+              <p className={lead}>As matérias aparecem quando o primeiro simulado sair.</p>
+            )}
+            <p className="mt-5 text-sm text-muted">
+              {minimo && <>Mínimo para aprovação: {minimo} (edital). </>}
+              <Link href={`/concursos/${e.id}`} className="text-fg underline decoration-faint underline-offset-[3px]">Requisitos, etapas e edital</Link>
+            </p>
+          </section>
+
+          {pacote && (
+            <section className={`${secao} pb-28`}>
+              <h2 className={`${h2} mb-10`}>Escolha como continuar.</h2>
+              <CartaoPacote pacote={pacote} posComPreCentavos={pacote.posComPreCentavos} avulso={pacote.simulados[0]} />
+            </section>
+          )}
         </Container>
+        {exemplo && (
+          <BarraGratis alvo="painel-gratis" concurso={e.id} href={CADASTRO} titulo={`${exemplo.titulo} grátis`} detalhe={`${qtdDe(exemplo)} ${unidade} · ${estilo}`}>
+            Fazer grátis
+          </BarraGratis>
+        )}
       </main>
       <SiteFooter />
     </>
