@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { Card } from "@/components/shadcn/card";
 import { Container } from "@/components/ui";
 import { cn } from "@/lib/utils";
-import { dadosDeExemplo, dadosDoBanco, desempenhoDoConcurso, tempoCurto, type DesempenhoConcurso } from "../dados";
+import { dadosDeExemplo, dadosDoBanco, desempenhoDoConcurso, respondidasNoConcurso, tempoCurto, type DesempenhoConcurso } from "../dados";
 
 export const metadata: Metadata = { title: "Desempenho" };
 
@@ -72,7 +72,7 @@ function PorMateria({ d }: { d: DesempenhoConcurso }) {
     <Card className="min-w-0 gap-5 rounded-xl border-line bg-surface p-5 shadow-none sm:p-6">
       <div className="flex flex-col gap-0.5">
         <h2 className="text-base font-semibold">Acertos por matéria</h2>
-        <p className="text-sm text-muted">e o tempo médio por questão</p>
+        <p className="text-sm text-muted">Todos os simulados entregues deste concurso, refazendo inclusive</p>
       </div>
       <ul className="rolagem -mr-3 flex max-h-[460px] flex-col gap-4 overflow-y-auto pr-3">
         {d.materias.map((m, i) => (
@@ -80,8 +80,7 @@ function PorMateria({ d }: { d: DesempenhoConcurso }) {
             <div className="flex items-baseline justify-between gap-3 text-sm">
               <span className="min-w-0">{m.nome}</span>
               <span className="flex-none text-muted tabular-nums">
-                <span className="font-medium text-fg">{m.acertos}</span> de {m.questoes}
-                {m.tempoMedioSeg != null && <> · {tempoCurto(m.tempoMedioSeg)}</>}
+                <span className="font-medium text-fg">{m.acertos}</span> de {m.questoes} · {m.pct}%
               </span>
             </div>
             <div className="h-1.5 overflow-hidden rounded-md bg-line">
@@ -106,9 +105,91 @@ function PorMateria({ d }: { d: DesempenhoConcurso }) {
   );
 }
 
+const QUADRO = "min-w-0 gap-0 rounded-2xl border-line bg-surface p-[18px] shadow-none";
+const NUMERO = "mt-2 text-[34px] leading-none font-bold tracking-[-0.04em] tabular-nums";
+
+/** Quadros do topo: questões respondidas, última nota e simulados feitos, só do concurso escolhido. */
+function Resumo({ d, respondidas }: { d: DesempenhoConcurso; respondidas: { total: number; certas: number } | null }) {
+  const u = d.ultima!;
+  const usaPontos = u.max > 0 && u.pontos !== Math.round((u.pct / 100) * u.max);
+  return (
+    <div className="grid grid-cols-2 gap-3 min-[760px]:grid-cols-3">
+      {respondidas && (
+        <Card className={cn(QUADRO, "col-span-2 min-[760px]:col-span-1")}>
+          <p className="text-[13px] text-muted">Questões respondidas</p>
+          <p className={NUMERO}>{respondidas.total.toLocaleString("pt-BR")}</p>
+          <p className="mt-2 text-sm text-muted tabular-nums">
+            {respondidas.certas.toLocaleString("pt-BR")} certas · {(respondidas.total - respondidas.certas).toLocaleString("pt-BR")} erradas
+          </p>
+        </Card>
+      )}
+      <Card className={QUADRO}>
+        <p className="flex justify-between gap-2 text-[13px] text-muted">
+          <span>Última nota</span>
+          {u.variacao != null && u.variacao !== 0 && (
+            <span className={cn("font-semibold tabular-nums", u.variacao > 0 ? "text-ok" : "text-warn")}>
+              {u.variacao > 0 ? "+" : "−"}
+              {Math.abs(u.variacao)}
+            </span>
+          )}
+        </p>
+        <p className={NUMERO}>
+          {usaPontos ? (
+            <>
+              {u.pontos}
+              <span className="text-[.5em] tracking-[-0.01em] text-faint"> /{u.max}</span>
+            </>
+          ) : (
+            `${u.pct}%`
+          )}
+        </p>
+        <p className="mt-2 text-sm text-muted">{u.titulo}</p>
+      </Card>
+      <Card className={QUADRO}>
+        <p className="text-[13px] text-muted">Simulados feitos</p>
+        <p className={NUMERO}>{d.feitos.total}</p>
+        <p className="mt-2 text-sm text-muted tabular-nums">
+          {d.feitos.gratis} grátis · {d.feitos.comprados} {d.feitos.comprados === 1 ? "comprado" : "comprados"}
+        </p>
+      </Card>
+    </div>
+  );
+}
+
+/** Tempo médio por questão em cada matéria, da mais demorada para a mais rápida. */
+function TempoPorMateria({ d }: { d: DesempenhoConcurso }) {
+  const tempos = d.materias
+    .filter((m) => m.tempoMedioSeg != null)
+    .map((m) => ({ nome: m.nome, seg: m.tempoMedioSeg! }))
+    .sort((a, b) => b.seg - a.seg);
+  if (!tempos.length) return null;
+  const maior = Math.max(1, ...tempos.map((t) => t.seg));
+  return (
+    <Card className="min-w-0 gap-5 rounded-xl border-line bg-surface p-5 shadow-none sm:p-6">
+      <div className="flex flex-col gap-0.5">
+        <h2 className="text-base font-semibold">Tempo médio por questão</h2>
+        <p className="text-sm text-muted">Da matéria que mais te atrasa para a mais rápida</p>
+      </div>
+      <ul className="rolagem -mr-3 flex max-h-[460px] flex-col gap-4 overflow-y-auto pr-3">
+        {tempos.map((t, i) => (
+          <li key={t.nome} className="flex flex-col gap-1.5">
+            <div className="flex items-baseline justify-between gap-3 text-sm">
+              <span className="min-w-0">{t.nome}</span>
+              <span className="flex-none font-medium tabular-nums">{tempoCurto(t.seg)}</span>
+            </div>
+            <div className="h-1.5 overflow-hidden rounded-md bg-line">
+              <div className="desempenho-linha h-1.5 rounded-md bg-grafico" style={{ width: `${(t.seg / maior) * 100}%`, animationDelay: `${i * 40}ms` }} />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
 async function Conteudo() {
   const painel = (await dadosDoBanco()) ?? dadosDeExemplo();
-  const d = await desempenhoDoConcurso(painel.cargoAlvo);
+  const [d, respondidas] = await Promise.all([desempenhoDoConcurso(painel.cargoAlvo), respondidasNoConcurso(painel.cargoAlvo)]);
   const edital = painel.editais.find((e) => e.id === painel.cargoAlvo);
   const primeiro = edital?.simulados[0];
   const gratis = primeiro && painel.primeiroGratis.includes(primeiro);
@@ -145,9 +226,15 @@ async function Conteudo() {
   return (
     <>
       {cabecalho}
-      <div className="painel-sobe grid grid-cols-1 items-start gap-4 min-[960px]:grid-cols-[1fr_1.3fr]">
-        <NotaPorSimulado d={d} />
-        {d.materias.length > 0 && <PorMateria d={d} />}
+      <div className="painel-sobe flex flex-col gap-4">
+        <Resumo d={d} respondidas={respondidas} />
+        <div className="grid grid-cols-1 items-start gap-4 min-[960px]:grid-cols-[1fr_1.3fr]">
+          <div className="flex min-w-0 flex-col gap-4">
+            <NotaPorSimulado d={d} />
+            <TempoPorMateria d={d} />
+          </div>
+          {d.materias.length > 0 && <PorMateria d={d} />}
+        </div>
       </div>
     </>
   );

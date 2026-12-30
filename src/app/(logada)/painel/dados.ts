@@ -268,6 +268,9 @@ export type DesempenhoConcurso = {
   minimo: { fracao: number; texto: string } | null;
   materias: { nome: string; questoes: number; acertos: number; pct: number; tempoMedioSeg: number | null; subtopicos: { nome: string; questoes: number; pct: number }[] }[];
   entregues: number;
+  /** Última entrega do concurso e a diferença para a anterior (em pontos percentuais). */
+  ultima: { titulo: string; pct: number; pontos: number; max: number; variacao: number | null } | null;
+  feitos: { total: number; gratis: number; comprados: number };
 };
 
 /**
@@ -282,9 +285,18 @@ export async function desempenhoDoConcurso(cargoId: string | null): Promise<Dese
   const edital = editais.find((e) => e.id === cargoId);
   if (!edital) return null;
   const ids = edital.simulados;
-  const vazio: DesempenhoConcurso = { concurso: edital.orgaoCurto, cargo: edital.cargo, notas: [], minimo: null, materias: [], entregues: 0 };
+  const vazio: DesempenhoConcurso = {
+    concurso: edital.orgaoCurto,
+    cargo: edital.cargo,
+    notas: [],
+    minimo: null,
+    materias: [],
+    entregues: 0,
+    ultima: null,
+    feitos: { total: 0, gratis: 0, comprados: 0 },
+  };
   if (!ids.length) return vazio;
-  const [{ data: tentativas }, { data: linhas }, { data: cargo }] = await Promise.all([
+  const [{ data: tentativas }, { data: linhas }, { data: cargo }, { data: acessos }] = await Promise.all([
     db
       .from("tentativas")
       .select("simulado_id, entregue_em, nota, acertos, erros, em_branco, pontos")
@@ -298,6 +310,7 @@ export async function desempenhoDoConcurso(cargoId: string | null): Promise<Dese
       .eq("usuario_id", usuario.id)
       .in("simulado_id", ids),
     db.from("cargos").select("regra_aprovacao").eq("id", cargoId).maybeSingle(),
+    db.from("acessos").select("simulado_id, origem").eq("usuario_id", usuario.id).in("simulado_id", ids),
   ]);
   const entregues = (tentativas ?? []) as { simulado_id: string; nota: number; acertos: number | null; erros: number | null; em_branco: number | null; pontos: number | null }[];
   const ultima = new Map(entregues.map((t) => [t.simulado_id, t]));
@@ -343,5 +356,25 @@ export async function desempenhoDoConcurso(cargoId: string | null): Promise<Dese
         .map(([n, s]) => ({ nome: n, questoes: s.questoes, pct: pct(s.acertos, s.questoes) })),
     }))
     .sort((a, b) => b.pct - a.pct);
-  return { ...vazio, notas, minimo, materias, entregues: entregues.length };
+  const [ult, pen] = [entregues.at(-1), entregues.at(-2)];
+  const ponto = (t: (typeof entregues)[number]) => ({
+    pontos: Number(t.pontos ?? t.acertos ?? 0),
+    max: Number(t.acertos ?? 0) + Number(t.erros ?? 0) + Number(t.em_branco ?? 0),
+  });
+  const ultimaEntrega = ult
+    ? {
+        titulo: titulo.get(ult.simulado_id) ?? "Simulado",
+        pct: Math.round(Number(ult.nota)),
+        ...ponto(ult),
+        variacao: pen ? Math.round(Number(ult.nota) - Number(pen.nota)) : null,
+      }
+    : null;
+  const origem = new Map(((acessos ?? []) as { simulado_id: string; origem: string }[]).map((a) => [a.simulado_id, a.origem]));
+  const feitosIds = [...new Set(entregues.map((t) => t.simulado_id))];
+  const feitos = {
+    total: feitosIds.length,
+    gratis: feitosIds.filter((id) => origem.get(id) === "gratis").length,
+    comprados: feitosIds.filter((id) => origem.get(id) === "compra").length,
+  };
+  return { ...vazio, notas, minimo, materias, entregues: entregues.length, ultima: ultimaEntrega, feitos };
 }
