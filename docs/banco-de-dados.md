@@ -79,7 +79,7 @@ Leitura: simulado publicado é visível a todos; questões, alternativas, textos
 | `dias_uso` | Dias em que cada usuário usou o site logado (fuso de São Paulo), sem IP nem páginas. Gravada por `registrar_dia_uso()` (o proxy chama no máximo a cada 15 min por navegador, depois da resposta); só o admin lê | usuario_id → perfis (apaga junto), dia, primeiro, ultimo (PK usuario_id+dia) |
 | `pedidos_inclusao` | "Solicite a inclusão" de concurso (visitantes) | orgao, cargo, uf, origem, resolvido |
 
-Visões: `desempenho_disciplinas` (acertos por matéria do aluno) e `desempenho_subtopicos` (acertos por subtópico). Tabela técnica: `_import_tmp` (importação em partes; deve ficar vazia).
+Visões: `desempenho_disciplinas` (acertos por matéria do aluno), `desempenho_subtopicos` (acertos por subtópico) e `desempenho_simulado_materias` (acertos, soma do tempo e respostas com tempo por simulado, matéria e subtópico; a tela de desempenho filtra pelos simulados do concurso escolhido). Tabela técnica: `_import_tmp` (importação em partes; deve ficar vazia).
 
 ## Ligações (chaves estrangeiras)
 
