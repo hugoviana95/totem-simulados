@@ -335,3 +335,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .painel-sobe { animation: inicio-aparece 300ms ease both; animation-delay: 0s !important; }
 }
+
+/* Desempenho: barras crescem uma vez ao abrir (600 ms). */
+.desempenho-barra { transform-origin: bottom; animation: desempenho-cresce-y 600ms var(--ease-out) both; }
+.desempenho-linha { transform-origin: left; animation: desempenho-cresce-x 600ms var(--ease-out) both; }
+@keyframes desempenho-cresce-y { from { transform: scaleY(0); } }
+@keyframes desempenho-cresce-x { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .desempenho-barra, .desempenho-linha { animation: none; }
+}

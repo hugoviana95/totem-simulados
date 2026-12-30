@@ -258,3 +258,90 @@ export async function respondidasNoConcurso(cargoId: string | null): Promise<{ t
   const [{ count: total }, { count: certas }] = await Promise.all([contar(false), contar(true)]);
   return { total: total ?? 0, certas: certas ?? 0, concurso: edital.orgaoCurto };
 }
+
+export type DesempenhoConcurso = {
+  concurso: string;
+  cargo: string;
+  /** Última entrega de cada simulado do concurso, na ordem do concurso. */
+  notas: { rotulo: string; titulo: string; pontos: number; max: number; pct: number }[];
+  /** Mínimo do edital em fração (0,5 = metade) e o texto dele, quando o cargo tem regra. */
+  minimo: { fracao: number; texto: string } | null;
+  materias: { nome: string; questoes: number; acertos: number; pct: number; tempoMedioSeg: number | null; subtopicos: { nome: string; questoes: number; pct: number }[] }[];
+  entregues: number;
+};
+
+/**
+ * Desempenho só nos simulados do concurso escolhido (Hugo, 30/12): trocar o concurso no seletor
+ * mostra o desempenho do outro. Notas por simulado (última entrega de cada) e acertos e tempo por matéria.
+ */
+export async function desempenhoDoConcurso(cargoId: string | null): Promise<DesempenhoConcurso | null> {
+  const db = await cliente();
+  if (!db || !cargoId) return null;
+  const usuario = await exigirUsuario("/painel/desempenho");
+  const [{ editais }, simulados] = await Promise.all([catalogo(), simuladosDoBanco(db)]);
+  const edital = editais.find((e) => e.id === cargoId);
+  if (!edital) return null;
+  const ids = edital.simulados;
+  const vazio: DesempenhoConcurso = { concurso: edital.orgaoCurto, cargo: edital.cargo, notas: [], minimo: null, materias: [], entregues: 0 };
+  if (!ids.length) return vazio;
+  const [{ data: tentativas }, { data: linhas }, { data: cargo }] = await Promise.all([
+    db
+      .from("tentativas")
+      .select("simulado_id, entregue_em, nota, acertos, erros, em_branco, pontos")
+      .eq("usuario_id", usuario.id)
+      .in("simulado_id", ids)
+      .not("entregue_em", "is", null)
+      .order("entregue_em"),
+    db
+      .from("desempenho_simulado_materias")
+      .select("disciplina, subtopico, ordem, questoes, acertos, tempo_soma_seg, com_tempo")
+      .eq("usuario_id", usuario.id)
+      .in("simulado_id", ids),
+    db.from("cargos").select("regra_aprovacao").eq("id", cargoId).maybeSingle(),
+  ]);
+  const entregues = (tentativas ?? []) as { simulado_id: string; nota: number; acertos: number | null; erros: number | null; em_branco: number | null; pontos: number | null }[];
+  const ultima = new Map(entregues.map((t) => [t.simulado_id, t]));
+  const titulo = new Map(simulados.map((s) => [s.id, s.titulo]));
+  const notas = ids
+    .filter((id) => ultima.has(id))
+    .map((id) => {
+      const t = ultima.get(id)!;
+      const max = Number(t.acertos ?? 0) + Number(t.erros ?? 0) + Number(t.em_branco ?? 0);
+      const n = (titulo.get(id) ?? "").match(/\d+/)?.[0] ?? String(ids.indexOf(id) + 1);
+      return { rotulo: `S${n}`, titulo: titulo.get(id) ?? `Simulado ${n}`, pontos: Number(t.pontos ?? t.acertos ?? 0), max, pct: Math.max(0, Math.round(Number(t.nota))) };
+    });
+  const regra = (cargo as { regra_aprovacao: { criterio?: string; minTotal?: number } | null } | null)?.regra_aprovacao;
+  const texto = regra?.criterio?.match(/^m[ií]nimo[^:]*:\s*(.+)$/i)?.[1]?.trim();
+  const minimo = regra?.minTotal && texto ? { fracao: Number(regra.minTotal), texto } : null;
+
+  type Soma = { questoes: number; acertos: number; tempo: number; comTempo: number };
+  const porMateria = new Map<string, Soma & { subs: Map<string, Soma & { ordem: number }> }>();
+  for (const l of (linhas ?? []) as { disciplina: string; subtopico: string | null; ordem: number | null; questoes: number; acertos: number; tempo_soma_seg: number; com_tempo: number }[]) {
+    const m = porMateria.get(l.disciplina) ?? { questoes: 0, acertos: 0, tempo: 0, comTempo: 0, subs: new Map() };
+    m.questoes += l.questoes;
+    m.acertos += l.acertos;
+    m.tempo += l.tempo_soma_seg;
+    m.comTempo += l.com_tempo;
+    if (l.subtopico) {
+      const s = m.subs.get(l.subtopico) ?? { questoes: 0, acertos: 0, tempo: 0, comTempo: 0, ordem: l.ordem ?? 0 };
+      s.questoes += l.questoes;
+      s.acertos += l.acertos;
+      m.subs.set(l.subtopico, s);
+    }
+    porMateria.set(l.disciplina, m);
+  }
+  const pct = (a: number, q: number) => (q ? Math.round((100 * a) / q) : 0);
+  const materias = [...porMateria.entries()]
+    .map(([nome, m]) => ({
+      nome,
+      questoes: m.questoes,
+      acertos: m.acertos,
+      pct: pct(m.acertos, m.questoes),
+      tempoMedioSeg: m.comTempo ? m.tempo / m.comTempo : null,
+      subtopicos: [...m.subs.entries()]
+        .sort((a, b) => a[1].ordem - b[1].ordem)
+        .map(([n, s]) => ({ nome: n, questoes: s.questoes, pct: pct(s.acertos, s.questoes) })),
+    }))
+    .sort((a, b) => b.pct - a.pct);
+  return { ...vazio, notas, minimo, materias, entregues: entregues.length };
+}

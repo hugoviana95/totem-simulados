@@ -8,7 +8,7 @@ import { Button } from "@/components/shadcn/button";
 import { SeguirConcurso } from "@/components/seguir-concurso";
 import { Skeleton } from "@/components/shadcn/skeleton";
 import { Container } from "@/components/ui";
-import { concursosComCronograma, concursosDoCronograma, eventosVisiveis, hojeSP } from "@/lib/cronograma";
+import { concursosComCronograma, concursosDoCronograma, diasEntre, eventosVisiveis, hojeSP } from "@/lib/cronograma";
 import { noticiasPublicadas } from "@/lib/noticias";
 import { SITE_URL } from "@/lib/site";
 
@@ -49,6 +49,9 @@ async function Corpo({ params }: { params: PageProps<"/noticias/cronograma/[conc
   const c = lista.find((x) => x.id === id);
   if (!c) notFound();
   const hoje = await hojeSP();
+  const prova = eventos.find((e) => e.tipo === "prova" && e.situacao === "marcado" && e.precisao === "dia" && e.data >= hoje);
+  const dias = prova ? diasEntre(hoje, prova.data) : null;
+  const meta = [c.orgaoCurto, c.cargos.map((e) => e.cargo).join(", "), dias == null ? null : dias === 0 ? "prova hoje" : `${dias} ${dias === 1 ? "dia" : "dias"} para a prova`];
   return (
     <>
       <SeguirConcurso pagina={c.id} concursoDoCargo={Object.fromEntries(lista.flatMap((x) => x.cargos.map((e) => [e.id, x.id])))} />
@@ -60,7 +63,7 @@ async function Corpo({ params }: { params: PageProps<"/noticias/cronograma/[conc
       </Button>
       <div className="flex flex-col gap-1.5">
         <h1 className="text-[32px] leading-tight font-bold tracking-tight">Cronograma do concurso {nomeConcurso(c)}</h1>
-        <p className="text-muted">Datas do Diário Oficial e da banca. Previsões da imprensa aparecem marcadas.</p>
+        <p className="text-muted tabular-nums">{meta.filter(Boolean).join(" · ")}</p>
       </div>
       <CronogramaConcurso c={c} eventos={eventos} hoje={hoje} noticias={noticias.filter((n) => n.concursoId === c.id)} />
     </>
