@@ -4,7 +4,7 @@ import Link from "next/link";
 import { EtiquetaStatus } from "@/components/etiqueta-status";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useState, type MouseEvent, type ReactNode } from "react";
-import { ArrowLeft, ArrowLeftRight, BarChart3, CalendarDays, ChevronsUpDown, FileText, Home, LayoutGrid, LogOut, Mail, Moon, NotebookPen, Settings, Sun, UserRound } from "lucide-react";
+import { ArrowLeft, ArrowLeftRight, BarChart3, CalendarDays, ChevronsUpDown, FileText, Home, LayoutGrid, LogOut, Mail, Menu, Moon, NotebookPen, Settings, Sun, UserRound } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -276,7 +276,11 @@ export function BotaoPainel({ celular = false }: { celular?: boolean }) {
   const { state } = useSidebar();
   // Sem depender do tamanho da tela no rótulo: o servidor não sabe se é celular (evita erro de hidratação).
   const rotulo = celular ? "Abrir menu" : state === "expanded" ? "Esconder painel" : "Mostrar painel";
-  return <SidebarTrigger aria-label={rotulo} title={rotulo} className="size-10 shrink-0 rounded-lg hover:bg-line" />;
+  return (
+    <SidebarTrigger aria-label={rotulo} title={rotulo} className="size-10 shrink-0 rounded-lg hover:bg-line">
+      <Menu aria-hidden="true" />
+    </SidebarTrigger>
+  );
 }
 
 function TextoSair() {
