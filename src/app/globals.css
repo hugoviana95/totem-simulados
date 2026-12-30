@@ -147,9 +147,42 @@ body {
   outline-offset: 2px;
 }
 
+/* Curvas de movimento (Design, 30/12): só CSS, sem biblioteca. */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Prova no celular: a questão nova entra pelo lado da navegação (para frente, da direita). */
+@keyframes questao-frente {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+@keyframes questao-tras {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+@media (max-width: 959px) {
+  .questao-entra-frente {
+    animation: questao-frente 220ms var(--ease-out);
+  }
+  .questao-entra-tras {
+    animation: questao-tras 220ms var(--ease-out);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .questao-entra-frente,
+  .questao-entra-tras {
+    animation: none;
   }
   body {
     transition: none;

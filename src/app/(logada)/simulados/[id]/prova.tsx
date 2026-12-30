@@ -8,6 +8,7 @@ import { IconeAvancar, IconeVoltar } from "@/components/icones";
 import { LogoMark } from "@/components/logo";
 import { useSaida } from "@/components/painel-lateral";
 import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from "@/components/shadcn/alert-dialog";
+import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from "@/components/shadcn/drawer";
 import { useSidebar } from "@/components/shadcn/sidebar";
 import { Toaster } from "@/components/shadcn/sonner";
 import { toast } from "sonner";
@@ -91,6 +92,9 @@ export function Prova({
   const [atual, setAtual] = useState(0);
   const [agora, setAgora] = useState<number | null>(null);
   const [entregarAberto, setEntregarAberto] = useState(false);
+  // Celular (< 960px): cartão-resposta numa folha de baixo e direção da troca de questão (animação só em CSS).
+  const [cartaoAberto, setCartaoAberto] = useState(false);
+  const [direcao, setDirecao] = useState<1 | -1>(1);
   // Altura do cabeçalho fixo, para a barra de anotações grudar logo abaixo dele.
   const cabecalho = useRef<HTMLElement>(null);
   const [alturaCabecalho, setAlturaCabecalho] = useState(0);
@@ -121,7 +125,18 @@ export function Prova({
   const [ferramenta, setFerramenta] = useState<Ferramenta>(null);
   // Com uma ferramenta de anotação ligada a rolagem fica travada: avisa num toast enquanto ela estiver ligada.
   useEffect(() => {
-    if (ferramenta) toast.warning("Rolagem travada", { id: "rolagem", description: "Desligue a ferramenta para rolar a tela.", duration: Infinity });
+    if (ferramenta) toast.warning("Rolagem travada", {
+        id: "rolagem",
+        description: "Desligue a ferramenta para rolar a tela.",
+        duration: Infinity,
+        // X no canto superior direito (Hugo, 30/12): mostra que o aviso pode ser fechado; área de toque de 40px.
+        closeButton: true,
+        classNames: {
+          toast: "pr-12!",
+          closeButton:
+            "top-1! right-1! left-auto! size-10! transform-none! rounded-lg! border-0! bg-transparent! text-muted! hover:bg-line! hover:text-fg! [&_svg]:size-4!",
+        },
+      });
     else toast.dismiss("rolagem");
     return () => {
       toast.dismiss("rolagem");
@@ -379,6 +394,8 @@ export function Prova({
 
   function irPara(i: number) {
     const destino = Math.min(total - 1, Math.max(0, i));
+    setDirecao(destino >= atualRef.current ? 1 : -1);
+    setCartaoAberto(false);
     registrarTempo();
     questaoNaTela.current = questoes[destino].numero;
     atualRef.current = destino;
@@ -387,6 +404,14 @@ export function Prova({
     enunciadoRef.current?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+
+  // A área da questão é remontada a cada troca (animação): devolve o foco ao enunciado novo.
+  const questaoAnterior = useRef(atual);
+  useEffect(() => {
+    if (questaoAnterior.current === atual) return;
+    questaoAnterior.current = atual;
+    enunciadoRef.current?.focus({ preventScroll: true });
+  }, [atual]);
 
   const respostas = tentativa?.respostas ?? {};
   const revisar = tentativa?.revisar ?? [];
@@ -565,11 +590,87 @@ export function Prova({
     salvarLogo();
   }
 
+  /** Grade do cartão-resposta por matéria: a mesma no painel do computador e na folha do celular (células de 44px). */
+  const gradeCartao = (celular: boolean) =>
+    materias.map((m) => (
+      <div key={m.inicio} className="flex flex-col gap-1.5">
+        <span className="text-xs text-muted">{m.nome}</span>
+        <div className="grid grid-cols-6 gap-1.5">
+          {questoes.slice(m.inicio, m.fim + 1).map((qq, j) => {
+            const i = m.inicio + j;
+            const feita = respostas[qq.numero] != null;
+            const rev = revisar.includes(qq.numero);
+            const cur = i === atual;
+            return (
+              <button
+                key={qq.numero}
+                type="button"
+                onClick={() => irPara(i)}
+                aria-label={`Questão ${qq.numero}${feita ? `, respondida ${respostas[qq.numero]}` : ""}${rev ? ", para revisar" : ""}`}
+                aria-current={cur ? "step" : undefined}
+                className={`relative ${celular ? "h-11 text-sm" : "h-9 text-xs"} cursor-pointer rounded-md border p-0 tabular-nums ${feita ? "border-grafico bg-grafico text-white" : "bg-surface text-muted"} ${cur ? "border-fg! ring-1 ring-fg" : feita ? "" : "border-line"}`}
+              >
+                {qq.numero}
+                {rev && <span className="absolute top-0.5 right-0.5 h-1.5 w-1.5 rounded-full bg-warn-fill" aria-hidden="true" />}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    ));
+  const legendaCartao = (
+    <div className="flex flex-wrap gap-3.5 text-xs text-muted">
+      <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[3px] bg-grafico" />respondida</span>
+      <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[3px] border border-fg" />atual</span>
+      <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-warn-fill" />revisar</span>
+    </div>
+  );
+
   const tela = (
     <div className={`flex min-h-screen flex-col ${ferramenta ? "anotando" : ""}`}>
       <Toaster position="top-center" />
       <header ref={cabecalho} className="sticky top-0 z-10 border-b border-line bg-bg">
-        <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-4 px-6 py-3.5">
+        {/* Celular: uma linha só (sair, questão que abre o cartão-resposta, tempo e Entregar). */}
+        <div className="flex h-[52px] items-center gap-1.5 px-2 min-[960px]:hidden">
+          <button
+            type="button"
+            aria-label="Abandonar"
+            title="Abandonar esta tentativa: respostas e tempo são apagados"
+            onClick={() => {
+              destinoSaida.current = "/painel";
+              setSairAberto(true);
+            }}
+            className="flex h-11 w-11 flex-none cursor-pointer items-center justify-center rounded-lg text-muted hover:bg-line hover:text-fg"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            onClick={() => setCartaoAberto(true)}
+            aria-label={`Questão ${atual + 1} de ${total}. Abrir o cartão-resposta`}
+            className="flex h-11 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1 rounded-lg text-[15px] font-semibold tabular-nums hover:bg-line"
+          >
+            {atual + 1} de {total}
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 text-muted" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <span
+            className={`flex flex-none items-center gap-1.5 px-1 text-sm tabular-nums ${passouDoTempo ? "text-warn" : "text-fg"}`}
+            aria-label={`Tempo de prova: ${formatarTempo(decorrido)}`}
+            role="timer"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 text-muted" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
+              <circle cx="12" cy="13" r="8" />
+              <path d="M12 9v4l2 2M10 2h4" />
+            </svg>
+            {formatarTempo(decorrido)}
+          </span>
+          <Botao onClick={() => setEntregarAberto(true)} className="flex-none">Entregar</Botao>
+        </div>
+        <div className="mx-auto hidden w-full max-w-[1120px] flex-wrap items-center justify-between gap-4 px-6 py-3.5 min-[960px]:flex">
           <div className="flex items-center gap-2.5">
             {!usuario && (
               <Link href="/painel" aria-label="Meu painel" onClick={(e) => pedirSaida(e, "/painel")}>
@@ -582,7 +683,7 @@ export function Prova({
           </div>
           <div className="flex items-center gap-2.5">
             <span
-              className={`flex items-center gap-2 rounded-lg border px-3.5 py-2.5 font-mono text-base ${passouDoTempo ? "border-warn-fill text-warn" : "border-line bg-surface text-fg"}`}
+              className={`flex items-center gap-2 rounded-lg border px-3.5 py-2.5 text-base tabular-nums ${passouDoTempo ? "border-warn-fill text-warn" : "border-line bg-surface text-fg"}`}
               aria-label={`Tempo de prova: ${formatarTempo(decorrido)}`}
               title={`Tempo da prova oficial: ${simulado.duracaoMin / 60}h`}
               role="timer"
@@ -610,8 +711,8 @@ export function Prova({
             <Botao onClick={() => setEntregarAberto(true)}>Entregar</Botao>
           </div>
         </div>
-        <div className="h-[3px] bg-line" aria-hidden="true">
-          <div className="h-[3px] bg-accent transition-[width]" style={{ width: `${(respondidas / total) * 100}%` }} />
+        <div className="h-[2px] bg-line min-[960px]:h-[3px]" aria-hidden="true">
+          <div className="h-full bg-accent transition-[width]" style={{ width: `${(respondidas / total) * 100}%` }} />
         </div>
       </header>
 
@@ -623,13 +724,16 @@ export function Prova({
         aoDesenhar={(t) => anotar((a) => ({ ...a, tracos: { ...a.tracos, [q.numero]: [...(a.tracos[q.numero] ?? []), t] } }))}
         aoApagar={(i) => anotar((a) => ({ ...a, tracos: { ...a.tracos, [q.numero]: (a.tracos[q.numero] ?? []).filter((_, j) => j !== i) } }))}
       />
-      <main className="mx-auto flex w-full max-w-[1120px] flex-wrap items-start gap-8 px-6 pt-5 pb-16">
+      <main className="mx-auto flex w-full max-w-[1120px] flex-wrap items-start gap-8 px-4 pt-4 pb-[calc(80px+env(safe-area-inset-bottom))] min-[960px]:px-6 min-[960px]:pt-5 min-[960px]:pb-16">
         <section className="flex min-w-0 flex-[999_1_560px] flex-col gap-2" aria-labelledby="enunciado">
-          <div className="flex justify-between font-mono text-sm text-muted">
-            <span>
+          <div className="flex justify-between gap-3 text-xs text-muted tabular-nums min-[960px]:text-sm">
+            <span className="max-[959px]:hidden">
               Questão {String(q.numero).padStart(2, "0")} de {total}
             </span>
-            <span>{q.materia}</span>
+            <span className="min-w-0 truncate">
+              {q.materia}
+              <span className="min-[960px]:hidden"> · {simulado.banca}</span>
+            </span>
           </div>
           {/* Barra de anotações presa logo abaixo do cabeçalho: dá para ligar e desligar em qualquer ponto da questão. */}
           <div
@@ -672,9 +776,10 @@ export function Prova({
           </div>
           </div>
           <div
+            key={q.numero}
             ref={areaQuestao}
             style={{ zoom: TAMANHOS[tamanho] }}
-            className={`flex flex-col gap-5 ${ferramenta === "grifar" ? "modo-grifar" : ""}`}
+            className={`flex flex-col gap-5 ${direcao === 1 ? "questao-entra-frente" : "questao-entra-tras"} ${ferramenta === "grifar" ? "modo-grifar" : ""}`}
           >
           {q.textoBase && (
             <details open className="rounded-xl border border-line bg-surface">
@@ -687,7 +792,7 @@ export function Prova({
               </div>
             </details>
           )}
-          <h1 id="enunciado" ref={enunciadoRef} tabIndex={-1} className="text-xl leading-[1.7] font-normal whitespace-pre-line outline-none">
+          <h1 id="enunciado" ref={enunciadoRef} tabIndex={-1} className="text-[17px] leading-[1.6] font-normal whitespace-pre-line outline-none min-[960px]:text-xl min-[960px]:leading-[1.7]">
             {grifavel(`enunciado:${q.numero}`, q.enunciado)}
           </h1>
 
@@ -710,7 +815,7 @@ export function Prova({
                         responder(a.letra);
                       }
                     }}
-                    className={`flex min-h-[52px] cursor-pointer items-center justify-center rounded-[10px] border text-base font-semibold ${on ? "border-grafico bg-grafico/15 text-fg" : "border-line bg-surface text-fg hover:border-muted"}`}
+                    className={`flex min-h-16 cursor-pointer items-center justify-center rounded-[10px] border text-base font-semibold min-[960px]:min-h-[52px] ${on ? "border-grafico bg-grafico/15 text-fg" : "border-line bg-surface text-fg hover:border-muted"}`}
                   >
                     {a.texto}
                   </div>
@@ -718,7 +823,7 @@ export function Prova({
               return (
                 <div
                   key={a.letra}
-                  className={`flex min-h-[52px] items-stretch rounded-[10px] border text-base text-fg ${on ? "border-grafico bg-grafico/15" : "border-line bg-surface hover:border-muted"}`}
+                  className={`flex min-h-14 items-stretch rounded-[10px] border text-base text-fg min-[960px]:min-h-[52px] ${on ? "border-grafico bg-grafico/15" : "border-line bg-surface hover:border-muted"}`}
                 >
                   {/* div em vez de botão: dentro de <button> o navegador não deixa selecionar texto para grifar. */}
                   <div
@@ -739,7 +844,7 @@ export function Prova({
                     className={`flex min-w-0 flex-1 cursor-pointer items-center gap-3.5 rounded-l-[10px] py-3 pl-4 text-left ${riscada ? "text-muted" : ""}`}
                   >
                     <span
-                      className={`flex h-7 w-7 flex-none items-center justify-center rounded-md font-mono text-sm font-semibold ${on ? "bg-grafico text-white" : riscada ? "bg-line text-muted" : "bg-line text-fg"}`}
+                      className={`flex h-7 w-7 flex-none items-center justify-center rounded-md text-sm font-semibold ${on ? "bg-grafico text-white" : riscada ? "bg-line text-muted" : "bg-line text-fg"}`}
                     >
                       {a.letra}
                     </span>
@@ -751,7 +856,7 @@ export function Prova({
                     aria-pressed={riscada}
                     aria-label={riscada ? `Desfazer risco da alternativa ${a.letra}` : `Riscar alternativa ${a.letra}`}
                     title={riscada ? "Desfazer risco" : "Riscar (eliminar) esta alternativa"}
-                    className={`relative z-[2] flex w-11 flex-none cursor-pointer items-center justify-center rounded-r-[10px] ${riscada ? "text-warn" : "text-muted hover:text-fg"}`}
+                    className={`relative z-[2] flex w-12 flex-none cursor-pointer items-center justify-center rounded-r-[10px] border-l border-line min-[960px]:w-11 min-[960px]:border-l-0 ${riscada ? "text-warn" : "text-muted hover:text-fg"}`}
                   >
                     <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
                       <circle cx="6" cy="6" r="3" />
@@ -768,7 +873,7 @@ export function Prova({
           )}
           </div>
 
-          <div className="relative z-[2] flex items-center justify-between gap-3">
+          <div className="relative z-[2] flex items-center justify-between gap-3 max-[959px]:hidden">
             <Botao tamanho="lg" icone={<IconeVoltar />} onClick={() => irPara(atual - 1)} disabled={atual === 0}>
               Anterior
             </Botao>
@@ -787,47 +892,69 @@ export function Prova({
           </div>
         </section>
 
-        <aside className="relative z-[2] flex min-w-0 flex-[1_1_280px] flex-col gap-3.5 rounded-xl border border-line bg-surface p-5 lg:sticky lg:top-24" aria-label="Cartão-resposta">
+        <aside className="relative z-[2] flex min-w-0 flex-[1_1_280px] flex-col gap-3.5 rounded-xl border border-line bg-surface p-5 max-[959px]:hidden lg:sticky lg:top-24" aria-label="Cartão-resposta">
           <div className="flex justify-between text-sm">
             <strong>Cartão-resposta</strong>
-            <span className="font-mono text-muted">
+            <span className="text-muted tabular-nums">
               {respondidas}/{total}
             </span>
           </div>
-          {materias.map((m) => (
-          <div key={m.inicio} className="flex flex-col gap-1.5">
-          <span className="text-xs text-muted">{m.nome}</span>
-          <div className="grid grid-cols-6 gap-1.5">
-            {questoes.slice(m.inicio, m.fim + 1).map((qq, j) => {
-              const i = m.inicio + j;
-              const feita = respostas[qq.numero] != null;
-              const rev = revisar.includes(qq.numero);
-              const cur = i === atual;
-              return (
-                <button
-                  key={qq.numero}
-                  type="button"
-                  onClick={() => irPara(i)}
-                  aria-label={`Questão ${qq.numero}${feita ? `, respondida ${respostas[qq.numero]}` : ""}${rev ? ", para revisar" : ""}`}
-                  aria-current={cur ? "step" : undefined}
-                  className={`relative h-9 cursor-pointer rounded-md border p-0 font-mono text-xs ${feita ? "border-grafico bg-grafico text-white" : "bg-surface text-muted"} ${cur ? "border-fg! ring-1 ring-fg" : feita ? "" : "border-line"}`}
-                >
-                  {qq.numero}
-                  {rev && <span className="absolute top-0.5 right-0.5 h-1.5 w-1.5 rounded-full bg-warn-fill" aria-hidden="true" />}
-                </button>
-              );
-            })}
-          </div>
-          </div>
-          ))}
-          <div className="flex flex-wrap gap-3.5 font-mono text-xs text-muted">
-            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[3px] bg-grafico" />respondida</span>
-            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[3px] border border-fg" />atual</span>
-            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-warn-fill" />revisar</span>
-          </div>
+          {gradeCartao(false)}
+          {legendaCartao}
         </aside>
       </main>
       </div>
+
+      {/* Celular: Anterior, revisar e Próxima presos embaixo, perto do polegar. */}
+      <nav aria-label="Navegação entre questões" className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg pb-[env(safe-area-inset-bottom)] min-[960px]:hidden">
+        <div className="flex h-[52px] items-center gap-2 px-3">
+          <Botao variante="secundario" className="flex-1" onClick={() => irPara(atual - 1)} disabled={atual === 0}>
+            <IconeVoltar />
+            Anterior
+          </Botao>
+          <button
+            type="button"
+            onClick={alternarRevisao}
+            aria-pressed={emRevisao}
+            aria-label={emRevisao ? "Marcada para revisar" : "Marcar para revisar"}
+            title={emRevisao ? "Marcada para revisar" : "Marcar para revisar"}
+            className={`flex h-10 w-12 flex-none cursor-pointer items-center justify-center rounded-lg border ${emRevisao ? "border-warn-fill/50 bg-warn-soft text-warn" : "border-botao-borda bg-botao text-muted hover:bg-botao-hover"}`}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill={emRevisao ? "currentColor" : "none"} stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 22V4a1 1 0 0 1 1-1h11l-2 4 2 4H5" />
+            </svg>
+          </button>
+          <Botao variante="secundario" className="flex-1" onClick={() => irPara(atual + 1)} disabled={atual === total - 1}>
+            Próxima
+            <IconeAvancar />
+          </Botao>
+        </div>
+      </nav>
+
+      <Drawer open={cartaoAberto} onOpenChange={setCartaoAberto}>
+        <DrawerContent className="max-h-[86vh] border-line bg-surface text-fg">
+          <DrawerHeader className="flex-row items-baseline justify-between px-5 text-left">
+            <DrawerTitle className="text-lg font-semibold">Cartão-resposta</DrawerTitle>
+            <DrawerDescription className="text-sm text-muted tabular-nums">
+              {respondidas} de {total} respondidas
+            </DrawerDescription>
+          </DrawerHeader>
+          <div className="flex flex-col gap-3.5 overflow-y-auto px-5 pb-2">
+            {legendaCartao}
+            {gradeCartao(true)}
+          </div>
+          <DrawerFooter className="border-t border-line px-5 pb-[calc(16px+env(safe-area-inset-bottom))]">
+            <Botao
+              onClick={() => {
+                setCartaoAberto(false);
+                setEntregarAberto(true);
+              }}
+            >
+              Entregar o simulado
+            </Botao>
+          </DrawerFooter>
+        </DrawerContent>
+      </Drawer>
 
       <AlertDialog open={entregarAberto} onOpenChange={(v) => !entregando && setEntregarAberto(v)}>
         <AlertDialogContent className="w-[min(440px,calc(100vw-48px))] gap-4 rounded-[14px] border-line bg-surface p-6 text-fg sm:max-w-[440px]">
