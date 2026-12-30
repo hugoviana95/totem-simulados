@@ -43,7 +43,7 @@ export type DadosPainel = {
   editais: Edital[];
   todos: Simulado[];
   /** Simulados entregues, do mais antigo ao mais novo (nota e data). */
-  entregas: { simuladoId: string; nota: number; data: string }[];
+  entregas: { simuladoId: string; nota: number; data: string; pontos?: number; max?: number }[];
 }
 
 export function dadosDeExemplo(): DadosPainel {
@@ -78,7 +78,7 @@ export async function dadosDoBanco(): Promise<DadosPainel | null> {
   const [{ data: tentativas }, { data: acessos }, { data: materias }, simulados, { editais }, { data: perfil }, { data: subs }] = await Promise.all([
     db
       .from("tentativas")
-      .select("id, simulado_id, entregue_em, nota")
+      .select("id, simulado_id, entregue_em, nota, acertos, erros, em_branco, pontos")
       .eq("usuario_id", usuario.id)
       .order("iniciada_em"),
     db.from("acessos").select("simulado_id, origem").eq("usuario_id", usuario.id),
@@ -112,7 +112,7 @@ export async function dadosDoBanco(): Promise<DadosPainel | null> {
     const s = porId.get(id);
     return s ? `${s.concursoCurto} · ${s.titulo}` : id;
   };
-  const entregues = (tentativas ?? []).filter((t) => t.entregue_em) as { id: string; simulado_id: string; nota: number; entregue_em: string }[];
+  const entregues = (tentativas ?? []).filter((t) => t.entregue_em) as { id: string; simulado_id: string; nota: number; entregue_em: string; acertos: number | null; erros: number | null; em_branco: number | null; pontos: number | null }[];
 
   // Etiqueta aprovado/reprovado: última tentativa entregue de cada simulado que tem regra.
   const ultimaPorSimulado = new Map(entregues.map((t) => [t.simulado_id, t]));
@@ -218,7 +218,10 @@ export async function dadosDoBanco(): Promise<DadosPainel | null> {
     cargoSalvo: Boolean(salvo),
     editais,
     todos: simulados,
-    entregas: entregues.map((t) => ({ simuladoId: t.simulado_id, nota: Math.round(Number(t.nota)), data: t.entregue_em })),
+    entregas: entregues.map((t) => {
+      const max = Number(t.acertos ?? 0) + Number(t.erros ?? 0) + Number(t.em_branco ?? 0);
+      return { simuladoId: t.simulado_id, nota: Math.round(Number(t.nota)), data: t.entregue_em, pontos: Number(t.pontos ?? t.acertos ?? 0), max: max || undefined };
+    }),
   };
 }
 

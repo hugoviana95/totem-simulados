@@ -328,3 +328,10 @@ body {
   .inicio-barra { animation: none; }
   .inicio-indicador, .inicio-lista { transition: none; }
 }
+
+/* Painel: blocos sobem na entrada (uma vez por visita). */
+.painel-sobe { animation: painel-sobe 520ms var(--ease-out) both; }
+@keyframes painel-sobe { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) {
+  .painel-sobe { animation: inicio-aparece 300ms ease both; animation-delay: 0s !important; }
+}
