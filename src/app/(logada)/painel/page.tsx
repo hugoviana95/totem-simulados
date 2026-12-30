@@ -108,7 +108,8 @@ async function Conteudo() {
   }
   const simAlvo = alvo ? porId.get(alvo.id) : null;
   const qAlvo = simAlvo ? simAlvo.materias.reduce((t, m) => t + m.questoes, 0) : null;
-  const etiqueta = alvo
+  // Etiqueta só para quem ainda não fez simulado (depois, o número já está no título e o preço no botão).
+  const etiqueta = alvo && !ultima
     ? `${alvo.titulo} · ${alvo.id === gratis?.id ? "grátis" : alvo.estado === "pronto" ? "comprado" : alvo.preco != null ? formatarPreco(alvo.preco) : ""}`.toUpperCase()
     : null;
   const estilo = edital.banca ? `no estilo ${edital.banca}` : "no estilo da banca";
@@ -118,7 +119,7 @@ async function Conteudo() {
       ? `${qAlvo} questões ${estilo}. Ao entregar, você vê a nota, o tempo por questão e seus erros.`
       : ultima
         ? alvo
-          ? `Sua última nota foi ${ultima.pontos != null && ultima.max ? `${ultima.pontos.toLocaleString("pt-BR")} de ${ultima.max}` : `${ultima.nota}%`}. Veja se ela se mantém.`
+          ? `Sua última nota foi ${ultima.pontos != null && ultima.max ? `${ultima.pontos.toLocaleString("pt-BR")} de ${ultima.max}` : `${ultima.nota}%`}. Veja o quanto ela sobe.`
           : "Refazer ajuda a fixar o que você errou. Avisamos quando sair simulado novo."
         : null;
 
