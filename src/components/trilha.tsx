@@ -33,3 +33,15 @@ export function Trilha({ passos, className = "" }: { passos: PassoTrilha[]; clas
     </ol>
   );
 }
+
+/** "Simulado 1" vira "S1" na trilha; leitores de tela continuam ouvindo o nome por extenso. */
+export function rotuloCurto(titulo: string): ReactNode {
+  const n = titulo.match(/^Simulado\s+(\d+)$/i)?.[1];
+  if (!n) return titulo;
+  return (
+    <>
+      <span aria-hidden="true">S{n}</span>
+      <span className="sr-only">{titulo}</span>
+    </>
+  );
+}
