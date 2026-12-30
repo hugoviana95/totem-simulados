@@ -10,6 +10,7 @@ import { BotaoLink, Cartao } from "@/components/ui";
 import { Badge } from "@/components/shadcn/badge";
 import { Card } from "@/components/shadcn/card";
 import { Separator } from "@/components/shadcn/separator";
+import { Trilha } from "@/components/trilha";
 import { minimoDoCargo } from "@/lib/guias";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 import { formatarPreco, type Edital, type Simulado } from "@/lib/dados";
@@ -163,22 +164,10 @@ async function Conteudo() {
           {subtitulo && <p className="mt-3 text-[22px] font-bold tracking-[-0.025em]">{subtitulo}</p>}
           {frase && <p className="mt-1.5 text-[15px] leading-normal text-muted">{frase}</p>}
           {trilha.length > 1 && (
-            <ol className="mt-5 grid gap-x-1" style={{ gridTemplateColumns: `repeat(${trilha.length}, minmax(0, 1fr))` }} aria-label="Trilha até a prova">
-              {trilha.map((t, i) => (
-                <li key={t.id} className={`relative min-w-0 text-[11px] leading-[1.35] break-words sm:text-xs ${t.estado === "atual" ? "text-fg" : "text-muted"}`}>
-                  {i < trilha.length - 1 && <span aria-hidden="true" className={`absolute top-[11px] left-[11px] h-px w-[calc(100%+4px)] ${t.estado === "feito" && trilha[i + 1].estado === "feito" ? "bg-grafico" : "bg-line"}`} />}
-                  <span
-                    className={`relative mb-2 grid size-[23px] place-items-center rounded-full border text-[11px] ${
-                      t.estado === "feito" ? "border-grafico bg-grafico text-white" : t.estado === "atual" ? "border-fg bg-fg text-bg" : "border-line bg-surface text-muted"
-                    }`}
-                  >
-                    {t.estado === "feito" ? "✓" : t.estado === "prova" ? "⚑" : i + 1}
-                  </span>
-                  {t.texto}
-                  {t.estado === "prova" && prazo && <><br />{prazo.curta}</>}
-                </li>
-              ))}
-            </ol>
+            <Trilha
+              className="mt-5"
+              passos={trilha.map((t) => ({ id: t.id, estado: t.estado, rotulo: t.estado === "prova" && prazo ? <>{t.texto}<br />{prazo.curta}</> : t.texto }))}
+            />
           )}
         </div>
         <Link href={principal.href} className={`${PRINCIPAL} mt-[18px] h-[52px] w-full rounded-xl min-[960px]:mt-0 min-[960px]:w-auto`}>
