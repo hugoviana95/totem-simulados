@@ -10,7 +10,10 @@ import { Input } from "@/components/shadcn/input";
 import { buscar, indice } from "@/lib/busca-concurso";
 import { rotuloStatus, type Edital } from "@/lib/dados";
 
-/** Fotos das carreiras (WebP, mesmas imagens que o site já usava). */
+/**
+ * Fotos das carreiras (WebP feito dos banners originais, 1072×130, com a foto à esquerda).
+ * Servidas sem o otimizador: ele reduz pela largura (640×78) e a foto ficava esticada e borrada.
+ */
 export const FOTOS: Record<string, string> = {
   pm: "/carreiras/pm.webp",
   bombeiros: "/carreiras/bombeiros.webp",
@@ -147,13 +150,13 @@ export function CartoesCarreiras({ carreiras, editais }: { carreiras: Cartao[]; 
                 href={`/simulados?carreira=${c.id}`}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-muted focus-visible:ring-2 focus-visible:ring-grafico focus-visible:outline-none"
               >
-                <span className="relative block aspect-[2/1] overflow-hidden bg-line">
+                <span className="relative block aspect-[5/2] overflow-hidden bg-line">
                   {FOTOS[c.id] && (
                     <Image
                       src={FOTOS[c.id]}
                       alt=""
                       fill
-                      sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
+                      unoptimized
                       className="object-cover object-left transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
                     />
                   )}
