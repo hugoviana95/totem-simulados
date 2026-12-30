@@ -200,7 +200,7 @@ export function PainelLateral({
 
   return (
     <Sidebar collapsible="icon" aria-label="Menu">
-      <SidebarHeader className="gap-3 p-3 pb-1">
+      <SidebarHeader className="gap-3 px-2 pt-3 pb-1">
         <div className="flex items-center justify-between gap-1">
           <Link
             href="/painel"
@@ -293,7 +293,7 @@ export function BotaoPainel({ celular = false }: { celular?: boolean }) {
   // Sem depender do tamanho da tela no rótulo: o servidor não sabe se é celular (evita erro de hidratação).
   const rotulo = celular ? "Abrir menu" : state === "expanded" ? "Esconder painel" : "Mostrar painel";
   return (
-    <SidebarTrigger aria-label={rotulo} title={rotulo} className="size-10 shrink-0 rounded-lg hover:bg-line">
+    <SidebarTrigger aria-label={rotulo} title={rotulo} className="size-10 shrink-0 rounded-lg hover:bg-line group-data-[collapsible=icon]:size-8">
       <Menu aria-hidden="true" />
     </SidebarTrigger>
   );
