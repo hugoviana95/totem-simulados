@@ -6,7 +6,7 @@ import { ConteudoBotao } from "@/components/carregando";
 import { estudarConcurso } from "@/app/(logada)/painel/acoes";
 
 /** Grava o concurso na conta e abre o painel com ele. Vale também para concurso ainda sem simulado. */
-export function BotaoEstudar({ cargo, rotulo = "Estudar para este concurso" }: { cargo: string; rotulo?: string }) {
+export function BotaoEstudar({ cargo, rotulo = "Estudar para este concurso", className }: { cargo: string; rotulo?: string; className?: string }) {
   const [pendente, iniciar] = useTransition();
   const [erro, setErro] = useState<string | null>(null);
   return (
@@ -14,6 +14,7 @@ export function BotaoEstudar({ cargo, rotulo = "Estudar para este concurso" }: {
       <Button
         variant="outline"
         size="sm"
+        className={className}
         disabled={pendente}
         onClick={() =>
           iniciar(async () => {

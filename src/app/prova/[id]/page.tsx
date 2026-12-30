@@ -16,6 +16,27 @@ import { catalogo } from "@/lib/catalogo";
 import { formatarPreco, rotuloStatus, type Simulado } from "@/lib/dados";
 import { SITE_URL } from "@/lib/site";
 import { guiaDoCargo, minimoDoCargo } from "@/lib/guias";
+import { BotaoEstudar } from "@/components/botao-estudar";
+import { getUsuario } from "@/lib/auth";
+import { concursosDoAluno } from "@/lib/concurso-aluno";
+
+/** Logado que estuda para outro concurso: botão com borda que troca o concurso da conta e abre o painel. */
+async function EstudarEste({ cargoId }: { cargoId: string }) {
+  const usuario = await getUsuario();
+  if (!usuario) return null;
+  const { atual } = await concursosDoAluno(usuario.id);
+  if (atual?.id === cargoId)
+    return (
+      <p className="mt-3 text-center text-sm text-muted">
+        Você estuda para este concurso. <Link href="/painel" className="font-medium text-fg hover:underline">Ir para o painel</Link>
+      </p>
+    );
+  return (
+    <div className="mt-3 flex flex-col items-stretch gap-1.5 text-center">
+      <BotaoEstudar cargo={cargoId} className="h-11 w-full rounded-lg border-line bg-surface text-[15px] hover:bg-line" />
+    </div>
+  );
+}
 
 /**
  * Página do concurso escolhido na página inicial (endereço próprio para posts e anúncios).
@@ -137,6 +158,9 @@ export default async function ProvaPage({ params }: PageProps<"/prova/[id]">) {
               <LinkMarcandoConcurso concurso={e.id} gratis={!!exemplo} href={CADASTRO} className={`${botaoClasses("primario", "lg")} mt-4 h-[52px]! w-full text-base! sm:mt-5`}>
                 {exemplo ? `Fazer o ${exemplo.titulo} grátis` : "Criar conta"}
               </LinkMarcandoConcurso>
+              <Suspense fallback={null}>
+                <EstudarEste cargoId={e.id} />
+              </Suspense>
               <ul className="mt-5 border-t border-line tabular-nums">
                 {lista.map((s, i) => (
                   <li key={s.id} className="flex items-center justify-between gap-3 border-b border-line py-3.5 text-[15px] last:border-b-0">
