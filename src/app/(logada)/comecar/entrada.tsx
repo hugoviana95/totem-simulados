@@ -112,7 +112,7 @@ export function Entrada({ opcoes }: { opcoes: Opcao[] }) {
                       <EtiquetaStatus cargo={o} />
                     </span>
                     <span className="text-sm text-muted tabular-nums">
-                      {[o.dataProva !== "a definir" ? `prova ${o.dataProva.slice(0, 5)}` : "prova a definir", o.banca || null, o.temSimulado ? null : "simulados em desenvolvimento"]
+                      {[/^\d{2}\/\d{2}\/\d{4}$/.test(o.dataProva) ? `prova ${o.dataProva.slice(0, 5)}` : "prova a definir", o.banca || null, o.temSimulado ? null : "simulados em desenvolvimento"]
                         .filter(Boolean)
                         .join(" · ")}
                     </span>

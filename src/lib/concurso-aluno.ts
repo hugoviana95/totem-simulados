@@ -14,7 +14,7 @@ const paraMenu = (e: Edital): ConcursoMenu => ({
   sigla: e.orgaoCurto,
   titulo: [e.orgaoCurto, e.cargo, e.banca].filter(Boolean).join(" · "),
   nome: [e.orgaoCurto, e.cargo].filter(Boolean).join(" · "),
-  detalhe: [e.dataProva ? `Prova ${e.dataProva.slice(0, 5)}` : null, e.banca || null].filter(Boolean).join(" · "),
+  detalhe: [/^\d{2}\/\d{2}\/\d{4}$/.test(e.dataProva) ? `Prova ${e.dataProva.slice(0, 5)}` : "Prova a definir", e.banca || null].filter(Boolean).join(" · "),
 });
 
 /**
